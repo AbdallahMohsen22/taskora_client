@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:taskora/core/dependency_injection/injector.dart';
 import 'package:taskora/features/auth/login/data/model/login_request_model.dart';
@@ -8,7 +9,8 @@ import 'package:taskora/features/auth/login/presentation/cubits/login_state.dart
 class LoginCubit extends Cubit<LoginState> {
   LoginCubit() : super(const LoginState.initial());
 
-  static LoginCubit get(context) => BlocProvider.of<LoginCubit>(context);
+  static LoginCubit get(BuildContext context) =>
+      BlocProvider.of<LoginCubit>(context);
 
   final LoginRepository _loginRepository = di<LoginRepository>();
 

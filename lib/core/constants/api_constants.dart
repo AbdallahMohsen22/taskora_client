@@ -12,6 +12,7 @@ class ApiConstants {
   // API endpoints
   static const apiBaseUrl = "https://ragwahw.com/api/v2/";
   static const imageUrl = "https://ragwahw.com/";
+
   static const registerEndPoint = "auth/register";
   static const loginEndPoint = "auth/login";
   static const resendCodeEndPoint = "/auth/resend-code";

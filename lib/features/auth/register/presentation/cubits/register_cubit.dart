@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:taskora/core/dependency_injection/injector.dart';
 import 'package:taskora/features/auth/register/data/models/register_request_model.dart';
@@ -8,7 +9,8 @@ import 'package:taskora/features/auth/register/presentation/cubits/register_stat
 class RegisterCubit extends Cubit<RegisterState> {
   RegisterCubit() : super(const RegisterState.initial());
 
-  static RegisterCubit get(context) => BlocProvider.of<RegisterCubit>(context);
+  static RegisterCubit get(BuildContext context) =>
+      BlocProvider.of<RegisterCubit>(context);
 
   final RegisterRepository _registerRepository = di<RegisterRepository>();
 

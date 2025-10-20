@@ -11,6 +11,8 @@ import 'package:taskora/features/auctions/presentation/views/auction_details_vie
 import 'package:taskora/features/auctions/presentation/views/auctions_view.dart';
 import 'package:taskora/features/auth/login/presentation/pages/login_view.dart';
 import 'package:taskora/features/auth/register/presentation/pages/register_view.dart';
+import 'package:taskora/features/auth/verify_account/presentation/cubits/resend_otp_cubit.dart';
+import 'package:taskora/features/auth/verify_account/presentation/cubits/verify_account_cubit.dart';
 import 'package:taskora/features/auth/verify_account/presentation/pages/verify_account_view.dart';
 import 'package:taskora/features/booking/presentation/views/first_step_booking_view.dart';
 import 'package:taskora/features/booking/presentation/views/second_step_booking_view.dart';
@@ -46,7 +48,22 @@ class AppRouters {
       case Routes.register:
         return _buildRoute(const RegisterView(), isIOS, settings);
       case Routes.verifyAccount:
-        return _buildRoute(const VerifyAccountView(), isIOS, settings);
+        final phoneNumber = settings.arguments as String? ?? '';
+        return _buildRoute(
+          MultiBlocProvider(
+            providers: [
+              BlocProvider(
+                create: (context) => di<VerifyAccountCubit>(),
+              ),
+              BlocProvider(
+                create: (context) => di<ResendOtpCubit>(),
+              ),
+            ],
+            child: VerifyAccountView(phoneNumber: phoneNumber),
+          ),
+          isIOS,
+          settings,
+        );
       case Routes.navBar:
         return _buildRoute(const NavBar(), isIOS, settings);
       case Routes.services:
@@ -101,7 +118,9 @@ class AppRouters {
       case Routes.locationsListView:
         return _buildRoute(
           BlocProvider(
-            create: (context) => di<LocationListCubit>()..loadLocations(),
+            create: (context) =>
+            di<LocationListCubit>()
+              ..loadLocations(),
             child: const LocationsListView(),
           ),
           isIOS,
@@ -115,19 +134,17 @@ class AppRouters {
     }
   }
 
-  static Route<dynamic> _buildRoute(
-    Widget widget,
-    bool isIOS,
-    RouteSettings settings,
-  ) {
+  static Route<dynamic> _buildRoute(Widget widget,
+      bool isIOS,
+      RouteSettings settings,) {
     return isIOS
         ? CupertinoPageRoute(
-            builder: (BuildContext context) => widget,
-            settings: settings,
-          )
+      builder: (BuildContext context) => widget,
+      settings: settings,
+    )
         : MaterialPageRoute(
-            builder: (BuildContext context) => widget,
-            settings: settings,
-          );
+      builder: (BuildContext context) => widget,
+      settings: settings,
+    );
   }
 }

@@ -6,7 +6,9 @@ import 'package:taskora/core/helpers/cache_helper.dart';
 import 'package:taskora/core/shared/cubits/app_cubit/app_cubit.dart';
 import 'package:taskora/core/shared/cubits/app_cubit/app_states.dart';
 import 'package:taskora/core/theme/app_colors.dart';
+import 'package:taskora/features/auth/login/presentation/cubits/login_cubit.dart';
 import 'package:taskora/features/auth/login/presentation/pages/login_view.dart';
+import 'package:taskora/features/nav_bar/nav_bar.dart';
 
 class MainView extends StatefulWidget {
   const MainView({super.key});
@@ -54,18 +56,18 @@ class _MainViewState extends State<MainView> {
                   ),
                 );
               }
-              return const LoginView();
+              //return const LoginView();
 
-              // switch (snapshot.data) {
-              //   case "HOME":
-              //     return const NavBar();
-              //   case "LOGIN":
-              //   default:
-              //     return BlocProvider(
-              //       create: (context) => di<LoginCubit>(),
-              //       child: const LoginView(),
-              //     );
-              //}
+              switch (snapshot.data) {
+                case "HOME":
+                  return const NavBar();
+                case "LOGIN":
+                default:
+                  return BlocProvider(
+                    create: (context) => di<LoginCubit>(),
+                    child: const LoginView(),
+                  );
+              }
             },
           );
         },

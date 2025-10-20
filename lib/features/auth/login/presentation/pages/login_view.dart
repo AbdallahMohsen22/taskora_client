@@ -43,7 +43,7 @@ class _LoginViewState extends State<LoginView> {
                   description: message,
                   type: ToastificationType.success,
                 )
-                ..pushNamed(Routes.verifyAccount);
+                ..pushNamed(Routes.verifyAccount, arguments: _phone);
             },
             error: (message) {
               context.defaultSnackBar(

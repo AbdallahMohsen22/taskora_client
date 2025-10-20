@@ -4,6 +4,8 @@ import 'package:taskora/core/extensions/context_extensions.dart';
 import 'package:taskora/core/router/routes.dart';
 import 'package:taskora/core/shared/cubits/language_cubit/language_cubit.dart';
 import 'package:taskora/core/shared/enums.dart';
+import 'package:taskora/core/helpers/cache_helper.dart';
+import 'package:taskora/core/database/user_cache_service.dart';
 
 class SettingOption {
   const SettingOption({required this.title, required this.onTap});
@@ -74,9 +76,18 @@ List<SettingOption> getSettingsOptions(BuildContext context) => [
   ),
   SettingOption(
     title: context.tr.logout,
-    onTap: () => context.pushNamedAndRemoveUntil(
-      Routes.login,
-      predicate: (route) => false,
-    ),
+    onTap: () async {
+      final navigator = Navigator.of(context);
+      // Clear secure storage (tokens), shared prefs and cached user data
+      await CacheHelper.clearAllSecuredData();
+      await CacheHelper.clearData();
+      await UserCacheService.clearAll();
+
+      if (!navigator.mounted) return;
+      await navigator.pushNamedAndRemoveUntil(
+        Routes.login,
+        (route) => false,
+      );
+    },
   ),
 ];

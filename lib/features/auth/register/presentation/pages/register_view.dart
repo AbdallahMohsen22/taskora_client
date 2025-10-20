@@ -56,7 +56,7 @@ class _RegisterViewState extends State<RegisterView> {
                   description: message,
                   type: ToastificationType.success,
                 )
-                ..pushNamed(Routes.verifyAccount);
+                ..pushNamed(Routes.verifyAccount, arguments: _phone);
             },
             error: (message) {
               context.defaultSnackBar(

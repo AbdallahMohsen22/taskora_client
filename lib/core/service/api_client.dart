@@ -5,6 +5,10 @@ import 'package:taskora/features/auth/login/data/model/login_request_model.dart'
 import 'package:taskora/features/auth/login/data/model/login_response_model.dart';
 import 'package:taskora/features/auth/register/data/models/register_request_model.dart';
 import 'package:taskora/features/auth/register/data/models/register_response_model.dart';
+import 'package:taskora/features/auth/verify_account/data/models/resend_otp_request_model.dart';
+import 'package:taskora/features/auth/verify_account/data/models/resend_otp_response_model.dart';
+import 'package:taskora/features/auth/verify_account/data/models/verify_account_request_model.dart';
+import 'package:taskora/features/auth/verify_account/data/models/verify_account_response_model.dart';
 
 part 'api_client.g.dart';
 
@@ -20,5 +24,15 @@ abstract class ApiClient {
   @POST(ApiConstants.loginEndPoint)
   Future<LoginResponseModel> login(
     @Body() LoginRequestModel loginRequestModel,
+  );
+
+  @POST(ApiConstants.resendCodeEndPoint)
+  Future<ResendOtpResponseModel> resendOtp(
+    @Body() ResendOtpRequestModel resendOtpRequestModel,
+  );
+
+  @POST(ApiConstants.verifyAccountEndPoint)
+  Future<VerifyAccountResponseModel> verifyAccount(
+    @Body() VerifyAccountRequestModel verifyAccountRequestModel,
   );
 }
