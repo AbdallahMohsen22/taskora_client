@@ -38,6 +38,10 @@ import 'package:taskora/features/location/presentation/cubits/add_location/add_l
     as _i110;
 import 'package:taskora/features/location/presentation/cubits/location_list/location_list_cubit.dart'
     as _i532;
+import 'package:taskora/features/notifications/data/repositories/fcm_token_repository.dart'
+    as _i613;
+import 'package:taskora/features/notifications/presentation/cubits/fcm_token_cubit.dart'
+    as _i780;
 
 extension GetItInjectableX on _i174.GetIt {
 // initializes the registration of main-scope dependencies inside of GetIt
@@ -79,6 +83,10 @@ extension GetItInjectableX on _i174.GetIt {
         () => _i549.ResendOtpRepository(gh<_i848.ApiClient>()));
     gh.factory<_i224.VerifyAccountRepository>(
         () => _i224.VerifyAccountRepository(gh<_i848.ApiClient>()));
+    gh.factory<_i613.FcmTokenRepository>(
+        () => _i613.FcmTokenRepository(gh<_i848.ApiClient>()));
+    gh.factory<_i780.FcmTokenCubit>(
+        () => _i780.FcmTokenCubit(gh<_i613.FcmTokenRepository>()));
     return this;
   }
 }

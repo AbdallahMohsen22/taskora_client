@@ -9,6 +9,8 @@ import 'package:taskora/features/auth/verify_account/data/models/resend_otp_requ
 import 'package:taskora/features/auth/verify_account/data/models/resend_otp_response_model.dart';
 import 'package:taskora/features/auth/verify_account/data/models/verify_account_request_model.dart';
 import 'package:taskora/features/auth/verify_account/data/models/verify_account_response_model.dart';
+import 'package:taskora/features/notifications/data/models/update_fcm_token_request_model.dart';
+import 'package:taskora/features/notifications/data/models/update_fcm_token_response_model.dart';
 
 part 'api_client.g.dart';
 
@@ -34,5 +36,10 @@ abstract class ApiClient {
   @POST(ApiConstants.verifyAccountEndPoint)
   Future<VerifyAccountResponseModel> verifyAccount(
     @Body() VerifyAccountRequestModel verifyAccountRequestModel,
+  );
+
+  @PATCH(ApiConstants.updateFcmTokenEndPoint)
+  Future<UpdateFcmTokenResponseModel> updateFcmToken(
+    @Body() UpdateFcmTokenRequestModel body,
   );
 }

@@ -47,6 +47,8 @@ abstract class AppModule {
   @injectable
   VerifyAccountCubit get verifyAccountCubit => VerifyAccountCubit();
 
+  // FCM Token Cubit provided via @injectable on the cubit class
+
   /// <!------ APP MODULE ------->
   @factoryMethod
   AppCubit getAppCubit() => AppCubit();
