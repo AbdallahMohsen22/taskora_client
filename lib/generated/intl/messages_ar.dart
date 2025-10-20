@@ -64,6 +64,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "A_fee_of_SAR_will_be_deducted_from_your_card":
             MessageLookupByLibrary.simpleMessage(
                 "سيتم خصم مبلغ 3.67 ريال سعودي للتحقق من بطاقتك. سيتم استرداد المبلغ على الفور"),
+        "No_results_found":
+            MessageLookupByLibrary.simpleMessage("لم يتم العثور على نتائج"),
         "The_best_technician_in_your_area_has_been_found":
             MessageLookupByLibrary.simpleMessage(
                 "تم العثور على أفضل فني منطقتك"),

@@ -18,6 +18,10 @@ import 'package:taskora/core/service/location_service.dart' as _i37;
 import 'package:taskora/core/shared/cubits/app_cubit/app_cubit.dart' as _i467;
 import 'package:taskora/core/shared/cubits/language_cubit/language_cubit.dart'
     as _i103;
+import 'package:taskora/features/auth/login/data/repositories/login_repository.dart'
+    as _i41;
+import 'package:taskora/features/auth/login/presentation/cubits/login_cubit.dart'
+    as _i670;
 import 'package:taskora/features/auth/register/data/repositories/register_repository.dart'
     as _i938;
 import 'package:taskora/features/auth/register/presentation/cubits/register_cubit.dart'
@@ -42,6 +46,7 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i532.LocationListCubit>(() => appModule.locationListCubit);
     gh.factory<_i110.AddLocationCubit>(() => appModule.addLocationCubit);
     gh.factory<_i103.LanguageCubit>(() => appModule.languageCubit);
+    gh.factory<_i670.LoginCubit>(() => appModule.loginCubit);
     gh.factory<_i917.RegisterCubit>(() => appModule.registerCubit);
     await gh.factoryAsync<_i361.Dio>(
       () => appModule.dio,
@@ -58,6 +63,8 @@ extension GetItInjectableX on _i174.GetIt {
         () => appModule.getApiClient(gh<_i361.Dio>()));
     gh.factory<_i938.RegisterRepository>(
         () => _i938.RegisterRepository(gh<_i848.ApiClient>()));
+    gh.factory<_i41.LoginRepository>(
+        () => _i41.LoginRepository(gh<_i848.ApiClient>()));
     return this;
   }
 }

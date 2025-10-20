@@ -4,11 +4,13 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:taskora/core/dependency_injection/injector.dart';
 import 'package:taskora/core/extensions/context_extensions.dart';
 import 'package:taskora/core/extensions/theme_extensions.dart';
+import 'package:taskora/core/helpers/spacing.dart';
 import 'package:taskora/core/router/routes.dart';
 import 'package:taskora/core/shared/widgets/gaps.dart';
 import 'package:taskora/core/theme/app_colors.dart';
 import 'package:taskora/core/theme/app_text_styles.dart';
 import 'package:taskora/core/utils/dimensions.dart';
+import 'package:taskora/generated/l10n.dart';
 import 'package:toastification/toastification.dart';
 
 import 'package:taskora/features/auth/register/presentation/cubits/register_cubit.dart';
@@ -30,6 +32,13 @@ class _RegisterViewState extends State<RegisterView> {
   String _email = '';
   String _phone = '';
   bool _isFormValid = false;
+  bool _isTermsAccepted = false;
+
+  void _onTermsAccepted(bool isAccepted) {
+    setState(() {
+      _isTermsAccepted = isAccepted;
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -43,7 +52,7 @@ class _RegisterViewState extends State<RegisterView> {
             success: (message) {
               context
                 ..defaultSnackBar(
-                  title: 'Success',
+                  title: S.of(context).common_success,
                   description: message,
                   type: ToastificationType.success,
                 )
@@ -51,7 +60,7 @@ class _RegisterViewState extends State<RegisterView> {
             },
             error: (message) {
               context.defaultSnackBar(
-                title: 'Error',
+                title: S.of(context).common_error,
                 description: message,
                 type: ToastificationType.error,
               );
@@ -60,9 +69,9 @@ class _RegisterViewState extends State<RegisterView> {
         },
         builder: (context, state) {
           return Scaffold(
-            resizeToAvoidBottomInset: false,
+            resizeToAvoidBottomInset: true,
             body: SafeArea(
-              child: Padding(
+              child: SingleChildScrollView(
                 padding: const EdgeInsetsDirectional.fromSTEB(
                   Dimensions.p16,
                   Dimensions.p34,
@@ -98,15 +107,18 @@ class _RegisterViewState extends State<RegisterView> {
                     ),
                     hGap10,
 
-                    const TermsConditionsPolicyRow(),
+                    TermsConditionsPolicyRow(
+                      onTermsAccepted: _onTermsAccepted,
+                    ),
 
-                    const Spacer(),
+                    verticalSpace(40),
 
                     SizedBox(
                       width: double.infinity,
                       child: ElevatedButton(
                         onPressed:
                             _isFormValid &&
+                                _isTermsAccepted &&
                                 !state.maybeWhen(
                                   loading: () => true,
                                   orElse: () => false,
@@ -121,7 +133,7 @@ class _RegisterViewState extends State<RegisterView> {
                               }
                             : null,
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: _isFormValid
+                          backgroundColor: _isFormValid && _isTermsAccepted
                               ? AppColors.primaryBlue
                               : AppColors.grey.shade300,
                           foregroundColor: AppColors.white,

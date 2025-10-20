@@ -7,6 +7,7 @@ import 'package:taskora/core/shared/widgets/custom_form_field.dart';
 import 'package:taskora/core/shared/widgets/gaps.dart';
 import 'package:taskora/core/theme/app_text_styles.dart';
 import 'package:taskora/core/utils/dimensions.dart';
+import 'package:taskora/generated/l10n.dart';
 
 class RegisterForm extends StatefulWidget {
   const RegisterForm({
@@ -144,7 +145,7 @@ class _RegisterFormState extends State<RegisterForm> {
           controller: _firstNameController,
           stream: _firstNameErrorController.stream,
           onChanged: (value) => _validateForm(),
-          label: 'First Name',
+          label: S.of(context).firstName,
           keyboardType: TextInputType.name,
           nextAction: TextInputAction.next,
         ),
@@ -153,7 +154,7 @@ class _RegisterFormState extends State<RegisterForm> {
           controller: _lastNameController,
           stream: _lastNameErrorController.stream,
           onChanged: (value) => _validateForm(),
-          label: 'Last Name',
+          label: S.of(context).lastName,
           keyboardType: TextInputType.name,
           nextAction: TextInputAction.next,
         ),
@@ -172,7 +173,7 @@ class _RegisterFormState extends State<RegisterForm> {
           stream: _phoneErrorController.stream,
           onChanged: (value) => _validateForm(),
           label: context.tr.pleaseEnterYourMobileNumberToReceiveActivationCode,
-          preIcon: CountryCodePicker(
+          postIcon: CountryCodePicker(
             initialSelection: 'SA',
             headerTextStyle: CustomTextStyle.kTextStyleF16.copyWith(
               fontWeight: FontWeight.bold,

@@ -1,6 +1,8 @@
 import 'package:dio/dio.dart';
 import 'package:retrofit/retrofit.dart';
 import 'package:taskora/core/constants/api_constants.dart';
+import 'package:taskora/features/auth/login/data/model/login_request_model.dart';
+import 'package:taskora/features/auth/login/data/model/login_response_model.dart';
 import 'package:taskora/features/auth/register/data/models/register_request_model.dart';
 import 'package:taskora/features/auth/register/data/models/register_response_model.dart';
 
@@ -13,5 +15,10 @@ abstract class ApiClient {
   @POST(ApiConstants.registerEndPoint)
   Future<RegisterResponseModel> register(
     @Body() RegisterRequestModel registerRequestModel,
+  );
+
+  @POST(ApiConstants.loginEndPoint)
+  Future<LoginResponseModel> login(
+    @Body() LoginRequestModel loginRequestModel,
   );
 }

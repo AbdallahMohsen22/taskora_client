@@ -3969,7 +3969,15 @@ class S {
     );
   }
 
-  // skipped getter for the 'No results found' key
+  /// `No results found`
+  String get No_results_found {
+    return Intl.message(
+      'No results found',
+      name: 'No_results_found',
+      desc: '',
+      args: [],
+    );
+  }
 
   /// `Requests`
   String get requests {

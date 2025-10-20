@@ -64,6 +64,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "A_fee_of_SAR_will_be_deducted_from_your_card":
             MessageLookupByLibrary.simpleMessage(
                 "A fee of SAR 3.67 will be deducted from your card to verify it. The amount will be refunded immediately."),
+        "No_results_found":
+            MessageLookupByLibrary.simpleMessage("No results found"),
         "The_best_technician_in_your_area_has_been_found":
             MessageLookupByLibrary.simpleMessage(
                 "The best technician in your area has been found."),

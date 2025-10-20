@@ -457,7 +457,7 @@
   "unknown": "غير معروف",
   "error": "خطأ",
   "search": "بحث...",
-  "No results found": "لم يتم العثور على نتائج",
+  "No_results_found": "لم يتم العثور على نتائج",
   "requests": "طلبات",
   "offers": "عروض",
   "store": "متجر",

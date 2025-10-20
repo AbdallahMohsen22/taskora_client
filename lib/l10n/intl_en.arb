@@ -454,7 +454,7 @@
   "unknown": "Unknown",
   "error": "Error",
   "search": "Search...",
-  "No results found": "No results found",
+  "No_results_found": "No results found",
   "requests": "Requests",
   "offers": "Offers",
   "store": "Store",
