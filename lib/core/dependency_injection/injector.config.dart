@@ -42,6 +42,10 @@ import 'package:taskora/features/notifications/data/repositories/fcm_token_repos
     as _i613;
 import 'package:taskora/features/notifications/presentation/cubits/fcm_token_cubit.dart'
     as _i780;
+import 'package:taskora/features/sliders/data/repositories/sliders_repository.dart'
+    as _i104;
+import 'package:taskora/features/sliders/presentation/cubits/sliders_cubit.dart'
+    as _i508;
 
 extension GetItInjectableX on _i174.GetIt {
 // initializes the registration of main-scope dependencies inside of GetIt
@@ -62,6 +66,7 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i917.RegisterCubit>(() => appModule.registerCubit);
     gh.factory<_i329.ResendOtpCubit>(() => appModule.resendOtpCubit);
     gh.factory<_i287.VerifyAccountCubit>(() => appModule.verifyAccountCubit);
+    gh.factory<_i508.SlidersCubit>(() => appModule.slidersCubit);
     await gh.factoryAsync<_i361.Dio>(
       () => appModule.dio,
       preResolve: true,
@@ -85,6 +90,8 @@ extension GetItInjectableX on _i174.GetIt {
         () => _i224.VerifyAccountRepository(gh<_i848.ApiClient>()));
     gh.factory<_i613.FcmTokenRepository>(
         () => _i613.FcmTokenRepository(gh<_i848.ApiClient>()));
+    gh.factory<_i104.SlidersRepository>(
+        () => _i104.SlidersRepository(gh<_i848.ApiClient>()));
     gh.factory<_i780.FcmTokenCubit>(
         () => _i780.FcmTokenCubit(gh<_i613.FcmTokenRepository>()));
     return this;

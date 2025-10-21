@@ -10,14 +10,17 @@ class ApiConstants {
   static const apiTimeOut = 60000;
 
   // API endpoints
-  static const apiBaseUrl = "https://ragwahw.com/api/v2/";
+  static const apiBaseUrl = "https://ragwahw.com/api/";
   static const imageUrl = "https://ragwahw.com/";
 
-  static const registerEndPoint = "auth/register";
-  static const loginEndPoint = "auth/login";
-  static const resendCodeEndPoint = "/auth/resend-code";
-  static const verifyAccountEndPoint = "/auth/check-otp";
-  static const updateFcmTokenEndPoint = "/auth/update-fcm-token";
+  /// Auth
+  static const registerEndPoint = "v2/auth/register";
+  static const loginEndPoint = "v2/auth/login";
+  static const resendCodeEndPoint = "v2/auth/resend-code";
+  static const verifyAccountEndPoint = "v2/auth/check-otp";
+  static const updateFcmTokenEndPoint = "v2/auth/update-fcm-token";
 
-  static const notificationsEndPoint = "notifications";
+  /// Services
+  static const categoriesEndPoint = "v1/categories?query={categoryName}";
+  static const slidersEndPoint = "v1/sliders";
 }

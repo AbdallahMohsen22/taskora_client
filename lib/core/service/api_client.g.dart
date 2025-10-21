@@ -13,7 +13,7 @@ class _ApiClient implements ApiClient {
     this._dio, {
     this.baseUrl,
   }) {
-    baseUrl ??= 'https://ragwahw.com/api/v2/';
+    baseUrl ??= 'https://ragwahw.com/api/';
   }
 
   final Dio _dio;
@@ -36,7 +36,7 @@ class _ApiClient implements ApiClient {
     )
             .compose(
               _dio.options,
-              'auth/register',
+              'v2/auth/register',
               queryParameters: queryParameters,
               data: _data,
             )
@@ -64,7 +64,7 @@ class _ApiClient implements ApiClient {
     )
             .compose(
               _dio.options,
-              'auth/login',
+              'v2/auth/login',
               queryParameters: queryParameters,
               data: _data,
             )
@@ -93,7 +93,7 @@ class _ApiClient implements ApiClient {
     )
             .compose(
               _dio.options,
-              '/auth/resend-code',
+              'v2/auth/resend-code',
               queryParameters: queryParameters,
               data: _data,
             )
@@ -122,7 +122,7 @@ class _ApiClient implements ApiClient {
     )
             .compose(
               _dio.options,
-              '/auth/check-otp',
+              'v2/auth/check-otp',
               queryParameters: queryParameters,
               data: _data,
             )
@@ -151,7 +151,7 @@ class _ApiClient implements ApiClient {
     )
             .compose(
               _dio.options,
-              '/auth/update-fcm-token',
+              'v2/auth/update-fcm-token',
               queryParameters: queryParameters,
               data: _data,
             )
@@ -161,6 +161,33 @@ class _ApiClient implements ApiClient {
               baseUrl,
             ))));
     final value = UpdateFcmTokenResponseModel.fromJson(_result.data!);
+    return value;
+  }
+
+  @override
+  Future<SlidersResponseModel> getSliders() async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    final Map<String, dynamic>? _data = null;
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<SlidersResponseModel>(Options(
+      method: 'GET',
+      headers: _headers,
+      extra: _extra,
+    )
+            .compose(
+              _dio.options,
+              'v1/sliders',
+              queryParameters: queryParameters,
+              data: _data,
+            )
+            .copyWith(
+                baseUrl: _combineBaseUrls(
+              _dio.options.baseUrl,
+              baseUrl,
+            ))));
+    final value = SlidersResponseModel.fromJson(_result.data!);
     return value;
   }
 

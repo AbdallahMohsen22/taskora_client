@@ -11,6 +11,7 @@ import 'package:taskora/features/auth/verify_account/data/models/verify_account_
 import 'package:taskora/features/auth/verify_account/data/models/verify_account_response_model.dart';
 import 'package:taskora/features/notifications/data/models/update_fcm_token_request_model.dart';
 import 'package:taskora/features/notifications/data/models/update_fcm_token_response_model.dart';
+import 'package:taskora/features/sliders/data/models/sliders_response_model.dart';
 
 part 'api_client.g.dart';
 
@@ -42,4 +43,7 @@ abstract class ApiClient {
   Future<UpdateFcmTokenResponseModel> updateFcmToken(
     @Body() UpdateFcmTokenRequestModel body,
   );
+
+  @GET(ApiConstants.slidersEndPoint)
+  Future<SlidersResponseModel> getSliders();
 }

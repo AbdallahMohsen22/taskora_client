@@ -10,7 +10,6 @@ class FcmTokenRepository {
   final ApiClient _apiClient;
 
   Future<UpdateFcmTokenResponseModel> updateFcmToken({required String token}) {
-    // Adjust if endpoint needs userId in path or body; assuming headers/context carry auth
     final body = UpdateFcmTokenRequestModel(fcmDeviceToken: token);
     return _apiClient.updateFcmToken(body);
   }
