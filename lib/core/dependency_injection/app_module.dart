@@ -12,6 +12,7 @@ import 'package:taskora/features/auth/verify_account/presentation/cubits/resend_
 import 'package:taskora/features/auth/verify_account/presentation/cubits/verify_account_cubit.dart';
 import 'package:taskora/features/location/presentation/cubits/add_location/add_location_cubit.dart';
 import 'package:taskora/features/location/presentation/cubits/location_list/location_list_cubit.dart';
+import 'package:taskora/features/main/home/presentation/cubits/categories_cubit.dart';
 import 'package:taskora/features/sliders/presentation/cubits/sliders_cubit.dart';
 
 @module
@@ -51,6 +52,10 @@ abstract class AppModule {
   /// <!------ Sliders Cubit ------->
   @injectable
   SlidersCubit get slidersCubit => SlidersCubit();
+
+  /// <!------ Categories Cubit ------->
+  @injectable
+  CategoriesCubit get categoriesCubit => CategoriesCubit();
 
   // FCM Token Cubit provided via @injectable on the cubit class
 

@@ -9,6 +9,8 @@ import 'package:taskora/features/auth/verify_account/data/models/resend_otp_requ
 import 'package:taskora/features/auth/verify_account/data/models/resend_otp_response_model.dart';
 import 'package:taskora/features/auth/verify_account/data/models/verify_account_request_model.dart';
 import 'package:taskora/features/auth/verify_account/data/models/verify_account_response_model.dart';
+import 'package:taskora/features/main/home/data/models/categories_response_model.dart';
+import 'package:taskora/features/main/home/data/models/services_by_category_response_model.dart';
 import 'package:taskora/features/notifications/data/models/update_fcm_token_request_model.dart';
 import 'package:taskora/features/notifications/data/models/update_fcm_token_response_model.dart';
 import 'package:taskora/features/sliders/data/models/sliders_response_model.dart';
@@ -46,4 +48,17 @@ abstract class ApiClient {
 
   @GET(ApiConstants.slidersEndPoint)
   Future<SlidersResponseModel> getSliders();
+
+  @GET(ApiConstants.getCategoriesEndPoint)
+  Future<CategoriesResponseModel> getCategories();
+
+  @GET(ApiConstants.searchCategoriesEndPoint)
+  Future<CategoriesResponseModel> searchCategories(
+    @Path("categoryName") String categoryName,
+      );
+
+  @GET(ApiConstants.getServicesByCategoryIdEndPoint)
+  Future<ServicesByCategoryResponseModel> getServicesByCategoryId(
+    @Path("categoryId") int categoryId,
+      );
 }

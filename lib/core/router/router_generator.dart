@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:taskora/core/dependency_injection/injector.dart';
 import 'package:taskora/core/router/routes.dart';
+import 'package:taskora/core/shared/arguments.dart';
 import 'package:taskora/features/ads/presentation/views/ad_details_view.dart';
 import 'package:taskora/features/ads/presentation/views/add_ad_details_view.dart';
 import 'package:taskora/features/ads/presentation/views/ads_view.dart';
@@ -28,6 +29,8 @@ import 'package:taskora/features/location/presentation/views/add_new_location_vi
 import 'package:taskora/features/location/presentation/views/locations_list_view.dart';
 import 'package:taskora/features/location/presentation/views/select_location_view.dart';
 import 'package:taskora/features/location/presentation/views/view_location_on_map_view.dart';
+import 'package:taskora/features/main/home/presentation/cubits/categories_cubit.dart';
+import 'package:taskora/features/main/home/presentation/views/services_by_category_view.dart';
 import 'package:taskora/features/main/settings/presentation/views/about_app_view.dart';
 import 'package:taskora/features/main/settings/presentation/views/privacy_policy_view.dart';
 import 'package:taskora/features/main/settings/presentation/views/technical_support_view.dart';
@@ -67,7 +70,15 @@ class AppRouters {
       case Routes.navBar:
         return _buildRoute(const NavBar(), isIOS, settings);
       case Routes.services:
-        return _buildRoute(const ServicesPage(), isIOS, settings);
+        final args = settings.arguments as CategoriesArguments?;
+        return _buildRoute(
+          BlocProvider(
+            create: (context) => di<CategoriesCubit>(),
+            child: ServicesPage(category: args?.category),
+          ),
+          isIOS,
+          settings,
+        );
       case Routes.cart:
         return _buildRoute(const CartView(), isIOS, settings);
       case Routes.aboutApp:
@@ -118,9 +129,7 @@ class AppRouters {
       case Routes.locationsListView:
         return _buildRoute(
           BlocProvider(
-            create: (context) =>
-            di<LocationListCubit>()
-              ..loadLocations(),
+            create: (context) => di<LocationListCubit>()..loadLocations(),
             child: const LocationsListView(),
           ),
           isIOS,
@@ -128,23 +137,34 @@ class AppRouters {
         );
       case Routes.viewLocationOnMap:
         return _buildRoute(const ViewLocationOnMapView(), isIOS, settings);
+      case Routes.servicesByCategory:
+        return _buildRoute(
+          BlocProvider(
+            create: (context) => di<CategoriesCubit>(),
+            child: const ServicesByCategoryView(),
+          ),
+          isIOS,
+          settings,
+        );
 
       default:
         return null;
     }
   }
 
-  static Route<dynamic> _buildRoute(Widget widget,
-      bool isIOS,
-      RouteSettings settings,) {
+  static Route<dynamic> _buildRoute(
+    Widget widget,
+    bool isIOS,
+    RouteSettings settings,
+  ) {
     return isIOS
         ? CupertinoPageRoute(
-      builder: (BuildContext context) => widget,
-      settings: settings,
-    )
+            builder: (BuildContext context) => widget,
+            settings: settings,
+          )
         : MaterialPageRoute(
-      builder: (BuildContext context) => widget,
-      settings: settings,
-    );
+            builder: (BuildContext context) => widget,
+            settings: settings,
+          );
   }
 }

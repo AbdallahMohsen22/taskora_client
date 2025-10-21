@@ -1,0 +1,25 @@
+import 'package:injectable/injectable.dart';
+import 'package:taskora/core/service/api_client.dart';
+import 'package:taskora/features/main/home/data/models/categories_response_model.dart';
+import 'package:taskora/features/main/home/data/models/services_by_category_response_model.dart';
+
+@injectable
+class CategoriesRepository {
+  const CategoriesRepository(this._apiClient);
+
+  final ApiClient _apiClient;
+
+  Future<CategoriesResponseModel> getCategories() {
+    return _apiClient.getCategories();
+  }
+
+  Future<CategoriesResponseModel> searchCategories(String query) {
+    return _apiClient.searchCategories(query);
+  }
+
+  Future<ServicesByCategoryResponseModel> getServicesByCategoryId(
+    int categoryId,
+  ) {
+    return _apiClient.getServicesByCategoryId(categoryId);
+  }
+}

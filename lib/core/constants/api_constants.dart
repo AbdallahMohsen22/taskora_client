@@ -21,6 +21,8 @@ class ApiConstants {
   static const updateFcmTokenEndPoint = "v2/auth/update-fcm-token";
 
   /// Services
-  static const categoriesEndPoint = "v1/categories?query={categoryName}";
+  static const searchCategoriesEndPoint = "v1/categories?query={categoryName}"; // categoryName is a query parameter for filtering
+  static const getCategoriesEndPoint = "v1/categories";  // Get All Categories
+  static const getServicesByCategoryIdEndPoint = "v1/categories/{categoryId}/services";  // Get All services by categoryId
   static const slidersEndPoint = "v1/sliders";
 }

@@ -38,6 +38,10 @@ import 'package:taskora/features/location/presentation/cubits/add_location/add_l
     as _i110;
 import 'package:taskora/features/location/presentation/cubits/location_list/location_list_cubit.dart'
     as _i532;
+import 'package:taskora/features/main/home/data/repositories/categories_repository.dart'
+    as _i991;
+import 'package:taskora/features/main/home/presentation/cubits/categories_cubit.dart'
+    as _i194;
 import 'package:taskora/features/notifications/data/repositories/fcm_token_repository.dart'
     as _i613;
 import 'package:taskora/features/notifications/presentation/cubits/fcm_token_cubit.dart'
@@ -67,6 +71,7 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i329.ResendOtpCubit>(() => appModule.resendOtpCubit);
     gh.factory<_i287.VerifyAccountCubit>(() => appModule.verifyAccountCubit);
     gh.factory<_i508.SlidersCubit>(() => appModule.slidersCubit);
+    gh.factory<_i194.CategoriesCubit>(() => appModule.categoriesCubit);
     await gh.factoryAsync<_i361.Dio>(
       () => appModule.dio,
       preResolve: true,
@@ -92,6 +97,8 @@ extension GetItInjectableX on _i174.GetIt {
         () => _i613.FcmTokenRepository(gh<_i848.ApiClient>()));
     gh.factory<_i104.SlidersRepository>(
         () => _i104.SlidersRepository(gh<_i848.ApiClient>()));
+    gh.factory<_i991.CategoriesRepository>(
+        () => _i991.CategoriesRepository(gh<_i848.ApiClient>()));
     gh.factory<_i780.FcmTokenCubit>(
         () => _i780.FcmTokenCubit(gh<_i613.FcmTokenRepository>()));
     return this;

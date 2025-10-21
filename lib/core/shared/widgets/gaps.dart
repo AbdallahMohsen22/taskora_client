@@ -7,6 +7,7 @@ Gap hGap5 = Gap(5.h);
 Gap hGap8 = Gap(8.h);
 Gap hGap10 = Gap(10.h);
 Gap hGap15 = Gap(15.h);
+Gap hGap16 = Gap(16.h);
 Gap hGap20 = Gap(20.h);
 Gap hGap25 = Gap(25.h);
 Gap hGap30 = Gap(30.h);

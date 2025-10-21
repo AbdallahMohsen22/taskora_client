@@ -32,4 +32,5 @@ class Routes {
   static const String addNewLocation = '/addNewLocationView';
   static const String locationsListView = '/locationsListView';
   static const String viewLocationOnMap = '/viewLocationOnMapView';
+  static const String servicesByCategory = '/servicesByCategoryView';
 }
