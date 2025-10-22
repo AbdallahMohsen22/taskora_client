@@ -10,6 +10,8 @@ import 'package:taskora/features/auth/login/presentation/cubits/login_cubit.dart
 import 'package:taskora/features/auth/register/presentation/cubits/register_cubit.dart';
 import 'package:taskora/features/auth/verify_account/presentation/cubits/resend_otp_cubit.dart';
 import 'package:taskora/features/auth/verify_account/presentation/cubits/verify_account_cubit.dart';
+import 'package:taskora/features/location/data/repositories/location_update_repository.dart';
+import 'package:taskora/features/location/domain/services/location_update_service.dart';
 import 'package:taskora/features/location/presentation/cubits/add_location/add_location_cubit.dart';
 import 'package:taskora/features/location/presentation/cubits/location_list/location_list_cubit.dart';
 import 'package:taskora/features/main/home/presentation/cubits/categories_cubit.dart';
@@ -28,6 +30,13 @@ abstract class AppModule {
 
   @injectable
   AddLocationCubit get addLocationCubit => AddLocationCubit();
+
+  @lazySingleton
+  LocationUpdateRepository get locationUpdateRepository =>
+      LocationUpdateRepository();
+
+  @lazySingleton
+  LocationUpdateService get locationUpdateService => LocationUpdateService();
 
   /// <!------ Language Cubit ------->
   @injectable

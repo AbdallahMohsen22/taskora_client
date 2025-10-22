@@ -34,6 +34,10 @@ import 'package:taskora/features/auth/verify_account/presentation/cubits/resend_
     as _i329;
 import 'package:taskora/features/auth/verify_account/presentation/cubits/verify_account_cubit.dart'
     as _i287;
+import 'package:taskora/features/location/data/repositories/location_update_repository.dart'
+    as _i136;
+import 'package:taskora/features/location/domain/services/location_update_service.dart'
+    as _i928;
 import 'package:taskora/features/location/presentation/cubits/add_location/add_location_cubit.dart'
     as _i110;
 import 'package:taskora/features/location/presentation/cubits/location_list/location_list_cubit.dart'
@@ -81,6 +85,10 @@ extension GetItInjectableX on _i174.GetIt {
       preResolve: true,
     );
     gh.factory<_i467.AppCubit>(() => appModule.getAppCubit());
+    gh.lazySingleton<_i136.LocationUpdateRepository>(
+        () => appModule.locationUpdateRepository);
+    gh.lazySingleton<_i928.LocationUpdateService>(
+        () => appModule.locationUpdateService);
     gh.lazySingleton<_i37.LocationService>(
         () => appModule.getLocationService());
     gh.lazySingleton<_i848.ApiClient>(

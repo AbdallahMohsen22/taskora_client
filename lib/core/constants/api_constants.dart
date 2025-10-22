@@ -25,4 +25,7 @@ class ApiConstants {
   static const getCategoriesEndPoint = "v1/categories";  // Get All Categories
   static const getServicesByCategoryIdEndPoint = "v1/categories/{categoryId}/services";  // Get All services by categoryId
   static const slidersEndPoint = "v1/sliders";
+
+  /// Location
+  static const updateLocationEndPoint = "v1/profile/update-location";
 }

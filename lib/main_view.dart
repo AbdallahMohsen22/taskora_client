@@ -6,8 +6,10 @@ import 'package:taskora/core/helpers/cache_helper.dart';
 import 'package:taskora/core/shared/cubits/app_cubit/app_cubit.dart';
 import 'package:taskora/core/shared/cubits/app_cubit/app_states.dart';
 import 'package:taskora/core/theme/app_colors.dart';
+import 'package:taskora/core/utils/logger.dart';
 import 'package:taskora/features/auth/login/presentation/cubits/login_cubit.dart';
 import 'package:taskora/features/auth/login/presentation/pages/login_view.dart';
+import 'package:taskora/features/location/domain/services/location_update_service.dart';
 import 'package:taskora/features/nav_bar/nav_bar.dart';
 
 class MainView extends StatefulWidget {
@@ -18,16 +20,37 @@ class MainView extends StatefulWidget {
 }
 
 class _MainViewState extends State<MainView> {
+  final LocationUpdateService _locationUpdateService =
+      di<LocationUpdateService>();
+
   Future<String?> _checkAutoLogin() async {
     final token = await CacheHelper.getSecuredString(
       ApiConstants.accessTokenKey,
     );
 
     if (token != null && token.isNotEmpty) {
+      // Update location when user is already logged in
+      _updateLocationOnStartup();
       return "HOME";
     }
 
     return "LOGIN";
+  }
+
+  void _updateLocationOnStartup() {
+    // Update location in background without blocking the UI
+    _locationUpdateService
+        .updateUserLocation()
+        .then((success) {
+          if (success) {
+            logI('Location updated successfully on app startup');
+          } else {
+            logW('Failed to update location on app startup');
+          }
+        })
+        .catchError((error) {
+          logE('Error updating location on app startup: $error');
+        });
   }
 
   @override

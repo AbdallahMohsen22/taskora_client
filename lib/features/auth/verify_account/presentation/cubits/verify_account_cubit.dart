@@ -5,11 +5,11 @@ import 'package:taskora/core/constants/api_constants.dart';
 import 'package:taskora/core/dependency_injection/injector.dart';
 import 'package:taskora/core/database/user_cache_service.dart';
 import 'package:taskora/core/helpers/cache_helper.dart';
-import 'package:taskora/core/shared/models/data_model.dart';
-import 'package:taskora/core/shared/models/user_model.dart';
+import 'package:taskora/core/utils/logger.dart';
 import 'package:taskora/features/auth/verify_account/data/models/verify_account_request_model.dart';
 import 'package:taskora/features/auth/verify_account/data/repositories/verify_account_repository.dart';
 import 'package:taskora/features/auth/verify_account/presentation/cubits/verify_account_state.dart';
+import 'package:taskora/features/location/domain/services/location_update_service.dart';
 
 class VerifyAccountCubit extends Cubit<VerifyAccountState> {
   VerifyAccountCubit() : super(const VerifyAccountState.initial());
@@ -19,6 +19,8 @@ class VerifyAccountCubit extends Cubit<VerifyAccountState> {
 
   final VerifyAccountRepository _verifyRepository =
       di<VerifyAccountRepository>();
+  final LocationUpdateService _locationUpdateService =
+      di<LocationUpdateService>();
 
   Future<void> verifyAccount({
     required String phone,
@@ -43,6 +45,14 @@ class VerifyAccountCubit extends Cubit<VerifyAccountState> {
         }
         if (user != null) {
           await UserCacheService.saveUser(user);
+        }
+
+        // Update location after successful verification
+        try {
+          await _locationUpdateService.updateUserLocation();
+        } catch (e) {
+          // Log error but don't fail the verification process
+          logE('Failed to update location after verification: $e');
         }
 
         emit(VerifyAccountState.success(message: response.message ?? ''));
