@@ -302,7 +302,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "deliveryFee": MessageLookupByLibrary.simpleMessage("Delivery fee"),
         "descending_auction_fairness": MessageLookupByLibrary.simpleMessage(
             "Descending auction fairness:"),
-        "details": MessageLookupByLibrary.simpleMessage("Details"),
+        "service_details": MessageLookupByLibrary.simpleMessage("Details"),
         "didNotReceiveTheCode": MessageLookupByLibrary.simpleMessage(
             "Didn\'t receive the code? Contact us now."),
         "discount23": MessageLookupByLibrary.simpleMessage("Discount 23%"),

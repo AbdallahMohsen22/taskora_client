@@ -17,8 +17,17 @@ import 'package:taskora/features/location/presentation/cubits/location_list/loca
 import 'package:taskora/features/packages/data/repositories/packages_repository.dart';
 import 'package:taskora/features/packages/domain/services/packages_service.dart';
 import 'package:taskora/features/packages/presentation/cubits/packages_cubit.dart';
+import 'package:taskora/features/service_details/data/repositories/service_details_repository.dart';
+import 'package:taskora/features/service_details/domain/services/service_details_service.dart';
+import 'package:taskora/features/service_details/presentation/cubits/service_details_cubit.dart';
 import 'package:taskora/features/main/home/presentation/cubits/categories_cubit.dart';
 import 'package:taskora/features/sliders/presentation/cubits/sliders_cubit.dart';
+import 'package:taskora/features/pages/data/repositories/pages_repository_impl.dart';
+import 'package:taskora/features/pages/domain/repositories/pages_repository.dart';
+import 'package:taskora/features/pages/presentation/cubits/about_cubit.dart';
+import 'package:taskora/features/pages/presentation/cubits/privacy_policy_cubit.dart';
+import 'package:taskora/features/pages/presentation/cubits/faq_cubit.dart';
+import 'package:taskora/features/pages/presentation/cubits/contact_us_cubit.dart';
 
 @module
 abstract class AppModule {
@@ -49,6 +58,32 @@ abstract class AppModule {
 
   @injectable
   PackagesCubit get packagesCubit => PackagesCubit();
+
+  @lazySingleton
+  ServiceDetailsRepository get serviceDetailsRepository =>
+      ServiceDetailsRepository();
+
+  @lazySingleton
+  ServiceDetailsService get serviceDetailsService => ServiceDetailsService();
+
+  @injectable
+  ServiceDetailsCubit get serviceDetailsCubit => ServiceDetailsCubit();
+
+  @lazySingleton
+  PagesRepository get pagesRepository => PagesRepositoryImpl();
+
+  @injectable
+  AboutCubit get aboutCubit => AboutCubit(pagesRepository);
+
+  @injectable
+  PrivacyPolicyCubit get privacyPolicyCubit =>
+      PrivacyPolicyCubit(pagesRepository);
+
+  @injectable
+  FaqCubit get faqCubit => FaqCubit(pagesRepository);
+
+  @injectable
+  ContactUsCubit get contactUsCubit => ContactUsCubit(pagesRepository);
 
   /// <!------ Language Cubit ------->
   @injectable

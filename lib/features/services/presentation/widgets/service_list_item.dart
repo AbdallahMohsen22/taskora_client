@@ -9,10 +9,12 @@ import 'package:taskora/core/theme/app_text_styles.dart';
 class ServiceListItem extends StatefulWidget {
   const ServiceListItem({
     required this.item,
+    this.serviceId,
     super.key,
   });
 
   final Map<String, String> item;
+  final int? serviceId;
 
   @override
   State<ServiceListItem> createState() => _ServiceListItemState();
@@ -25,9 +27,12 @@ class _ServiceListItemState extends State<ServiceListItem> {
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () {
-        context.pushNamed(
-          Routes.cart,
-        );
+        if (widget.serviceId != null) {
+          context.pushNamed(
+            Routes.serviceDetails,
+            arguments: widget.serviceId,
+          );
+        }
       },
       child: Container(
         padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 14.h),

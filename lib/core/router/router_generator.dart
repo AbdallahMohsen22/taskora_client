@@ -19,7 +19,7 @@ import 'package:taskora/features/booking/presentation/views/first_step_booking_v
 import 'package:taskora/features/booking/presentation/views/second_step_booking_view.dart';
 import 'package:taskora/features/booking/presentation/views/third_step_booking_view.dart';
 import 'package:taskora/features/cart/presentation/views/cart_view.dart';
-import 'package:taskora/features/details/presentation/views/details_view.dart';
+import 'package:taskora/features/service_details/presentation/views/service_details_view.dart';
 import 'package:taskora/features/gifts/presentation/views/gifts_view.dart';
 import 'package:taskora/features/gifts/presentation/views/send_gift_view.dart';
 import 'package:taskora/features/listings/presentation/views/add_listing_view.dart';
@@ -34,6 +34,10 @@ import 'package:taskora/features/main/home/presentation/views/services_by_catego
 import 'package:taskora/features/main/settings/presentation/views/about_app_view.dart';
 import 'package:taskora/features/main/settings/presentation/views/privacy_policy_view.dart';
 import 'package:taskora/features/main/settings/presentation/views/technical_support_view.dart';
+import 'package:taskora/features/pages/presentation/cubits/about_cubit.dart';
+import 'package:taskora/features/pages/presentation/cubits/privacy_policy_cubit.dart';
+import 'package:taskora/features/pages/presentation/cubits/faq_cubit.dart';
+import 'package:taskora/features/pages/presentation/cubits/contact_us_cubit.dart';
 import 'package:taskora/features/nav_bar/nav_bar.dart';
 import 'package:taskora/features/packages/presentation/views/packages_view.dart';
 import 'package:taskora/features/services/presentation/views/services_page.dart';
@@ -82,13 +86,34 @@ class AppRouters {
       case Routes.cart:
         return _buildRoute(const CartView(), isIOS, settings);
       case Routes.aboutApp:
-        return _buildRoute(const AboutAppView(), isIOS, settings);
+        return _buildRoute(
+          BlocProvider(
+            create: (context) => di<AboutCubit>()..getAboutApp(),
+            child: const AboutAppView(),
+          ),
+          isIOS,
+          settings,
+        );
       case Routes.privacyPolicy:
-        return _buildRoute(const PrivacyPolicyView(), isIOS, settings);
+        return _buildRoute(
+          BlocProvider(
+            create: (context) => di<PrivacyPolicyCubit>()..getPrivacyPolicy(),
+            child: const PrivacyPolicyView(),
+          ),
+          isIOS,
+          settings,
+        );
       case Routes.technicalSupport:
-        return _buildRoute(const TechnicalSupportView(), isIOS, settings);
-      case Routes.details:
-        return _buildRoute(const DetailsView(), isIOS, settings);
+        return _buildRoute(
+          BlocProvider(
+            create: (context) => di<ContactUsCubit>()..getContactUs(),
+            child: const TechnicalSupportView(),
+          ),
+          isIOS,
+          settings,
+        );
+      case Routes.serviceDetails:
+        return _buildRoute(const ServiceDetailsView(), isIOS, settings);
       case Routes.gifts:
         return _buildRoute(const GiftsView(), isIOS, settings);
       case Routes.sendGift:
@@ -100,7 +125,14 @@ class AppRouters {
       case Routes.thirdStepBooking:
         return _buildRoute(const ThirdStepBookingView(), isIOS, settings);
       case Routes.packages:
-        return _buildRoute(const PackagesView(), isIOS, settings);
+        return _buildRoute(
+          BlocProvider(
+            create: (context) => di<FaqCubit>()..getFaqs(),
+            child: const PackagesView(),
+          ),
+          isIOS,
+          settings,
+        );
       case Routes.addListing:
         return _buildRoute(const AddListingView(), isIOS, settings);
       case Routes.addAdDetails:

@@ -27,7 +27,7 @@ class _CartItemState extends State<CartItem> {
     return GestureDetector(
       onTap: () {
         context.pushNamed(
-          Routes.details,
+          Routes.serviceDetails,
           arguments: DetailsArgs(
             cartItem: widget.item,
           ),

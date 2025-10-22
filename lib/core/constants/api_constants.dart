@@ -32,4 +32,10 @@ class ApiConstants {
 
   /// Packages
   static const getPackagesEndPoint = "v1/packages";
+
+  /// Pages
+  static const aboutEndPoint = "v1/pages/about";
+  static const privacyPolicyEndPoint = "v1/pages/privacy-policy";
+  static const faqsEndPoint = "v1/pages/faqs";
+  static const contactUsEndPoint = "v1/pages/app-setting";
 }
