@@ -1,15 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:intl/intl.dart';
 import 'package:taskora/core/extensions/context_extensions.dart';
 import 'package:taskora/core/shared/widgets/gaps.dart';
 import 'package:taskora/core/theme/app_colors.dart';
 import 'package:taskora/core/theme/app_text_styles.dart';
-import 'package:taskora/features/packages/data/models/package_model.dart';
+import 'package:taskora/features/packages/data/models/get_all_packages_response_model.dart';
 
 class PackageCard extends StatelessWidget {
   const PackageCard({required this.package, super.key});
 
-  final PackageModel package;
+  final PackageItem package;
 
   @override
   Widget build(BuildContext context) {
@@ -25,35 +26,28 @@ class PackageCard extends StatelessWidget {
       child: Column(
         children: [
           Text(
-            package.title,
+            _getLocalizedTitle() ?? 'UnKnown Package',
             style: CustomTextStyle.kTextStyleF16.copyWith(
               fontWeight: FontWeight.bold,
               color: AppColors.primaryBlue,
             ),
             overflow: TextOverflow.ellipsis,
+            textAlign: TextAlign.center,
           ),
           hGap35,
-          Text(
-            "SAR ${package.oldPrice.toStringAsFixed(0)}",
-            style: CustomTextStyle.kTextStyleF16.copyWith(
-              decoration: TextDecoration.lineThrough,
-              color: AppColors.primaryBlue,
-              fontWeight: FontWeight.bold,
+          if (package.price != null) ...[
+            Text(
+              "SAR ${package.price}",
+              style: CustomTextStyle.kTextStyleF12.copyWith(
+                fontWeight: FontWeight.bold,
+                color: AppColors.primaryBlue,
+              ),
+              overflow: TextOverflow.ellipsis,
             ),
-            overflow: TextOverflow.ellipsis,
-          ),
-          hGap15,
+            hGap15,
+          ],
           Text(
-            "SAR ${package.newPrice.toStringAsFixed(0)}",
-            style: CustomTextStyle.kTextStyleF12.copyWith(
-              fontWeight: FontWeight.bold,
-              color: AppColors.primaryBlue,
-            ),
-            overflow: TextOverflow.ellipsis,
-          ),
-          hGap15,
-          Text(
-            package.description,
+            _getLocalizedDescription() ?? 'Package description',
             textAlign: TextAlign.center,
             maxLines: 3,
             overflow: TextOverflow.ellipsis,
@@ -63,23 +57,38 @@ class PackageCard extends StatelessWidget {
             ),
           ),
           hGap15,
-          Text(
-            package.extraNote,
-            textAlign: TextAlign.center,
-            maxLines: 3,
-            overflow: TextOverflow.ellipsis,
-            style: CustomTextStyle.kTextStyleF12.copyWith(
-              fontWeight: FontWeight.w400,
-              color: AppColors.primaryBlue,
+          if (package.services != null && package.services!.isNotEmpty) ...[
+            Text(
+              '${package.services!.length} Services Included',
+              textAlign: TextAlign.center,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: CustomTextStyle.kTextStyleF10.copyWith(
+                fontWeight: FontWeight.w400,
+                color: AppColors.primaryBlue,
+              ),
             ),
-          ),
+            hGap15,
+          ],
           const Spacer(),
           ElevatedButton(
-            onPressed: () {},
+            onPressed: () {
+              // TODO: Implement package subscription
+            },
             child: Text(context.tr.subscribe),
           ),
         ],
       ),
     );
+  }
+
+  String? _getLocalizedTitle() {
+    // For now, return English title. You can implement localization logic here
+    return Intl.getCurrentLocale() == "en" ? package.titleEn : package.titleAr ;
+  }
+
+  String? _getLocalizedDescription() {
+    // For now, return English description. You can implement localization logic here
+    return Intl.getCurrentLocale() == "en" ? package.descriptionEn : package.descriptionAr ;
   }
 }

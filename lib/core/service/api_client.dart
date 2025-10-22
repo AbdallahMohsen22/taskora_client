@@ -15,6 +15,8 @@ import 'package:taskora/features/main/home/data/models/categories_response_model
 import 'package:taskora/features/main/home/data/models/services_by_category_response_model.dart';
 import 'package:taskora/features/notifications/data/models/update_fcm_token_request_model.dart';
 import 'package:taskora/features/notifications/data/models/update_fcm_token_response_model.dart';
+import 'package:taskora/features/packages/data/models/get_all_packages_response_model.dart';
+import 'package:taskora/features/services/data/models/services_details_response_model.dart';
 import 'package:taskora/features/sliders/data/models/sliders_response_model.dart';
 
 part 'api_client.g.dart';
@@ -67,5 +69,13 @@ abstract class ApiClient {
   @PATCH(ApiConstants.updateLocationEndPoint)
   Future<LocationUpdatedResponseModel> updateLocation(
       @Body() LocationUpdatedRequestBody locationUpdatedRequestBody,
+      );
+
+  @GET(ApiConstants.getPackagesEndPoint)
+  Future<GetAllPackagesResponseModel> getPackages();
+
+  @GET(ApiConstants.servicesDetailsEndPoint)
+  Future<ServicesDetailsResponseModel> getServicesDetails(
+      @Path("serviceId") int serviceId,
       );
 }

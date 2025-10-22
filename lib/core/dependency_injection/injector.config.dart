@@ -50,6 +50,12 @@ import 'package:taskora/features/notifications/data/repositories/fcm_token_repos
     as _i613;
 import 'package:taskora/features/notifications/presentation/cubits/fcm_token_cubit.dart'
     as _i780;
+import 'package:taskora/features/packages/data/repositories/packages_repository.dart'
+    as _i218;
+import 'package:taskora/features/packages/domain/services/packages_service.dart'
+    as _i105;
+import 'package:taskora/features/packages/presentation/cubits/packages_cubit.dart'
+    as _i875;
 import 'package:taskora/features/sliders/data/repositories/sliders_repository.dart'
     as _i104;
 import 'package:taskora/features/sliders/presentation/cubits/sliders_cubit.dart'
@@ -69,6 +75,7 @@ extension GetItInjectableX on _i174.GetIt {
     final appModule = _$AppModule();
     gh.factory<_i532.LocationListCubit>(() => appModule.locationListCubit);
     gh.factory<_i110.AddLocationCubit>(() => appModule.addLocationCubit);
+    gh.factory<_i875.PackagesCubit>(() => appModule.packagesCubit);
     gh.factory<_i103.LanguageCubit>(() => appModule.languageCubit);
     gh.factory<_i670.LoginCubit>(() => appModule.loginCubit);
     gh.factory<_i917.RegisterCubit>(() => appModule.registerCubit);
@@ -89,6 +96,9 @@ extension GetItInjectableX on _i174.GetIt {
         () => appModule.locationUpdateRepository);
     gh.lazySingleton<_i928.LocationUpdateService>(
         () => appModule.locationUpdateService);
+    gh.lazySingleton<_i218.PackagesRepository>(
+        () => appModule.packagesRepository);
+    gh.lazySingleton<_i105.PackagesService>(() => appModule.packagesService);
     gh.lazySingleton<_i37.LocationService>(
         () => appModule.getLocationService());
     gh.lazySingleton<_i848.ApiClient>(
