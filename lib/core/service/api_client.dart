@@ -16,7 +16,11 @@ import 'package:taskora/features/main/home/data/models/services_by_category_resp
 import 'package:taskora/features/notifications/data/models/update_fcm_token_request_model.dart';
 import 'package:taskora/features/notifications/data/models/update_fcm_token_response_model.dart';
 import 'package:taskora/features/packages/data/models/get_all_packages_response_model.dart';
-import 'package:taskora/features/services/data/models/services_details_response_model.dart';
+import 'package:taskora/features/pages/data/models/about_response_model.dart';
+import 'package:taskora/features/pages/data/models/contact_us_response_model.dart';
+import 'package:taskora/features/pages/data/models/faq_response_model.dart';
+import 'package:taskora/features/pages/data/models/privacy_policy_response_model.dart';
+import 'package:taskora/features/service_details/data/models/services_details_response_model.dart';
 import 'package:taskora/features/sliders/data/models/sliders_response_model.dart';
 
 part 'api_client.g.dart';
@@ -78,4 +82,16 @@ abstract class ApiClient {
   Future<ServicesDetailsResponseModel> getServicesDetails(
       @Path("serviceId") int serviceId,
       );
+
+  @GET(ApiConstants.aboutEndPoint)
+  Future<AboutResponseModel> getAboutApp();
+
+  @GET(ApiConstants.privacyPolicyEndPoint)
+  Future<PrivacyPolicyResponseModel> getPrivacyPolicy();
+
+  @GET(ApiConstants.faqsEndPoint)
+  Future<FaqResponseModel> getFaqsQuestionAndAnswers();
+
+  @GET(ApiConstants.contactUsEndPoint)
+  Future<ContactUsResponseModel> getContactUs();
 }

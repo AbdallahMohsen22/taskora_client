@@ -252,7 +252,10 @@ class _ServicesPageState extends State<ServicesPage>
                         : (service.nameEn ?? service.nameAr ?? ''),
                     'price': service.price ?? '0',
                   };
-                  return ServiceListItem(item: serviceMap);
+                  return ServiceListItem(
+                    item: serviceMap,
+                    serviceId: service.id,
+                  );
                 },
               ),
               Padding(
@@ -284,7 +287,10 @@ class _ServicesPageState extends State<ServicesPage>
           itemBuilder: (context, index) {
             if (index < items.length) {
               final item = items[index];
-              return ServiceListItem(item: item);
+              return ServiceListItem(
+                item: item,
+                serviceId: null, // Technical services don't have service IDs
+              );
             } else {
               return Padding(
                 padding: EdgeInsets.symmetric(

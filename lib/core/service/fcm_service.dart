@@ -215,7 +215,7 @@ class FcmService {
   static void _handleOrderNavigation(RemoteMessage message) {
     final orderId = _extractOrderId(message.data['order_id']);
     if (orderId != null) {
-      debugPrint("🚀 Navigating to order details: $orderId");
+      debugPrint("🚀 Navigating to order service_details: $orderId");
       _navigateToOrderDetails(orderId);
     } else {
       debugPrint("ℹ️ No valid order_id; skipping navigation");
@@ -302,7 +302,7 @@ class FcmService {
   static int _generateNotificationId() =>
       DateTime.now().millisecondsSinceEpoch.remainder(100000);
 
-  /// Navigate to order details
+  /// Navigate to order service_details
   static void _navigateToOrderDetails(int orderId) {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       AppNavigator.navigatorKey.currentState?.pushNamed(
@@ -326,7 +326,7 @@ class FcmService {
     debugPrint("🔧 Debug mode: $kDebugMode");
   }
 
-  /// Log message details
+  /// Log message service_details
   static void _logMessage(RemoteMessage message, String type) {
     debugPrint("🔥🔥🔥 $type MESSAGE RECEIVED! 🔥🔥🔥");
     debugPrint("📩 ID: ${message.messageId}");

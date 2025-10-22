@@ -56,6 +56,22 @@ import 'package:taskora/features/packages/domain/services/packages_service.dart'
     as _i105;
 import 'package:taskora/features/packages/presentation/cubits/packages_cubit.dart'
     as _i875;
+import 'package:taskora/features/pages/domain/repositories/pages_repository.dart'
+    as _i140;
+import 'package:taskora/features/pages/presentation/cubits/about_cubit.dart'
+    as _i1058;
+import 'package:taskora/features/pages/presentation/cubits/contact_us_cubit.dart'
+    as _i521;
+import 'package:taskora/features/pages/presentation/cubits/faq_cubit.dart'
+    as _i102;
+import 'package:taskora/features/pages/presentation/cubits/privacy_policy_cubit.dart'
+    as _i572;
+import 'package:taskora/features/service_details/data/repositories/service_details_repository.dart'
+    as _i917;
+import 'package:taskora/features/service_details/domain/services/service_details_service.dart'
+    as _i401;
+import 'package:taskora/features/service_details/presentation/cubits/service_details_cubit.dart'
+    as _i656;
 import 'package:taskora/features/sliders/data/repositories/sliders_repository.dart'
     as _i104;
 import 'package:taskora/features/sliders/presentation/cubits/sliders_cubit.dart'
@@ -76,6 +92,11 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i532.LocationListCubit>(() => appModule.locationListCubit);
     gh.factory<_i110.AddLocationCubit>(() => appModule.addLocationCubit);
     gh.factory<_i875.PackagesCubit>(() => appModule.packagesCubit);
+    gh.factory<_i656.ServiceDetailsCubit>(() => appModule.serviceDetailsCubit);
+    gh.factory<_i1058.AboutCubit>(() => appModule.aboutCubit);
+    gh.factory<_i572.PrivacyPolicyCubit>(() => appModule.privacyPolicyCubit);
+    gh.factory<_i102.FaqCubit>(() => appModule.faqCubit);
+    gh.factory<_i521.ContactUsCubit>(() => appModule.contactUsCubit);
     gh.factory<_i103.LanguageCubit>(() => appModule.languageCubit);
     gh.factory<_i670.LoginCubit>(() => appModule.loginCubit);
     gh.factory<_i917.RegisterCubit>(() => appModule.registerCubit);
@@ -99,24 +120,29 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i218.PackagesRepository>(
         () => appModule.packagesRepository);
     gh.lazySingleton<_i105.PackagesService>(() => appModule.packagesService);
+    gh.lazySingleton<_i917.ServiceDetailsRepository>(
+        () => appModule.serviceDetailsRepository);
+    gh.lazySingleton<_i401.ServiceDetailsService>(
+        () => appModule.serviceDetailsService);
+    gh.lazySingleton<_i140.PagesRepository>(() => appModule.pagesRepository);
     gh.lazySingleton<_i37.LocationService>(
         () => appModule.getLocationService());
     gh.lazySingleton<_i848.ApiClient>(
         () => appModule.getApiClient(gh<_i361.Dio>()));
-    gh.factory<_i938.RegisterRepository>(
-        () => _i938.RegisterRepository(gh<_i848.ApiClient>()));
     gh.factory<_i41.LoginRepository>(
         () => _i41.LoginRepository(gh<_i848.ApiClient>()));
+    gh.factory<_i938.RegisterRepository>(
+        () => _i938.RegisterRepository(gh<_i848.ApiClient>()));
     gh.factory<_i549.ResendOtpRepository>(
         () => _i549.ResendOtpRepository(gh<_i848.ApiClient>()));
     gh.factory<_i224.VerifyAccountRepository>(
         () => _i224.VerifyAccountRepository(gh<_i848.ApiClient>()));
+    gh.factory<_i991.CategoriesRepository>(
+        () => _i991.CategoriesRepository(gh<_i848.ApiClient>()));
     gh.factory<_i613.FcmTokenRepository>(
         () => _i613.FcmTokenRepository(gh<_i848.ApiClient>()));
     gh.factory<_i104.SlidersRepository>(
         () => _i104.SlidersRepository(gh<_i848.ApiClient>()));
-    gh.factory<_i991.CategoriesRepository>(
-        () => _i991.CategoriesRepository(gh<_i848.ApiClient>()));
     gh.factory<_i780.FcmTokenCubit>(
         () => _i780.FcmTokenCubit(gh<_i613.FcmTokenRepository>()));
     return this;
