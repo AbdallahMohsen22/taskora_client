@@ -131,7 +131,6 @@ class _SendGiftViewState extends State<SendGiftView> {
 
       context.read<SendGiftCubit>().sendGift(request);
     } else if (_selectedCard == null) {
-
       context.defaultSnackBar(
         title: S.of(context).common_error,
         description: 'Please select a gift card',
@@ -145,7 +144,6 @@ class _SendGiftViewState extends State<SendGiftView> {
     return BlocListener<SendGiftCubit, SendGiftState>(
       listener: (context, state) {
         if (state is SendGiftSuccess) {
-
           context.defaultSnackBar(
             title: S.of(context).common_success,
             description: state.response.message,
@@ -159,11 +157,11 @@ class _SendGiftViewState extends State<SendGiftView> {
           _amountController.clear();
           setState(() => _selectedCard = null);
         } else if (state is SendGiftError) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text(state.message),
-              backgroundColor: Colors.red,
-            ),
+
+          context.defaultSnackBar(
+            title: S.of(context).common_error,
+            description: state.message,
+            type: ToastificationType.error,
           );
         }
       },
