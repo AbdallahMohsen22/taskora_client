@@ -28,6 +28,8 @@ import 'package:taskora/features/pages/presentation/cubits/about_cubit.dart';
 import 'package:taskora/features/pages/presentation/cubits/privacy_policy_cubit.dart';
 import 'package:taskora/features/pages/presentation/cubits/faq_cubit.dart';
 import 'package:taskora/features/pages/presentation/cubits/contact_us_cubit.dart';
+import 'package:taskora/features/gifts/data/repositories/send_gift_repository.dart';
+import 'package:taskora/features/gifts/presentation/cubits/send_gift_cubit.dart';
 
 @module
 abstract class AppModule {
@@ -112,6 +114,15 @@ abstract class AppModule {
   /// <!------ Categories Cubit ------->
   @injectable
   CategoriesCubit get categoriesCubit => CategoriesCubit();
+
+  /// <!------ Gift Cards ------->
+
+  /// <!------ Send Gift ------->
+  @lazySingleton
+  SendGiftRepository get sendGiftRepository => SendGiftRepository();
+
+  @injectable
+  SendGiftCubit get sendGiftCubit => SendGiftCubit();
 
   // FCM Token Cubit provided via @injectable on the cubit class
 

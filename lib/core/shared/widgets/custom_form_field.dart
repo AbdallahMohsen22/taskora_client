@@ -23,6 +23,7 @@ class CustomFormField extends StatefulWidget {
     this.contentPadding,
     this.controller,
     this.trailingButton,
+    this.validator,
   });
 
   final Stream stream;
@@ -43,6 +44,7 @@ class CustomFormField extends StatefulWidget {
   final EdgeInsetsGeometry? contentPadding;
   final TextEditingController? controller;
   final Widget? trailingButton;
+  final String? Function(String?)? validator;
 
   @override
   State<CustomFormField> createState() => _CustomFormFieldState();
@@ -67,6 +69,7 @@ class _CustomFormFieldState extends State<CustomFormField> {
               maxLines: widget.maxLines,
               initialValue: widget.initValue,
               inputFormatters: widget.formatters,
+              validator: widget.validator,
               style: CustomTextStyle.kFormFieldTextStyle,
               decoration: InputDecoration(
                 alignLabelWithHint: true,

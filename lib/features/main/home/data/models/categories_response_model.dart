@@ -72,6 +72,7 @@ class CategoryItem {
   final String? nameAr;
   @JsonKey(name: 'name_en')
   final String? nameEn;
+  final String? image;
   final int? status;
   @JsonKey(name: 'created_at')
   final String? createdAt;
@@ -82,6 +83,7 @@ class CategoryItem {
     this.id,
     this.nameAr,
     this.nameEn,
+    this.image,
     this.status,
     this.createdAt,
     this.updatedAt,

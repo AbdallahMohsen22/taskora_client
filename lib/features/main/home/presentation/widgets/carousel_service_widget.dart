@@ -7,6 +7,7 @@ import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 import 'package:taskora/core/constants/api_constants.dart';
 import 'package:taskora/core/dependency_injection/injector.dart';
 import 'package:taskora/core/theme/app_colors.dart';
+import 'package:taskora/features/main/home/presentation/widgets/build_fallback_image.dart';
 import 'package:taskora/features/sliders/data/models/sliders_response_model.dart';
 import 'package:taskora/features/sliders/presentation/cubits/sliders_cubit.dart';
 import 'package:taskora/features/sliders/presentation/cubits/sliders_state.dart';
@@ -126,7 +127,7 @@ class _CarouselServiceWidgetState extends State<CarouselServiceWidget> {
                         width: double.infinity,
                         fit: BoxFit.cover,
                         errorWidget: (context, error, stackTrace) {
-                          return _buildFallbackImage();
+                          return const BuildFallbackImage();
                         },
                         progressIndicatorBuilder:
                             (context, child, loadingProgress) {
@@ -139,7 +140,7 @@ class _CarouselServiceWidgetState extends State<CarouselServiceWidget> {
                               );
                             },
                       )
-                    : _buildFallbackImage(),
+                    : const BuildFallbackImage(),
               ),
             );
           },
@@ -184,23 +185,6 @@ class _CarouselServiceWidgetState extends State<CarouselServiceWidget> {
               ),
             ),
           ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildFallbackImage() {
-    return Container(
-      height: 160.h,
-      width: double.infinity,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(8.r),
-        color: AppColors.grey.withValues(alpha: 0.1),
-      ),
-      child: const Center(
-        child: Icon(
-          Icons.image_outlined,
-          color: AppColors.grey,
         ),
       ),
     );

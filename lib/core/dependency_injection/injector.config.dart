@@ -56,16 +56,6 @@ import 'package:taskora/features/packages/domain/services/packages_service.dart'
     as _i105;
 import 'package:taskora/features/packages/presentation/cubits/packages_cubit.dart'
     as _i875;
-import 'package:taskora/features/pages/domain/repositories/pages_repository.dart'
-    as _i140;
-import 'package:taskora/features/pages/presentation/cubits/about_cubit.dart'
-    as _i1058;
-import 'package:taskora/features/pages/presentation/cubits/contact_us_cubit.dart'
-    as _i521;
-import 'package:taskora/features/pages/presentation/cubits/faq_cubit.dart'
-    as _i102;
-import 'package:taskora/features/pages/presentation/cubits/privacy_policy_cubit.dart'
-    as _i572;
 import 'package:taskora/features/service_details/data/repositories/service_details_repository.dart'
     as _i917;
 import 'package:taskora/features/service_details/domain/services/service_details_service.dart'
@@ -76,9 +66,31 @@ import 'package:taskora/features/sliders/data/repositories/sliders_repository.da
     as _i104;
 import 'package:taskora/features/sliders/presentation/cubits/sliders_cubit.dart'
     as _i508;
+import 'package:taskora/features/gifts/data/repositories/gift_cards_repository.dart'
+    as _i1001;
+import 'package:taskora/features/gifts/domain/services/gift_cards_service.dart'
+    as _i999;
+import 'package:taskora/features/gifts/presentation/cubits/gift_cards_cubit.dart'
+    as _i1000;
+import 'package:taskora/features/gifts/data/repositories/send_gift_repository.dart'
+    as _i1002;
+import 'package:taskora/features/gifts/domain/services/send_gift_service.dart'
+    as _i1003;
+import 'package:taskora/features/gifts/presentation/cubits/send_gift_cubit.dart'
+    as _i1004;
+import 'package:taskora/features/pages/data/repositories/pages_repository_impl.dart'
+    as _i140;
+import 'package:taskora/features/pages/presentation/cubits/about_cubit.dart'
+    as _i1058;
+import 'package:taskora/features/pages/presentation/cubits/privacy_policy_cubit.dart'
+    as _i572;
+import 'package:taskora/features/pages/presentation/cubits/faq_cubit.dart'
+    as _i102;
+import 'package:taskora/features/pages/presentation/cubits/contact_us_cubit.dart'
+    as _i521;
 
 extension GetItInjectableX on _i174.GetIt {
-// initializes the registration of main-scope dependencies inside of GetIt
+  // initializes the registration of main-scope dependencies inside of GetIt
   Future<_i174.GetIt> init({
     String? environment,
     _i526.EnvironmentFilter? environmentFilter,
@@ -104,6 +116,8 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i287.VerifyAccountCubit>(() => appModule.verifyAccountCubit);
     gh.factory<_i508.SlidersCubit>(() => appModule.slidersCubit);
     gh.factory<_i194.CategoriesCubit>(() => appModule.categoriesCubit);
+    gh.factory<_i1000.GiftCardsCubit>(() => _i1000.GiftCardsCubit());
+    gh.factory<_i1004.SendGiftCubit>(() => appModule.sendGiftCubit);
     await gh.factoryAsync<_i361.Dio>(
       () => appModule.dio,
       preResolve: true,
@@ -114,37 +128,62 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i467.AppCubit>(() => appModule.getAppCubit());
     gh.lazySingleton<_i136.LocationUpdateRepository>(
-        () => appModule.locationUpdateRepository);
+      () => appModule.locationUpdateRepository,
+    );
     gh.lazySingleton<_i928.LocationUpdateService>(
-        () => appModule.locationUpdateService);
+      () => appModule.locationUpdateService,
+    );
     gh.lazySingleton<_i218.PackagesRepository>(
-        () => appModule.packagesRepository);
+      () => appModule.packagesRepository,
+    );
     gh.lazySingleton<_i105.PackagesService>(() => appModule.packagesService);
     gh.lazySingleton<_i917.ServiceDetailsRepository>(
-        () => appModule.serviceDetailsRepository);
+      () => appModule.serviceDetailsRepository,
+    );
     gh.lazySingleton<_i401.ServiceDetailsService>(
-        () => appModule.serviceDetailsService);
-    gh.lazySingleton<_i140.PagesRepository>(() => appModule.pagesRepository);
+      () => appModule.serviceDetailsService,
+    );
+    gh.lazySingleton<_i140.PagesRepositoryImpl>(
+      () => _i140.PagesRepositoryImpl(),
+    );
     gh.lazySingleton<_i37.LocationService>(
-        () => appModule.getLocationService());
+      () => appModule.getLocationService(),
+    );
+    gh.lazySingleton<_i1002.SendGiftRepository>(
+      () => appModule.sendGiftRepository,
+    );
+    gh.lazySingleton<_i999.GiftCardsService>(() => _i999.GiftCardsService());
+    gh.lazySingleton<_i1003.SendGiftService>(() => _i1003.SendGiftService());
     gh.lazySingleton<_i848.ApiClient>(
-        () => appModule.getApiClient(gh<_i361.Dio>()));
+      () => appModule.getApiClient(gh<_i361.Dio>()),
+    );
     gh.factory<_i41.LoginRepository>(
-        () => _i41.LoginRepository(gh<_i848.ApiClient>()));
+      () => _i41.LoginRepository(gh<_i848.ApiClient>()),
+    );
     gh.factory<_i938.RegisterRepository>(
-        () => _i938.RegisterRepository(gh<_i848.ApiClient>()));
+      () => _i938.RegisterRepository(gh<_i848.ApiClient>()),
+    );
     gh.factory<_i549.ResendOtpRepository>(
-        () => _i549.ResendOtpRepository(gh<_i848.ApiClient>()));
+      () => _i549.ResendOtpRepository(gh<_i848.ApiClient>()),
+    );
     gh.factory<_i224.VerifyAccountRepository>(
-        () => _i224.VerifyAccountRepository(gh<_i848.ApiClient>()));
+      () => _i224.VerifyAccountRepository(gh<_i848.ApiClient>()),
+    );
     gh.factory<_i991.CategoriesRepository>(
-        () => _i991.CategoriesRepository(gh<_i848.ApiClient>()));
+      () => _i991.CategoriesRepository(gh<_i848.ApiClient>()),
+    );
     gh.factory<_i613.FcmTokenRepository>(
-        () => _i613.FcmTokenRepository(gh<_i848.ApiClient>()));
+      () => _i613.FcmTokenRepository(gh<_i848.ApiClient>()),
+    );
     gh.factory<_i104.SlidersRepository>(
-        () => _i104.SlidersRepository(gh<_i848.ApiClient>()));
+      () => _i104.SlidersRepository(gh<_i848.ApiClient>()),
+    );
+    gh.factory<_i1001.GiftCardsRepository>(
+      () => _i1001.GiftCardsRepository(),
+    );
     gh.factory<_i780.FcmTokenCubit>(
-        () => _i780.FcmTokenCubit(gh<_i613.FcmTokenRepository>()));
+      () => _i780.FcmTokenCubit(gh<_i613.FcmTokenRepository>()),
+    );
     return this;
   }
 }

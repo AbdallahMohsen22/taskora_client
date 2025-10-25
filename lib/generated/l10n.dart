@@ -2383,7 +2383,7 @@ class S {
   String get details {
     return Intl.message(
       'Details',
-      name: 'service_details',
+      name: 'details',
       desc: '',
       args: [],
     );

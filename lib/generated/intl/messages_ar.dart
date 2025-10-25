@@ -284,7 +284,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "deliveryFee": MessageLookupByLibrary.simpleMessage("رسوم التوصيل"),
         "descending_auction_fairness":
             MessageLookupByLibrary.simpleMessage("العدل التنازلي للمزاد:"),
-        "service_details": MessageLookupByLibrary.simpleMessage("تفاصيل"),
+        "details": MessageLookupByLibrary.simpleMessage("تفاصيل"),
         "didNotReceiveTheCode": MessageLookupByLibrary.simpleMessage(
             "لم يصلك الرمز؟ قم بالتواصل الان"),
         "discount23": MessageLookupByLibrary.simpleMessage("خصم 23 %"),

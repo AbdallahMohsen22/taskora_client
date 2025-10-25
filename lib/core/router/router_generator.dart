@@ -19,6 +19,7 @@ import 'package:taskora/features/booking/presentation/views/first_step_booking_v
 import 'package:taskora/features/booking/presentation/views/second_step_booking_view.dart';
 import 'package:taskora/features/booking/presentation/views/third_step_booking_view.dart';
 import 'package:taskora/features/cart/presentation/views/cart_view.dart';
+import 'package:taskora/features/gifts/presentation/cubits/send_gift_cubit.dart';
 import 'package:taskora/features/service_details/presentation/views/service_details_view.dart';
 import 'package:taskora/features/gifts/presentation/views/gifts_view.dart';
 import 'package:taskora/features/gifts/presentation/views/send_gift_view.dart';
@@ -117,7 +118,9 @@ class AppRouters {
       case Routes.gifts:
         return _buildRoute(const GiftsView(), isIOS, settings);
       case Routes.sendGift:
-        return _buildRoute(const SendGiftView(), isIOS, settings);
+        return _buildRoute(BlocProvider(
+            create: (context) => di<SendGiftCubit>(),
+            child: const SendGiftView()), isIOS, settings);
       case Routes.firstStepBooking:
         return _buildRoute(const FirstStepBookingView(), isIOS, settings);
       case Routes.secondStepBooking:

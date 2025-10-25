@@ -110,7 +110,6 @@ dependencies:
   safe_device: ^1.2.0
   kt_dart: ^1.1.0
   flutter_flavorizr: ^2.4.0
-  flutter_phoenix: ^1.1.1
   mocktail: ^1.0.4
   image_picker: ^1.1.2
   pdf: ^3.11.3

@@ -9,6 +9,11 @@ import 'package:taskora/features/auth/verify_account/data/models/resend_otp_requ
 import 'package:taskora/features/auth/verify_account/data/models/resend_otp_response_model.dart';
 import 'package:taskora/features/auth/verify_account/data/models/verify_account_request_model.dart';
 import 'package:taskora/features/auth/verify_account/data/models/verify_account_response_model.dart';
+import 'package:taskora/features/gifts/data/models/get_all_gift_cards_response_model.dart';
+import 'package:taskora/features/gifts/data/models/get_received_gifts_response_model.dart';
+import 'package:taskora/features/gifts/data/models/get_sent_gifts_response_model.dart';
+import 'package:taskora/features/gifts/data/models/send_gifts_request_model.dart';
+import 'package:taskora/features/gifts/data/models/send_gifts_response_model.dart';
 import 'package:taskora/features/location/data/models/location_updated_request_body.dart';
 import 'package:taskora/features/location/data/models/location_updated_response_model.dart';
 import 'package:taskora/features/main/home/data/models/categories_response_model.dart';
@@ -57,6 +62,7 @@ abstract class ApiClient {
   @GET(ApiConstants.slidersEndPoint)
   Future<SlidersResponseModel> getSliders();
 
+  /// Services & Categories
   @GET(ApiConstants.getCategoriesEndPoint)
   Future<CategoriesResponseModel> getCategories();
 
@@ -70,19 +76,23 @@ abstract class ApiClient {
     @Path("categoryId") int categoryId,
       );
 
-  @PATCH(ApiConstants.updateLocationEndPoint)
-  Future<LocationUpdatedResponseModel> updateLocation(
-      @Body() LocationUpdatedRequestBody locationUpdatedRequestBody,
-      );
-
-  @GET(ApiConstants.getPackagesEndPoint)
-  Future<GetAllPackagesResponseModel> getPackages();
-
   @GET(ApiConstants.servicesDetailsEndPoint)
   Future<ServicesDetailsResponseModel> getServicesDetails(
       @Path("serviceId") int serviceId,
       );
 
+  /// Location
+  @PATCH(ApiConstants.updateLocationEndPoint)
+  Future<LocationUpdatedResponseModel> updateLocation(
+      @Body() LocationUpdatedRequestBody locationUpdatedRequestBody,
+      );
+
+  /// Packages
+  @GET(ApiConstants.getPackagesEndPoint)
+  Future<GetAllPackagesResponseModel> getPackages();
+
+
+  /// Pages
   @GET(ApiConstants.aboutEndPoint)
   Future<AboutResponseModel> getAboutApp();
 
@@ -94,4 +104,19 @@ abstract class ApiClient {
 
   @GET(ApiConstants.contactUsEndPoint)
   Future<ContactUsResponseModel> getContactUs();
+
+  /// Gifts
+  @GET(ApiConstants.getGiftCardsEndPoint)
+  Future<GetAllGiftCardsResponseModel> getGiftCards();
+
+  @POST(ApiConstants.sendGiftEndPoint)
+  Future<SendGiftsResponseModel> sendGift(
+      @Body() SendGiftsRequestModel sendGiftsRequestModel,
+      );
+
+  @GET(ApiConstants.getSentGiftEndPoint)
+  Future<GetSentGiftsResponseModel> getSentGifts();
+
+  @GET(ApiConstants.getReceivedGiftEndPoint)
+  Future<GetReceivedGiftsResponseModel> getReceivedGift();
 }
