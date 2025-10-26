@@ -7,7 +7,6 @@ import 'package:taskora/features/gifts/data/models/send_gifts_request_model.dart
 import 'package:taskora/features/gifts/domain/services/send_gift_service.dart';
 import 'package:taskora/features/gifts/presentation/cubits/send_gift_state.dart';
 
-@injectable
 class SendGiftCubit extends Cubit<SendGiftState> {
   SendGiftCubit() : super(const SendGiftInitial());
 

@@ -17,6 +17,7 @@ import 'package:taskora/features/location/presentation/cubits/location_list/loca
 import 'package:taskora/features/packages/data/repositories/packages_repository.dart';
 import 'package:taskora/features/packages/domain/services/packages_service.dart';
 import 'package:taskora/features/packages/presentation/cubits/packages_cubit.dart';
+import 'package:taskora/features/packages/presentation/cubits/subscription_cubit.dart';
 import 'package:taskora/features/service_details/data/repositories/service_details_repository.dart';
 import 'package:taskora/features/service_details/domain/services/service_details_service.dart';
 import 'package:taskora/features/service_details/presentation/cubits/service_details_cubit.dart';
@@ -60,6 +61,9 @@ abstract class AppModule {
 
   @injectable
   PackagesCubit get packagesCubit => PackagesCubit();
+
+  @injectable
+  SubscriptionCubit get subscriptionCubit => SubscriptionCubit();
 
   @lazySingleton
   ServiceDetailsRepository get serviceDetailsRepository =>

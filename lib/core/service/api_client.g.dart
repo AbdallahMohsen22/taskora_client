@@ -357,6 +357,35 @@ class _ApiClient implements ApiClient {
   }
 
   @override
+  Future<SubscripePackagesResponseModel> subscribePackages(
+      SubscripePackagesRequestBody subscripePackagesRequestBody) async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    final _data = <String, dynamic>{};
+    _data.addAll(subscripePackagesRequestBody.toJson());
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<SubscripePackagesResponseModel>(Options(
+      method: 'POST',
+      headers: _headers,
+      extra: _extra,
+    )
+            .compose(
+              _dio.options,
+              'v1/packages/subscriptions/subscripe',
+              queryParameters: queryParameters,
+              data: _data,
+            )
+            .copyWith(
+                baseUrl: _combineBaseUrls(
+              _dio.options.baseUrl,
+              baseUrl,
+            ))));
+    final value = SubscripePackagesResponseModel.fromJson(_result.data!);
+    return value;
+  }
+
+  @override
   Future<AboutResponseModel> getAboutApp() async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};

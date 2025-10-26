@@ -21,6 +21,8 @@ import 'package:taskora/features/main/home/data/models/services_by_category_resp
 import 'package:taskora/features/notifications/data/models/update_fcm_token_request_model.dart';
 import 'package:taskora/features/notifications/data/models/update_fcm_token_response_model.dart';
 import 'package:taskora/features/packages/data/models/get_all_packages_response_model.dart';
+import 'package:taskora/features/packages/data/models/subscripe_packages_request_body.dart';
+import 'package:taskora/features/packages/data/models/subscripe_packages_response_model.dart';
 import 'package:taskora/features/pages/data/models/about_response_model.dart';
 import 'package:taskora/features/pages/data/models/contact_us_response_model.dart';
 import 'package:taskora/features/pages/data/models/faq_response_model.dart';
@@ -91,6 +93,10 @@ abstract class ApiClient {
   @GET(ApiConstants.getPackagesEndPoint)
   Future<GetAllPackagesResponseModel> getPackages();
 
+  @POST(ApiConstants.subscribePackagesEndPoint)
+  Future<SubscripePackagesResponseModel> subscribePackages(
+      @Body() SubscripePackagesRequestBody subscripePackagesRequestBody,
+      );
 
   /// Pages
   @GET(ApiConstants.aboutEndPoint)

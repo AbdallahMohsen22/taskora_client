@@ -44,7 +44,6 @@ class _ServicesByCategoryViewState extends State<ServicesByCategoryView> {
         body: CustomScrollView(
           slivers: [
             SliverAppBar(
-              automaticallyImplyLeading: true,
               backgroundColor: Colors.white,
               elevation: 1,
               title: BlocBuilder<LanguageCubit, LanguageState>(

@@ -32,6 +32,7 @@ class ApiConstants {
 
   /// Packages
   static const getPackagesEndPoint = "v1/packages";
+  static const subscribePackagesEndPoint = "v1/packages/subscriptions/subscripe";
 
   /// Pages
   static const aboutEndPoint = "v1/pages/about";
