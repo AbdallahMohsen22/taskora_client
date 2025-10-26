@@ -27,6 +27,7 @@ import 'package:taskora/features/pages/data/models/about_response_model.dart';
 import 'package:taskora/features/pages/data/models/contact_us_response_model.dart';
 import 'package:taskora/features/pages/data/models/faq_response_model.dart';
 import 'package:taskora/features/pages/data/models/privacy_policy_response_model.dart';
+import 'package:taskora/features/service_details/data/models/additional_services_response_model.dart';
 import 'package:taskora/features/service_details/data/models/services_details_response_model.dart';
 import 'package:taskora/features/sliders/data/models/sliders_response_model.dart';
 
@@ -81,6 +82,12 @@ abstract class ApiClient {
   @GET(ApiConstants.servicesDetailsEndPoint)
   Future<ServicesDetailsResponseModel> getServicesDetails(
       @Path("serviceId") int serviceId,
+      );
+
+  @GET(ApiConstants.additionalServicesEndPoint)
+  Future<AdditionalServicesResponseModel> getAdditionalServices(
+      @Path("serviceId") int serviceId,
+      @Query("nearest_branch_id") int nearestBranchId
       );
 
   /// Location

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:taskora/core/dependency_injection/injector.dart';
 import 'package:taskora/core/utils/logger.dart';
+import 'package:taskora/features/service_details/data/models/additional_services_response_model.dart';
 import 'package:taskora/features/service_details/domain/services/service_details_service.dart';
 import 'package:taskora/features/service_details/presentation/cubits/service_details_state.dart';
 
@@ -14,17 +15,36 @@ class ServiceDetailsCubit extends Cubit<ServiceDetailsState> {
   final ServiceDetailsService _serviceDetailsService =
       di<ServiceDetailsService>();
 
-  Future<void> loadServiceDetails(int serviceId) async {
+  Future<void> loadServiceDetails(int serviceId, {int? nearestBranchId}) async {
     emit(const ServiceDetailsState.loading());
 
     try {
+      // Load service details
       final serviceDetails = await _serviceDetailsService.getServiceDetails(
         serviceId,
       );
 
       if (serviceDetails != null) {
-        emit(ServiceDetailsState.success(serviceDetails: serviceDetails));
-        logI('Loaded service details successfully for service ID: $serviceId');
+        // Load additional services if nearestBranchId is provided
+        List<AdditionalService> additionalServices = [];
+        if (nearestBranchId != null) {
+          final additionalServicesResult = await _serviceDetailsService
+              .getAdditionalServices(
+                serviceId,
+                nearestBranchId,
+              );
+          additionalServices = additionalServicesResult ?? [];
+        }
+
+        emit(
+          ServiceDetailsState.success(
+            serviceDetails: serviceDetails,
+            additionalServices: additionalServices,
+          ),
+        );
+        logI(
+          'Loaded service details and ${additionalServices.length} additional services for service ID: $serviceId',
+        );
       } else {
         emit(const ServiceDetailsState.empty());
         logW('No service details found for service ID: $serviceId');
@@ -35,7 +55,39 @@ class ServiceDetailsCubit extends Cubit<ServiceDetailsState> {
     }
   }
 
-  void refreshServiceDetails(int serviceId) {
-    loadServiceDetails(serviceId);
+  Future<void> loadAdditionalServices(
+    int serviceId,
+    int nearestBranchId,
+  ) async {
+    try {
+      final additionalServices = await _serviceDetailsService
+          .getAdditionalServices(
+            serviceId,
+            nearestBranchId,
+          );
+
+      if (additionalServices != null) {
+        // Update the current state with additional services
+        state.whenOrNull(
+          success: (serviceDetails, currentAdditionalServices) {
+            emit(
+              ServiceDetailsState.success(
+                serviceDetails: serviceDetails,
+                additionalServices: additionalServices,
+              ),
+            );
+          },
+        );
+        logI(
+          'Loaded ${additionalServices.length} additional services for service ID: $serviceId',
+        );
+      }
+    } catch (e) {
+      logE('Error loading additional services: $e');
+    }
+  }
+
+  void refreshServiceDetails(int serviceId, {int? nearestBranchId}) {
+    loadServiceDetails(serviceId, nearestBranchId: nearestBranchId);
   }
 }

@@ -1,5 +1,6 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:taskora/features/service_details/data/models/services_details_response_model.dart';
+import 'package:taskora/features/service_details/data/models/additional_services_response_model.dart';
 
 part 'service_details_state.freezed.dart';
 
@@ -9,6 +10,7 @@ class ServiceDetailsState with _$ServiceDetailsState {
   const factory ServiceDetailsState.loading() = _Loading;
   const factory ServiceDetailsState.success({
     required ServiceDetails serviceDetails,
+    @Default([]) List<AdditionalService> additionalServices,
   }) = _Success;
   const factory ServiceDetailsState.empty() = _Empty;
   const factory ServiceDetailsState.error({

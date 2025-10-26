@@ -301,6 +301,38 @@ class _ApiClient implements ApiClient {
   }
 
   @override
+  Future<AdditionalServicesResponseModel> getAdditionalServices(
+    int serviceId,
+    int nearestBranchId,
+  ) async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{
+      r'nearest_branch_id': nearestBranchId
+    };
+    final _headers = <String, dynamic>{};
+    final Map<String, dynamic>? _data = null;
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<AdditionalServicesResponseModel>(Options(
+      method: 'GET',
+      headers: _headers,
+      extra: _extra,
+    )
+            .compose(
+              _dio.options,
+              'v1/services/${serviceId}/additional-services?nearest_branch_id={nearest_branch_id}',
+              queryParameters: queryParameters,
+              data: _data,
+            )
+            .copyWith(
+                baseUrl: _combineBaseUrls(
+              _dio.options.baseUrl,
+              baseUrl,
+            ))));
+    final value = AdditionalServicesResponseModel.fromJson(_result.data!);
+    return value;
+  }
+
+  @override
   Future<LocationUpdatedResponseModel> updateLocation(
       LocationUpdatedRequestBody locationUpdatedRequestBody) async {
     const _extra = <String, dynamic>{};
