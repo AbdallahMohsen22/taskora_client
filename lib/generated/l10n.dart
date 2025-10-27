@@ -340,10 +340,10 @@ class S {
     );
   }
 
-  /// `Too many requests. Please try again later.`
+  /// `Too many orders. Please try again later.`
   String get errorHandler_tooManyRequests {
     return Intl.message(
-      'Too many requests. Please try again later.',
+      'Too many orders. Please try again later.',
       name: 'errorHandler_tooManyRequests',
       desc: '',
       args: [],
@@ -3983,7 +3983,7 @@ class S {
   String get requests {
     return Intl.message(
       'Requests',
-      name: 'requests',
+      name: 'orders',
       desc: '',
       args: [],
     );

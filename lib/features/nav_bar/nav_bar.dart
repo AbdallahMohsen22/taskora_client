@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:taskora/core/dependency_injection/injector.dart';
 import 'package:taskora/core/extensions/context_extensions.dart';
 import 'package:taskora/core/shared/widgets/default_dialog.dart';
 import 'package:taskora/features/main/home/presentation/views/home_view.dart';
 import 'package:taskora/features/main/offers/presentation/views/offers_view.dart';
-import 'package:taskora/features/main/requests/presentation/views/requests_view.dart';
+import 'package:taskora/features/main/orders/presentation/cubits/orders_cubit.dart';
+import 'package:taskora/features/main/orders/presentation/views/orders_view.dart';
 import 'package:taskora/features/main/settings/presentation/views/settings_view.dart';
 import 'package:taskora/features/main/store/presentation/views/store_view.dart';
 import 'package:taskora/generated/assets.dart';
@@ -47,49 +50,54 @@ class _NavBarState extends State<NavBar> {
             ) ??
             false;
       },
-      child: Scaffold(
-        body: Center(
-          child: IndexedStack(
-            index: _selectedIndex,
-            children: const [
-              HomeView(),
-              RequestsView(),
-              OffersView(),
-              StoreView(),
-              SettingsView(),
-            ],
+      child: MultiBlocProvider(
+        providers: [
+          BlocProvider.value(value: di<OrdersCubit>()..loadOrders()),
+        ],
+        child: Scaffold(
+          body: Center(
+            child: IndexedStack(
+              index: _selectedIndex,
+              children: const [
+                HomeView(),
+                OrdersView(),
+                OffersView(),
+                StoreView(),
+                SettingsView(),
+              ],
+            ),
           ),
-        ),
-        bottomNavigationBar: BottomNavigationBar(
-          items: [
-            BottomNavigationBarItem(
-              icon: SvgPicture.asset(Assets.svgsInactiveHome),
-              activeIcon: SvgPicture.asset(Assets.svgsActiveHome),
-              label: context.tr.home,
-            ),
-            BottomNavigationBarItem(
-              icon: SvgPicture.asset(Assets.svgsInactiveRequests),
-              activeIcon: SvgPicture.asset(Assets.svgsActiveRequests),
-              label: context.tr.requests,
-            ),
-            BottomNavigationBarItem(
-              icon: SvgPicture.asset(Assets.svgsInactiveOffers),
-              activeIcon: SvgPicture.asset(Assets.svgsActiveOffers),
-              label: context.tr.offers,
-            ),
-            BottomNavigationBarItem(
-              icon: SvgPicture.asset(Assets.svgsInactiveStore),
-              activeIcon: SvgPicture.asset(Assets.svgsActiveStore),
-              label: context.tr.store,
-            ),
-            BottomNavigationBarItem(
-              icon: SvgPicture.asset(Assets.svgsInactiveSettings),
-              activeIcon: SvgPicture.asset(Assets.svgsActiveSettings),
-              label: context.tr.settings,
-            ),
-          ],
-          currentIndex: _selectedIndex,
-          onTap: _onItemTapped,
+          bottomNavigationBar: BottomNavigationBar(
+            items: [
+              BottomNavigationBarItem(
+                icon: SvgPicture.asset(Assets.svgsInactiveHome),
+                activeIcon: SvgPicture.asset(Assets.svgsActiveHome),
+                label: context.tr.home,
+              ),
+              BottomNavigationBarItem(
+                icon: SvgPicture.asset(Assets.svgsInactiveRequests),
+                activeIcon: SvgPicture.asset(Assets.svgsActiveRequests),
+                label: context.tr.requests,
+              ),
+              BottomNavigationBarItem(
+                icon: SvgPicture.asset(Assets.svgsInactiveOffers),
+                activeIcon: SvgPicture.asset(Assets.svgsActiveOffers),
+                label: context.tr.offers,
+              ),
+              BottomNavigationBarItem(
+                icon: SvgPicture.asset(Assets.svgsInactiveStore),
+                activeIcon: SvgPicture.asset(Assets.svgsActiveStore),
+                label: context.tr.store,
+              ),
+              BottomNavigationBarItem(
+                icon: SvgPicture.asset(Assets.svgsInactiveSettings),
+                activeIcon: SvgPicture.asset(Assets.svgsActiveSettings),
+                label: context.tr.settings,
+              ),
+            ],
+            currentIndex: _selectedIndex,
+            onTap: _onItemTapped,
+          ),
         ),
       ),
     );

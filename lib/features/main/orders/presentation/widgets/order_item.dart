@@ -2,15 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:taskora/core/extensions/context_extensions.dart';
+import 'package:taskora/core/extensions/date_extensions.dart';
 import 'package:taskora/core/theme/app_colors.dart';
 import 'package:taskora/core/theme/app_text_styles.dart';
-import 'package:taskora/features/main/requests/data/models/request_model.dart';
+import 'package:taskora/features/main/orders/data/models/get_all_orders_response_model.dart';
 import 'package:taskora/generated/assets.dart';
 
-class RequestItem extends StatelessWidget {
-  const RequestItem({required this.request, super.key});
+class OrderItem extends StatelessWidget {
+  const OrderItem({required this.order, super.key});
 
-  final RequestModel request;
+  final OrdersModel order;
 
   @override
   Widget build(BuildContext context) {
@@ -42,7 +43,7 @@ class RequestItem extends StatelessWidget {
                 width: 4.w,
               ),
               Text(
-                request.id,
+                '#${order.orderNumber ?? order.id ?? ''}',
                 style: CustomTextStyle.kTextStyleF12.copyWith(
                   fontWeight: FontWeight.w400,
                 ),
@@ -58,7 +59,7 @@ class RequestItem extends StatelessWidget {
                   borderRadius: BorderRadius.circular(5.r),
                 ),
                 child: Text(
-                  request.status,
+                  order.status ?? '',
                   style: CustomTextStyle.kTextStyleF10.copyWith(
                     fontWeight: FontWeight.w400,
                     color: AppColors.white,
@@ -84,7 +85,7 @@ class RequestItem extends StatelessWidget {
               ),
               Flexible(
                 child: Text(
-                  request.location,
+                  _getLocationText(),
                   overflow: TextOverflow.ellipsis,
                   maxLines: 2,
                   style: CustomTextStyle.kTextStyleF12.copyWith(
@@ -119,27 +120,7 @@ class RequestItem extends StatelessWidget {
               ),
               const Spacer(),
               Text(
-                request.date,
-                style: CustomTextStyle.kTextStyleF12.copyWith(
-                  fontWeight: FontWeight.w400,
-                  color: AppColors.grey.shade400,
-                ),
-              ),
-              SizedBox(
-                width: 8.w,
-              ),
-              Text(
-                '-',
-                style: CustomTextStyle.kTextStyleF12.copyWith(
-                  fontWeight: FontWeight.w400,
-                  color: AppColors.grey.shade400,
-                ),
-              ),
-              SizedBox(
-                width: 8.w,
-              ),
-              Text(
-                request.time,
+                _getFormattedDate(),
                 style: CustomTextStyle.kTextStyleF12.copyWith(
                   fontWeight: FontWeight.w400,
                   color: AppColors.grey.shade400,
@@ -187,7 +168,7 @@ class RequestItem extends StatelessWidget {
               ),
               const Spacer(),
               Text(
-                request.totalPrice,
+                _getTotalPrice(),
                 style: CustomTextStyle.kTextStyleF12.copyWith(
                   fontWeight: FontWeight.w400,
                   color: AppColors.grey.shade400,
@@ -223,5 +204,37 @@ class RequestItem extends StatelessWidget {
         ],
       ),
     );
+  }
+
+  String _getLocationText() {
+    // You can customize this based on your needs
+    // For now, return empty or a placeholder
+    return 'Location data'; // TODO: Extract from order data
+  }
+
+  String _getFormattedDate() {
+    if (order.startDate != null) {
+      try {
+        final date = DateTime.parse(order.startDate!);
+        return date.stringFormat(DateFormatType.shortDayMonthYear);
+      } catch (e) {
+        return order.startDate ?? '';
+      }
+    }
+    if (order.createdAt != null) {
+      try {
+        final date = DateTime.parse(order.createdAt!);
+        return date.stringFormat(DateFormatType.shortDayMonthYear);
+      } catch (e) {
+        return order.createdAt ?? '';
+      }
+    }
+    return '';
+  }
+
+  String _getTotalPrice() {
+    // Extract price from order details if available
+    // For now, return a placeholder or extract from the appropriate field
+    return 'N/A'; // TODO: Extract actual price from order data
   }
 }

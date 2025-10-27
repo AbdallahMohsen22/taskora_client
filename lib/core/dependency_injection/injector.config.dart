@@ -56,6 +56,10 @@ import 'package:taskora/features/main/home/data/repositories/categories_reposito
     as _i991;
 import 'package:taskora/features/main/home/presentation/cubits/categories_cubit.dart'
     as _i194;
+import 'package:taskora/features/main/orders/data/repositories/orders_repository.dart'
+    as _i944;
+import 'package:taskora/features/main/orders/presentation/cubits/orders_cubit.dart'
+    as _i761;
 import 'package:taskora/features/notifications/data/repositories/fcm_token_repository.dart'
     as _i613;
 import 'package:taskora/features/notifications/presentation/cubits/fcm_token_cubit.dart'
@@ -117,6 +121,7 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i287.VerifyAccountCubit>(() => appModule.verifyAccountCubit);
     gh.factory<_i508.SlidersCubit>(() => appModule.slidersCubit);
     gh.factory<_i194.CategoriesCubit>(() => appModule.categoriesCubit);
+    gh.factory<_i761.OrdersCubit>(() => appModule.ordersCubit);
     gh.factory<_i60.SendGiftCubit>(() => appModule.sendGiftCubit);
     await gh.factoryAsync<_i361.Dio>(
       () => appModule.dio,
@@ -142,6 +147,7 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i401.ServiceDetailsService>(
         () => appModule.serviceDetailsService);
     gh.lazySingleton<_i140.PagesRepository>(() => appModule.pagesRepository);
+    gh.lazySingleton<_i944.OrdersRepository>(() => appModule.ordersRepository);
     gh.lazySingleton<_i616.SendGiftRepository>(
         () => appModule.sendGiftRepository);
     gh.lazySingleton<_i37.LocationService>(

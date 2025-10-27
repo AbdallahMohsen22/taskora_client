@@ -18,6 +18,7 @@ import 'package:taskora/features/location/data/models/location_updated_request_b
 import 'package:taskora/features/location/data/models/location_updated_response_model.dart';
 import 'package:taskora/features/main/home/data/models/categories_response_model.dart';
 import 'package:taskora/features/main/home/data/models/services_by_category_response_model.dart';
+import 'package:taskora/features/main/orders/data/models/get_all_orders_response_model.dart';
 import 'package:taskora/features/notifications/data/models/update_fcm_token_request_model.dart';
 import 'package:taskora/features/notifications/data/models/update_fcm_token_response_model.dart';
 import 'package:taskora/features/packages/data/models/get_all_packages_response_model.dart';
@@ -72,29 +73,29 @@ abstract class ApiClient {
   @GET(ApiConstants.searchCategoriesEndPoint)
   Future<CategoriesResponseModel> searchCategories(
     @Path("categoryName") String categoryName,
-      );
+  );
 
   @GET(ApiConstants.getServicesByCategoryIdEndPoint)
   Future<ServicesByCategoryResponseModel> getServicesByCategoryId(
     @Path("categoryId") int categoryId,
-      );
+  );
 
   @GET(ApiConstants.servicesDetailsEndPoint)
   Future<ServicesDetailsResponseModel> getServicesDetails(
-      @Path("serviceId") int serviceId,
-      );
+    @Path("serviceId") int serviceId,
+  );
 
   @GET(ApiConstants.additionalServicesEndPoint)
   Future<AdditionalServicesResponseModel> getAdditionalServices(
-      @Path("serviceId") int serviceId,
-      @Query("nearest_branch_id") int nearestBranchId
-      );
+    @Path("serviceId") int serviceId,
+    @Query("nearest_branch_id") int nearestBranchId,
+  );
 
   /// Location
   @PATCH(ApiConstants.updateLocationEndPoint)
   Future<LocationUpdatedResponseModel> updateLocation(
-      @Body() LocationUpdatedRequestBody locationUpdatedRequestBody,
-      );
+    @Body() LocationUpdatedRequestBody locationUpdatedRequestBody,
+  );
 
   /// Packages
   @GET(ApiConstants.getPackagesEndPoint)
@@ -102,8 +103,8 @@ abstract class ApiClient {
 
   @POST(ApiConstants.subscribePackagesEndPoint)
   Future<SubscripePackagesResponseModel> subscribePackages(
-      @Body() SubscripePackagesRequestBody subscripePackagesRequestBody,
-      );
+    @Body() SubscripePackagesRequestBody subscripePackagesRequestBody,
+  );
 
   /// Pages
   @GET(ApiConstants.aboutEndPoint)
@@ -124,12 +125,18 @@ abstract class ApiClient {
 
   @POST(ApiConstants.sendGiftEndPoint)
   Future<SendGiftsResponseModel> sendGift(
-      @Body() SendGiftsRequestModel sendGiftsRequestModel,
-      );
+    @Body() SendGiftsRequestModel sendGiftsRequestModel,
+  );
 
   @GET(ApiConstants.getSentGiftEndPoint)
   Future<GetSentGiftsResponseModel> getSentGifts();
 
   @GET(ApiConstants.getReceivedGiftEndPoint)
   Future<GetReceivedGiftsResponseModel> getReceivedGift();
+
+  /// Orders
+  @GET(ApiConstants.getAllOrdersEndPoint)
+  Future<GetAllOrdersResponseModel> getAllOrders({
+    @Query("page") int? page,
+  });
 }

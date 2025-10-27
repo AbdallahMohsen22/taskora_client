@@ -42,7 +42,7 @@ class ApiConstants {
   static const contactUsEndPoint = "v1/pages/app-setting";
 
   /// Orders
-  static const getOrdersEndPoint = "v1/orders";
+  static const getAllOrdersEndPoint = "v1/orders";
   static const createOrdersEndPoint = "v1/orders/create";
   static const acceptPriceEndPoint = "v1/orders/25/accept-price";
   static const rejectPriceEndPoint = "v1/orders/25/reject-price";

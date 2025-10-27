@@ -709,7 +709,7 @@ class MessageLookup extends MessageLookupByLibrary {
                 "اطلب وحدد نوع الغسيل لكل شنطة"),
         "requestSchedule": MessageLookupByLibrary.simpleMessage("جدوله الطلب"),
         "request_number": MessageLookupByLibrary.simpleMessage("طلب رقم"),
-        "requests": MessageLookupByLibrary.simpleMessage("طلبات"),
+        "orders": MessageLookupByLibrary.simpleMessage("طلبات"),
         "resend": MessageLookupByLibrary.simpleMessage("اعد الارسال؟"),
         "resendAgain": MessageLookupByLibrary.simpleMessage("اعاده الارسال؟"),
         "resendOtp": MessageLookupByLibrary.simpleMessage("اعادة ارسال الكود"),

@@ -388,7 +388,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "errorHandler_timeout": MessageLookupByLibrary.simpleMessage(
             "Request timed out. Try again later."),
         "errorHandler_tooManyRequests": MessageLookupByLibrary.simpleMessage(
-            "Too many requests. Please try again later."),
+            "Too many orders. Please try again later."),
         "errorHandler_unauthorized": MessageLookupByLibrary.simpleMessage(
             "User unauthorized. Try again later."),
         "errorHandler_unavailableForLegalReasons":
@@ -742,7 +742,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Request Schedule"),
         "request_number":
             MessageLookupByLibrary.simpleMessage("Request Number"),
-        "requests": MessageLookupByLibrary.simpleMessage("Requests"),
+        "orders": MessageLookupByLibrary.simpleMessage("Requests"),
         "resend": MessageLookupByLibrary.simpleMessage("Resend?"),
         "resendAgain": MessageLookupByLibrary.simpleMessage("Resend again?"),
         "resendOtp": MessageLookupByLibrary.simpleMessage("Resend OTP"),
