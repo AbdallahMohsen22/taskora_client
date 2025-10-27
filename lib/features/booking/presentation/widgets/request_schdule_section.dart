@@ -2,13 +2,19 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:taskora/core/extensions/context_extensions.dart';
-import 'package:taskora/core/helpers/app_helper.dart';
 import 'package:taskora/core/theme/app_text_styles.dart';
 import 'package:taskora/features/booking/presentation/widgets/schedule_input_field.dart';
 import 'package:taskora/generated/assets.dart';
 
 class RequestScheduleSection extends StatefulWidget {
-  const RequestScheduleSection({super.key});
+  const RequestScheduleSection({
+    required this.onDateSelected,
+    required this.onTimeSelected,
+    super.key,
+  });
+
+  final Function(DateTime) onDateSelected;
+  final Function(TimeOfDay) onTimeSelected;
 
   @override
   State<RequestScheduleSection> createState() => _RequestScheduleSectionState();
@@ -50,13 +56,19 @@ class _RequestScheduleSectionState extends State<RequestScheduleSection> {
             ),
           ),
           label: context.tr.start_date,
-          onTap: () {
-            pickDate(
+          onTap: () async {
+            final pickedDate = await showDatePicker(
               context: context,
-              dateController: _dateController,
-              selectedDate: selectedDate ?? DateTime.now(),
+              initialDate: selectedDate ?? DateTime.now(),
+              firstDate: DateTime.now(),
+              lastDate: DateTime.now().add(const Duration(days: 365)),
             );
-            setState(() {});
+            if (pickedDate != null) {
+              selectedDate = pickedDate;
+              _dateController.text = pickedDate.toString().split(' ')[0];
+              widget.onDateSelected(pickedDate);
+              setState(() {});
+            }
           },
         ),
         SizedBox(height: 20.h),
@@ -71,13 +83,18 @@ class _RequestScheduleSectionState extends State<RequestScheduleSection> {
             ),
           ),
           label: context.tr.start_time,
-          onTap: () {
-            pickTime(
+          onTap: () async {
+            final pickedTime = await showTimePicker(
               context: context,
-              timeController: _timeController,
-              selectedTime: selectedTime ?? TimeOfDay.now(),
+              initialTime: selectedTime ?? TimeOfDay.now(),
             );
-            setState(() {});
+            if (pickedTime != null) {
+              selectedTime = pickedTime;
+              _timeController.text =
+                  '${pickedTime.hour.toString().padLeft(2, '0')}:${pickedTime.minute.toString().padLeft(2, '0')}';
+              widget.onTimeSelected(pickedTime);
+              setState(() {});
+            }
           },
         ),
       ],

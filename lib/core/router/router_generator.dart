@@ -20,6 +20,7 @@ import 'package:taskora/features/booking/presentation/views/second_step_booking_
 import 'package:taskora/features/booking/presentation/views/third_step_booking_view.dart';
 import 'package:taskora/features/cart/presentation/views/cart_view.dart';
 import 'package:taskora/features/gifts/presentation/cubits/send_gift_cubit.dart';
+import 'package:taskora/features/main/orders/presentation/cubits/create_order_cubit.dart';
 import 'package:taskora/features/packages/presentation/cubits/subscription_cubit.dart';
 import 'package:taskora/features/packages/presentation/views/package_subscription_view.dart';
 import 'package:taskora/features/packages/presentation/views/package_subscription_arguments.dart';
@@ -129,12 +130,25 @@ class AppRouters {
           isIOS,
           settings,
         );
+
       case Routes.firstStepBooking:
-        return _buildRoute(const FirstStepBookingView(), isIOS, settings);
+        return _buildRoute(
+            BlocProvider(
+            create: (context) => di<CreateOrderCubit>(),
+            child: const FirstStepBookingView()), isIOS, settings);
+
       case Routes.secondStepBooking:
-        return _buildRoute(const SecondStepBookingView(), isIOS, settings);
+        return _buildRoute(
+            BlocProvider(
+            create: (context) => di<CreateOrderCubit>(),
+            child: const SecondStepBookingView()), isIOS, settings);
+
       case Routes.thirdStepBooking:
-        return _buildRoute(const ThirdStepBookingView(), isIOS, settings);
+        return _buildRoute(
+            BlocProvider(
+                create: (context) => di<CreateOrderCubit>(),
+            child: const ThirdStepBookingView()), isIOS, settings);
+
       case Routes.packages:
         return _buildRoute(
           BlocProvider(

@@ -58,6 +58,8 @@ import 'package:taskora/features/main/home/presentation/cubits/categories_cubit.
     as _i194;
 import 'package:taskora/features/main/orders/data/repositories/orders_repository.dart'
     as _i944;
+import 'package:taskora/features/main/orders/presentation/cubits/create_order_cubit.dart'
+    as _i332;
 import 'package:taskora/features/main/orders/presentation/cubits/orders_cubit.dart'
     as _i761;
 import 'package:taskora/features/notifications/data/repositories/fcm_token_repository.dart'
@@ -122,6 +124,7 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i508.SlidersCubit>(() => appModule.slidersCubit);
     gh.factory<_i194.CategoriesCubit>(() => appModule.categoriesCubit);
     gh.factory<_i761.OrdersCubit>(() => appModule.ordersCubit);
+    gh.factory<_i332.CreateOrderCubit>(() => appModule.createOrderCubit);
     gh.factory<_i60.SendGiftCubit>(() => appModule.sendGiftCubit);
     await gh.factoryAsync<_i361.Dio>(
       () => appModule.dio,

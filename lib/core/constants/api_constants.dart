@@ -21,19 +21,23 @@ class ApiConstants {
   static const updateFcmTokenEndPoint = "v2/auth/update-fcm-token";
 
   /// Services
-  static const searchCategoriesEndPoint = "v1/categories?query={categoryName}"; // categoryName is a query parameter for filtering
-  static const getCategoriesEndPoint = "v1/categories";  // Get All Categories
-  static const getServicesByCategoryIdEndPoint = "v1/categories/{categoryId}/services";  // Get All services by categoryId
+  static const searchCategoriesEndPoint =
+      "v1/categories?query={categoryName}"; // categoryName is a query parameter for filtering
+  static const getCategoriesEndPoint = "v1/categories"; // Get All Categories
+  static const getServicesByCategoryIdEndPoint =
+      "v1/categories/{categoryId}/services"; // Get All services by categoryId
   static const slidersEndPoint = "v1/sliders";
   static const servicesDetailsEndPoint = "v1/services/{serviceId}";
-  static const additionalServicesEndPoint = "v1/services/{serviceId}/additional-services?nearest_branch_id={nearest_branch_id}";
+  static const additionalServicesEndPoint =
+      "v1/services/{serviceId}/additional-services?nearest_branch_id={nearest_branch_id}";
 
   /// Location
   static const updateLocationEndPoint = "v1/profile/update-location";
 
   /// Packages
   static const getPackagesEndPoint = "v1/packages";
-  static const subscribePackagesEndPoint = "v1/packages/subscriptions/subscripe";
+  static const subscribePackagesEndPoint =
+      "v1/packages/subscriptions/subscripe";
 
   /// Pages
   static const aboutEndPoint = "v1/pages/about";

@@ -146,7 +146,15 @@ class ServiceDetailsView extends StatelessWidget {
           hGap20,
           ElevatedButton(
             onPressed: () {
-              context.pushNamed(Routes.firstStepBooking);
+              // Navigate with service data
+              context.pushNamed(
+                Routes.firstStepBooking,
+                arguments: {
+                  'service_id': serviceDetails.id,
+                  'branch_id': 1, // Get from service details or location
+                  'item_number': '1', // Default quantity
+                },
+              );
             },
             child: Text(context.tr.book),
           ),

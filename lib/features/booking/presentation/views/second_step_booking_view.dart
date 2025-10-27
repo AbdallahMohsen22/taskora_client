@@ -8,6 +8,7 @@ import 'package:taskora/core/shared/widgets/gaps.dart';
 import 'package:taskora/core/utils/dimensions.dart';
 import 'package:taskora/features/booking/presentation/widgets/booking_step_header.dart';
 import 'package:taskora/features/location/presentation/widgets/google_maps/google_maps_widget.dart';
+import 'package:taskora/features/main/orders/presentation/cubits/create_order_cubit.dart';
 
 class SecondStepBookingView extends StatelessWidget {
   const SecondStepBookingView({super.key});
@@ -44,6 +45,12 @@ class SecondStepBookingView extends StatelessWidget {
                         Expanded(
                           child: ElevatedButton(
                             onPressed: () {
+                              final cubit = CreateOrderCubit.get(context);
+                              // TODO: Get selected location and set nearest_branch_id
+                              cubit.setNearestBranchId(
+                                1,
+                              ); // Set from location selection
+
                               context.pushNamed(Routes.thirdStepBooking);
                             },
                             child: Text(context.tr.search_location),

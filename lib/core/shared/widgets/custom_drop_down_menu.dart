@@ -8,17 +8,19 @@ class CustomDropDownMenu extends StatelessWidget {
     this.hintText,
     this.showTrailingIcon = true,
     this.enabled = true,
+    this.onSelected,
     super.key,
   });
 
-  final List<DropdownMenuEntry>? dropdownMenuEntries;
+  final List<DropdownMenuEntry<String>>? dropdownMenuEntries;
   final String? hintText;
   final bool? showTrailingIcon;
   final bool? enabled;
+  final Function(String?)? onSelected;
 
   @override
   Widget build(BuildContext context) {
-    return DropdownMenu(
+    return DropdownMenu<String>(
       enabled: enabled ?? true,
       showTrailingIcon: showTrailingIcon ?? true,
       hintText: hintText,
@@ -29,6 +31,7 @@ class CustomDropDownMenu extends StatelessWidget {
         Assets.svgsArrowDown,
       ),
       dropdownMenuEntries: dropdownMenuEntries ?? [],
+      onSelected: onSelected,
       expandedInsets: EdgeInsets.zero,
     );
   }

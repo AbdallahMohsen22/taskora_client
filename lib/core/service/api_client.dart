@@ -18,6 +18,8 @@ import 'package:taskora/features/location/data/models/location_updated_request_b
 import 'package:taskora/features/location/data/models/location_updated_response_model.dart';
 import 'package:taskora/features/main/home/data/models/categories_response_model.dart';
 import 'package:taskora/features/main/home/data/models/services_by_category_response_model.dart';
+import 'package:taskora/features/main/orders/data/models/create_order_request_model.dart';
+import 'package:taskora/features/main/orders/data/models/create_order_response_model.dart';
 import 'package:taskora/features/main/orders/data/models/get_all_orders_response_model.dart';
 import 'package:taskora/features/notifications/data/models/update_fcm_token_request_model.dart';
 import 'package:taskora/features/notifications/data/models/update_fcm_token_response_model.dart';
@@ -139,4 +141,9 @@ abstract class ApiClient {
   Future<GetAllOrdersResponseModel> getAllOrders({
     @Query("page") int? page,
   });
+
+  @POST(ApiConstants.createOrdersEndPoint)
+  Future<CreateOrderResponseModel> createOrder(
+    @Body() CreateOrderRequestModel createOrderRequestModel,
+  );
 }

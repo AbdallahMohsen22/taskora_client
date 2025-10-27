@@ -8,8 +8,11 @@ import 'package:taskora/core/theme/app_text_styles.dart';
 
 class PaymentDetailsSection extends StatelessWidget {
   const PaymentDetailsSection({
+    required this.onPaymentMethodSelected,
     super.key,
   });
+
+  final Function(String) onPaymentMethodSelected;
 
   @override
   Widget build(BuildContext context) {
@@ -26,8 +29,17 @@ class PaymentDetailsSection extends StatelessWidget {
         SizedBox(
           height: 60.h,
           child: CustomDropDownMenu(
-            enabled: false,
+            enabled: true,
             hintText: context.tr.payment_method,
+            dropdownMenuEntries: [
+              const DropdownMenuEntry(value: 'credit', label: 'Credit Card'),
+              const DropdownMenuEntry(value: 'cash', label: 'Cash'),
+            ],
+            onSelected: (value) {
+              if (value != null) {
+                onPaymentMethodSelected(value);
+              }
+            },
           ),
         ),
         hGap15,

@@ -1,5 +1,7 @@
 import 'package:taskora/core/dependency_injection/injector.dart';
 import 'package:taskora/core/service/api_client.dart';
+import 'package:taskora/features/main/orders/data/models/create_order_request_model.dart';
+import 'package:taskora/features/main/orders/data/models/create_order_response_model.dart';
 import 'package:taskora/features/main/orders/data/models/get_all_orders_response_model.dart';
 
 class OrdersRepository {
@@ -7,5 +9,11 @@ class OrdersRepository {
 
   Future<GetAllOrdersResponseModel> getAllOrders({int? page}) async {
     return _apiClient.getAllOrders(page: page);
+  }
+
+  Future<CreateOrderResponseModel> createOrder(
+    CreateOrderRequestModel createOrderRequestModel,
+  ) async {
+    return _apiClient.createOrder(createOrderRequestModel);
   }
 }
