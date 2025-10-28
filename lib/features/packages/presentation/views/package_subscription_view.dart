@@ -12,6 +12,8 @@ import 'package:taskora/features/packages/presentation/cubits/subscription_cubit
 import 'package:taskora/features/packages/presentation/cubits/subscription_state.dart';
 import 'package:taskora/features/packages/presentation/views/package_subscription_arguments.dart';
 import 'package:taskora/features/packages/presentation/views/payment_web_view.dart';
+import 'package:taskora/generated/l10n.dart';
+import 'package:toastification/toastification.dart';
 
 class PackageSubscriptionView extends StatefulWidget {
   const PackageSubscriptionView({
@@ -104,23 +106,20 @@ class _PackageSubscriptionViewState extends State<PackageSubscriptionView> {
                   ),
                 );
               } else {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(
-                    content: Text('Payment URL not found'),
-                    backgroundColor: AppColors.errorRed,
-                  ),
+                context.defaultSnackBar(
+                  title: S.of(context).common_error,
+                  description:  'Payment URL not found, please try again.',
+                  type: ToastificationType.error,
                 );
               }
             },
             error: (message) {
               // Hide loading dialog
               Navigator.of(context).pop();
-
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(
-                  content: Text(message),
-                  backgroundColor: AppColors.errorRed,
-                ),
+              context.defaultSnackBar(
+                title: S.of(context).common_error,
+                description:  message,
+                type: ToastificationType.error,
               );
             },
           );

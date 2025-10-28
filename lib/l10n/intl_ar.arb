@@ -668,5 +668,7 @@
   "common_delete":"حذف",
   "location_deleted_successfully":"تم حذف الموقع بنجاح",
   "location_saved_successfully": "تم حفظ الموقع بنجاح",
+  "back_to_home": "العودة إلى الصفحة الرئيسية",
+  "complete_order": "اكمال الطلب",
   "please_select_location_and_enter_address": "الرجاء اختيار الموقع وادخال العنوان"
 }

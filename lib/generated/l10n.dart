@@ -340,10 +340,10 @@ class S {
     );
   }
 
-  /// `Too many orders. Please try again later.`
+  /// `Too many requests. Please try again later.`
   String get errorHandler_tooManyRequests {
     return Intl.message(
-      'Too many orders. Please try again later.',
+      'Too many requests. Please try again later.',
       name: 'errorHandler_tooManyRequests',
       desc: '',
       args: [],
@@ -3983,7 +3983,7 @@ class S {
   String get requests {
     return Intl.message(
       'Requests',
-      name: 'orders',
+      name: 'requests',
       desc: '',
       args: [],
     );
@@ -6110,6 +6110,26 @@ class S {
     return Intl.message(
       'Location saved successfully',
       name: 'location_saved_successfully',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Back to Home`
+  String get back_to_home {
+    return Intl.message(
+      'Back to Home',
+      name: 'back_to_home',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Complete Order`
+  String get complete_order {
+    return Intl.message(
+      'Complete Order',
+      name: 'complete_order',
       desc: '',
       args: [],
     );

@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:taskora/core/dependency_injection/injector.dart';
 import 'package:taskora/core/utils/logger.dart';
 import 'package:taskora/features/service_details/data/models/additional_services_response_model.dart';
+import 'package:taskora/features/service_details/data/models/services_details_response_model.dart';
 import 'package:taskora/features/service_details/domain/services/service_details_service.dart';
 import 'package:taskora/features/service_details/presentation/cubits/service_details_state.dart';
 
@@ -38,7 +39,10 @@ class ServiceDetailsCubit extends Cubit<ServiceDetailsState> {
 
         emit(
           ServiceDetailsState.success(
-            serviceDetails: serviceDetails,
+            servicesDetailsData: ServicesDetailsData(
+              serviceDetails: serviceDetails,
+              nearestBranchId: nearestBranchId,
+            ),
             additionalServices: additionalServices,
           ),
         );
@@ -69,10 +73,10 @@ class ServiceDetailsCubit extends Cubit<ServiceDetailsState> {
       if (additionalServices != null) {
         // Update the current state with additional services
         state.whenOrNull(
-          success: (serviceDetails, currentAdditionalServices) {
+          success: (servicesDetailsData, currentAdditionalServices) {
             emit(
               ServiceDetailsState.success(
-                serviceDetails: serviceDetails,
+                servicesDetailsData: servicesDetailsData,
                 additionalServices: additionalServices,
               ),
             );

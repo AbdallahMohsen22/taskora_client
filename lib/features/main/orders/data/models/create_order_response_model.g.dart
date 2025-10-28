@@ -27,9 +27,11 @@ Map<String, dynamic> _$CreateOrderResponseModelToJson(
 CreateOrderData _$CreateOrderDataFromJson(Map<String, dynamic> json) =>
     CreateOrderData(
       paymentUrl: json['payment_url'] as String?,
+      orderId: (json['order_id'] as num?)?.toInt(),
     );
 
 Map<String, dynamic> _$CreateOrderDataToJson(CreateOrderData instance) =>
     <String, dynamic>{
       'payment_url': instance.paymentUrl,
+      'order_id': instance.orderId,
     };

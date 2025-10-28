@@ -34,6 +34,7 @@ import 'package:taskora/features/gifts/presentation/cubits/send_gift_cubit.dart'
 import 'package:taskora/features/main/orders/data/repositories/orders_repository.dart';
 import 'package:taskora/features/main/orders/presentation/cubits/create_order_cubit.dart';
 import 'package:taskora/features/main/orders/presentation/cubits/orders_cubit.dart';
+import 'package:taskora/features/booking/presentation/cubits/review_order_cubit.dart';
 
 @module
 abstract class AppModule {
@@ -131,6 +132,9 @@ abstract class AppModule {
 
   @injectable
   CreateOrderCubit get createOrderCubit => CreateOrderCubit();
+
+  @injectable
+  ReviewOrderCubit get reviewOrderCubit => ReviewOrderCubit();
 
   /// <!------ Gift Cards ------->
 

@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:taskora/generated/l10n.dart';
+import 'package:toastification/toastification.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:taskora/core/extensions/context_extensions.dart';
@@ -12,10 +14,12 @@ import 'package:taskora/core/utils/logger.dart';
 class PaymentWebView extends StatefulWidget {
   const PaymentWebView({
     required this.paymentUrl,
+    this.onPaymentSuccess,
     super.key,
   });
 
   final String paymentUrl;
+  final VoidCallback? onPaymentSuccess;
 
   @override
   State<PaymentWebView> createState() => _PaymentWebViewState();
@@ -32,6 +36,9 @@ class _PaymentWebViewState extends State<PaymentWebView> {
   @override
   void initState() {
     super.initState();
+    logI(
+      'PaymentWebView: initState called with paymentUrl: ${widget.paymentUrl}',
+    );
     _initializeWebView();
   }
 
@@ -75,6 +82,16 @@ class _PaymentWebViewState extends State<PaymentWebView> {
           },
           onNavigationRequest: (NavigationRequest request) {
             logI('PaymentWebView: Navigation request: ${request.url}');
+
+            // Check for successful payment completion
+            if (_isPaymentSuccessUrl(request.url)) {
+              logI(
+                'PaymentWebView: Payment success detected, calling callback',
+              );
+              widget.onPaymentSuccess?.call();
+              return NavigationDecision.prevent;
+            }
+
             return NavigationDecision.navigate;
           },
         ),
@@ -115,6 +132,22 @@ class _PaymentWebViewState extends State<PaymentWebView> {
     }
   }
 
+  bool _isPaymentSuccessUrl(String url) {
+    // Check for common payment success indicators
+    final successPatterns = [
+      'success',
+      'completed',
+      'paid',
+      'confirmation',
+      'thank-you',
+      'order-success',
+      'payment-success',
+    ];
+
+    final urlLower = url.toLowerCase();
+    return successPatterns.any((pattern) => urlLower.contains(pattern));
+  }
+
   Future<void> _openInExternalBrowser() async {
     try {
       logI(
@@ -153,11 +186,10 @@ class _PaymentWebViewState extends State<PaymentWebView> {
           textColor: AppColors.white,
           onPressed: () {
             Clipboard.setData(ClipboardData(text: widget.paymentUrl));
-            ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(
-                content: Text('Payment URL copied to clipboard'),
-                backgroundColor: AppColors.successGreen,
-              ),
+            context.defaultSnackBar(
+              title: S.of(context).common_success,
+              description: 'Payment URL copied to clipboard',
+              type: ToastificationType.success,
             );
           },
         ),

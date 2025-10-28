@@ -25,8 +25,12 @@ class CreateOrderData {
   @JsonKey(name: 'payment_url')
   final String? paymentUrl;
 
+  @JsonKey(name: 'order_id')
+  final int? orderId;
+
   CreateOrderData({
     this.paymentUrl,
+    this.orderId,
   });
 
   factory CreateOrderData.fromJson(Map<String, dynamic> json) =>

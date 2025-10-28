@@ -184,6 +184,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "automaticPayment": MessageLookupByLibrary.simpleMessage(
             "Activate the automatic payment feature from the balance"),
         "available": MessageLookupByLibrary.simpleMessage("Available"),
+        "back_to_home": MessageLookupByLibrary.simpleMessage("Back to Home"),
         "bad": MessageLookupByLibrary.simpleMessage("Bad"),
         "balance": MessageLookupByLibrary.simpleMessage("Balance"),
         "balanceAmount": MessageLookupByLibrary.simpleMessage("Balance amount"),
@@ -270,6 +271,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "common_yes": MessageLookupByLibrary.simpleMessage("Yes"),
         "complete_booking":
             MessageLookupByLibrary.simpleMessage("Complete Booking"),
+        "complete_order":
+            MessageLookupByLibrary.simpleMessage("Complete Order"),
         "condition": MessageLookupByLibrary.simpleMessage("Condition"),
         "confirm": MessageLookupByLibrary.simpleMessage("Confirm"),
         "confirmOrder": MessageLookupByLibrary.simpleMessage("Confirm Order"),
@@ -388,7 +391,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "errorHandler_timeout": MessageLookupByLibrary.simpleMessage(
             "Request timed out. Try again later."),
         "errorHandler_tooManyRequests": MessageLookupByLibrary.simpleMessage(
-            "Too many orders. Please try again later."),
+            "Too many requests. Please try again later."),
         "errorHandler_unauthorized": MessageLookupByLibrary.simpleMessage(
             "User unauthorized. Try again later."),
         "errorHandler_unavailableForLegalReasons":
@@ -742,7 +745,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Request Schedule"),
         "request_number":
             MessageLookupByLibrary.simpleMessage("Request Number"),
-        "orders": MessageLookupByLibrary.simpleMessage("Requests"),
+        "requests": MessageLookupByLibrary.simpleMessage("Requests"),
         "resend": MessageLookupByLibrary.simpleMessage("Resend?"),
         "resendAgain": MessageLookupByLibrary.simpleMessage("Resend again?"),
         "resendOtp": MessageLookupByLibrary.simpleMessage("Resend OTP"),

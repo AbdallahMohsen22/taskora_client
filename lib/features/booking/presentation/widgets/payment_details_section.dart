@@ -42,16 +42,16 @@ class PaymentDetailsSection extends StatelessWidget {
             },
           ),
         ),
-        hGap15,
-        CheckBoxItem(
-          title: context.tr.secure_payment,
-        ),
-        CheckBoxItem(
-          title: context.tr.amount_reserved,
-        ),
-        CheckBoxItem(
-          title: context.tr.meeting_delivery,
-        ),
+        // hGap15,
+        // CheckBoxItem(
+        //   title: context.tr.secure_payment,
+        // ),
+        // CheckBoxItem(
+        //   title: context.tr.amount_reserved,
+        // ),
+        // CheckBoxItem(
+        //   title: context.tr.meeting_delivery,
+        // ),
       ],
     );
   }

@@ -9,6 +9,8 @@ import 'package:taskora/features/auth/verify_account/data/models/resend_otp_requ
 import 'package:taskora/features/auth/verify_account/data/models/resend_otp_response_model.dart';
 import 'package:taskora/features/auth/verify_account/data/models/verify_account_request_model.dart';
 import 'package:taskora/features/auth/verify_account/data/models/verify_account_response_model.dart';
+import 'package:taskora/features/booking/data/models/review_order_request_model.dart';
+import 'package:taskora/features/booking/data/models/review_order_response_model.dart';
 import 'package:taskora/features/gifts/data/models/get_all_gift_cards_response_model.dart';
 import 'package:taskora/features/gifts/data/models/get_received_gifts_response_model.dart';
 import 'package:taskora/features/gifts/data/models/get_sent_gifts_response_model.dart';
@@ -145,5 +147,11 @@ abstract class ApiClient {
   @POST(ApiConstants.createOrdersEndPoint)
   Future<CreateOrderResponseModel> createOrder(
     @Body() CreateOrderRequestModel createOrderRequestModel,
+  );
+
+
+  @POST(ApiConstants.reviewOrderEndPoint)
+  Future<ReviewOrderResponseModel> reviewOrder(
+    @Body() ReviewOrderRequestModel reviewOrderRequestModel,
   );
 }

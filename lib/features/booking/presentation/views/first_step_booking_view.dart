@@ -7,7 +7,7 @@ import 'package:taskora/core/shared/widgets/checkbox_item.dart';
 import 'package:taskora/core/shared/widgets/custom_sliver_app_bar.dart';
 import 'package:taskora/core/shared/widgets/gaps.dart';
 import 'package:taskora/core/utils/dimensions.dart';
-import 'package:taskora/features/booking/presentation/widgets/banking_details_section.dart';
+import 'package:taskora/features/booking/data/models/booking_data.dart';
 import 'package:taskora/features/booking/presentation/widgets/booking_step_header.dart';
 import 'package:taskora/features/booking/presentation/widgets/car_type_section.dart';
 import 'package:taskora/features/booking/presentation/widgets/discount_container.dart';
@@ -15,6 +15,8 @@ import 'package:taskora/features/booking/presentation/widgets/payment_details_se
 import 'package:taskora/features/booking/presentation/widgets/request_schdule_section.dart';
 import 'package:taskora/features/main/orders/presentation/cubits/create_order_cubit.dart';
 import 'package:taskora/generated/assets.dart';
+import 'package:taskora/generated/l10n.dart';
+import 'package:toastification/toastification.dart';
 
 class FirstStepBookingView extends StatefulWidget {
   const FirstStepBookingView({super.key});
@@ -25,6 +27,7 @@ class FirstStepBookingView extends StatefulWidget {
 
 class _FirstStepBookingViewState extends State<FirstStepBookingView> {
   bool requestScheduleActive = false;
+  bool termsAccepted = false;
   String? selectedPaymentMethod;
   String? selectedType;
   DateTime? selectedDate;
@@ -41,33 +44,58 @@ class _FirstStepBookingViewState extends State<FirstStepBookingView> {
 
   @override
   Widget build(BuildContext context) {
-    // Get booking arguments if available
-    final args =
-        ModalRoute.of(context)?.settings.arguments as Map<String, dynamic>?;
+    // Get booking data if available
+    final bookingData =
+        ModalRoute.of(context)?.settings.arguments as BookingData?;
 
-    if (args != null) {
+    if (bookingData != null) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         final cubit = CreateOrderCubit.get(context);
 
-        // Set service_id
-        if (args['service_id'] != null) {
-          cubit.setServiceId(args['service_id'] as int);
+        // Set all available data from BookingData
+        cubit.setServiceId(bookingData.serviceId);
+        cubit.setItemNumber(bookingData.itemNumber);
+        cubit.setType(bookingData.type);
+
+        if (bookingData.nearestBranchId != null) {
+          cubit.setNearestBranchId(bookingData.nearestBranchId!);
         }
 
-        // Set item_number (quantity)
-        if (args['item_number'] != null) {
-          cubit.setItemNumber(args['item_number'].toString());
+        if (bookingData.paymentMethod != null) {
+          cubit.setPaymentMethod(bookingData.paymentMethod!);
+          selectedPaymentMethod = bookingData.paymentMethod;
         }
 
-        // Set nearest branch id
-        if (args['branch_id'] != null) {
-          cubit.setNearestBranchId(args['branch_id'] as int);
+        if (bookingData.isScheduled != null) {
+          cubit.setIsScheduled(bookingData.isScheduled!);
+          requestScheduleActive = bookingData.isScheduled == 1;
         }
 
-        // Set default type to pre-priced
+        if (bookingData.startDate != null) {
+          cubit.setStartDate(bookingData.startDate!);
+          _dateController.text = bookingData.startDate!;
+        }
+
+        if (bookingData.startTime != null) {
+          cubit.setStartTime(bookingData.startTime!);
+          _timeController.text = bookingData.startTime!;
+        }
+
+        if (bookingData.orderDetails != null) {
+          cubit.setOrderDetails(bookingData.orderDetails!);
+        }
+
+        if (bookingData.quantity != null) {
+          cubit.setQuantity(bookingData.quantity!);
+        }
+
+        if (bookingData.discountValue != null) {
+          cubit.setDiscountValue(bookingData.discountValue!);
+        }
+
+        // Set default type if not already set
         if (selectedType == null) {
-          selectedType = 'pre-priced';
-          cubit.setType('pre-priced');
+          selectedType = bookingData.type;
         }
       });
     }
@@ -101,8 +129,8 @@ class _FirstStepBookingViewState extends State<FirstStepBookingView> {
                         cubit.setPaymentMethod(method);
                       },
                     ),
-                    hGap35,
-                    const BankingDetailsSection(),
+                    //hGap35,
+                    // const BankingDetailsSection(),
                     hGap35,
                     if (requestScheduleActive) ...[
                       RequestScheduleSection(
@@ -142,12 +170,17 @@ class _FirstStepBookingViewState extends State<FirstStepBookingView> {
                     CheckBoxItem(
                       title:
                           '${context.tr.i_agree_on}\t${context.tr.terms_and_conditions}',
+                      onChanged: (val) {
+                        setState(() => termsAccepted = val);
+                      },
                     ),
                     hGap35,
                     Row(
                       children: [
                         TextButton(
-                          onPressed: () {},
+                          onPressed: () {
+                            Navigator.of(context).pop();
+                          },
                           child: Text(context.tr.cancel),
                         ),
                         const Spacer(),
@@ -156,29 +189,69 @@ class _FirstStepBookingViewState extends State<FirstStepBookingView> {
                             onPressed: () {
                               final cubit = CreateOrderCubit.get(context);
 
+                              // Validate terms and conditions acceptance
+                              if (!termsAccepted) {
+                                context.defaultSnackBar(
+                                  title: S.of(context).common_error,
+                                  description: context
+                                      .tr
+                                      .pleaseAcceptTheTermsAndConditions,
+                                  type: ToastificationType.error,
+                                );
+                                return;
+                              }
+
                               // Validate all required fields before proceeding
                               if (cubit.serviceId == null) {
-                                ScaffoldMessenger.of(context).showSnackBar(
-                                  const SnackBar(
-                                    content: Text('Service not selected'),
-                                  ),
+                                context.defaultSnackBar(
+                                  title: S.of(context).common_error,
+                                  description: "Service not selected",
+                                  type: ToastificationType.error,
                                 );
                                 return;
                               }
 
                               if (selectedPaymentMethod == null) {
-                                ScaffoldMessenger.of(context).showSnackBar(
-                                  const SnackBar(
-                                    content: Text(
-                                      'Please select a payment method',
-                                    ),
-                                  ),
+                                context.defaultSnackBar(
+                                  title: S.of(context).common_error,
+                                  description: 'Please select a payment method',
+                                  type: ToastificationType.error,
                                 );
                                 return;
                               }
 
-                              // Navigate to next step
-                              context.pushNamed(Routes.secondStepBooking);
+                              // Create updated BookingData with current form data
+                              final updatedBookingData =
+                                  bookingData?.copyWith(
+                                    paymentMethod: selectedPaymentMethod,
+                                    isScheduled: requestScheduleActive ? 1 : 0,
+                                    startDate: requestScheduleActive
+                                        ? _dateController.text
+                                        : null,
+                                    startTime: requestScheduleActive
+                                        ? _timeController.text
+                                        : null,
+                                  ) ??
+                                  BookingData(
+                                    serviceId: cubit.serviceId!,
+                                    nearestBranchId: cubit.nearestBranchId,
+                                    itemNumber: cubit.itemNumber!,
+                                    type: cubit.type!,
+                                    paymentMethod: selectedPaymentMethod,
+                                    isScheduled: requestScheduleActive ? 1 : 0,
+                                    startDate: requestScheduleActive
+                                        ? _dateController.text
+                                        : null,
+                                    startTime: requestScheduleActive
+                                        ? _timeController.text
+                                        : null,
+                                  );
+
+                              // Navigate to next step with updated data
+                              context.pushNamed(
+                                Routes.secondStepBooking,
+                                arguments: updatedBookingData,
+                              );
                             },
                             child: Text(context.tr.next),
                           ),

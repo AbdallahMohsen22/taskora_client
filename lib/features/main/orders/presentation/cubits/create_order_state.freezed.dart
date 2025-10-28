@@ -20,7 +20,8 @@ mixin _$CreateOrderState {
   TResult when<TResult extends Object?>({
     required TResult Function() initial,
     required TResult Function() loading,
-    required TResult Function(String? paymentUrl, String message) success,
+    required TResult Function(String? paymentUrl, int? orderId, String message)
+        success,
     required TResult Function(String message) error,
   }) =>
       throw _privateConstructorUsedError;
@@ -28,7 +29,8 @@ mixin _$CreateOrderState {
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? initial,
     TResult? Function()? loading,
-    TResult? Function(String? paymentUrl, String message)? success,
+    TResult? Function(String? paymentUrl, int? orderId, String message)?
+        success,
     TResult? Function(String message)? error,
   }) =>
       throw _privateConstructorUsedError;
@@ -36,7 +38,7 @@ mixin _$CreateOrderState {
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? initial,
     TResult Function()? loading,
-    TResult Function(String? paymentUrl, String message)? success,
+    TResult Function(String? paymentUrl, int? orderId, String message)? success,
     TResult Function(String message)? error,
     required TResult orElse(),
   }) =>
@@ -126,7 +128,8 @@ class _$InitialImpl implements _Initial {
   TResult when<TResult extends Object?>({
     required TResult Function() initial,
     required TResult Function() loading,
-    required TResult Function(String? paymentUrl, String message) success,
+    required TResult Function(String? paymentUrl, int? orderId, String message)
+        success,
     required TResult Function(String message) error,
   }) {
     return initial();
@@ -137,7 +140,8 @@ class _$InitialImpl implements _Initial {
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? initial,
     TResult? Function()? loading,
-    TResult? Function(String? paymentUrl, String message)? success,
+    TResult? Function(String? paymentUrl, int? orderId, String message)?
+        success,
     TResult? Function(String message)? error,
   }) {
     return initial?.call();
@@ -148,7 +152,7 @@ class _$InitialImpl implements _Initial {
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? initial,
     TResult Function()? loading,
-    TResult Function(String? paymentUrl, String message)? success,
+    TResult Function(String? paymentUrl, int? orderId, String message)? success,
     TResult Function(String message)? error,
     required TResult orElse(),
   }) {
@@ -240,7 +244,8 @@ class _$LoadingImpl implements _Loading {
   TResult when<TResult extends Object?>({
     required TResult Function() initial,
     required TResult Function() loading,
-    required TResult Function(String? paymentUrl, String message) success,
+    required TResult Function(String? paymentUrl, int? orderId, String message)
+        success,
     required TResult Function(String message) error,
   }) {
     return loading();
@@ -251,7 +256,8 @@ class _$LoadingImpl implements _Loading {
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? initial,
     TResult? Function()? loading,
-    TResult? Function(String? paymentUrl, String message)? success,
+    TResult? Function(String? paymentUrl, int? orderId, String message)?
+        success,
     TResult? Function(String message)? error,
   }) {
     return loading?.call();
@@ -262,7 +268,7 @@ class _$LoadingImpl implements _Loading {
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? initial,
     TResult Function()? loading,
-    TResult Function(String? paymentUrl, String message)? success,
+    TResult Function(String? paymentUrl, int? orderId, String message)? success,
     TResult Function(String message)? error,
     required TResult orElse(),
   }) {
@@ -320,7 +326,7 @@ abstract class _$$SuccessImplCopyWith<$Res> {
           _$SuccessImpl value, $Res Function(_$SuccessImpl) then) =
       __$$SuccessImplCopyWithImpl<$Res>;
   @useResult
-  $Res call({String? paymentUrl, String message});
+  $Res call({String? paymentUrl, int? orderId, String message});
 }
 
 /// @nodoc
@@ -335,6 +341,7 @@ class __$$SuccessImplCopyWithImpl<$Res>
   @override
   $Res call({
     Object? paymentUrl = freezed,
+    Object? orderId = freezed,
     Object? message = null,
   }) {
     return _then(_$SuccessImpl(
@@ -342,6 +349,10 @@ class __$$SuccessImplCopyWithImpl<$Res>
           ? _value.paymentUrl
           : paymentUrl // ignore: cast_nullable_to_non_nullable
               as String?,
+      orderId: freezed == orderId
+          ? _value.orderId
+          : orderId // ignore: cast_nullable_to_non_nullable
+              as int?,
       message: null == message
           ? _value.message
           : message // ignore: cast_nullable_to_non_nullable
@@ -354,17 +365,21 @@ class __$$SuccessImplCopyWithImpl<$Res>
 
 class _$SuccessImpl implements _Success {
   const _$SuccessImpl(
-      {this.paymentUrl, this.message = 'Order created successfully'});
+      {this.paymentUrl,
+      this.orderId,
+      this.message = 'Order created successfully'});
 
   @override
   final String? paymentUrl;
+  @override
+  final int? orderId;
   @override
   @JsonKey()
   final String message;
 
   @override
   String toString() {
-    return 'CreateOrderState.success(paymentUrl: $paymentUrl, message: $message)';
+    return 'CreateOrderState.success(paymentUrl: $paymentUrl, orderId: $orderId, message: $message)';
   }
 
   @override
@@ -374,11 +389,12 @@ class _$SuccessImpl implements _Success {
             other is _$SuccessImpl &&
             (identical(other.paymentUrl, paymentUrl) ||
                 other.paymentUrl == paymentUrl) &&
+            (identical(other.orderId, orderId) || other.orderId == orderId) &&
             (identical(other.message, message) || other.message == message));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, paymentUrl, message);
+  int get hashCode => Object.hash(runtimeType, paymentUrl, orderId, message);
 
   @JsonKey(ignore: true)
   @override
@@ -391,10 +407,11 @@ class _$SuccessImpl implements _Success {
   TResult when<TResult extends Object?>({
     required TResult Function() initial,
     required TResult Function() loading,
-    required TResult Function(String? paymentUrl, String message) success,
+    required TResult Function(String? paymentUrl, int? orderId, String message)
+        success,
     required TResult Function(String message) error,
   }) {
-    return success(paymentUrl, message);
+    return success(paymentUrl, orderId, message);
   }
 
   @override
@@ -402,10 +419,11 @@ class _$SuccessImpl implements _Success {
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? initial,
     TResult? Function()? loading,
-    TResult? Function(String? paymentUrl, String message)? success,
+    TResult? Function(String? paymentUrl, int? orderId, String message)?
+        success,
     TResult? Function(String message)? error,
   }) {
-    return success?.call(paymentUrl, message);
+    return success?.call(paymentUrl, orderId, message);
   }
 
   @override
@@ -413,12 +431,12 @@ class _$SuccessImpl implements _Success {
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? initial,
     TResult Function()? loading,
-    TResult Function(String? paymentUrl, String message)? success,
+    TResult Function(String? paymentUrl, int? orderId, String message)? success,
     TResult Function(String message)? error,
     required TResult orElse(),
   }) {
     if (success != null) {
-      return success(paymentUrl, message);
+      return success(paymentUrl, orderId, message);
     }
     return orElse();
   }
@@ -462,10 +480,13 @@ class _$SuccessImpl implements _Success {
 }
 
 abstract class _Success implements CreateOrderState {
-  const factory _Success({final String? paymentUrl, final String message}) =
-      _$SuccessImpl;
+  const factory _Success(
+      {final String? paymentUrl,
+      final int? orderId,
+      final String message}) = _$SuccessImpl;
 
   String? get paymentUrl;
+  int? get orderId;
   String get message;
   @JsonKey(ignore: true)
   _$$SuccessImplCopyWith<_$SuccessImpl> get copyWith =>
@@ -538,7 +559,8 @@ class _$ErrorImpl implements _Error {
   TResult when<TResult extends Object?>({
     required TResult Function() initial,
     required TResult Function() loading,
-    required TResult Function(String? paymentUrl, String message) success,
+    required TResult Function(String? paymentUrl, int? orderId, String message)
+        success,
     required TResult Function(String message) error,
   }) {
     return error(message);
@@ -549,7 +571,8 @@ class _$ErrorImpl implements _Error {
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? initial,
     TResult? Function()? loading,
-    TResult? Function(String? paymentUrl, String message)? success,
+    TResult? Function(String? paymentUrl, int? orderId, String message)?
+        success,
     TResult? Function(String message)? error,
   }) {
     return error?.call(message);
@@ -560,7 +583,7 @@ class _$ErrorImpl implements _Error {
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? initial,
     TResult Function()? loading,
-    TResult Function(String? paymentUrl, String message)? success,
+    TResult Function(String? paymentUrl, int? orderId, String message)? success,
     TResult Function(String message)? error,
     required TResult orElse(),
   }) {

@@ -141,10 +141,13 @@ class CreateOrderCubit extends Cubit<CreateOrderState> {
         serviceId: _serviceId!,
         paymentMethod: _paymentMethod!,
         isScheduled: _isScheduled!,
-        startDate: _startDate,
-        startTime: _startTime,
+        // Only include start_date and start_time if scheduled
+        startDate: _isScheduled == 1 ? _startDate : null,
+        startTime: _isScheduled == 1 ? _startTime : null,
         orderDetails: _orderDetails,
-        quantity: _quantity,
+        // Only send quantity if additional services are selected
+        // For pre-priced orders, omit quantity entirely if no additional services
+        quantity: _quantity?.isNotEmpty == true ? _quantity : null,
         discountValue: _discountValue,
         type: _type!,
         nearestBranchId: _nearestBranchId!,
@@ -156,6 +159,7 @@ class CreateOrderCubit extends Cubit<CreateOrderState> {
         emit(
           CreateOrderState.success(
             paymentUrl: response.data?.paymentUrl,
+            orderId: response.data?.orderId,
             message: response.message ?? 'Order created successfully',
           ),
         );

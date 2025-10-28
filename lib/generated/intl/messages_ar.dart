@@ -171,6 +171,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "automaticPayment": MessageLookupByLibrary.simpleMessage(
             "تفعيل خاصية الدفع الاوتوماتيكي من الرصيد"),
         "available": MessageLookupByLibrary.simpleMessage("متاح"),
+        "back_to_home":
+            MessageLookupByLibrary.simpleMessage("العودة إلى الصفحة الرئيسية"),
         "bad": MessageLookupByLibrary.simpleMessage("سيئة"),
         "balance": MessageLookupByLibrary.simpleMessage("الرصيد"),
         "balanceAmount": MessageLookupByLibrary.simpleMessage("مبلغ الرصيد"),
@@ -254,6 +256,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "common_yes": MessageLookupByLibrary.simpleMessage("نعم"),
         "complete_booking":
             MessageLookupByLibrary.simpleMessage("اتمام عمليه الحجز"),
+        "complete_order": MessageLookupByLibrary.simpleMessage("اكمال الطلب"),
         "condition": MessageLookupByLibrary.simpleMessage("الحالة"),
         "confirm": MessageLookupByLibrary.simpleMessage("أكيد"),
         "confirmOrder": MessageLookupByLibrary.simpleMessage("اجراء الطلب"),
@@ -709,7 +712,7 @@ class MessageLookup extends MessageLookupByLibrary {
                 "اطلب وحدد نوع الغسيل لكل شنطة"),
         "requestSchedule": MessageLookupByLibrary.simpleMessage("جدوله الطلب"),
         "request_number": MessageLookupByLibrary.simpleMessage("طلب رقم"),
-        "orders": MessageLookupByLibrary.simpleMessage("طلبات"),
+        "requests": MessageLookupByLibrary.simpleMessage("طلبات"),
         "resend": MessageLookupByLibrary.simpleMessage("اعد الارسال؟"),
         "resendAgain": MessageLookupByLibrary.simpleMessage("اعاده الارسال؟"),
         "resendOtp": MessageLookupByLibrary.simpleMessage("اعادة ارسال الكود"),

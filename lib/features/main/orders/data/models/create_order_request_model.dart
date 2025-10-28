@@ -2,7 +2,9 @@ import 'package:json_annotation/json_annotation.dart';
 
 part 'create_order_request_model.g.dart';
 
-@JsonSerializable()
+@JsonSerializable(
+  includeIfNull: false,
+)
 class CreateOrderRequestModel {
   @JsonKey(name: 'item_number')
   final String itemNumber;
@@ -43,5 +45,20 @@ class CreateOrderRequestModel {
   factory CreateOrderRequestModel.fromJson(Map<String, dynamic> json) =>
       _$CreateOrderRequestModelFromJson(json);
 
-  Map<String, dynamic> toJson() => _$CreateOrderRequestModelToJson(this);
+  Map<String, dynamic> toJson() {
+    final json = _$CreateOrderRequestModelToJson(this);
+
+    // Remove start_date and start_time if is_scheduled is 0
+    if (isScheduled == 0) {
+      json.remove('start_date');
+      json.remove('start_time');
+    }
+
+    // Remove quantity if null or empty (only send when additional services are selected)
+    if (quantity == null || quantity!.isEmpty) {
+      json.remove('quantity');
+    }
+
+    return json;
+  }
 }

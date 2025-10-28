@@ -24,6 +24,7 @@ import 'package:taskora/features/main/orders/presentation/cubits/create_order_cu
 import 'package:taskora/features/packages/presentation/cubits/subscription_cubit.dart';
 import 'package:taskora/features/packages/presentation/views/package_subscription_view.dart';
 import 'package:taskora/features/packages/presentation/views/package_subscription_arguments.dart';
+import 'package:taskora/features/packages/presentation/views/payment_web_view.dart';
 import 'package:taskora/features/service_details/presentation/views/service_details_view.dart';
 import 'package:taskora/features/gifts/presentation/views/gifts_view.dart';
 import 'package:taskora/features/gifts/presentation/views/send_gift_view.dart';
@@ -133,21 +134,32 @@ class AppRouters {
 
       case Routes.firstStepBooking:
         return _buildRoute(
-            BlocProvider(
+          BlocProvider(
             create: (context) => di<CreateOrderCubit>(),
-            child: const FirstStepBookingView()), isIOS, settings);
+            child: const FirstStepBookingView(),
+          ),
+          isIOS,
+          settings,
+        );
 
       case Routes.secondStepBooking:
         return _buildRoute(
-            BlocProvider(
+          BlocProvider(
             create: (context) => di<CreateOrderCubit>(),
-            child: const SecondStepBookingView()), isIOS, settings);
+            child: const SecondStepBookingView(),
+          ),
+          isIOS,
+          settings,
+        );
 
       case Routes.thirdStepBooking:
         return _buildRoute(
-            BlocProvider(
-                create: (context) => di<CreateOrderCubit>(),
-            child: const ThirdStepBookingView()), isIOS, settings);
+          BlocProvider(
+              create: (context) => di<CreateOrderCubit>(),
+              child: const ThirdStepBookingView()),
+          isIOS,
+          settings,
+        );
 
       case Routes.packages:
         return _buildRoute(
@@ -210,6 +222,19 @@ class AppRouters {
           BlocProvider(
             create: (context) => di<CategoriesCubit>(),
             child: const ServicesByCategoryView(),
+          ),
+          isIOS,
+          settings,
+        );
+
+      case Routes.paymentWebView:
+        final args = settings.arguments as Map<String, dynamic>? ?? {};
+        final paymentUrl = args['paymentUrl'] as String? ?? '';
+        final onPaymentSuccess = args['onPaymentSuccess'] as VoidCallback?;
+        return _buildRoute(
+          PaymentWebView(
+            paymentUrl: paymentUrl,
+            onPaymentSuccess: onPaymentSuccess,
           ),
           isIOS,
           settings,

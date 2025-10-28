@@ -668,5 +668,7 @@
   "common_delete":"Delete",
   "location_deleted_successfully":"Location deleted successfully",
   "location_saved_successfully": "Location saved successfully",
+  "back_to_home": "Back to Home",
+  "complete_order": "Complete Order",
   "please_select_location_and_enter_address": "Please select location and enter address"
 }

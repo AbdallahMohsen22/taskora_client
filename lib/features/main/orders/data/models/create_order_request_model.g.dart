@@ -27,17 +27,26 @@ CreateOrderRequestModel _$CreateOrderRequestModelFromJson(
     );
 
 Map<String, dynamic> _$CreateOrderRequestModelToJson(
-        CreateOrderRequestModel instance) =>
-    <String, dynamic>{
-      'item_number': instance.itemNumber,
-      'service_id': instance.serviceId,
-      'payment_method': instance.paymentMethod,
-      'is_scheduled': instance.isScheduled,
-      'start_date': instance.startDate,
-      'start_time': instance.startTime,
-      'order_details': instance.orderDetails,
-      'quantity': instance.quantity,
-      'discount_value': instance.discountValue,
-      'type': instance.type,
-      'nearest_branch_id': instance.nearestBranchId,
-    };
+    CreateOrderRequestModel instance) {
+  final val = <String, dynamic>{
+    'item_number': instance.itemNumber,
+    'service_id': instance.serviceId,
+    'payment_method': instance.paymentMethod,
+    'is_scheduled': instance.isScheduled,
+  };
+
+  void writeNotNull(String key, dynamic value) {
+    if (value != null) {
+      val[key] = value;
+    }
+  }
+
+  writeNotNull('start_date', instance.startDate);
+  writeNotNull('start_time', instance.startTime);
+  writeNotNull('order_details', instance.orderDetails);
+  writeNotNull('quantity', instance.quantity);
+  writeNotNull('discount_value', instance.discountValue);
+  val['type'] = instance.type;
+  val['nearest_branch_id'] = instance.nearestBranchId;
+  return val;
+}

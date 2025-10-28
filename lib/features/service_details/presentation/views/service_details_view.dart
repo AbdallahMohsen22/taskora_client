@@ -13,13 +13,22 @@ import 'package:taskora/core/shared/widgets/gaps.dart';
 import 'package:taskora/core/theme/app_colors.dart';
 import 'package:taskora/core/theme/app_text_styles.dart';
 import 'package:taskora/core/utils/dimensions.dart';
+import 'package:taskora/features/booking/data/models/booking_data.dart';
 import 'package:taskora/features/main/home/presentation/widgets/carousel_service_widget.dart';
 import 'package:taskora/features/service_details/data/models/additional_services_response_model.dart';
 import 'package:taskora/features/service_details/presentation/cubits/service_details_cubit.dart';
 import 'package:taskora/features/service_details/presentation/cubits/service_details_state.dart';
 
-class ServiceDetailsView extends StatelessWidget {
+class ServiceDetailsView extends StatefulWidget {
   const ServiceDetailsView({super.key});
+
+  @override
+  State<ServiceDetailsView> createState() => _ServiceDetailsViewState();
+}
+
+class _ServiceDetailsViewState extends State<ServiceDetailsView> {
+  // Track selected additional services with quantities
+  final Map<String, int> _selectedAdditionalServices = {};
 
   @override
   Widget build(BuildContext context) {
@@ -77,21 +86,23 @@ class ServiceDetailsView extends StatelessWidget {
       loading: () => const Center(
         child: CircularProgressIndicator(),
       ),
-      success: (serviceDetails, additionalServices) => Column(
+      success: (servicesDetailsData, additionalServices) => Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            _getServiceName(context, serviceDetails),
+            _getServiceName(context, servicesDetailsData.serviceDetails),
             style: CustomTextStyle.kTextStyleF16.copyWith(
               fontWeight: FontWeight.bold,
               color: AppColors.primaryBlue,
             ),
           ),
           hGap20,
-          if (serviceDetails.image != null && serviceDetails.image!.isNotEmpty)
+          if (servicesDetailsData.serviceDetails!.image != null &&
+              servicesDetailsData.serviceDetails!.image!.isNotEmpty)
             Center(
               child: CachedNetworkImage(
-                imageUrl: "${ApiConstants.imageUrl}${serviceDetails.image!}",
+                imageUrl:
+                    "${ApiConstants.imageUrl}${servicesDetailsData.serviceDetails!.image!}",
                 height: 180.h,
                 width: double.infinity,
                 fit: BoxFit.cover,
@@ -106,10 +117,16 @@ class ServiceDetailsView extends StatelessWidget {
               ),
             ),
           hGap20,
-          if (serviceDetails.descriptionAr != null &&
-                  serviceDetails.descriptionAr!.isNotEmpty ||
-              serviceDetails.descriptionEn != null &&
-                  serviceDetails.descriptionEn!.isNotEmpty) ...[
+          if (servicesDetailsData.serviceDetails!.descriptionAr != null &&
+                  servicesDetailsData
+                      .serviceDetails!
+                      .descriptionAr!
+                      .isNotEmpty ||
+              servicesDetailsData.serviceDetails!.descriptionEn != null &&
+                  servicesDetailsData
+                      .serviceDetails!
+                      .descriptionEn!
+                      .isNotEmpty) ...[
             Text(
               context.tr.service_details,
               style: CustomTextStyle.kTextStyleF14.copyWith(
@@ -119,7 +136,10 @@ class ServiceDetailsView extends StatelessWidget {
             ),
             hGap10,
             Text(
-              _getServiceDescription(context, serviceDetails),
+              _getServiceDescription(
+                context,
+                servicesDetailsData.serviceDetails,
+              ),
               style: CustomTextStyle.kTextStyleF12.copyWith(
                 fontWeight: FontWeight.w400,
                 color: AppColors.primaryBlue,
@@ -128,16 +148,16 @@ class ServiceDetailsView extends StatelessWidget {
             hGap20,
           ],
           Text(
-            "${context.tr.price}: ${serviceDetails.price ?? '0'} ﷼",
+            "${context.tr.price}: ${servicesDetailsData.serviceDetails?.price ?? '0'} ﷼",
             style: CustomTextStyle.kTextStyleF14.copyWith(
               color: AppColors.primaryBlue,
               fontWeight: FontWeight.bold,
             ),
           ),
-          if (serviceDetails.minutesCount != null) ...[
+          if (servicesDetailsData.serviceDetails!.minutesCount != null) ...[
             hGap10,
             Text(
-              "Duration: ${serviceDetails.minutesCount} minutes",
+              "Duration: ${servicesDetailsData.serviceDetails!.minutesCount} minutes",
               style: CustomTextStyle.kTextStyleF12.copyWith(
                 color: AppColors.primaryBlue,
               ),
@@ -146,14 +166,24 @@ class ServiceDetailsView extends StatelessWidget {
           hGap20,
           ElevatedButton(
             onPressed: () {
-              // Navigate with service data
+              // Create BookingData with all required information
+              final bookingData = BookingData.fromServiceDetails(
+                serviceId: servicesDetailsData.serviceDetails!.id,
+                nearestBranchId: servicesDetailsData.nearestBranchId,
+                servicesDetailsData: servicesDetailsData,
+                additionalServices: additionalServices,
+                itemNumber: '1', // Default quantity
+                type: 'pre-priced', // Default type
+                selectedAdditionalServices:
+                    _selectedAdditionalServices.isNotEmpty
+                    ? _selectedAdditionalServices
+                    : null,
+              );
+
+              // Navigate with comprehensive booking data
               context.pushNamed(
                 Routes.firstStepBooking,
-                arguments: {
-                  'service_id': serviceDetails.id,
-                  'branch_id': 1, // Get from service details or location
-                  'item_number': '1', // Default quantity
-                },
+                arguments: bookingData,
               );
             },
             child: Text(context.tr.book),
@@ -323,36 +353,141 @@ class ServiceDetailsView extends StatelessWidget {
                   ),
                 ),
               ],
+              if (_selectedAdditionalServices[service.id.toString()] !=
+                  null) ...[
+                wGap10,
+                Container(
+                  padding: EdgeInsets.symmetric(horizontal: 8.r, vertical: 4.r),
+                  decoration: BoxDecoration(
+                    color: AppColors.successGreen,
+                    borderRadius: BorderRadius.circular(12.r),
+                  ),
+                  child: Text(
+                    'Selected (${_selectedAdditionalServices[service.id.toString()]})',
+                    style: CustomTextStyle.kTextStyleF10.copyWith(
+                      color: AppColors.white,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ),
+              ],
             ],
           ),
           hGap15,
-          SizedBox(
-            width: double.infinity,
-            child: ElevatedButton(
-              onPressed: () {
-                // TODO: Navigate to booking with additional service
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(
-                    content: Text('Booking ${serviceName}...'),
-                    backgroundColor: AppColors.primaryBlue,
+          Row(
+            children: [
+              // Quantity selector
+              Expanded(
+                child: Container(
+                  decoration: BoxDecoration(
+                    border: Border.all(color: AppColors.grey.shade300),
+                    borderRadius: BorderRadius.circular(8.r),
                   ),
-                );
-              },
-              style: ElevatedButton.styleFrom(
-                backgroundColor: AppColors.primaryBlue,
-                padding: EdgeInsets.symmetric(vertical: 12.r),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(8.r),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Expanded(
+                        child: GestureDetector(
+                          onTap: () {
+                            setState(() {
+                              final currentQty =
+                                  _selectedAdditionalServices[service.id
+                                      .toString()] ??
+                                  0;
+                              if (currentQty > 0) {
+                                _selectedAdditionalServices[service.id
+                                        .toString()] =
+                                    currentQty - 1;
+                                if (_selectedAdditionalServices[service.id
+                                        .toString()] ==
+                                    0) {
+                                  _selectedAdditionalServices.remove(
+                                    service.id.toString(),
+                                  );
+                                }
+                              }
+                            });
+                          },
+                          child: Container(
+                            padding: EdgeInsets.all(8.r),
+                            child: Icon(
+                              Icons.remove_circle_outline,
+                              size: 20,
+                              color: AppColors.primaryBlue,
+                            ),
+                          ),
+                        ),
+                      ),
+                      Container(
+                        padding: EdgeInsets.symmetric(horizontal: 12.r),
+                        child: Text(
+                          '${_selectedAdditionalServices[service.id.toString()] ?? 0}',
+                          style: CustomTextStyle.kTextStyleF12.copyWith(
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ),
+                      Expanded(
+                        child: GestureDetector(
+                          onTap: () {
+                            setState(() {
+                              final currentQty =
+                                  _selectedAdditionalServices[service.id
+                                      .toString()] ??
+                                  0;
+                              _selectedAdditionalServices[service.id
+                                      .toString()] =
+                                  currentQty + 1;
+                            });
+                          },
+                          child: Container(
+                            padding: EdgeInsets.all(8.r),
+                            child: Icon(
+                              Icons.add_circle_outline,
+                              size: 20,
+                              color: AppColors.primaryBlue,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
-              child: Text(
-                'Book Additional Service',
-                style: CustomTextStyle.kTextStyleF12.copyWith(
-                  color: AppColors.white,
-                  fontWeight: FontWeight.w600,
+              const Spacer(),
+              // Add to booking button
+              Expanded(
+                child: ElevatedButton(
+                  onPressed: () {
+                    // Add to main booking
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(
+                        content: Text('$serviceName added to booking'),
+                        backgroundColor: AppColors.successGreen,
+                      ),
+                    );
+
+                  },
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: AppColors.primaryBlue,
+                    padding: EdgeInsets.symmetric(
+                      vertical: 8.r,
+                      horizontal: 16.r,
+                    ),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(8.r),
+                    ),
+                  ),
+                  child: Text(
+                    'Add to Booking',
+                    style: CustomTextStyle.kTextStyleF12.copyWith(
+                      color: AppColors.white,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
                 ),
               ),
-            ),
+            ],
           ),
         ],
       ),

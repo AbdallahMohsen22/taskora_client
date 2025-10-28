@@ -50,6 +50,7 @@ class ApiConstants {
   static const createOrdersEndPoint = "v1/orders/create";
   static const acceptPriceEndPoint = "v1/orders/25/accept-price";
   static const rejectPriceEndPoint = "v1/orders/25/reject-price";
+  static const reviewOrderEndPoint = "v1/orders/review";
 
   /// Gifts
   static const getGiftCardsEndPoint = "v1/gifts/cards";

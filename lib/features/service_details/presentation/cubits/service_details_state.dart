@@ -9,7 +9,7 @@ class ServiceDetailsState with _$ServiceDetailsState {
   const factory ServiceDetailsState.initial() = _Initial;
   const factory ServiceDetailsState.loading() = _Loading;
   const factory ServiceDetailsState.success({
-    required ServiceDetails serviceDetails,
+    required ServicesDetailsData servicesDetailsData,
     @Default([]) List<AdditionalService> additionalServices,
   }) = _Success;
   const factory ServiceDetailsState.empty() = _Empty;

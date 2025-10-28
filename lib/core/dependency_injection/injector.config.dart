@@ -34,6 +34,8 @@ import 'package:taskora/features/auth/verify_account/presentation/cubits/resend_
     as _i329;
 import 'package:taskora/features/auth/verify_account/presentation/cubits/verify_account_cubit.dart'
     as _i287;
+import 'package:taskora/features/booking/presentation/cubits/review_order_cubit.dart'
+    as _i139;
 import 'package:taskora/features/gifts/data/repositories/send_gift_repository.dart'
     as _i616;
 import 'package:taskora/features/gifts/domain/services/gift_cards_service.dart'
@@ -125,6 +127,7 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i194.CategoriesCubit>(() => appModule.categoriesCubit);
     gh.factory<_i761.OrdersCubit>(() => appModule.ordersCubit);
     gh.factory<_i332.CreateOrderCubit>(() => appModule.createOrderCubit);
+    gh.factory<_i139.ReviewOrderCubit>(() => appModule.reviewOrderCubit);
     gh.factory<_i60.SendGiftCubit>(() => appModule.sendGiftCubit);
     await gh.factoryAsync<_i361.Dio>(
       () => appModule.dio,

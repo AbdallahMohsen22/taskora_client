@@ -8,6 +8,7 @@ class CreateOrderState with _$CreateOrderState {
   const factory CreateOrderState.loading() = _Loading;
   const factory CreateOrderState.success({
     String? paymentUrl,
+    int? orderId,
     @Default('Order created successfully') String message,
   }) = _Success;
   const factory CreateOrderState.error({
