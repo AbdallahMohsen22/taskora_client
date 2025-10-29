@@ -8,7 +8,6 @@ import 'package:taskora/core/shared/widgets/custom_sliver_app_bar.dart';
 import 'package:taskora/core/shared/widgets/gaps.dart';
 import 'package:taskora/core/theme/app_colors.dart';
 import 'package:taskora/core/utils/dimensions.dart';
-import 'package:taskora/features/booking/data/models/booking_data.dart';
 import 'package:taskora/features/booking/presentation/widgets/additional_info_widget.dart';
 import 'package:taskora/features/booking/presentation/widgets/booking_step_header.dart';
 import 'package:taskora/features/booking/presentation/widgets/help_us_improve_our_services_dialog.dart';
@@ -36,6 +35,44 @@ class _ThirdStepBookingViewState extends State<ThirdStepBookingView> {
   @override
   void initState() {
     super.initState();
+
+    // Get orderId from route arguments if available
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final routeArgs =
+          ModalRoute.of(context)?.settings.arguments as Map<String, dynamic>?;
+
+      if (routeArgs != null && routeArgs.containsKey('orderId')) {
+        final orderIdFromArgs = routeArgs['orderId'] as int?;
+        logI(
+          'ThirdStepBookingView: Received orderId from route args: $orderIdFromArgs',
+        );
+        if (orderIdFromArgs != null) {
+          setState(() {
+            this.orderId = orderIdFromArgs;
+          });
+        }
+      } else {
+        // Fallback: Check the current state of CreateOrderCubit when view loads
+        // This handles the case where order was created in previous screen
+        final cubit = CreateOrderCubit.get(context);
+        final currentState = cubit.state;
+        logI('ThirdStepBookingView: Initial state - $currentState');
+
+        currentState.maybeWhen(
+          success: (paymentUrl, orderId, message) {
+            logI(
+              'ThirdStepBookingView: Found existing success state with orderId: $orderId',
+            );
+            if (orderId != null) {
+              setState(() {
+                this.orderId = orderId;
+              });
+            }
+          },
+          orElse: () {},
+        );
+      }
+    });
 
     // // Create order when view loads
     // WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -151,11 +188,12 @@ class _ThirdStepBookingViewState extends State<ThirdStepBookingView> {
                   'paymentUrl': paymentUrl,
                   'onPaymentSuccess': () {
                     logI(
-                      'ThirdStepBookingView: Payment success callback triggered',
+                      'ThirdStepBookingView: Payment success callback triggered, navigating with orderId: $orderId',
                     );
                     // Navigate to tracking order view after successful payment
                     Navigator.of(context).pushNamedAndRemoveUntil(
                       Routes.thirdStepBooking,
+                      arguments: {'orderId': orderId},
                       (route) => false, // Remove all previous routes
                     );
                   },
@@ -175,7 +213,6 @@ class _ThirdStepBookingViewState extends State<ThirdStepBookingView> {
             }
           },
           error: (message) {
-
             context.defaultSnackBar(
               title: S.of(context).common_error,
               description: message,
@@ -201,7 +238,6 @@ class _ThirdStepBookingViewState extends State<ThirdStepBookingView> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-
                           BookingStepHeader(
                             currentStepTitle: context.tr.third_step,
                             title: context.tr.track_order,
@@ -209,12 +245,10 @@ class _ThirdStepBookingViewState extends State<ThirdStepBookingView> {
                           ),
                           hGap30,
 
-
                           TrackingOrderStatusContainer(
                             currentTrackingStep: currentTrackingStep,
                           ),
                           hGap20,
-
 
                           if (currentTrackingStep == 0)
                             const AdditionalInfoWidget()
@@ -222,9 +256,7 @@ class _ThirdStepBookingViewState extends State<ThirdStepBookingView> {
                             const SizedBox(),
                           hGap20,
 
-
                           const OrderDetailsWidget(),
-
 
                           hGap20,
                           if (currentTrackingStep != 3)
@@ -238,11 +270,9 @@ class _ThirdStepBookingViewState extends State<ThirdStepBookingView> {
                               child: Text(context.tr.cancel_order),
                             ),
 
-
                           if (currentTrackingStep == 3)
                             const TotalServiceContainer(),
                           hGap35,
-
 
                           if (currentTrackingStep == 3)
                             Row(
@@ -267,7 +297,8 @@ class _ThirdStepBookingViewState extends State<ThirdStepBookingView> {
                                     } else {
                                       context.defaultSnackBar(
                                         title: S.of(context).common_error,
-                                        description: 'Order ID not available for review',
+                                        description:
+                                            'Order ID not available for review',
                                         type: ToastificationType.error,
                                       );
                                     }

@@ -6,7 +6,6 @@ import 'package:taskora/core/helpers/location_provider.dart';
 import 'package:taskora/core/router/routes.dart';
 import 'package:taskora/core/shared/widgets/custom_sliver_app_bar.dart';
 import 'package:taskora/core/shared/widgets/gaps.dart';
-import 'package:taskora/core/theme/app_colors.dart';
 import 'package:taskora/core/utils/dimensions.dart';
 import 'package:taskora/features/booking/data/models/booking_data.dart';
 import 'package:taskora/features/booking/presentation/widgets/booking_step_header.dart';
@@ -33,7 +32,7 @@ class SecondStepBookingView extends StatelessWidget {
           loading: () {},
           success: (paymentUrl, orderId, message) {
             logI(
-              'SecondStepBookingView: Order success - paymentUrl: $paymentUrl',
+              'SecondStepBookingView: Order success - paymentUrl: $paymentUrl, orderId: $orderId',
             );
             if (paymentUrl != null) {
               logI('SecondStepBookingView: Navigating to PaymentWebView');
@@ -49,6 +48,7 @@ class SecondStepBookingView extends StatelessWidget {
                     // Navigate to tracking order view after successful payment
                     Navigator.of(context).pushNamedAndRemoveUntil(
                       Routes.thirdStepBooking,
+                      arguments: {'orderId': orderId},
                       (route) => false, // Remove all previous routes
                     );
                   },
@@ -68,6 +68,7 @@ class SecondStepBookingView extends StatelessWidget {
               Future.delayed(const Duration(milliseconds: 500), () {
                 Navigator.of(context).pushNamedAndRemoveUntil(
                   Routes.thirdStepBooking,
+                  arguments: {'orderId': orderId},
                   (route) => false, // Remove all previous routes
                 );
               });
@@ -122,24 +123,25 @@ class SecondStepBookingView extends StatelessWidget {
 
                                 // Populate cubit with all booking data
                                 if (bookingData != null) {
-                                  cubit..setServiceId(bookingData.serviceId)
-                                  ..setItemNumber(bookingData.itemNumber)
-                                  ..setType(bookingData.type)
-                                  ..setPaymentMethod(
-                                    bookingData.paymentMethod ?? 'credit',
-                                  )
-                                  ..setIsScheduled(
-                                    bookingData.isScheduled ?? 0,
-                                  )
-                                  ..setStartDate(bookingData.startDate)
-                                  ..setStartTime(bookingData.startTime)
-                                  ..setOrderDetails(
-                                    bookingData.orderDetails,
-                                  )
-                                  ..setQuantity(bookingData.quantity)
-                                  ..setDiscountValue(
-                                    bookingData.discountValue,
-                                  );
+                                  cubit
+                                    ..setServiceId(bookingData.serviceId)
+                                    ..setItemNumber(bookingData.itemNumber)
+                                    ..setType(bookingData.type)
+                                    ..setPaymentMethod(
+                                      bookingData.paymentMethod ?? 'credit',
+                                    )
+                                    ..setIsScheduled(
+                                      bookingData.isScheduled ?? 0,
+                                    )
+                                    ..setStartDate(bookingData.startDate)
+                                    ..setStartTime(bookingData.startTime)
+                                    ..setOrderDetails(
+                                      bookingData.orderDetails,
+                                    )
+                                    ..setQuantity(bookingData.quantity)
+                                    ..setDiscountValue(
+                                      bookingData.discountValue,
+                                    );
                                 }
 
                                 logI(
