@@ -79,6 +79,7 @@ abstract class AppModule {
   @injectable
   ServiceDetailsCubit get serviceDetailsCubit => ServiceDetailsCubit();
 
+  /// <!------ Pages ------->
   @lazySingleton
   PagesRepository get pagesRepository => PagesRepositoryImpl();
 
