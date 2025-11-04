@@ -156,8 +156,8 @@ abstract class ApiClient {
     @Body() ReviewOrderRequestModel reviewOrderRequestModel,
   );
 
-  @GET(ApiConstants.orderDetailsEndPoint)
-  Future<OrderDetailsResponseModel> orderDetails(
-      @Path("orderId") int orderId,
-      );
+  // @GET(ApiConstants.orderDetailsEndPoint)
+  // Future<OrderDetailsResponseModel> orderDetails(
+  //     @Path("orderId") int orderId,
+  //     );
 }
