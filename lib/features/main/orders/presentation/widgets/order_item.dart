@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:taskora/core/extensions/context_extensions.dart';
 import 'package:taskora/core/extensions/date_extensions.dart';
+import 'package:taskora/core/router/routes.dart';
 import 'package:taskora/core/theme/app_colors.dart';
 import 'package:taskora/core/theme/app_text_styles.dart';
 import 'package:taskora/features/main/orders/data/models/get_all_orders_response_model.dart';
@@ -168,7 +169,7 @@ class OrderItem extends StatelessWidget {
               ),
               const Spacer(),
               Text(
-                _getTotalPrice(),
+                order.details?.totalPrice ?? context.tr.unknown,
                 style: CustomTextStyle.kTextStyleF12.copyWith(
                   fontWeight: FontWeight.w400,
                   color: AppColors.grey.shade400,
@@ -182,7 +183,16 @@ class OrderItem extends StatelessWidget {
           Align(
             alignment: Alignment.centerLeft,
             child: ElevatedButton(
-              onPressed: () {},
+              onPressed: () {
+                // Navigate to ThirdStepBookingView with order ID
+                final orderId = order.id;
+                if (orderId != null) {
+                  Navigator.of(context).pushNamed(
+                    Routes.thirdStepBooking,
+                    arguments: {'orderId': orderId},
+                  );
+                }
+              },
               style: ElevatedButton.styleFrom(
                 backgroundColor: AppColors.primary,
                 shape: RoundedRectangleBorder(
@@ -230,11 +240,5 @@ class OrderItem extends StatelessWidget {
       }
     }
     return '';
-  }
-
-  String _getTotalPrice() {
-    // Extract price from order details if available
-    // For now, return a placeholder or extract from the appropriate field
-    return 'N/A'; // TODO: Extract actual price from order data
   }
 }

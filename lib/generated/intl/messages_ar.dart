@@ -910,8 +910,9 @@ class MessageLookup extends MessageLookupByLibrary {
         "typeOfIroning":
             MessageLookupByLibrary.simpleMessage("نوع الكوي الغترة/الشماغ"),
         "unavailable": MessageLookupByLibrary.simpleMessage("منتهى"),
-        "unknown": MessageLookupByLibrary.simpleMessage("غير معروف"),
+        "unknown": MessageLookupByLibrary.simpleMessage("غير محدد"),
         "up_for_auction": MessageLookupByLibrary.simpleMessage("قيد المزاد"),
+        "update": MessageLookupByLibrary.simpleMessage("تحديث"),
         "update_available": MessageLookupByLibrary.simpleMessage("تحديث متاح"),
         "update_availableBody": MessageLookupByLibrary.simpleMessage(
             "يتوفر إصدار جديد. قم بالتحديث الآن للحصول على الميزات الجديدة."),

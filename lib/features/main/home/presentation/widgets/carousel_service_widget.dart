@@ -33,9 +33,12 @@ class _CarouselServiceWidgetState extends State<CarouselServiceWidget> {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (context) => di<SlidersCubit>()..getSliders(),
-      child: BlocBuilder<SlidersCubit, SlidersState>(
+    // Try to use existing SlidersCubit from parent context, otherwise create a new one
+    try {
+      // Check if SlidersCubit is provided by parent
+      context.read<SlidersCubit>();
+      // Use existing cubit from parent
+      return BlocBuilder<SlidersCubit, SlidersState>(
         builder: (context, state) {
           return switch (state) {
             SlidersLoading() => _buildLoadingWidget(),
@@ -44,8 +47,23 @@ class _CarouselServiceWidgetState extends State<CarouselServiceWidget> {
             SlidersInitial() => _buildLoadingWidget(),
           };
         },
-      ),
-    );
+      );
+    } catch (_) {
+      // Create new cubit if not provided by parent (for backward compatibility)
+      return BlocProvider(
+        create: (context) => di<SlidersCubit>()..getSliders(),
+        child: BlocBuilder<SlidersCubit, SlidersState>(
+          builder: (context, state) {
+            return switch (state) {
+              SlidersLoading() => _buildLoadingWidget(),
+              SlidersSuccess() => _buildCarousel(state.sliders),
+              SlidersError() => _buildErrorWidget(state.message),
+              SlidersInitial() => _buildLoadingWidget(),
+            };
+          },
+        ),
+      );
+    }
   }
 
   Widget _buildLoadingWidget() {

@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:taskora/core/constants/api_constants.dart';
+import 'package:taskora/core/constants/cache_constants.dart';
 import 'package:taskora/core/dependency_injection/injector.dart';
 import 'package:taskora/core/database/user_cache_service.dart';
 import 'package:taskora/core/helpers/cache_helper.dart';
@@ -29,7 +30,16 @@ class VerifyAccountCubit extends Cubit<VerifyAccountState> {
     emit(const VerifyAccountState.loading());
 
     try {
-      final requestModel = VerifyAccountRequestModel(phone: phone, otp: otp);
+      // Get FCM device token from cache
+      final fcmToken = await CacheHelper.getSecuredString(
+        CacheConstants.fcmToken,
+      );
+
+      final requestModel = VerifyAccountRequestModel(
+        phone: phone,
+        otp: otp,
+        fcmDeviceToken: fcmToken,
+      );
       final response = await _verifyRepository.verify(requestModel);
 
       if (response.success) {
@@ -37,12 +47,15 @@ class VerifyAccountCubit extends Cubit<VerifyAccountState> {
         final token = data?.accessToken;
         final user = data?.user;
 
-        if (user != null && user.role == "customer")
-        {
+        if (user != null && user.role == "customer") {
           logI("<<<<<<<<<< User role is customer >>>>>>>>>>>>>>>>");
-        }else{
+        } else {
           logI("<<<<<<<<<< User role is not customer >>>>>>>>>>>>>>>>");
-          emit(const VerifyAccountState.error(message: "User role is not customer"));
+          emit(
+            const VerifyAccountState.error(
+              message: "User role is not customer",
+            ),
+          );
           return;
         }
 
@@ -52,9 +65,7 @@ class VerifyAccountCubit extends Cubit<VerifyAccountState> {
             token,
           );
         }
-        if (user != null) {
-          await UserCacheService.saveUser(user);
-        }
+        await UserCacheService.saveUser(user);
 
         // Update location after successful verification
         try {

@@ -80,6 +80,7 @@ class _ServicesPageState extends State<ServicesPage>
               locationFuture: LocationProvider.getLocation(),
             ),
             SliverToBoxAdapter(child: hGap20),
+
             SliverToBoxAdapter(
               child: Center(
                 child: Text(
@@ -90,7 +91,9 @@ class _ServicesPageState extends State<ServicesPage>
                 ),
               ),
             ),
+
             SliverToBoxAdapter(child: hGap20),
+
             // Only show tabs for technical services, not for category services
             if (widget.technicalService != null)
               SliverToBoxAdapter(

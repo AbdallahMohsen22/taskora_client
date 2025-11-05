@@ -3,6 +3,8 @@ import 'package:retrofit/retrofit.dart';
 import 'package:taskora/core/constants/api_constants.dart';
 import 'package:taskora/features/auth/login/data/model/login_request_model.dart';
 import 'package:taskora/features/auth/login/data/model/login_response_model.dart';
+import 'package:taskora/features/auth/profile/data/models/update_profile_request_model.dart';
+import 'package:taskora/features/auth/profile/data/models/update_profile_response_model.dart';
 import 'package:taskora/features/auth/register/data/models/register_request_model.dart';
 import 'package:taskora/features/auth/register/data/models/register_response_model.dart';
 import 'package:taskora/features/auth/verify_account/data/models/resend_otp_request_model.dart';
@@ -62,6 +64,11 @@ abstract class ApiClient {
   Future<VerifyAccountResponseModel> verifyAccount(
     @Body() VerifyAccountRequestModel verifyAccountRequestModel,
   );
+
+  @POST(ApiConstants.updateProfileEndPoint)
+  Future<UpdateProfileResponseModel> updateProfile(
+      @Body() UpdateProfileRequestModel updateProfileRequestModel,
+      );
 
   @PATCH(ApiConstants.updateFcmTokenEndPoint)
   Future<UpdateFcmTokenResponseModel> updateFcmToken(
@@ -156,8 +163,8 @@ abstract class ApiClient {
     @Body() ReviewOrderRequestModel reviewOrderRequestModel,
   );
 
-  // @GET(ApiConstants.orderDetailsEndPoint)
-  // Future<OrderDetailsResponseModel> orderDetails(
-  //     @Path("orderId") int orderId,
-  //     );
+  @GET(ApiConstants.orderDetailsEndPoint)
+  Future<OrderDetailsResponseModel> orderDetails(
+      @Path("orderId") int orderId,
+      );
 }

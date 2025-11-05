@@ -53,7 +53,7 @@ OrderDetailsData _$OrderDetailsDataFromJson(Map<String, dynamic> json) =>
       technician: json['technician'],
       details: json['details'] == null
           ? null
-          : OrderDetails.fromJson(json['details'] as Map<String, dynamic>),
+          : OrderDetailsModel.fromJson(json['details'] as Map<String, dynamic>),
     );
 
 Map<String, dynamic> _$OrderDetailsDataToJson(OrderDetailsData instance) =>
@@ -131,7 +131,8 @@ Map<String, dynamic> _$OrderDetailsAdditionalServicePivotToJson(
       'price_per_item': instance.pricePerItem,
     };
 
-OrderDetails _$OrderDetailsFromJson(Map<String, dynamic> json) => OrderDetails(
+OrderDetailsModel _$OrderDetailsModelFromJson(Map<String, dynamic> json) =>
+    OrderDetailsModel(
       id: (json['id'] as num?)?.toInt(),
       itemNumber: (json['item_number'] as num?)?.toInt(),
       discountValue: (json['discount_value'] as num?)?.toDouble(),
@@ -144,7 +145,7 @@ OrderDetails _$OrderDetailsFromJson(Map<String, dynamic> json) => OrderDetails(
       orderId: (json['order_id'] as num?)?.toInt(),
     );
 
-Map<String, dynamic> _$OrderDetailsToJson(OrderDetails instance) =>
+Map<String, dynamic> _$OrderDetailsModelToJson(OrderDetailsModel instance) =>
     <String, dynamic>{
       'id': instance.id,
       'item_number': instance.itemNumber,

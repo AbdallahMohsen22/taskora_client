@@ -454,7 +454,7 @@
   "ended": "منتهي",
   "pending": "معلق",
   "loading": "جاري التحميل",
-  "unknown": "غير معروف",
+  "unknown": "غير محدد",
   "error": "خطأ",
   "search": "بحث...",
   "No_results_found": "لم يتم العثور على نتائج",
@@ -670,5 +670,6 @@
   "location_saved_successfully": "تم حفظ الموقع بنجاح",
   "back_to_home": "العودة إلى الصفحة الرئيسية",
   "complete_order": "اكمال الطلب",
+  "update": "تحديث",
   "please_select_location_and_enter_address": "الرجاء اختيار الموقع وادخال العنوان"
 }

@@ -8,7 +8,12 @@ import 'package:taskora/core/theme/app_text_styles.dart';
 import 'package:taskora/generated/assets.dart';
 
 class OrderDetailsWidget extends StatelessWidget {
-  const OrderDetailsWidget({super.key});
+  final String? location;
+
+  const OrderDetailsWidget({
+    super.key,
+    this.location,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -41,7 +46,7 @@ class OrderDetailsWidget extends StatelessWidget {
               Flexible(
                 child: Text(
                   maxLines: 2,
-                  context.tr.location_example,
+                  location ?? context.tr.location_example,
                   overflow: TextOverflow.ellipsis,
                   style: CustomTextStyle.kTextStyleF12.copyWith(
                     fontWeight: FontWeight.w400,

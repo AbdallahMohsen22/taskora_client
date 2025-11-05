@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:taskora/core/dependency_injection/injector.dart';
 import 'package:taskora/core/router/routes.dart';
 import 'package:taskora/core/shared/arguments.dart';
+import 'package:taskora/core/shared/cubits/user_cubit/user_cubit.dart';
 import 'package:taskora/features/ads/presentation/views/ad_details_view.dart';
 import 'package:taskora/features/ads/presentation/views/add_ad_details_view.dart';
 import 'package:taskora/features/ads/presentation/views/ads_view.dart';
@@ -11,6 +12,9 @@ import 'package:taskora/features/auctions/presentation/views/add_auctions_detail
 import 'package:taskora/features/auctions/presentation/views/auction_details_view.dart';
 import 'package:taskora/features/auctions/presentation/views/auctions_view.dart';
 import 'package:taskora/features/auth/login/presentation/pages/login_view.dart';
+import 'package:taskora/features/auth/profile/data/repositories/profile_repository.dart';
+import 'package:taskora/features/auth/profile/presentation/cubits/update_profile_cubit.dart';
+import 'package:taskora/features/auth/profile/presentation/profile_view.dart';
 import 'package:taskora/features/auth/register/presentation/pages/register_view.dart';
 import 'package:taskora/features/auth/verify_account/presentation/cubits/resend_otp_cubit.dart';
 import 'package:taskora/features/auth/verify_account/presentation/cubits/verify_account_cubit.dart';
@@ -77,6 +81,38 @@ class AppRouters {
           isIOS,
           settings,
         );
+      case Routes.profilePage:
+        return _buildRoute(
+          Builder(
+            builder: (context) {
+              // Get UserCubit from parent context if available
+              UserCubit? userCubit;
+              try {
+                userCubit = UserCubit.get(context);
+              } catch (_) {
+                // UserCubit not in context, will create new one
+              }
+
+              return MultiBlocProvider(
+                providers: [
+                  if (userCubit != null)
+                    BlocProvider.value(value: userCubit)
+                  else
+                    BlocProvider(create: (context) => di<UserCubit>()),
+                  BlocProvider(
+                    create: (context) => UpdateProfileCubit(
+                      di<ProfileRepository>(),
+                      userCubit ?? context.read<UserCubit>(),
+                    ),
+                  ),
+                ],
+                child: const ProfileView(),
+              );
+            },
+          ),
+          isIOS,
+          settings,
+        );
       case Routes.navBar:
         return _buildRoute(const NavBar(), isIOS, settings);
       case Routes.services:
@@ -89,7 +125,11 @@ class AppRouters {
           isIOS,
           settings,
         );
-      case Routes.cart:
+
+      case Routes.orderDetails:
+        return _buildRoute(const CartView(), isIOS, settings);
+
+        case Routes.cart:
         return _buildRoute(const CartView(), isIOS, settings);
       case Routes.aboutApp:
         return _buildRoute(

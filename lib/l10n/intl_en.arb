@@ -670,5 +670,6 @@
   "location_saved_successfully": "Location saved successfully",
   "back_to_home": "Back to Home",
   "complete_order": "Complete Order",
+  "update": "Update",
   "please_select_location_and_enter_address": "Please select location and enter address"
 }

@@ -957,6 +957,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "unknown": MessageLookupByLibrary.simpleMessage("Unknown"),
         "up_for_auction":
             MessageLookupByLibrary.simpleMessage("Up for Auction"),
+        "update": MessageLookupByLibrary.simpleMessage("Update"),
         "update_available":
             MessageLookupByLibrary.simpleMessage("Update Available"),
         "update_availableBody": MessageLookupByLibrary.simpleMessage(

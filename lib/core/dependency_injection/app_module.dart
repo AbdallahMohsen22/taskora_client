@@ -1,12 +1,16 @@
 import 'package:dio/dio.dart';
 import 'package:injectable/injectable.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:taskora/core/dependency_injection/injector.dart';
 import 'package:taskora/core/service/api_client.dart';
 import 'package:taskora/core/service/dio_factory.dart';
 import 'package:taskora/core/service/location_service.dart';
 import 'package:taskora/core/shared/cubits/app_cubit/app_cubit.dart';
 import 'package:taskora/core/shared/cubits/language_cubit/language_cubit.dart';
+import 'package:taskora/core/shared/cubits/user_cubit/user_cubit.dart';
 import 'package:taskora/features/auth/login/presentation/cubits/login_cubit.dart';
+import 'package:taskora/features/auth/profile/data/repositories/profile_repository.dart';
+import 'package:taskora/features/auth/profile/presentation/cubits/update_profile_cubit.dart';
 import 'package:taskora/features/auth/register/presentation/cubits/register_cubit.dart';
 import 'package:taskora/features/auth/verify_account/presentation/cubits/resend_otp_cubit.dart';
 import 'package:taskora/features/auth/verify_account/presentation/cubits/verify_account_cubit.dart';
@@ -34,6 +38,7 @@ import 'package:taskora/features/gifts/presentation/cubits/send_gift_cubit.dart'
 import 'package:taskora/features/main/orders/data/repositories/orders_repository.dart';
 import 'package:taskora/features/main/orders/presentation/cubits/create_order_cubit.dart';
 import 'package:taskora/features/main/orders/presentation/cubits/orders_cubit.dart';
+import 'package:taskora/features/main/orders/presentation/cubits/order_details_cubit.dart';
 import 'package:taskora/features/booking/presentation/cubits/review_order_cubit.dart';
 
 @module
@@ -96,6 +101,21 @@ abstract class AppModule {
   @injectable
   ContactUsCubit get contactUsCubit => ContactUsCubit(pagesRepository);
 
+  /// <!------ User Cubit ------->
+  @injectable
+  UserCubit get userCubit => UserCubit();
+
+  /// <!------ Profile ------->
+  @factoryMethod
+  ProfileRepository getProfileRepository(ApiClient apiClient, Dio dio) =>
+      ProfileRepository(apiClient, dio);
+
+  @injectable
+  UpdateProfileCubit get updateProfileCubit => UpdateProfileCubit(
+    di<ProfileRepository>(),
+    di<UserCubit>(),
+  );
+
   /// <!------ Language Cubit ------->
   @injectable
   LanguageCubit get languageCubit => LanguageCubit();
@@ -136,6 +156,9 @@ abstract class AppModule {
 
   @injectable
   ReviewOrderCubit get reviewOrderCubit => ReviewOrderCubit();
+
+  @injectable
+  OrderDetailsCubit get orderDetailsCubit => OrderDetailsCubit();
 
   /// <!------ Gift Cards ------->
 

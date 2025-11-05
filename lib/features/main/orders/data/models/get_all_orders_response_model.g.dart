@@ -127,64 +127,29 @@ Map<String, dynamic> _$ServiceToJson(Service instance) => <String, dynamic>{
 
 OrderDetails _$OrderDetailsFromJson(Map<String, dynamic> json) => OrderDetails(
       id: (json['id'] as num?)?.toInt(),
-      packageSubscriptionId: (json['package_subscription_id'] as num?)?.toInt(),
+      itemNumber: (json['item_number'] as num?)?.toInt(),
+      discountValue: (json['discount_value'] as num?)?.toDouble(),
+      addedValue: (json['added_value'] as num?)?.toDouble(),
+      pricePerService: json['price_per_service'] as String?,
+      subTotalPrice: json['sub_total_price'] as String?,
+      totalPrice: json['total_price'] as String?,
+      acceptPrice: json['accept_price'] as String?,
+      paymentMethod: json['payment_method'] as String?,
       orderId: (json['order_id'] as num?)?.toInt(),
-      subscription: json['subscription'] == null
-          ? null
-          : Subscription.fromJson(json['subscription'] as Map<String, dynamic>),
     );
 
 Map<String, dynamic> _$OrderDetailsToJson(OrderDetails instance) =>
     <String, dynamic>{
       'id': instance.id,
-      'package_subscription_id': instance.packageSubscriptionId,
+      'item_number': instance.itemNumber,
+      'discount_value': instance.discountValue,
+      'added_value': instance.addedValue,
+      'price_per_service': instance.pricePerService,
+      'sub_total_price': instance.subTotalPrice,
+      'total_price': instance.totalPrice,
+      'accept_price': instance.acceptPrice,
+      'payment_method': instance.paymentMethod,
       'order_id': instance.orderId,
-      'subscription': instance.subscription,
-    };
-
-Subscription _$SubscriptionFromJson(Map<String, dynamic> json) => Subscription(
-      id: (json['id'] as num?)?.toInt(),
-      packageId: (json['package_id'] as num?)?.toInt(),
-      package: json['package'] == null
-          ? null
-          : Package.fromJson(json['package'] as Map<String, dynamic>),
-    );
-
-Map<String, dynamic> _$SubscriptionToJson(Subscription instance) =>
-    <String, dynamic>{
-      'id': instance.id,
-      'package_id': instance.packageId,
-      'package': instance.package,
-    };
-
-Package _$PackageFromJson(Map<String, dynamic> json) => Package(
-      id: (json['id'] as num?)?.toInt(),
-      titleAr: json['title_ar'] as String?,
-      titleEn: json['title_en'] as String?,
-      type: json['type'] as String?,
-      price: json['price'] as String?,
-      scheduledBy: json['scheduled_by'] as String?,
-      packageMode: json['package_mode'] as String?,
-      image: json['image'] as String?,
-      descriptionAr: json['description_ar'] as String?,
-      descriptionEn: json['description_en'] as String?,
-      createdAt: json['created_at'] as String?,
-      updatedAt: json['updated_at'] as String?,
-    );
-
-Map<String, dynamic> _$PackageToJson(Package instance) => <String, dynamic>{
-      'id': instance.id,
-      'title_ar': instance.titleAr,
-      'title_en': instance.titleEn,
-      'type': instance.type,
-      'price': instance.price,
-      'scheduled_by': instance.scheduledBy,
-      'package_mode': instance.packageMode,
-      'image': instance.image,
-      'description_ar': instance.descriptionAr,
-      'description_en': instance.descriptionEn,
-      'created_at': instance.createdAt,
-      'updated_at': instance.updatedAt,
     };
 
 PageLink _$PageLinkFromJson(Map<String, dynamic> json) => PageLink(

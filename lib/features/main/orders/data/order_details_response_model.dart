@@ -54,7 +54,7 @@ class OrderDetailsData {
   final List<OrderDetailsAdditionalService>? additionalServices;
   final dynamic branch;
   final dynamic technician;
-  final OrderDetails? details;
+  final OrderDetailsModel? details;
 
   OrderDetailsData({
     this.id,
@@ -187,7 +187,7 @@ class OrderDetailsAdditionalServicePivot {
 // }
 
 @JsonSerializable()
-class OrderDetails {
+class OrderDetailsModel {
   final int? id;
   @JsonKey(name: 'item_number')
   final int? itemNumber;
@@ -208,7 +208,7 @@ class OrderDetails {
   @JsonKey(name: 'order_id')
   final int? orderId;
 
-  OrderDetails({
+  OrderDetailsModel({
     this.id,
     this.itemNumber,
     this.discountValue,
@@ -221,8 +221,8 @@ class OrderDetails {
     this.orderId,
   });
 
-  factory OrderDetails.fromJson(Map<String, dynamic> json) =>
-      _$OrderDetailsFromJson(json);
+  factory OrderDetailsModel.fromJson(Map<String, dynamic> json) =>
+      _$OrderDetailsModelFromJson(json);
 
-  Map<String, dynamic> toJson() => _$OrderDetailsToJson(this);
+  Map<String, dynamic> toJson() => _$OrderDetailsModelToJson(this);
 }

@@ -6135,6 +6135,16 @@ class S {
     );
   }
 
+  /// `Update`
+  String get update {
+    return Intl.message(
+      'Update',
+      name: 'update',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Please select location and enter address`
   String get please_select_location_and_enter_address {
     return Intl.message(

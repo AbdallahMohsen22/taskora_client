@@ -7,7 +7,18 @@ import 'package:taskora/core/theme/app_text_styles.dart';
 import 'package:taskora/features/booking/presentation/widgets/total_service_container_item.dart';
 
 class TotalServiceContainer extends StatelessWidget {
-  const TotalServiceContainer({super.key});
+  final String? paymentMethod;
+  final String? subtotal;
+  final String? serviceFee;
+  final String? total;
+
+  const TotalServiceContainer({
+    super.key,
+    this.paymentMethod,
+    this.subtotal,
+    this.serviceFee,
+    this.total,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -28,25 +39,29 @@ class TotalServiceContainer extends StatelessWidget {
             ),
           ),
           hGap15,
-          TotalServiceContainerItem(
-            serviceTitle: context.tr.payment_method,
-            serviceValue: 'STC Pay',
-          ),
-          hGap15,
-          TotalServiceContainerItem(
-            serviceTitle: context.tr.subtotal,
-            serviceValue: '1000',
-          ),
-          hGap15,
-          TotalServiceContainerItem(
-            serviceTitle: context.tr.serviceFee,
-            serviceValue: '20',
-          ),
-          hGap15,
-          TotalServiceContainerItem(
-            serviceTitle: context.tr.total_service_cost_with_vat,
-            serviceValue: '1500',
-          ),
+          if (paymentMethod != null)
+            TotalServiceContainerItem(
+              serviceTitle: context.tr.payment_method,
+              serviceValue: paymentMethod!,
+            ),
+          if (paymentMethod != null) hGap15,
+          if (subtotal != null)
+            TotalServiceContainerItem(
+              serviceTitle: context.tr.subtotal,
+              serviceValue: subtotal!,
+            ),
+          if (subtotal != null) hGap15,
+          if (serviceFee != null)
+            TotalServiceContainerItem(
+              serviceTitle: context.tr.serviceFee,
+              serviceValue: serviceFee!,
+            ),
+          if (serviceFee != null) hGap15,
+          if (total != null)
+            TotalServiceContainerItem(
+              serviceTitle: context.tr.total_service_cost_with_vat,
+              serviceValue: total!,
+            ),
         ],
       ),
     );

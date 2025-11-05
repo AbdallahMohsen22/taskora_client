@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:taskora/core/extensions/context_extensions.dart';
+import 'package:taskora/core/helpers/spacing.dart';
 import 'package:taskora/core/router/routes.dart';
 import 'package:taskora/core/shared/widgets/quantity_action_button.dart';
 import 'package:taskora/core/theme/app_colors.dart';
@@ -55,37 +56,48 @@ class _ServiceListItemState extends State<ServiceListItem> {
                     ),
                   ),
                 ),
-                Row(
-                  children: [
-                    buildQuantityButton(
-                      icon: Icons.remove,
-                      onTap: () {
-                        if (quantity > 0) {
-                          setState(() => quantity--);
-                        }
-                      },
-                    ),
-                    Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 8.w),
-                      child: Text(
-                        "$quantity",
-                        style: CustomTextStyle.kTextStyleF12.copyWith(
-                          fontWeight: FontWeight.bold,
-                          color: AppColors.black,
-                        ),
-                      ),
-                    ),
-                    buildQuantityButton(
-                      icon: Icons.add,
-                      onTap: () {
-                        setState(() => quantity++);
-                      },
-                    ),
-                  ],
+                // Row(
+                //   children: [
+                //     buildQuantityButton(
+                //       icon: Icons.remove,
+                //       onTap: () {
+                //         if (quantity > 0) {
+                //           setState(() => quantity--);
+                //         }
+                //       },
+                //     ),
+                //     Padding(
+                //       padding: EdgeInsets.symmetric(horizontal: 8.w),
+                //       child: Text(
+                //         "$quantity",
+                //         style: CustomTextStyle.kTextStyleF12.copyWith(
+                //           fontWeight: FontWeight.bold,
+                //           color: AppColors.black,
+                //         ),
+                //       ),
+                //     ),
+                //     buildQuantityButton(
+                //       icon: Icons.add,
+                //       onTap: () {
+                //         setState(() => quantity++);
+                //       },
+                //     ),
+                //   ],
+                // ),
+                buildQuantityButton(
+                  icon: Icons.add,
+                  onTap: () {
+                    if (widget.serviceId != null) {
+                      context.pushNamed(
+                        Routes.serviceDetails,
+                        arguments: widget.serviceId,
+                      );
+                    }
+                  },
                 ),
               ],
             ),
-            SizedBox(height: 8.h),
+            verticalSpace(20),
             Text(
               "${widget.item["price"]} ﷼",
               style: CustomTextStyle.kTextStyleF14.copyWith(
