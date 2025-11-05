@@ -792,7 +792,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "send_gift": MessageLookupByLibrary.simpleMessage("Send Gift"),
         "send_message":
             MessageLookupByLibrary.simpleMessage("Leave your message"),
-        "service": MessageLookupByLibrary.simpleMessage("Services"),
+        "service": MessageLookupByLibrary.simpleMessage("Service"),
         "service1": MessageLookupByLibrary.simpleMessage("1-Service"),
         "service2": MessageLookupByLibrary.simpleMessage("2-Service"),
         "service3": MessageLookupByLibrary.simpleMessage("3-Service"),

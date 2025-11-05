@@ -52,8 +52,8 @@ class OrderDetailsData {
   final Service? service;
   @JsonKey(name: 'additional_services')
   final List<OrderDetailsAdditionalService>? additionalServices;
-  final dynamic branch;
-  final dynamic technician;
+  final Branch? branch;
+  final Technician? technician;
   final OrderDetailsModel? details;
 
   OrderDetailsData({
@@ -149,42 +149,44 @@ class OrderDetailsAdditionalServicePivot {
   Map<String, dynamic> toJson() => _$OrderDetailsAdditionalServicePivotToJson(this);
 }
 
-// @JsonSerializable()
-// class Branch {
-//   // Since branch is null in the JSON, we'll keep it minimal
-//   final int? id;
-//   final String? name;
-//   final String? address;
-//
-//   Branch({
-//     this.id,
-//     this.name,
-//     this.address,
-//   });
-//
-//   factory Branch.fromJson(Map<String, dynamic> json) => _$BranchFromJson(json);
-//
-//   Map<String, dynamic> toJson() => _$BranchToJson(this);
-// }
-//
-// @JsonSerializable()
-// class Technician {
-//   // Since technician is null in the JSON, we'll keep it minimal
-//   final int? id;
-//   final String? name;
-//   final String? email;
-//
-//   Technician({
-//     this.id,
-//     this.name,
-//     this.email,
-//   });
-//
-//   factory Technician.fromJson(Map<String, dynamic> json) =>
-//       _$TechnicianFromJson(json);
-//
-//   Map<String, dynamic> toJson() => _$TechnicianToJson(this);
-// }
+@JsonSerializable()
+class Branch {
+  @JsonKey(name: 'name_ar')
+  final String? nameAr;
+  @JsonKey(name: 'name_en')
+  final String? nameEn;
+  final int? id;
+
+  Branch({
+    this.nameAr,
+    this.nameEn,
+    this.id,
+  });
+
+  factory Branch.fromJson(Map<String, dynamic> json) => _$BranchFromJson(json);
+
+  Map<String, dynamic> toJson() => _$BranchToJson(this);
+}
+
+@JsonSerializable()
+class Technician {
+  @JsonKey(name: 'first_name')
+  final String? firstName;
+  @JsonKey(name: 'last_name')
+  final String? lastName;
+  final int? id;
+
+  Technician({
+    this.firstName,
+    this.lastName,
+    this.id,
+  });
+
+  factory Technician.fromJson(Map<String, dynamic> json) =>
+      _$TechnicianFromJson(json);
+
+  Map<String, dynamic> toJson() => _$TechnicianToJson(this);
+}
 
 @JsonSerializable()
 class OrderDetailsModel {

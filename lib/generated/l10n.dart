@@ -1569,10 +1569,10 @@ class S {
     );
   }
 
-  /// `Services`
+  /// `Service`
   String get service {
     return Intl.message(
-      'Services',
+      'Service',
       name: 'service',
       desc: '',
       args: [],

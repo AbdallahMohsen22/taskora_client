@@ -755,7 +755,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("ارسال رمز التفعيل"),
         "send_gift": MessageLookupByLibrary.simpleMessage("ارسال هدية"),
         "send_message": MessageLookupByLibrary.simpleMessage("اترك رسالتك"),
-        "service": MessageLookupByLibrary.simpleMessage("الخدمات"),
+        "service": MessageLookupByLibrary.simpleMessage("خدمة"),
         "service1": MessageLookupByLibrary.simpleMessage("1 -الخدمه"),
         "service2": MessageLookupByLibrary.simpleMessage("2 -الخدمه"),
         "service3": MessageLookupByLibrary.simpleMessage("3 -الخدمه"),

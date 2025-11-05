@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:taskora/core/extensions/context_extensions.dart';
 import 'package:taskora/core/extensions/date_extensions.dart';
+import 'package:taskora/core/helpers/api_helper.dart';
 import 'package:taskora/core/router/routes.dart';
 import 'package:taskora/core/theme/app_colors.dart';
 import 'package:taskora/core/theme/app_text_styles.dart';
@@ -56,11 +57,11 @@ class OrderItem extends StatelessWidget {
                   vertical: 8.h,
                 ),
                 decoration: BoxDecoration(
-                  color: AppColors.grey.shade300,
+                  color: getOrderStatusColor(order.status ?? 'pending'),
                   borderRadius: BorderRadius.circular(5.r),
                 ),
                 child: Text(
-                  order.status ?? '',
+                  getOrderStatusText(context, order.status ?? 'pending'),
                   style: CustomTextStyle.kTextStyleF10.copyWith(
                     fontWeight: FontWeight.w400,
                     color: AppColors.white,
@@ -146,6 +147,14 @@ class OrderItem extends StatelessWidget {
               ),
               Text(
                 context.tr.services,
+                style: CustomTextStyle.kTextStyleF12.copyWith(
+                  fontWeight: FontWeight.w400,
+                  color: AppColors.grey.shade400,
+                ),
+              ),
+              const Spacer(),
+              Text(
+                "01 ${context.tr.service}",
                 style: CustomTextStyle.kTextStyleF12.copyWith(
                   fontWeight: FontWeight.w400,
                   color: AppColors.grey.shade400,

@@ -50,7 +50,6 @@ class HomeView extends StatelessWidget {
                     ),
                     SliverToBoxAdapter(child: hGap20),
 
-
                     BlocBuilder<CategoriesCubit, CategoriesState>(
                       builder: (context, state) {
                         if (state is CategoriesLoading) {
