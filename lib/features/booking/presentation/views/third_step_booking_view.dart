@@ -19,6 +19,7 @@ import 'package:taskora/features/booking/presentation/widgets/tracking_order_sta
 import 'package:taskora/features/main/orders/presentation/cubits/create_order_cubit.dart';
 import 'package:taskora/features/main/orders/presentation/cubits/create_order_state.dart';
 import 'package:taskora/features/main/orders/presentation/cubits/order_details_cubit.dart';
+import 'package:taskora/features/main/orders/data/order_details_response_model.dart';
 import 'package:taskora/core/utils/logger.dart';
 import 'package:taskora/generated/l10n.dart';
 import 'package:toastification/toastification.dart';
@@ -89,91 +90,6 @@ class _ThirdStepBookingViewState extends State<ThirdStepBookingView> {
 
     // Load customer location
     _loadCustomerLocation();
-
-    // Remove hardcoded tracking step updates - will be set from order details
-    // Future.delayed(const Duration(seconds: 4), () {
-    //   if (mounted) {
-    //     setState(() {
-    //       currentTrackingStep = 1;
-    //     });
-    //   }
-    // });
-    // Future.delayed(const Duration(seconds: 10), () {
-    //   if (mounted) {
-    //     setState(() {
-    //       currentTrackingStep = 2;
-    //     });
-    //   }
-    // });
-    // Future.delayed(const Duration(seconds: 14), () {
-    //   if (mounted) {
-    //     setState(() {
-    //       currentTrackingStep = 3;
-    //       showTechnicianPopup = true;
-    //     });
-    //   }
-    // });
-    // WidgetsBinding.instance.addPostFrameCallback((_) {
-    //   final cubit = CreateOrderCubit.get(context);
-    //
-    //   // Get booking data if available
-    //   final bookingData =
-    //       ModalRoute.of(context)?.settings.arguments as BookingData?;
-    //
-    //   if (bookingData != null) {
-    //     // Ensure all required fields are set from BookingData
-    //     cubit.setServiceId(bookingData.serviceId);
-    //     cubit.setItemNumber(bookingData.itemNumber);
-    //     cubit.setType(bookingData.type);
-    //
-    //     if (bookingData.nearestBranchId != null) {
-    //       cubit.setNearestBranchId(bookingData.nearestBranchId!);
-    //     }
-    //
-    //     if (bookingData.paymentMethod != null) {
-    //       cubit.setPaymentMethod(bookingData.paymentMethod!);
-    //     }
-    //
-    //     if (bookingData.isScheduled != null) {
-    //       cubit.setIsScheduled(bookingData.isScheduled!);
-    //     }
-    //
-    //     if (bookingData.startDate != null) {
-    //       cubit.setStartDate(bookingData.startDate!);
-    //     }
-    //
-    //     if (bookingData.startTime != null) {
-    //       cubit.setStartTime(bookingData.startTime!);
-    //     }
-    //
-    //     if (bookingData.orderDetails != null) {
-    //       cubit.setOrderDetails(bookingData.orderDetails!);
-    //     }
-    //
-    //     if (bookingData.quantity != null) {
-    //       cubit.setQuantity(bookingData.quantity!);
-    //     }
-    //
-    //     if (bookingData.discountValue != null) {
-    //       cubit.setDiscountValue(bookingData.discountValue!);
-    //     }
-    //   }
-    //
-    //   // Validate that all required fields are set before creating order
-    //   if (cubit.isFormValid) {
-    //     cubit.createOrder();
-    //   } else {
-    //     // Show error if required fields are missing
-    //     ScaffoldMessenger.of(context).showSnackBar(
-    //       const SnackBar(
-    //         content: Text('Missing required fields'),
-    //         backgroundColor: AppColors.error,
-    //       ),
-    //     );
-    //   }
-    // });
-
-    // Removed hardcoded tracking step updates - will be set from order details API
   }
 
   Future<void> _loadCustomerLocation() async {
@@ -189,10 +105,11 @@ class _ThirdStepBookingViewState extends State<ThirdStepBookingView> {
     }
   }
 
+  /// pending, accepted, cancelled, completed, technician_inspected, price_set
   /// Maps order status to tracking step
   /// Step 0: pending - Order confirmed, searching for technician
   /// Step 1: accepted - Best technician found
-  /// Step 2: technician_inspected, price_set - Technician on way, waiting for price
+  /// Step 2: technician_inspected, price_set - Technician on way for inspection , waiting for price from Technician to set because the service is not priced
   /// Step 3: completed - Service completed
   /// -1: cancelled - Order cancelled
   int _getTrackingStepFromStatus(String? status) {
@@ -398,6 +315,86 @@ class _ThirdStepBookingViewState extends State<ThirdStepBookingView> {
                                     OrderDetailsState
                                   >(
                                     builder: (context, state) {
+                                      if (state.isSuccess &&
+                                          state.orderDetails != null) {
+                                        final orderData = state.orderDetails!;
+
+                                        return Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          children: [
+                                            OrderDetailsWidget(
+                                              location: customerLocation,
+                                            ),
+                                            hGap20,
+
+                                            // Display service name
+                                            if (orderData.service != null)
+                                              Container(
+                                                width: double.infinity,
+                                                padding: EdgeInsets.all(16.r),
+                                                decoration: BoxDecoration(
+                                                  color:
+                                                      AppColors.grey.shade100,
+                                                  borderRadius:
+                                                      BorderRadius.circular(
+                                                        10.r,
+                                                      ),
+                                                ),
+                                                child: Column(
+                                                  crossAxisAlignment:
+                                                      CrossAxisAlignment.start,
+                                                  children: [
+                                                    Text(
+                                                      context.tr.service,
+                                                      style: CustomTextStyle
+                                                          .kTextStyleF12
+                                                          .copyWith(
+                                                            fontWeight:
+                                                                FontWeight.w600,
+                                                          ),
+                                                    ),
+                                                    hGap10,
+                                                    Text(
+                                                      _getLocalizedServiceName(
+                                                        context,
+                                                        orderData.service!,
+                                                      ),
+                                                      style: CustomTextStyle
+                                                          .kTextStyleF14
+                                                          .copyWith(
+                                                            fontWeight:
+                                                                FontWeight.w500,
+                                                          ),
+                                                    ),
+                                                  ],
+                                                ),
+                                              ),
+
+                                            /// Display technician details if status is accepted
+                                            if (orderData.status
+                                                        ?.toLowerCase() ==
+                                                    'accepted' &&
+                                                orderData.technician != null)
+                                              ..._buildTechnicianDetails(
+                                                context,
+                                                orderData.technician!,
+                                              ),
+
+                                            // Display additional services
+                                            if (orderData.additionalServices !=
+                                                    null &&
+                                                orderData
+                                                    .additionalServices!
+                                                    .isNotEmpty)
+                                              ..._buildAdditionalServices(
+                                                context,
+                                                orderData.additionalServices!,
+                                              ),
+                                          ],
+                                        );
+                                      }
+
                                       return OrderDetailsWidget(
                                         location: customerLocation,
                                       );
@@ -405,86 +402,56 @@ class _ThirdStepBookingViewState extends State<ThirdStepBookingView> {
                                   ),
 
                                   hGap20,
-                                  if (currentTrackingStep != 3 &&
-                                      currentTrackingStep != -1)
-                                    TextButton(
-                                      onPressed: () {
-                                        context.pushNamedAndRemoveUntil(
-                                          Routes.navBar,
-                                          predicate: (route) => false,
-                                        );
-                                      },
-                                      child: Text(context.tr.cancel_order),
-                                    ),
 
-                                  // Show cancelled message if order is cancelled
-                                  if (currentTrackingStep == -1)
-                                    Container(
-                                      padding: EdgeInsets.all(16.r),
-                                      decoration: BoxDecoration(
-                                        color: AppColors.error.withValues(
-                                          alpha: 0.1,
-                                        ),
-                                        borderRadius: BorderRadius.circular(
-                                          10.r,
-                                        ),
-                                      ),
-                                      child: Row(
-                                        children: [
-                                          Icon(
-                                            Icons.cancel_outlined,
-                                            color: AppColors.error,
-                                            size: 24.sp,
-                                          ),
-                                          SizedBox(width: 12.w),
-                                          Expanded(
-                                            child: Text(
-                                              'Order Cancelled',
-                                              style: CustomTextStyle
-                                                  .kTextStyleF14
-                                                  .copyWith(
-                                                    color: AppColors.error,
-                                                    fontWeight: FontWeight.w600,
-                                                  ),
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                    ),
+                                  /// Display TotalServiceContainer if type is priced_service
+                                  BlocBuilder<
+                                    OrderDetailsCubit,
+                                    OrderDetailsState
+                                  >(
+                                    builder: (context, state) {
+                                      if (state.isSuccess &&
+                                          state.orderDetails != null) {
+                                        final orderData = state.orderDetails!;
 
-                                  if (currentTrackingStep == 3)
-                                    BlocBuilder<
-                                      OrderDetailsCubit,
-                                      OrderDetailsState
-                                    >(
-                                      builder: (context, state) {
-                                        if (state.isSuccess &&
-                                            state.orderDetails?.details !=
-                                                null) {
-                                          final details =
-                                              state.orderDetails!.details!;
-                                          // Calculate service fee from added_value or use 0 if null
-                                          final serviceFee =
-                                              details.addedValue != null
-                                              ? details.addedValue!
-                                                    .toStringAsFixed(
-                                                      2,
-                                                    )
-                                              : null;
+                                        // Check if type is priced_service
+                                        if (orderData.type?.toLowerCase() ==
+                                            'priced_service') {
+                                          final details = orderData.details;
 
-                                          return TotalServiceContainer(
-                                            paymentMethod:
-                                                details.paymentMethod,
-                                            subtotal: details.subTotalPrice,
-                                            serviceFee: serviceFee,
-                                            total: details.totalPrice,
-                                          );
+                                          if (details != null) {
+                                            return TotalServiceContainer(
+                                              paymentMethod:
+                                                  details.paymentMethod,
+                                              subtotal: details.subTotalPrice,
+                                              serviceFee:
+                                                  details.addedValue != null
+                                                  ? details.addedValue!
+                                                        .toStringAsFixed(2)
+                                                  : null,
+                                              total: details.totalPrice,
+                                              discountValue:
+                                                  details.discountValue != null
+                                                  ? details.discountValue!
+                                                        .toStringAsFixed(2)
+                                                  : null,
+                                              addedValue:
+                                                  details.addedValue != null
+                                                  ? details.addedValue!
+                                                        .toStringAsFixed(2)
+                                                  : null,
+                                              pricePerService:
+                                                  details.pricePerService,
+                                              acceptPrice: details.acceptPrice,
+                                            );
+                                          }
                                         }
-                                        return const TotalServiceContainer();
-                                      },
-                                    ),
+                                      }
+                                      return const SizedBox.shrink();
+                                    },
+                                  ),
                                   hGap35,
 
+                                  /// Review Order button
                                   if (currentTrackingStep == 3)
                                     Row(
                                       mainAxisAlignment:
@@ -540,6 +507,63 @@ class _ThirdStepBookingViewState extends State<ThirdStepBookingView> {
                                         ),
                                       ],
                                     ),
+                                  hGap20,
+
+                                  /// cancel order button
+                                  if (currentTrackingStep != 3 &&
+                                      currentTrackingStep != -1)
+                                    TextButton(
+                                      onPressed: () {},
+                                      child: Text(context.tr.cancel_order),
+                                    ),
+
+                                  /// back to home button
+                                  if (currentTrackingStep != 3 &&
+                                      currentTrackingStep != -1)
+                                    TextButton(
+                                      onPressed: () {
+                                        context.pushNamedAndRemoveUntil(
+                                          Routes.navBar,
+                                          predicate: (route) => false,
+                                        );
+                                      },
+                                      child: Text(context.tr.back_to_home),
+                                    ),
+
+                                  /// Show cancelled message if order is cancelled
+                                  if (currentTrackingStep == -1)
+                                    Container(
+                                      padding: EdgeInsets.all(16.r),
+                                      decoration: BoxDecoration(
+                                        color: AppColors.error.withValues(
+                                          alpha: 0.1,
+                                        ),
+                                        borderRadius: BorderRadius.circular(
+                                          10.r,
+                                        ),
+                                      ),
+                                      child: Row(
+                                        children: [
+                                          Icon(
+                                            Icons.cancel_outlined,
+                                            color: AppColors.error,
+                                            size: 24.sp,
+                                          ),
+                                          SizedBox(width: 12.w),
+                                          Expanded(
+                                            child: Text(
+                                              'Order Cancelled',
+                                              style: CustomTextStyle
+                                                  .kTextStyleF14
+                                                  .copyWith(
+                                                    color: AppColors.error,
+                                                    fontWeight: FontWeight.w600,
+                                                  ),
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
                                   hGap35,
                                 ],
                               ),
@@ -570,5 +594,127 @@ class _ThirdStepBookingViewState extends State<ThirdStepBookingView> {
         ),
       ),
     );
+  }
+
+  String _getLocalizedServiceName(BuildContext context, Service service) {
+    final isArabic = Localizations.localeOf(context).languageCode == 'ar';
+    return isArabic
+        ? (service.nameAr ?? service.nameEn ?? '')
+        : (service.nameEn ?? service.nameAr ?? '');
+  }
+
+  String _getLocalizedAdditionalServiceName(
+    BuildContext context,
+    OrderDetailsAdditionalService service,
+  ) {
+    final isArabic = Localizations.localeOf(context).languageCode == 'ar';
+    return isArabic
+        ? (service.nameAr ?? service.nameEn ?? '')
+        : (service.nameEn ?? service.nameAr ?? '');
+  }
+
+  List<Widget> _buildTechnicianDetails(
+    BuildContext context,
+    Technician technician,
+  ) {
+    return [
+      hGap20,
+      Container(
+        width: double.infinity,
+        padding: EdgeInsets.all(16.r),
+        decoration: BoxDecoration(
+          color: AppColors.grey.shade100,
+          borderRadius: BorderRadius.circular(10.r),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              'Technician Details',
+              style: CustomTextStyle.kTextStyleF12.copyWith(
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+            hGap10,
+            if (technician.firstName != null || technician.lastName != null)
+              Text(
+                '${technician.firstName ?? ''} ${technician.lastName ?? ''}'
+                    .trim(),
+                style: CustomTextStyle.kTextStyleF14.copyWith(
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
+          ],
+        ),
+      ),
+    ];
+  }
+
+  List<Widget> _buildAdditionalServices(
+    BuildContext context,
+    List<OrderDetailsAdditionalService> additionalServices,
+  ) {
+    return [
+      hGap20,
+      Container(
+        padding: EdgeInsets.all(16.r),
+        decoration: BoxDecoration(
+          color: AppColors.grey.shade100,
+          borderRadius: BorderRadius.circular(10.r),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              'Additional Services',
+              style: CustomTextStyle.kTextStyleF12.copyWith(
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+            hGap15,
+            ...additionalServices.map((service) {
+              final pivot = service.pivot;
+              return Padding(
+                padding: EdgeInsets.only(bottom: 12.r),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      _getLocalizedAdditionalServiceName(context, service),
+                      style: CustomTextStyle.kTextStyleF14.copyWith(
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                    if (pivot != null) ...[
+                      hGap5,
+                      Row(
+                        children: [
+                          if (pivot.pricePerItem != null) ...[
+                            Text(
+                              'Price per item: ${pivot.pricePerItem}',
+                              style: CustomTextStyle.kTextStyleF12.copyWith(
+                                color: AppColors.grey.shade500,
+                              ),
+                            ),
+                            wGap10,
+                          ],
+                          if (pivot.quantity != null)
+                            Text(
+                              'Quantity: ${pivot.quantity}',
+                              style: CustomTextStyle.kTextStyleF12.copyWith(
+                                color: AppColors.grey.shade500,
+                              ),
+                            ),
+                        ],
+                      ),
+                    ],
+                  ],
+                ),
+              );
+            }).toList(),
+          ],
+        ),
+      ),
+    ];
   }
 }

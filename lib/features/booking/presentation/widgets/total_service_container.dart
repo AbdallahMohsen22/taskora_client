@@ -11,6 +11,10 @@ class TotalServiceContainer extends StatelessWidget {
   final String? subtotal;
   final String? serviceFee;
   final String? total;
+  final String? discountValue;
+  final String? addedValue;
+  final String? pricePerService;
+  final String? acceptPrice;
 
   const TotalServiceContainer({
     super.key,
@@ -18,6 +22,10 @@ class TotalServiceContainer extends StatelessWidget {
     this.subtotal,
     this.serviceFee,
     this.total,
+    this.discountValue,
+    this.addedValue,
+    this.pricePerService,
+    this.acceptPrice,
   });
 
   @override
@@ -39,28 +47,46 @@ class TotalServiceContainer extends StatelessWidget {
             ),
           ),
           hGap15,
-          if (paymentMethod != null)
+          if (pricePerService != null)
             TotalServiceContainerItem(
-              serviceTitle: context.tr.payment_method,
-              serviceValue: paymentMethod!,
+              serviceTitle: 'Price per Service',
+              serviceValue: pricePerService!,
             ),
-          if (paymentMethod != null) hGap15,
+          if (pricePerService != null) hGap15,
+          if (discountValue != null)
+            TotalServiceContainerItem(
+              serviceTitle: 'Discount Value',
+              serviceValue: discountValue!,
+            ),
+          if (discountValue != null) hGap15,
+          if (addedValue != null)
+            TotalServiceContainerItem(
+              serviceTitle: 'Added Value',
+              serviceValue: addedValue!,
+            ),
+          if (addedValue != null) hGap15,
           if (subtotal != null)
             TotalServiceContainerItem(
               serviceTitle: context.tr.subtotal,
               serviceValue: subtotal!,
             ),
           if (subtotal != null) hGap15,
-          if (serviceFee != null)
+          if (acceptPrice != null)
             TotalServiceContainerItem(
-              serviceTitle: context.tr.serviceFee,
-              serviceValue: serviceFee!,
+              serviceTitle: 'Accept Price',
+              serviceValue: acceptPrice!,
             ),
-          if (serviceFee != null) hGap15,
+          if (acceptPrice != null) hGap15,
           if (total != null)
             TotalServiceContainerItem(
               serviceTitle: context.tr.total_service_cost_with_vat,
               serviceValue: total!,
+            ),
+          if (total != null) hGap15,
+          if (paymentMethod != null)
+            TotalServiceContainerItem(
+              serviceTitle: context.tr.payment_method,
+              serviceValue: paymentMethod!,
             ),
         ],
       ),
