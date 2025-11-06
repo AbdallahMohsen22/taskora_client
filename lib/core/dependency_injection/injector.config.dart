@@ -29,6 +29,12 @@ import 'package:taskora/features/ads/presentation/cubits/advertisements_cubit.da
     as _i89;
 import 'package:taskora/features/ads/presentation/cubits/create_advertisement_cubit.dart'
     as _i522;
+import 'package:taskora/features/auctions/data/repositories/auctions_repository.dart'
+    as _i838;
+import 'package:taskora/features/auctions/presentation/cubits/auction_form_data_cubit.dart'
+    as _i225;
+import 'package:taskora/features/auctions/presentation/cubits/create_auction_cubit.dart'
+    as _i116;
 import 'package:taskora/features/auth/login/data/repositories/login_repository.dart'
     as _i41;
 import 'package:taskora/features/auth/login/presentation/cubits/login_cubit.dart'
@@ -153,6 +159,7 @@ extension GetItInjectableX on _i174.GetIt {
         () => appModule.createAdvertisementCubit);
     gh.factory<_i89.AdvertisementsCubit>(() => appModule.advertisementsCubit);
     gh.factory<_i447.AdDetailsCubit>(() => appModule.adDetailsCubit);
+    gh.factory<_i116.CreateAuctionCubit>(() => appModule.createAuctionCubit);
     await gh.factoryAsync<_i361.Dio>(
       () => appModule.dio,
       preResolve: true,
@@ -182,11 +189,17 @@ extension GetItInjectableX on _i174.GetIt {
         () => appModule.sendGiftRepository);
     gh.lazySingleton<_i686.AdvertisementFormDataCubit>(
         () => appModule.advertisementFormDataCubit);
+    gh.lazySingleton<_i225.AuctionFormDataCubit>(
+        () => appModule.auctionFormDataCubit);
     gh.lazySingleton<_i37.LocationService>(
         () => appModule.getLocationService());
     gh.lazySingleton<_i848.ApiClient>(
         () => appModule.getApiClient(gh<_i361.Dio>()));
     gh.factory<_i438.ProfileRepository>(() => appModule.getProfileRepository(
+          gh<_i848.ApiClient>(),
+          gh<_i361.Dio>(),
+        ));
+    gh.factory<_i838.AuctionsRepository>(() => appModule.getAuctionsRepository(
           gh<_i848.ApiClient>(),
           gh<_i361.Dio>(),
         ));

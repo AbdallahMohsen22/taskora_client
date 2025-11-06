@@ -1,0 +1,52 @@
+import 'dart:io';
+
+class CreateAuctionRequestModel {
+  final int categoryId;
+  final String title;
+  final String price;
+  final String shortDescription;
+  final String description;
+  final double locationLat;
+  final double locationLong;
+  final String date; // Format: YYYY-MM-DD
+  final String startTime; // Format: HH:mm
+  final String minimumIncrease;
+  final File? videoPath; // optional
+  final List<File> images; // required
+
+  CreateAuctionRequestModel({
+    required this.categoryId,
+    required this.title,
+    required this.price,
+    required this.shortDescription,
+    required this.description,
+    required this.locationLat,
+    required this.locationLong,
+    required this.date,
+    required this.startTime,
+    required this.minimumIncrease,
+    this.videoPath,
+    required this.images,
+  });
+
+  /// Creates a FormData map from the model for API submission
+  /// Based on Postman form-data structure
+  Map<String, dynamic> toFormData() {
+    final formData = <String, dynamic>{
+      'category_id': categoryId.toString(),
+      'title': title,
+      'price': price,
+      'short_description': shortDescription,
+      'description': description,
+      'location[lat]': locationLat.toString(),
+      'location[long]': locationLong.toString(),
+      'date': date,
+      'start_time': startTime,
+      'minimum_increase': minimumIncrease,
+    };
+
+    // Note: video_path and images[] files will be added separately in the repository
+    return formData;
+  }
+}
+

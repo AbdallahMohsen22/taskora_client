@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:taskora/core/constants/regexp.dart';
 import 'package:taskora/core/constants/ui_constants.dart';
@@ -41,6 +43,30 @@ extension StringExtensions on String {
   }
 
   String get hardcoded => this;
+
+  /// Sanitizes a string to ensure it's valid UTF-8.
+  /// Removes or replaces invalid UTF-8 characters that could cause encoding errors.
+  String sanitizeForUtf8() {
+    try {
+      // Encode to UTF-8 bytes and decode back to ensure valid UTF-8
+      // This will throw if the string contains invalid UTF-8 sequences
+      final bytes = utf8.encode(this);
+      return utf8.decode(bytes, allowMalformed: false);
+    } catch (_) {
+      // If encoding fails, try to decode with malformed characters allowed
+      // This will replace invalid sequences with the Unicode replacement character
+      try {
+        final bytes = utf8.encode(this);
+        return utf8.decode(bytes, allowMalformed: true);
+      } catch (_) {
+        // If still fails, filter out invalid runes
+        // Valid Unicode range is 0x0000 to 0x10FFFF
+        return String.fromCharCodes(
+          this.runes.where((rune) => rune >= 0 && rune <= 0x10FFFF),
+        );
+      }
+    }
+  }
 }
 
 extension TextStyleExtensions on String? {

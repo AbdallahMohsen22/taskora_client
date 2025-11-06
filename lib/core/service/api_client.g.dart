@@ -907,6 +907,119 @@ class _ApiClient implements ApiClient {
     return value;
   }
 
+  @override
+  Future<CreateAuctionResponseModel> createAuction(
+    int categoryId,
+    String title,
+    String price,
+    String shortDescription,
+    String description,
+    String locationLat,
+    String locationLong,
+    String date,
+    String startTime,
+    String minimumIncrease,
+    List<File> images,
+  ) async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    final _data = FormData();
+    _data.fields.add(MapEntry(
+      'category_id',
+      categoryId.toString(),
+    ));
+    _data.fields.add(MapEntry(
+      'title',
+      title,
+    ));
+    _data.fields.add(MapEntry(
+      'price',
+      price,
+    ));
+    _data.fields.add(MapEntry(
+      'short_description',
+      shortDescription,
+    ));
+    _data.fields.add(MapEntry(
+      'description',
+      description,
+    ));
+    _data.fields.add(MapEntry(
+      'location[lat]',
+      locationLat,
+    ));
+    _data.fields.add(MapEntry(
+      'location[long]',
+      locationLong,
+    ));
+    _data.fields.add(MapEntry(
+      'date',
+      date,
+    ));
+    _data.fields.add(MapEntry(
+      'start_time',
+      startTime,
+    ));
+    _data.fields.add(MapEntry(
+      'minimum_increase',
+      minimumIncrease,
+    ));
+    _data.files.addAll(images.map((i) => MapEntry(
+        'images[]',
+        MultipartFile.fromFileSync(
+          i.path,
+          filename: i.path.split(Platform.pathSeparator).last,
+        ))));
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<CreateAuctionResponseModel>(Options(
+      method: 'POST',
+      headers: _headers,
+      extra: _extra,
+      contentType: 'multipart/form-data',
+    )
+            .compose(
+              _dio.options,
+              'v1/auctions',
+              queryParameters: queryParameters,
+              data: _data,
+            )
+            .copyWith(
+                baseUrl: _combineBaseUrls(
+              _dio.options.baseUrl,
+              baseUrl,
+            ))));
+    final value = CreateAuctionResponseModel.fromJson(_result.data!);
+    return value;
+  }
+
+  @override
+  Future<GetAllAuctionsResponseModel> getAllAuctions() async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    final Map<String, dynamic>? _data = null;
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<GetAllAuctionsResponseModel>(Options(
+      method: 'GET',
+      headers: _headers,
+      extra: _extra,
+    )
+            .compose(
+              _dio.options,
+              'v1/auctions',
+              queryParameters: queryParameters,
+              data: _data,
+            )
+            .copyWith(
+                baseUrl: _combineBaseUrls(
+              _dio.options.baseUrl,
+              baseUrl,
+            ))));
+    final value = GetAllAuctionsResponseModel.fromJson(_result.data!);
+    return value;
+  }
+
   RequestOptions _setStreamType<T>(RequestOptions requestOptions) {
     if (T != dynamic &&
         !(requestOptions.responseType == ResponseType.bytes ||

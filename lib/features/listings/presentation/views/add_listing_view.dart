@@ -11,6 +11,7 @@ import 'package:taskora/core/utils/dimensions.dart';
 import 'package:taskora/features/ads/presentation/cubits/create_advertisement_cubit.dart';
 import 'package:taskora/features/ads/presentation/cubits/advertisement_form_data_cubit.dart';
 import 'package:taskora/features/ads/presentation/widgets/add_advertisement_form.dart';
+import 'package:taskora/features/auctions/presentation/cubits/auction_form_data_cubit.dart';
 import 'package:taskora/features/auctions/presentation/widgets/add_auctions_form.dart';
 import 'package:taskora/features/listings/presentation/widgets/add_listing_header.dart';
 import 'package:taskora/features/listings/presentation/widgets/listing_type_button.dart';
@@ -51,6 +52,9 @@ class _AddListingViewState extends State<AddListingView> {
         ),
         BlocProvider<AdvertisementFormDataCubit>.value(
           value: di<AdvertisementFormDataCubit>(),
+        ),
+        BlocProvider<AuctionFormDataCubit>.value(
+          value: di<AuctionFormDataCubit>(),
         ),
       ],
       child: Scaffold(

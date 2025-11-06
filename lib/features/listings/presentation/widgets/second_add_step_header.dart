@@ -19,10 +19,15 @@ class SecondAddStepHeader extends StatelessWidget {
       leading: CircleAvatar(
         backgroundColor: AppColors.grey.shade100,
         child: Center(
-          child: Icon(
-            Icons.arrow_back_ios,
-            color: AppColors.primaryBlue,
-            size: 20.sp,
+          child: IconButton(
+            onPressed: () {
+              Navigator.pop(context);
+            },
+            icon: Icon(
+              Icons.arrow_back_ios,
+              color: AppColors.primaryBlue,
+              size: 20.sp,
+            ),
           ),
         ),
       ),

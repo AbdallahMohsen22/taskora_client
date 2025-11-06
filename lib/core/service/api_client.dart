@@ -6,6 +6,8 @@ import 'package:taskora/core/constants/api_constants.dart';
 import 'package:taskora/features/ads/data/create_advertisement_response_model.dart';
 import 'package:taskora/features/ads/data/models/get_all_advertisement_response_model.dart';
 import 'package:taskora/features/ads/data/models/one_advertisement_details_response_model.dart';
+import 'package:taskora/features/auctions/data/models/create_auction_response_model.dart';
+import 'package:taskora/features/auctions/data/models/get_all_auctions_response_model.dart';
 import 'package:taskora/features/auth/login/data/model/login_request_model.dart';
 import 'package:taskora/features/auth/login/data/model/login_response_model.dart';
 import 'package:taskora/features/auth/profile/data/models/update_profile_request_model.dart';
@@ -189,13 +191,31 @@ abstract class ApiClient {
   );
 
   @GET(ApiConstants.getAllAdvertisementsEndPoint)
-  Future<GetAllAdvertisementResponseModel > getAllAdvertisements();
+  Future<GetAllAdvertisementResponseModel> getAllAdvertisements();
 
   @GET(ApiConstants.getOneAdvertisementEndPoint)
-  Future<OneAdvertisementDetailsResponseModel > getOneAdvertisement(
-      @Path("advertisementId") int advertisementId
-      );
+  Future<OneAdvertisementDetailsResponseModel> getOneAdvertisement(
+    @Path("advertisementId") int advertisementId,
+  );
 
   /// Auction
+  @MultiPart()
+  @POST(ApiConstants.createAuctionEndPoint)
+  Future<CreateAuctionResponseModel> createAuction(
+    @Part(name: 'category_id') int categoryId,
+    @Part() String title,
+    @Part() String price,
+    @Part(name: 'short_description') String shortDescription,
+    @Part() String description,
+    @Part(name: 'location[lat]') String locationLat,
+    @Part(name: 'location[long]') String locationLong,
+    @Part() String date,
+    @Part(name: 'start_time') String startTime,
+    @Part(name: 'minimum_increase') String minimumIncrease,
+    @Part(name: 'images[]') List<File> images,
+    //@Part(name: 'video_path') File? videoPath,
+  );
 
+  @GET(ApiConstants.getAllAuctionsEndPoint)
+  Future<GetAllAuctionsResponseModel> getAllAuctions();
 }
