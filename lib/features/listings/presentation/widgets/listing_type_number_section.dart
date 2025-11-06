@@ -7,12 +7,14 @@ import 'package:taskora/core/theme/app_text_styles.dart';
 class ListingTypeNumberSection extends StatelessWidget {
   const ListingTypeNumberSection({
     required this.listingType,
+    this.sku,
     this.status,
     super.key,
   });
 
   final ListingType listingType;
   final String? status;
+  final String? sku;
 
   @override
   Widget build(BuildContext context) {
@@ -28,7 +30,7 @@ class ListingTypeNumberSection extends StatelessWidget {
         ),
         wGap10,
         Text(
-          '#2568',
+          sku ?? "",
           style: CustomTextStyle.kTextStyleF17.copyWith(
             fontWeight: FontWeight.w500,
           ),

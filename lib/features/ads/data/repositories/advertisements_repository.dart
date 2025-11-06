@@ -1,6 +1,8 @@
 import 'package:taskora/core/service/api_client.dart';
 import 'package:taskora/features/ads/data/create_advertisement_request_model.dart';
 import 'package:taskora/features/ads/data/create_advertisement_response_model.dart';
+import 'package:taskora/features/ads/data/models/get_all_advertisement_response_model.dart';
+import 'package:taskora/features/ads/data/models/one_advertisement_details_response_model.dart';
 
 class AdvertisementsRepository {
   const AdvertisementsRepository(this._apiClient);
@@ -21,7 +23,17 @@ class AdvertisementsRepository {
       request.locationLong.toString(),
       request.isDistinct,
       request.images,
-      request.videoPath,
+      // request.videoPath,
     );
+  }
+
+  Future<GetAllAdvertisementResponseModel> getAllAdvertisements() async {
+    return await _apiClient.getAllAdvertisements();
+  }
+
+  Future<OneAdvertisementDetailsResponseModel> getOneAdvertisement(
+    int advertisementId,
+  ) async {
+    return await _apiClient.getOneAdvertisement(advertisementId);
   }
 }

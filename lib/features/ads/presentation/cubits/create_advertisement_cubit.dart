@@ -22,8 +22,9 @@ class CreateAdvertisementCubit extends Cubit<CreateAdvertisementState> {
     emit(const CreateAdvertisementState.loading());
 
     try {
-      final response =
-          await _advertisementsRepository.createAdvertisement(request);
+      final response = await _advertisementsRepository.createAdvertisement(
+        request,
+      );
 
       if (response.success == true) {
         emit(
@@ -71,4 +72,3 @@ class CreateAdvertisementCubit extends Cubit<CreateAdvertisementState> {
     emit(const CreateAdvertisementState.initial());
   }
 }
-

@@ -7,7 +7,14 @@ import 'package:taskora/core/theme/app_text_styles.dart';
 import 'package:taskora/core/utils/dimensions.dart';
 
 class ListingTypeAdvantagesSection extends StatelessWidget {
-  const ListingTypeAdvantagesSection({super.key});
+  const ListingTypeAdvantagesSection({
+    super.key,
+    this.shortDescription,
+    this.description,
+  });
+
+  final String? shortDescription;
+  final String? description;
 
   @override
   Widget build(BuildContext context) {
@@ -31,9 +38,7 @@ class ListingTypeAdvantagesSection extends StatelessWidget {
           ),
           hGap15,
           Text(
-            context
-                .tr
-                .here_are_placed_the_advantages_of_the_pre_selected_product_towards_the_customer,
+            description ?? "",
             style: CustomTextStyle.kTextStyleF14.copyWith(
               fontWeight: FontWeight.w400,
             ),
@@ -46,27 +51,33 @@ class ListingTypeAdvantagesSection extends StatelessWidget {
             ),
           ),
           hGap15,
-          ...List.generate(
-            5,
-            (index) => Padding(
-              padding: const EdgeInsets.only(bottom: Dimensions.p8),
-              child: Row(
-                children: [
-                  CircleAvatar(
-                    backgroundColor: AppColors.secondaryBlack.shade600,
-                    radius: 3.r,
-                  ),
-                  wGap10,
-                  Text(
-                    context.tr.product_details,
-                    style: CustomTextStyle.kTextStyleF14.copyWith(
-                      fontWeight: FontWeight.w400,
-                    ),
-                  ),
-                ],
-              ),
+          Text(
+            shortDescription ?? "",
+            style: CustomTextStyle.kTextStyleF14.copyWith(
+              fontWeight: FontWeight.w400,
             ),
           ),
+          // ...List.generate(
+          //   5,
+          //   (index) => Padding(
+          //     padding: const EdgeInsets.only(bottom: Dimensions.p8),
+          //     child: Row(
+          //       children: [
+          //         CircleAvatar(
+          //           backgroundColor: AppColors.secondaryBlack.shade600,
+          //           radius: 3.r,
+          //         ),
+          //         wGap10,
+          //         Text(
+          //           shortDescription ?? "",
+          //           style: CustomTextStyle.kTextStyleF14.copyWith(
+          //             fontWeight: FontWeight.w400,
+          //           ),
+          //         ),
+          //       ],
+          //     ),
+          //   ),
+          // ),
         ],
       ),
     );

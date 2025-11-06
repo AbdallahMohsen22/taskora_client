@@ -4,6 +4,8 @@ import 'package:dio/dio.dart';
 import 'package:retrofit/retrofit.dart';
 import 'package:taskora/core/constants/api_constants.dart';
 import 'package:taskora/features/ads/data/create_advertisement_response_model.dart';
+import 'package:taskora/features/ads/data/models/get_all_advertisement_response_model.dart';
+import 'package:taskora/features/ads/data/models/one_advertisement_details_response_model.dart';
 import 'package:taskora/features/auth/login/data/model/login_request_model.dart';
 import 'package:taskora/features/auth/login/data/model/login_response_model.dart';
 import 'package:taskora/features/auth/profile/data/models/update_profile_request_model.dart';
@@ -183,6 +185,17 @@ abstract class ApiClient {
     @Part(name: 'location[long]') String locationLong,
     @Part(name: 'is_distinct') int isDistinct,
     @Part(name: 'images[]') List<File> images,
-    @Part(name: 'video_path') File? videoPath,
+    //@Part(name: 'video_path') File? videoPath,
   );
+
+  @GET(ApiConstants.getAllAdvertisementsEndPoint)
+  Future<GetAllAdvertisementResponseModel > getAllAdvertisements();
+
+  @GET(ApiConstants.getOneAdvertisementEndPoint)
+  Future<OneAdvertisementDetailsResponseModel > getOneAdvertisement(
+      @Path("advertisementId") int advertisementId
+      );
+
+  /// Auction
+
 }

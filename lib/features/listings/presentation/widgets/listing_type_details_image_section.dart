@@ -1,7 +1,9 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:taskora/core/shared/enums.dart';
+import 'package:taskora/core/theme/app_colors.dart';
 import 'package:taskora/features/ads/data/models/base_ad_model.dart';
 import 'package:taskora/generated/assets.dart';
 
@@ -32,17 +34,33 @@ class _ListingTypeDetailsImageSectionState
       children: [
         Container(
           width: double.infinity,
-          height: 200.h,
+          height: 300.h,
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(10.r),
-            image: DecorationImage(
-              fit: BoxFit.fill,
-              image: AssetImage(
-                widget.image,
-              ),
-            ),
+            // image: DecorationImage(
+            //   fit: BoxFit.fill,
+            //   image: AssetImage(
+            //     widget.image,
+            //   ),
+            // ),
+          ),
+          child: CachedNetworkImage(
+            imageUrl:
+            widget.image,
+            height: 300.h,
+            width: double.infinity,
+            fit: BoxFit.cover,
+            errorWidget: (context, error, stackTrace) {
+              return Container(
+                height: 180.h,
+                width: double.infinity,
+                color: AppColors.grey.withValues(alpha: 0.1),
+                child: const Icon(Icons.image_not_supported),
+              );
+            },
           ),
         ),
+
         IconButton(
           icon: SvgPicture.asset(
             isFavorite ? Assets.svgsActiveHeart : Assets.svgsInactiveHeart,

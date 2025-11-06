@@ -5,6 +5,7 @@ import 'package:taskora/core/dependency_injection/injector.dart';
 import 'package:taskora/core/router/routes.dart';
 import 'package:taskora/core/shared/arguments.dart';
 import 'package:taskora/core/shared/cubits/user_cubit/user_cubit.dart';
+import 'package:taskora/features/ads/presentation/cubits/advertisements_cubit.dart';
 import 'package:taskora/features/ads/presentation/views/ad_details_view.dart';
 import 'package:taskora/features/ads/presentation/views/add_ad_details_view.dart';
 import 'package:taskora/features/ads/presentation/views/ads_view.dart';
@@ -217,9 +218,15 @@ class AppRouters {
       case Routes.addAuctionDetails:
         return _buildRoute(const AddAuctionsDetailsView(), isIOS, settings);
       case Routes.adDetails:
-        return _buildRoute(const AdDetailsView(), isIOS, settings);
+        return _buildRoute(
+            BlocProvider(
+                create: (context) => di<AdvertisementsCubit>(),
+                child: const AdDetailsView()), isIOS, settings);
       case Routes.ads:
-        return _buildRoute(const AdsView(), isIOS, settings);
+        return _buildRoute(
+            BlocProvider(
+            create: (context) => di<AdvertisementsCubit>(),
+            child: const AdsView()), isIOS, settings);
       case Routes.auctions:
         return _buildRoute(const AuctionsView(), isIOS, settings);
       case Routes.auctionDetails:

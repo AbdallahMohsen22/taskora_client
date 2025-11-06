@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:taskora/core/dependency_injection/injector.dart';
 import 'package:taskora/core/extensions/localization_extension.dart';
 import 'package:taskora/core/helpers/location_provider.dart';
 import 'package:taskora/core/shared/enums.dart';
@@ -8,11 +10,12 @@ import 'package:taskora/core/shared/widgets/custom_sliver_app_bar.dart';
 import 'package:taskora/core/shared/widgets/gaps.dart';
 import 'package:taskora/core/theme/app_colors.dart';
 import 'package:taskora/core/utils/dimensions.dart';
+import 'package:taskora/features/ads/presentation/cubits/advertisements_cubit.dart';
+import 'package:taskora/features/ads/presentation/cubits/advertisements_state.dart';
 import 'package:taskora/features/ads/presentation/widgets/ad_tab_button.dart';
 import 'package:taskora/features/ads/presentation/widgets/ads_grid_view.dart';
 import 'package:taskora/features/ads/presentation/widgets/ads_list_view.dart';
 import 'package:taskora/features/listings/presentation/widgets/listing_type_layout_button.dart';
-import 'package:taskora/features/main/home/presentation/widgets/carousel_service_widget.dart';
 import 'package:taskora/generated/assets.dart';
 
 class AdsView extends StatefulWidget {
@@ -34,9 +37,20 @@ class _AdsViewState extends State<AdsView> with SingleTickerProviderStateMixin {
     return selectedTab == tab;
   }
 
+  // @override
+  // void initState() {
+  //   super.initState();
+  //   // Load advertisements when view is initialized
+  //   WidgetsBinding.instance.addPostFrameCallback((_) {
+  //     context.read<AdvertisementsCubit>().loadAdvertisements();
+  //   });
+  // }
+
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return BlocProvider.value(
+      value: di<AdvertisementsCubit>()..loadAdvertisements(),
+      child: Scaffold(
       body: SafeArea(
         child: CustomScrollView(
           slivers: [
@@ -133,21 +147,64 @@ class _AdsViewState extends State<AdsView> with SingleTickerProviderStateMixin {
               ),
             ),
             SliverToBoxAdapter(child: hGap8),
-            SliverPadding(
-              padding: EdgeInsets.symmetric(
-                horizontal: Dimensions.p16.w,
-                vertical: Dimensions.p10.h,
-              ),
-              sliver: isLayoutSelected(StoreTabs.list)
-                  ? AdsListView(tab: selectedTab)
-                  : AdsGridView(tab: selectedTab),
+            BlocBuilder<AdvertisementsCubit, AdvertisementsState>(
+              builder: (context, state) {
+                return SliverPadding(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: Dimensions.p16.w,
+                    vertical: Dimensions.p10.h,
+                  ),
+                  sliver: state.when(
+                    initial: () => const SliverToBoxAdapter(
+                      child: SizedBox.shrink(),
+                    ),
+                    loading: () => const SliverToBoxAdapter(
+                      child: Center(
+                        child: CircularProgressIndicator(),
+                      ),
+                    ),
+                    success: (advertisementsData) {
+                      return isLayoutSelected(StoreTabs.list)
+                          ? AdsListView(
+                              tab: selectedTab,
+                              advertisements: advertisementsData.data ?? [],
+                            )
+                          : AdsGridView(
+                              tab: selectedTab,
+                              advertisements: advertisementsData.data ?? [],
+                            );
+                    },
+                    empty: () => const SliverToBoxAdapter(
+                      child: Center(
+                        child: Text('No advertisements found'),
+                      ),
+                    ),
+                    error: (message) => SliverToBoxAdapter(
+                      child: Center(
+                        child: Column(
+                          children: [
+                            Text(message),
+                            ElevatedButton(
+                              onPressed: () {
+                                context
+                                    .read<AdvertisementsCubit>()
+                                    .loadAdvertisements();
+                              },
+                              child: const Text('Retry'),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                );
+              },
             ),
-            const SliverToBoxAdapter(
-              child: CarouselServiceWidget(),
-            ),
+
             SliverToBoxAdapter(child: hGap20),
           ],
         ),
+      ),
       ),
     );
   }

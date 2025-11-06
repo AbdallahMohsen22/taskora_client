@@ -11,9 +11,11 @@ import 'package:taskora/generated/assets.dart';
 class ListingTypeDetailsSection extends StatelessWidget {
   const ListingTypeDetailsSection({
     required this.listingType,
+    this.price,
     super.key,
   });
   final ListingType listingType;
+  final int? price;
 
   @override
   Widget build(BuildContext context) {
@@ -48,7 +50,7 @@ class ListingTypeDetailsSection extends StatelessWidget {
             Row(
               children: [
                 Text(
-                  '1200',
+                  price.toString() ?? "",
                   style: CustomTextStyle.kTextStyleF16.copyWith(
                     fontWeight: FontWeight.w600,
                     color: AppColors.primaryBlue,

@@ -21,8 +21,12 @@ import 'package:taskora/core/shared/cubits/language_cubit/language_cubit.dart'
 import 'package:taskora/core/shared/cubits/user_cubit/user_cubit.dart' as _i917;
 import 'package:taskora/features/ads/data/repositories/advertisements_repository.dart'
     as _i591;
+import 'package:taskora/features/ads/presentation/cubits/ad_details_cubit.dart'
+    as _i447;
 import 'package:taskora/features/ads/presentation/cubits/advertisement_form_data_cubit.dart'
     as _i686;
+import 'package:taskora/features/ads/presentation/cubits/advertisements_cubit.dart'
+    as _i89;
 import 'package:taskora/features/ads/presentation/cubits/create_advertisement_cubit.dart'
     as _i522;
 import 'package:taskora/features/auth/login/data/repositories/login_repository.dart'
@@ -147,6 +151,8 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i60.SendGiftCubit>(() => appModule.sendGiftCubit);
     gh.factory<_i522.CreateAdvertisementCubit>(
         () => appModule.createAdvertisementCubit);
+    gh.factory<_i89.AdvertisementsCubit>(() => appModule.advertisementsCubit);
+    gh.factory<_i447.AdDetailsCubit>(() => appModule.adDetailsCubit);
     await gh.factoryAsync<_i361.Dio>(
       () => appModule.dio,
       preResolve: true,

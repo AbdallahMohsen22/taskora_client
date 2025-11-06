@@ -43,4 +43,3 @@ class CreateAdvertisementRequestModel {
     return formData;
   }
 }
-

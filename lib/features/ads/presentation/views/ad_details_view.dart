@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:taskora/core/constants/api_constants.dart';
+import 'package:taskora/core/dependency_injection/injector.dart';
 import 'package:taskora/core/extensions/context_extensions.dart';
 import 'package:taskora/core/helpers/location_provider.dart';
 import 'package:taskora/core/router/routes.dart';
@@ -7,83 +10,168 @@ import 'package:taskora/core/shared/widgets/custom_sliver_app_bar.dart';
 import 'package:taskora/core/shared/widgets/gaps.dart';
 import 'package:taskora/core/theme/app_colors.dart';
 import 'package:taskora/core/utils/dimensions.dart';
-import 'package:taskora/features/ads/data/models/base_ad_model.dart';
+import 'package:taskora/features/ads/presentation/cubits/ad_details_cubit.dart';
+import 'package:taskora/features/ads/presentation/cubits/ad_details_state.dart';
 import 'package:taskora/features/ads/presentation/widgets/ad_details_ratings_section.dart';
 import 'package:taskora/features/listings/presentation/widgets/contact_the_advertiser_section.dart';
 import 'package:taskora/features/listings/presentation/widgets/listing_type_advantages_section.dart';
 import 'package:taskora/features/listings/presentation/widgets/listing_type_details_image_section.dart';
-import 'package:taskora/features/listings/presentation/widgets/listing_type_details_images_list.dart';
 import 'package:taskora/features/listings/presentation/widgets/listing_type_details_section.dart';
 import 'package:taskora/features/listings/presentation/widgets/listing_type_number_section.dart';
 import 'package:taskora/features/listings/presentation/widgets/location_and_public_facilities_section.dart';
 
-class AdDetailsView extends StatelessWidget {
+class AdDetailsView extends StatefulWidget {
   const AdDetailsView({super.key});
 
   @override
+  State<AdDetailsView> createState() => _AdDetailsViewState();
+}
+
+class _AdDetailsViewState extends State<AdDetailsView> {
+  // @override
+  // void initState() {
+  //   super.initState();
+  //   final args = ModalRoute.of(context)!.settings.arguments;
+  //   // if (args is int) {
+  //   //   WidgetsBinding.instance.addPostFrameCallback((_) {
+  //   //     context.read<AdDetailsCubit>().loadAdvertisementDetails(args);
+  //   //   });
+  //   // }
+  // }
+
+  String _getImageUrl(String? path) {
+    if (path == null || path.isEmpty) return '';
+    if (path.startsWith('http')) {
+      return path;
+    }
+    return '${ApiConstants.imageUrl}$path';
+  }
+
+  @override
   Widget build(BuildContext context) {
-    final args = ModalRoute.of(context)!.settings.arguments! as BaseAd;
-    final baseAd = args;
-    return Scaffold(
+    final args = ModalRoute.of(context)!.settings.arguments;
+    final advertisementId = args is int ? args : null;
+
+    if (advertisementId == null) {
+      return const Scaffold(
+        body: SafeArea(
+          child: Center(
+            child: Text('Invalid Advertisement ID'),
+          ),
+        ),
+      );
+    }
+
+    return BlocProvider.value(
+      value: di<AdDetailsCubit>()..loadAdvertisementDetails(advertisementId),
+      child: Scaffold(
       body: SafeArea(
         child: CustomScrollView(
           slivers: [
             CustomSliverAppBar(
               locationFuture: LocationProvider.getLocation(),
             ),
-            SliverPadding(
-              padding: const EdgeInsets.symmetric(horizontal: Dimensions.p16),
-              sliver: SliverList(
-                delegate: SliverChildListDelegate.fixed(
-                  [
-                    hGap25,
-                    ListingTypeDetailsImageSection(
-                      baseAd: baseAd,
-                      listingType: ListingType.advertisement,
-                      image: baseAd.imageUrl,
+            BlocBuilder<AdDetailsCubit, AdDetailsState>(
+              builder: (context, state) {
+                return SliverPadding(
+                  padding: const EdgeInsets.symmetric(horizontal: Dimensions.p16),
+                  sliver: state.when(
+                    initial: () => const SliverToBoxAdapter(
+                      child: SizedBox.shrink(),
                     ),
-                    hGap25,
-                    ListingTypeDetailsImagesList(
-                      baseAd: baseAd,
-                      listingType: ListingType.advertisement,
-                      image: baseAd.imageUrl,
-                    ),
-                    hGap15,
-                    const ListingTypeNumberSection(
-                      listingType: ListingType.advertisement,
-                    ),
-                    hGap15,
-                    const ListingTypeDetailsSection(
-                      listingType: ListingType.advertisement,
-                    ),
-                    hGap25,
-                    const ContactTheAdvertiserSection(),
-                    hGap25,
-                    const ListingTypeAdvantagesSection(),
-                    hGap25,
-                    const LocationAndPublicFacilitiesSection(),
-                    hGap25,
-                    ElevatedButton(
-                      style: ElevatedButton.styleFrom(
-                        elevation: 0,
-                        backgroundColor: AppColors.white,
-                        foregroundColor: AppColors.primaryBlue,
-                        side: const BorderSide(color: AppColors.primaryBlue),
+                    loading: () => const SliverToBoxAdapter(
+                      child: Center(
+                        child: CircularProgressIndicator(),
                       ),
-                      onPressed: () {
-                        context.pushNamed(Routes.firstStepBooking);
-                      },
-                      child: Text(context.tr.secure_payment),
                     ),
-                    hGap25,
-                    const AdDetailsRatingsSection(),
-                    hGap25,
-                  ],
-                ),
-              ),
+                    success: (advertisementDetails) {
+                      final firstImage = advertisementDetails.images != null &&
+                              advertisementDetails.images!.isNotEmpty
+                          ? _getImageUrl(advertisementDetails.images!.first.path)
+                          : '';
+
+                      return SliverList(
+                        delegate: SliverChildListDelegate.fixed(
+                          [
+                            hGap25,
+                            if (firstImage.isNotEmpty)
+                              ListingTypeDetailsImageSection(
+                                listingType: ListingType.advertisement,
+                                image: firstImage,
+                              ),
+                            // hGap25,
+                            // ListingTypeDetailsImagesList(
+                            //   listingType: ListingType.advertisement,
+                            //   image: firstImage,
+                            // ),
+                            hGap25,
+                            ListingTypeNumberSection(
+                              listingType: ListingType.advertisement,
+                              status: advertisementDetails.status,
+                              sku: advertisementDetails.SKU,
+                            ),
+                            hGap15,
+                            ListingTypeDetailsSection(
+                              listingType: ListingType.advertisement,
+                              price: advertisementDetails.price
+                            ),
+                            hGap25,
+                            const ContactTheAdvertiserSection(),
+                            hGap25,
+                            ListingTypeAdvantagesSection(
+                              description: advertisementDetails.description,
+                              shortDescription: advertisementDetails.shortDescription,
+                            ),
+                            hGap25,
+                            LocationAndPublicFacilitiesSection(
+                              location: advertisementDetails.location,
+                            ),
+                            hGap25,
+                            ElevatedButton(
+                              style: ElevatedButton.styleFrom(
+                                elevation: 0,
+                                backgroundColor: AppColors.white,
+                                foregroundColor: AppColors.primaryBlue,
+                                side: const BorderSide(
+                                  color: AppColors.primaryBlue,
+                                ),
+                              ),
+                              onPressed: () {
+                                context.pushNamed(Routes.firstStepBooking);
+                              },
+                              child: Text(context.tr.secure_payment),
+                            ),
+                            hGap25,
+                            const AdDetailsRatingsSection(),
+                            hGap25,
+                          ],
+                        ),
+                      );
+                    },
+                    error: (message) => SliverToBoxAdapter(
+                      child: Center(
+                        child: Column(
+                          children: [
+                            Text(message),
+                            ElevatedButton(
+                              onPressed: () {
+                                context
+                                    .read<AdDetailsCubit>()
+                                    .loadAdvertisementDetails(advertisementId);
+                              },
+                              child: const Text('Retry'),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                );
+              },
             ),
           ],
         ),
+      ),
       ),
     );
   }

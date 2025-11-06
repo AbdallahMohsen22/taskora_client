@@ -66,4 +66,10 @@ class ApiConstants {
   static const getOneAdvertisementEndPoint = "v1/advertisements/{advertisementId}";
   static const updateAdvertisementEndPoint = "v1/advertisements/{advertisementId}";
 
+  /// Auction
+  static const createAuctionEndPoint = "v1/auctions";
+  static const getAllAuctionsEndPoint = "v1/auctions";
+  static const getOneAuctionEndPoint = "v1/auctions/{auctionId}";
+  static const updateAuctionEndPoint = "v1/auctions/{auctionId}";
+
 }
