@@ -19,6 +19,12 @@ import 'package:taskora/core/shared/cubits/app_cubit/app_cubit.dart' as _i467;
 import 'package:taskora/core/shared/cubits/language_cubit/language_cubit.dart'
     as _i103;
 import 'package:taskora/core/shared/cubits/user_cubit/user_cubit.dart' as _i917;
+import 'package:taskora/features/ads/data/repositories/advertisements_repository.dart'
+    as _i591;
+import 'package:taskora/features/ads/presentation/cubits/advertisement_form_data_cubit.dart'
+    as _i686;
+import 'package:taskora/features/ads/presentation/cubits/create_advertisement_cubit.dart'
+    as _i522;
 import 'package:taskora/features/auth/login/data/repositories/login_repository.dart'
     as _i41;
 import 'package:taskora/features/auth/login/presentation/cubits/login_cubit.dart'
@@ -139,6 +145,8 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i139.ReviewOrderCubit>(() => appModule.reviewOrderCubit);
     gh.factory<_i545.OrderDetailsCubit>(() => appModule.orderDetailsCubit);
     gh.factory<_i60.SendGiftCubit>(() => appModule.sendGiftCubit);
+    gh.factory<_i522.CreateAdvertisementCubit>(
+        () => appModule.createAdvertisementCubit);
     await gh.factoryAsync<_i361.Dio>(
       () => appModule.dio,
       preResolve: true,
@@ -166,6 +174,8 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i944.OrdersRepository>(() => appModule.ordersRepository);
     gh.lazySingleton<_i616.SendGiftRepository>(
         () => appModule.sendGiftRepository);
+    gh.lazySingleton<_i686.AdvertisementFormDataCubit>(
+        () => appModule.advertisementFormDataCubit);
     gh.lazySingleton<_i37.LocationService>(
         () => appModule.getLocationService());
     gh.lazySingleton<_i848.ApiClient>(
@@ -174,6 +184,8 @@ extension GetItInjectableX on _i174.GetIt {
           gh<_i848.ApiClient>(),
           gh<_i361.Dio>(),
         ));
+    gh.factory<_i591.AdvertisementsRepository>(
+        () => appModule.getAdvertisementsRepository(gh<_i848.ApiClient>()));
     gh.factory<_i41.LoginRepository>(
         () => _i41.LoginRepository(gh<_i848.ApiClient>()));
     gh.factory<_i938.RegisterRepository>(

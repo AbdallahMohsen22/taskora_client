@@ -1,0 +1,21 @@
+import 'package:json_annotation/json_annotation.dart';
+
+part 'create_advertisement_response_model.g.dart';
+
+@JsonSerializable()
+class CreateAdvertisementResponseModel {
+  final bool? success;
+  final String? message;
+  final dynamic data;
+
+  CreateAdvertisementResponseModel({
+    this.success,
+    this.message,
+    this.data,
+  });
+
+  factory CreateAdvertisementResponseModel.fromJson(Map<String, dynamic> json) =>
+      _$CreateAdvertisementResponseModelFromJson(json);
+
+  Map<String, dynamic> toJson() => _$CreateAdvertisementResponseModelToJson(this);
+}

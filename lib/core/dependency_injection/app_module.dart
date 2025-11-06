@@ -40,6 +40,9 @@ import 'package:taskora/features/main/orders/presentation/cubits/create_order_cu
 import 'package:taskora/features/main/orders/presentation/cubits/orders_cubit.dart';
 import 'package:taskora/features/main/orders/presentation/cubits/order_details_cubit.dart';
 import 'package:taskora/features/booking/presentation/cubits/review_order_cubit.dart';
+import 'package:taskora/features/ads/data/repositories/advertisements_repository.dart';
+import 'package:taskora/features/ads/presentation/cubits/create_advertisement_cubit.dart';
+import 'package:taskora/features/ads/presentation/cubits/advertisement_form_data_cubit.dart';
 
 @module
 abstract class AppModule {
@@ -168,6 +171,20 @@ abstract class AppModule {
 
   @injectable
   SendGiftCubit get sendGiftCubit => SendGiftCubit();
+
+  /// <!------ Advertisements ------->
+  @factoryMethod
+  AdvertisementsRepository getAdvertisementsRepository(
+    ApiClient apiClient,
+  ) => AdvertisementsRepository(apiClient);
+
+  @injectable
+  CreateAdvertisementCubit get createAdvertisementCubit =>
+      CreateAdvertisementCubit();
+
+  @lazySingleton
+  AdvertisementFormDataCubit get advertisementFormDataCubit =>
+      AdvertisementFormDataCubit();
 
   // FCM Token Cubit provided via @injectable on the cubit class
 

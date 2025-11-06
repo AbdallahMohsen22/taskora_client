@@ -1,6 +1,9 @@
+import 'dart:io';
+
 import 'package:dio/dio.dart';
 import 'package:retrofit/retrofit.dart';
 import 'package:taskora/core/constants/api_constants.dart';
+import 'package:taskora/features/ads/data/create_advertisement_response_model.dart';
 import 'package:taskora/features/auth/login/data/model/login_request_model.dart';
 import 'package:taskora/features/auth/login/data/model/login_response_model.dart';
 import 'package:taskora/features/auth/profile/data/models/update_profile_request_model.dart';
@@ -67,8 +70,8 @@ abstract class ApiClient {
 
   @POST(ApiConstants.updateProfileEndPoint)
   Future<UpdateProfileResponseModel> updateProfile(
-      @Body() UpdateProfileRequestModel updateProfileRequestModel,
-      );
+    @Body() UpdateProfileRequestModel updateProfileRequestModel,
+  );
 
   @PATCH(ApiConstants.updateFcmTokenEndPoint)
   Future<UpdateFcmTokenResponseModel> updateFcmToken(
@@ -157,7 +160,6 @@ abstract class ApiClient {
     @Body() CreateOrderRequestModel createOrderRequestModel,
   );
 
-
   @POST(ApiConstants.reviewOrderEndPoint)
   Future<ReviewOrderResponseModel> reviewOrder(
     @Body() ReviewOrderRequestModel reviewOrderRequestModel,
@@ -165,6 +167,22 @@ abstract class ApiClient {
 
   @GET(ApiConstants.orderDetailsEndPoint)
   Future<OrderDetailsResponseModel> orderDetails(
-      @Path("orderId") int orderId,
-      );
+    @Path("orderId") int orderId,
+  );
+
+  /// Advertisements
+  @MultiPart()
+  @POST(ApiConstants.createAdvertisementsEndPoint)
+  Future<CreateAdvertisementResponseModel> createAdvertisements(
+    @Part(name: 'category_id') int categoryId,
+    @Part() String title,
+    @Part() String price,
+    @Part(name: 'short_description') String shortDescription,
+    @Part() String description,
+    @Part(name: 'location[lat]') String locationLat,
+    @Part(name: 'location[long]') String locationLong,
+    @Part(name: 'is_distinct') int isDistinct,
+    @Part(name: 'images[]') List<File> images,
+    @Part(name: 'video_path') File? videoPath,
+  );
 }

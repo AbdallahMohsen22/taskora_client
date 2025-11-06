@@ -19,10 +19,12 @@ class AddListingHeader extends StatelessWidget {
       leading: CircleAvatar(
         backgroundColor: AppColors.grey.shade100,
         child: Center(
-          child: Icon(
-            Icons.arrow_back_ios,
+          child: IconButton(
+            icon: Icon(Icons.arrow_back_ios,size: 20.sp),
             color: AppColors.primaryBlue,
-            size: 20.sp,
+             onPressed: () {
+              Navigator.pop(context);
+             },
           ),
         ),
       ),

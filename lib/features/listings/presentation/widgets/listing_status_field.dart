@@ -7,7 +7,12 @@ import 'package:taskora/core/theme/app_colors.dart';
 import 'package:taskora/core/theme/app_text_styles.dart';
 
 class StatusField extends StatefulWidget {
-  const StatusField({super.key});
+  final Function(ListingStatus?)? onStatusChanged;
+
+  const StatusField({
+    super.key,
+    this.onStatusChanged,
+  });
 
   @override
   State<StatusField> createState() => _StatusFieldState();
@@ -18,6 +23,7 @@ class _StatusFieldState extends State<StatusField> {
 
   Future<void> selectStatus(ListingStatus status) async {
     statusNotifier.value = status;
+    widget.onStatusChanged?.call(status);
   }
 
   @override
