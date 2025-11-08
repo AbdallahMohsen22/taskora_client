@@ -29,8 +29,6 @@ import 'package:taskora/features/ads/presentation/cubits/advertisements_cubit.da
     as _i89;
 import 'package:taskora/features/ads/presentation/cubits/create_advertisement_cubit.dart'
     as _i522;
-import 'package:taskora/features/auctions/data/repositories/auctions_repository.dart'
-    as _i838;
 import 'package:taskora/features/auctions/presentation/cubits/auction_form_data_cubit.dart'
     as _i225;
 import 'package:taskora/features/auctions/presentation/cubits/create_auction_cubit.dart'
@@ -196,10 +194,6 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i848.ApiClient>(
         () => appModule.getApiClient(gh<_i361.Dio>()));
     gh.factory<_i438.ProfileRepository>(() => appModule.getProfileRepository(
-          gh<_i848.ApiClient>(),
-          gh<_i361.Dio>(),
-        ));
-    gh.factory<_i838.AuctionsRepository>(() => appModule.getAuctionsRepository(
           gh<_i848.ApiClient>(),
           gh<_i361.Dio>(),
         ));

@@ -48,22 +48,35 @@ extension StringExtensions on String {
   /// Removes or replaces invalid UTF-8 characters that could cause encoding errors.
   String sanitizeForUtf8() {
     try {
-      // Encode to UTF-8 bytes and decode back to ensure valid UTF-8
-      // This will throw if the string contains invalid UTF-8 sequences
+      // First, try to encode and decode to validate UTF-8
       final bytes = utf8.encode(this);
-      return utf8.decode(bytes, allowMalformed: false);
+      final decoded = utf8.decode(bytes, allowMalformed: false);
+
+      // Verify the decoded string can be re-encoded without issues
+      final reEncoded = utf8.encode(decoded);
+      utf8.decode(reEncoded, allowMalformed: false);
+
+      return decoded;
     } catch (_) {
-      // If encoding fails, try to decode with malformed characters allowed
-      // This will replace invalid sequences with the Unicode replacement character
+      // If strict decoding fails, use allowMalformed to replace invalid sequences
       try {
         final bytes = utf8.encode(this);
-        return utf8.decode(bytes, allowMalformed: true);
+        final decoded = utf8.decode(bytes, allowMalformed: true);
+
+        // Remove replacement characters (U+FFFD) that indicate malformed sequences
+        return decoded.replaceAll('\uFFFD', '');
       } catch (_) {
-        // If still fails, filter out invalid runes
-        // Valid Unicode range is 0x0000 to 0x10FFFF
-        return String.fromCharCodes(
-          this.runes.where((rune) => rune >= 0 && rune <= 0x10FFFF),
-        );
+        // If still fails, filter out invalid runes and build a clean string
+        // Valid Unicode range is 0x0000 to 0x10FFFF, excluding surrogates
+        final validRunes = <int>[];
+        for (final rune in this.runes) {
+          // Valid Unicode scalar values (excluding surrogates)
+          if (rune >= 0 && rune <= 0xD7FF ||
+              rune >= 0xE000 && rune <= 0x10FFFF) {
+            validRunes.add(rune);
+          }
+        }
+        return String.fromCharCodes(validRunes);
       }
     }
   }
