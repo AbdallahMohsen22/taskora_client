@@ -14,3 +14,4 @@ class CreateAdvertisementState with _$CreateAdvertisementState {
   }) = _Error;
 }
 
+

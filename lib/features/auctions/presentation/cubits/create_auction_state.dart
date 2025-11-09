@@ -15,3 +15,4 @@ class CreateAuctionState with _$CreateAuctionState {
 }
 
 
+

@@ -1,0 +1,169 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+
+part of 'one_auction_details_response_model.dart';
+
+// **************************************************************************
+// JsonSerializableGenerator
+// **************************************************************************
+
+OneAuctionDetailsResponseModel _$OneAuctionDetailsResponseModelFromJson(
+        Map<String, dynamic> json) =>
+    OneAuctionDetailsResponseModel(
+      success: json['success'] as bool,
+      message: json['message'] as String,
+      data: AuctionDetailsData.fromJson(json['data'] as Map<String, dynamic>),
+    );
+
+Map<String, dynamic> _$OneAuctionDetailsResponseModelToJson(
+        OneAuctionDetailsResponseModel instance) =>
+    <String, dynamic>{
+      'success': instance.success,
+      'message': instance.message,
+      'data': instance.data.toJson(),
+    };
+
+AuctionDetailsData _$AuctionDetailsDataFromJson(Map<String, dynamic> json) =>
+    AuctionDetailsData(
+      id: (json['id'] as num).toInt(),
+      title: json['title'] as String,
+      price: json['price'] as num,
+      SKU: json['SKU'] as String,
+      location:
+          LocationModel.fromJson(json['location'] as Map<String, dynamic>),
+      videoPath: json['video_path'] as String?,
+      status: json['status'] as String,
+      sellerPhone: json['seller_phone'] as String?,
+      shortDescription: json['short_description'] as String,
+      description: json['description'] as String,
+      isDistinct: (json['is_distinct'] as num).toInt(),
+      type: json['type'] as String,
+      categoryId: (json['category_id'] as num).toInt(),
+      userId: (json['user_id'] as num).toInt(),
+      createdAt: json['created_at'] as String,
+      updatedAt: json['updated_at'] as String,
+      viewsNumber: (json['views_number'] as num).toInt(),
+      auction: AuctionModel.fromJson(json['auction'] as Map<String, dynamic>),
+      images: (json['images'] as List<dynamic>)
+          .map((e) => ImageModel.fromJson(e as Map<String, dynamic>))
+          .toList(),
+      auctionBids: json['auction_bids'] as List<dynamic>,
+      category:
+          CategoryModel.fromJson(json['category'] as Map<String, dynamic>),
+      user: UserModel.fromJson(json['user'] as Map<String, dynamic>),
+    );
+
+Map<String, dynamic> _$AuctionDetailsDataToJson(AuctionDetailsData instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'title': instance.title,
+      'price': instance.price,
+      'SKU': instance.SKU,
+      'location': instance.location.toJson(),
+      'video_path': instance.videoPath,
+      'status': instance.status,
+      'seller_phone': instance.sellerPhone,
+      'short_description': instance.shortDescription,
+      'description': instance.description,
+      'is_distinct': instance.isDistinct,
+      'type': instance.type,
+      'category_id': instance.categoryId,
+      'user_id': instance.userId,
+      'created_at': instance.createdAt,
+      'updated_at': instance.updatedAt,
+      'views_number': instance.viewsNumber,
+      'auction': instance.auction.toJson(),
+      'images': instance.images.map((e) => e.toJson()).toList(),
+      'auction_bids': instance.auctionBids,
+      'category': instance.category.toJson(),
+      'user': instance.user.toJson(),
+    };
+
+LocationModel _$LocationModelFromJson(Map<String, dynamic> json) =>
+    LocationModel(
+      lat: json['lat'] as String,
+      longValue: json['long'] as String,
+    );
+
+Map<String, dynamic> _$LocationModelToJson(LocationModel instance) =>
+    <String, dynamic>{
+      'lat': instance.lat,
+      'long': instance.longValue,
+    };
+
+AuctionModel _$AuctionModelFromJson(Map<String, dynamic> json) => AuctionModel(
+      id: (json['id'] as num).toInt(),
+      productId: (json['product_id'] as num).toInt(),
+      winnerId: (json['winner_id'] as num?)?.toInt(),
+      date: json['date'] as String,
+      startTime: json['start_time'] as String,
+      endTime: json['end_time'] as String,
+      currentPrice: json['current_price'] as String,
+      minimumIncrease: (json['minimum_increase'] as num).toInt(),
+      autoStartAfterEnd: (json['auto_start_after_end'] as num).toInt(),
+      userProductReceived: json['user_product_received'] as bool?,
+      merchantProductReceived: json['merchant_product_received'] as bool?,
+      createdAt: json['created_at'] as String,
+      updatedAt: json['updated_at'] as String,
+      winner: json['winner'],
+    );
+
+Map<String, dynamic> _$AuctionModelToJson(AuctionModel instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'product_id': instance.productId,
+      'winner_id': instance.winnerId,
+      'date': instance.date,
+      'start_time': instance.startTime,
+      'end_time': instance.endTime,
+      'current_price': instance.currentPrice,
+      'minimum_increase': instance.minimumIncrease,
+      'auto_start_after_end': instance.autoStartAfterEnd,
+      'user_product_received': instance.userProductReceived,
+      'merchant_product_received': instance.merchantProductReceived,
+      'created_at': instance.createdAt,
+      'updated_at': instance.updatedAt,
+      'winner': instance.winner,
+    };
+
+ImageModel _$ImageModelFromJson(Map<String, dynamic> json) => ImageModel(
+      id: (json['id'] as num).toInt(),
+      path: json['path'] as String,
+      imageableType: json['imageable_type'] as String,
+      imageableId: (json['imageable_id'] as num).toInt(),
+    );
+
+Map<String, dynamic> _$ImageModelToJson(ImageModel instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'path': instance.path,
+      'imageable_type': instance.imageableType,
+      'imageable_id': instance.imageableId,
+    };
+
+CategoryModel _$CategoryModelFromJson(Map<String, dynamic> json) =>
+    CategoryModel(
+      id: (json['id'] as num).toInt(),
+      nameAr: json['name_ar'] as String,
+      nameEn: json['name_en'] as String,
+    );
+
+Map<String, dynamic> _$CategoryModelToJson(CategoryModel instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'name_ar': instance.nameAr,
+      'name_en': instance.nameEn,
+    };
+
+UserModel _$UserModelFromJson(Map<String, dynamic> json) => UserModel(
+      id: (json['id'] as num).toInt(),
+      firstName: json['first_name'] as String,
+      lastName: json['last_name'] as String,
+      phone: json['phone'] as String,
+    );
+
+Map<String, dynamic> _$UserModelToJson(UserModel instance) => <String, dynamic>{
+      'id': instance.id,
+      'first_name': instance.firstName,
+      'last_name': instance.lastName,
+      'phone': instance.phone,
+    };

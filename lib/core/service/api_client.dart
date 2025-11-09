@@ -8,6 +8,7 @@ import 'package:taskora/features/ads/data/models/get_all_advertisement_response_
 import 'package:taskora/features/ads/data/models/one_advertisement_details_response_model.dart';
 import 'package:taskora/features/auctions/data/models/create_auction_response_model.dart';
 import 'package:taskora/features/auctions/data/models/get_all_auctions_response_model.dart';
+import 'package:taskora/features/auctions/data/models/one_auction_details_response_model.dart';
 import 'package:taskora/features/auth/login/data/model/login_request_model.dart';
 import 'package:taskora/features/auth/login/data/model/login_response_model.dart';
 import 'package:taskora/features/auth/profile/data/models/update_profile_request_model.dart';
@@ -223,4 +224,9 @@ abstract class ApiClient {
 
   @GET(ApiConstants.getAllAuctionsEndPoint)
   Future<GetAllAuctionsResponseModel> getAllAuctions();
+
+  @GET(ApiConstants.getOneAuctionEndPoint)
+  Future<OneAuctionDetailsResponseModel> getOneAuction(
+      @Path("auctionId") int auctionId,
+      );
 }

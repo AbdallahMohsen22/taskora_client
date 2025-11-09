@@ -7,17 +7,26 @@ import 'package:taskora/core/shared/widgets/gaps.dart';
 import 'package:taskora/core/theme/app_colors.dart';
 import 'package:taskora/core/theme/app_text_styles.dart';
 import 'package:taskora/features/ads/data/models/one_advertisement_details_response_model.dart';
+import 'package:taskora/features/auctions/data/models/one_auction_details_response_model.dart';
 import 'package:taskora/generated/assets.dart';
 
 class LocationAndPublicFacilitiesSection extends StatelessWidget {
   const LocationAndPublicFacilitiesSection({
     this.location,
+    this.auctionLocation,
     super.key,
   });
 
   final AdvertisementLocation? location;
+  final LocationModel? auctionLocation;
 
   String _formatLocation() {
+    if (auctionLocation != null) {
+      final lat = auctionLocation!.lat;
+      final long = auctionLocation!.longValue;
+      if (lat.isEmpty && long.isEmpty) return '';
+      return '${lat.isNotEmpty ? lat : 'N/A'}, ${long.isNotEmpty ? long : 'N/A'}';
+    }
     if (location == null) return '';
     final lat = location!.lat ?? '';
     final long = location!.long ?? '';
@@ -26,13 +35,17 @@ class LocationAndPublicFacilitiesSection extends StatelessWidget {
   }
 
   void _viewLocationOnMap(BuildContext context) {
-    if (location == null || location!.lat == null || location!.long == null) {
-      return;
+    double? lat;
+    double? lng;
+    
+    if (auctionLocation != null) {
+      lat = double.tryParse(auctionLocation!.lat);
+      lng = double.tryParse(auctionLocation!.longValue);
+    } else if (location != null) {
+      lat = double.tryParse(location!.lat ?? '');
+      lng = double.tryParse(location!.long ?? '');
     }
-
-    final lat = double.tryParse(location!.lat ?? '');
-    final lng = double.tryParse(location!.long ?? '');
-
+    
     if (lat == null || lng == null) {
       return;
     }
@@ -49,11 +62,14 @@ class LocationAndPublicFacilitiesSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final hasLocation = location != null &&
-        location!.lat != null &&
-        location!.long != null &&
-        location!.lat!.isNotEmpty &&
-        location!.long!.isNotEmpty;
+    final hasLocation = (auctionLocation != null &&
+            auctionLocation!.lat.isNotEmpty &&
+            auctionLocation!.longValue.isNotEmpty) ||
+        (location != null &&
+            location!.lat != null &&
+            location!.long != null &&
+            location!.lat!.isNotEmpty &&
+            location!.long!.isNotEmpty);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
