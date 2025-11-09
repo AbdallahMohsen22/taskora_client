@@ -74,4 +74,7 @@ class ApiConstants {
   static const getOneAuctionEndPoint = "v1/auctions/{auctionId}";
   static const updateAuctionEndPoint = "v1/auctions/{auctionId}";
 
+  /// Wallet
+  static const getMyBalanceEndPoint = "v1/wallets/my-balance";
+
 }

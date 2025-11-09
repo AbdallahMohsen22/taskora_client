@@ -49,6 +49,7 @@ import 'package:taskora/features/service_details/data/models/additional_services
 import 'package:taskora/features/service_details/data/models/services_details_response_model.dart';
 import 'package:taskora/features/services/data/models/get_all_services_response_model.dart';
 import 'package:taskora/features/sliders/data/models/sliders_response_model.dart';
+import 'package:taskora/features/wallet/data/models/get_balance_response_model.dart';
 
 part 'api_client.g.dart';
 
@@ -237,4 +238,11 @@ abstract class ApiClient {
   Future<OneAuctionDetailsResponseModel> getOneAuction(
       @Path("auctionId") int auctionId,
       );
+
+
+  /// Wallet
+  @GET(ApiConstants.getMyBalanceEndPoint)
+  Future<GetBalanceResponseModel> getMyBalance();
+
+
 }

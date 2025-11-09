@@ -147,8 +147,8 @@ class _TechnicalSupportViewState extends State<TechnicalSupportView> {
                                           Expanded(
                                             child: Text(
                                               state.contactUsData.phone!,
-                                              style: CustomTextStyle
-                                                  .kTextStyleF14,
+                                              style:
+                                                  CustomTextStyle.kTextStyleF14,
                                             ),
                                           ),
                                         ],
@@ -183,8 +183,8 @@ class _TechnicalSupportViewState extends State<TechnicalSupportView> {
                                           Expanded(
                                             child: Text(
                                               state.contactUsData.email!,
-                                              style: CustomTextStyle
-                                                  .kTextStyleF14,
+                                              style:
+                                                  CustomTextStyle.kTextStyleF14,
                                             ),
                                           ),
                                         ],
@@ -219,8 +219,8 @@ class _TechnicalSupportViewState extends State<TechnicalSupportView> {
                                           Expanded(
                                             child: Text(
                                               state.contactUsData.address!,
-                                              style: CustomTextStyle
-                                                  .kTextStyleF14,
+                                              style:
+                                                  CustomTextStyle.kTextStyleF14,
                                             ),
                                           ),
                                         ],
@@ -421,10 +421,9 @@ class _TechnicalSupportViewState extends State<TechnicalSupportView> {
                                     width: 20,
                                     child: CircularProgressIndicator(
                                       strokeWidth: 2,
-                                      valueColor:
-                                          AlwaysStoppedAnimation<Color>(
-                                            Colors.white,
-                                          ),
+                                      valueColor: AlwaysStoppedAnimation<Color>(
+                                        Colors.white,
+                                      ),
                                     ),
                                   )
                                 : Text(

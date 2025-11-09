@@ -129,6 +129,10 @@ import 'package:taskora/features/sliders/data/repositories/sliders_repository.da
     as _i104;
 import 'package:taskora/features/sliders/presentation/cubits/sliders_cubit.dart'
     as _i508;
+import 'package:taskora/features/wallet/data/repositories/wallet_repository.dart'
+    as _i126;
+import 'package:taskora/features/wallet/presentation/cubits/balance_cubit.dart'
+    as _i767;
 
 extension GetItInjectableX on _i174.GetIt {
 // initializes the registration of main-scope dependencies inside of GetIt
@@ -174,6 +178,7 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i116.CreateAuctionCubit>(() => appModule.createAuctionCubit);
     gh.factory<_i47.AuctionDetailsCubit>(() => appModule.auctionDetailsCubit);
     gh.factory<_i247.SearchCubit>(() => appModule.searchCubit);
+    gh.factory<_i767.BalanceCubit>(() => appModule.balanceCubit);
     await gh.factoryAsync<_i361.Dio>(
       () => appModule.dio,
       preResolve: true,
@@ -205,6 +210,7 @@ extension GetItInjectableX on _i174.GetIt {
         () => appModule.advertisementFormDataCubit);
     gh.lazySingleton<_i225.AuctionFormDataCubit>(
         () => appModule.auctionFormDataCubit);
+    gh.lazySingleton<_i126.WalletRepository>(() => appModule.walletRepository);
     gh.lazySingleton<_i37.LocationService>(
         () => appModule.getLocationService());
     gh.lazySingleton<_i848.ApiClient>(
