@@ -1,20 +1,39 @@
 import 'package:flutter/material.dart';
 import 'package:taskora/core/shared/enums.dart';
 import 'package:taskora/features/auctions/data/models/auction_model.dart';
+import 'package:taskora/features/auctions/data/models/get_all_auctions_response_model.dart';
+import 'package:taskora/features/auctions/data/models/product_to_auction_mapper.dart';
 import 'package:taskora/features/auctions/presentation/widgets/auction_list_item.dart';
 
 class AuctionsListView extends StatelessWidget {
-  const AuctionsListView({required this.tab, super.key});
+  const AuctionsListView({
+    required this.tab,
+    required this.auctions,
+    super.key,
+  });
 
   final AuctionTabs tab;
+  final List<Product> auctions;
+
+  List<AuctionModel> _filterAuctions() {
+    final auctionModels = auctions.map((product) => product.toAuctionModel()).toList();
+    
+    if (tab == AuctionTabs.all) {
+      return auctionModels;
+    }
+    
+    return auctionModels.where((auction) => auction.type == tab).toList();
+  }
 
   @override
   Widget build(BuildContext context) {
-    final allAuctions = dummyAuctions();
+    final filteredAuctions = _filterAuctions();
 
-    final filteredAuctions = tab == AuctionTabs.all
-        ? allAuctions
-        : allAuctions.where((auction) => auction.type == tab).toList();
+    if (filteredAuctions.isEmpty) {
+      return const SliverToBoxAdapter(
+        child: SizedBox.shrink(),
+      );
+    }
 
     return SliverList(
       delegate: SliverChildBuilderDelegate(

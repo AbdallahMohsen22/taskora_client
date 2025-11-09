@@ -1,0 +1,146 @@
+import 'package:taskora/core/constants/api_constants.dart';
+import 'package:taskora/core/shared/enums.dart';
+import 'package:taskora/features/auctions/data/models/auction_model.dart';
+import 'package:taskora/features/auctions/data/models/get_all_auctions_response_model.dart';
+
+extension ProductToAuctionMapper on Product {
+  AuctionModel toAuctionModel() {
+    // Parse auction date and end time
+    DateTime? auctionEndDateTime;
+    Duration countdown = Duration.zero;
+    String statusText = status ?? "غير محدد";
+
+    try {
+      // Parse date (format: YYYY-MM-DD)
+      if (auction.date != null) {
+        final dateParts = auction.date!.split('-');
+        if (dateParts.length == 3) {
+          final year = int.parse(dateParts[0]);
+          final month = int.parse(dateParts[1]);
+          final day = int.parse(dateParts[2]);
+
+          // Parse end time (format: HH:mm:ss)
+          if (auction.end_time != null) {
+            final timeParts = auction.end_time!.split(':');
+            if (timeParts.length >= 2) {
+              final hour = int.parse(timeParts[0]);
+              final minute = int.parse(timeParts[1]);
+
+              auctionEndDateTime = DateTime(year, month, day, hour, minute);
+              final now = DateTime.now();
+
+              if (auctionEndDateTime.isAfter(now)) {
+                countdown = auctionEndDateTime.difference(now);
+                statusText = "جارى";
+              } else {
+                countdown = Duration.zero;
+                statusText = "منتهى";
+              }
+            }
+          }
+        }
+      }
+    } catch (e) {
+      // If parsing fails, use default values
+      countdown = Duration.zero;
+      statusText = status ?? "غير محدد";
+    }
+
+    // Get highest bidder name
+    String highestBidName = "لم يبدأ بعد";
+    if (auction_bids != null && auction_bids!.isNotEmpty) {
+      // Sort by bid amount (descending) and get the first one
+      final sortedBids = List<AuctionBid>.from(auction_bids!)
+        ..sort((a, b) {
+          final aAmount = double.tryParse(a.bids_amount ?? '0') ?? 0;
+          final bAmount = double.tryParse(b.bids_amount ?? '0') ?? 0;
+          return bAmount.compareTo(aAmount);
+        });
+      if (sortedBids.isNotEmpty) {
+        final highestBid = sortedBids.first;
+        if (highestBid.user != null) {
+          final firstName = highestBid.user!.first_name ?? '';
+          final lastName = highestBid.user!.last_name ?? '';
+          highestBidName = "$firstName $lastName".trim();
+          if (highestBidName.isEmpty) {
+            highestBidName = "لم يبدأ بعد";
+          }
+        }
+      }
+    }
+
+    // Get image URL (use first image if available)
+    final String imageUrl;
+    if (images != null && images!.isNotEmpty) {
+      final imagePath = images!.first.path;
+      if (imagePath != null) {
+        if (imagePath.startsWith('http')) {
+          imageUrl = imagePath;
+        } else {
+          imageUrl = '${ApiConstants.imageUrl}$imagePath';
+        }
+      } else {
+        imageUrl = "https://via.placeholder.com/150"; // fallback image
+      }
+    } else {
+      imageUrl = "https://via.placeholder.com/150"; // fallback image
+    }
+
+    // Map type string to AuctionTabs enum
+    AuctionTabs auctionType = AuctionTabs.all;
+    if (type != null) {
+      final typeLower = type!.toLowerCase();
+      if (typeLower == 'previous' || typeLower == 'previousauctions') {
+        auctionType = AuctionTabs.previousAuctions;
+      } else if (typeLower == 'roaming' || typeLower == 'roamingauctions') {
+        auctionType = AuctionTabs.roamingAuctions;
+      }
+    }
+
+    // Format prices
+    final currentPrice = auction.current_price ?? '0';
+    final productPrice = price ?? 0;
+    final priceAfterDiscount = "رس $currentPrice";
+    final priceBeforeDiscount = "رس $productPrice";
+
+    // Parse date for the model
+    DateTime auctionDate;
+    try {
+      if (auction.date != null) {
+        final dateParts = auction.date!.split('-');
+        if (dateParts.length == 3) {
+          auctionDate = DateTime(
+            int.parse(dateParts[0]),
+            int.parse(dateParts[1]),
+            int.parse(dateParts[2]),
+          );
+        } else {
+          auctionDate = DateTime.now();
+        }
+      } else {
+        auctionDate = DateTime.now();
+      }
+    } catch (e) {
+      auctionDate = DateTime.now();
+    }
+
+    return AuctionModel(
+      id: (id ?? 0).toString(),
+      title: title ?? '',
+      description: (short_description?.isNotEmpty == true)
+          ? short_description!
+          : (description ?? ''),
+      imageUrl: imageUrl,
+      status: statusText,
+      highestBidName: highestBidName,
+      countdown: countdown,
+      type: auctionType,
+      priceAfterDiscount: priceAfterDiscount,
+      priceBeforeDiscount: priceBeforeDiscount,
+      date: auctionDate,
+      isFollowed: false,
+      isFavourite: false,
+    );
+  }
+}
+

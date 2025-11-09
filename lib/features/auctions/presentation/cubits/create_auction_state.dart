@@ -14,3 +14,4 @@ class CreateAuctionState with _$CreateAuctionState {
   }) = _Error;
 }
 
+

@@ -29,8 +29,12 @@ import 'package:taskora/features/ads/presentation/cubits/advertisements_cubit.da
     as _i89;
 import 'package:taskora/features/ads/presentation/cubits/create_advertisement_cubit.dart'
     as _i522;
+import 'package:taskora/features/auctions/data/repositories/auctions_repository.dart'
+    as _i838;
 import 'package:taskora/features/auctions/presentation/cubits/auction_form_data_cubit.dart'
     as _i225;
+import 'package:taskora/features/auctions/presentation/cubits/auctions_cubit.dart'
+    as _i604;
 import 'package:taskora/features/auctions/presentation/cubits/create_auction_cubit.dart'
     as _i116;
 import 'package:taskora/features/auth/login/data/repositories/login_repository.dart'
@@ -157,6 +161,7 @@ extension GetItInjectableX on _i174.GetIt {
         () => appModule.createAdvertisementCubit);
     gh.factory<_i89.AdvertisementsCubit>(() => appModule.advertisementsCubit);
     gh.factory<_i447.AdDetailsCubit>(() => appModule.adDetailsCubit);
+    gh.factory<_i604.AuctionsCubit>(() => appModule.auctionsCubit);
     gh.factory<_i116.CreateAuctionCubit>(() => appModule.createAuctionCubit);
     await gh.factoryAsync<_i361.Dio>(
       () => appModule.dio,
@@ -199,6 +204,8 @@ extension GetItInjectableX on _i174.GetIt {
         ));
     gh.factory<_i591.AdvertisementsRepository>(
         () => appModule.getAdvertisementsRepository(gh<_i848.ApiClient>()));
+    gh.factory<_i838.AuctionsRepository>(
+        () => appModule.getAuctionsRepository(gh<_i848.ApiClient>()));
     gh.factory<_i41.LoginRepository>(
         () => _i41.LoginRepository(gh<_i848.ApiClient>()));
     gh.factory<_i938.RegisterRepository>(

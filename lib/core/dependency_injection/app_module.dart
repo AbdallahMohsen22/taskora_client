@@ -47,6 +47,8 @@ import 'package:taskora/features/ads/presentation/cubits/advertisements_cubit.da
 import 'package:taskora/features/ads/presentation/cubits/ad_details_cubit.dart';
 import 'package:taskora/features/auctions/presentation/cubits/create_auction_cubit.dart';
 import 'package:taskora/features/auctions/presentation/cubits/auction_form_data_cubit.dart';
+import 'package:taskora/features/auctions/presentation/cubits/auctions_cubit.dart';
+import 'package:taskora/features/auctions/data/repositories/auctions_repository.dart';
 
 @module
 abstract class AppModule {
@@ -197,6 +199,14 @@ abstract class AppModule {
   AdDetailsCubit get adDetailsCubit => AdDetailsCubit();
 
   /// <!------ Auctions ------->
+  @factoryMethod
+  AuctionsRepository getAuctionsRepository(
+    ApiClient apiClient,
+  ) => AuctionsRepository(apiClient);
+
+  @injectable
+  AuctionsCubit get auctionsCubit => AuctionsCubit();
+
   @injectable
   CreateAuctionCubit get createAuctionCubit => CreateAuctionCubit();
 

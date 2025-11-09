@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
@@ -82,10 +83,25 @@ class _AuctionListItemState extends State<AuctionListItem>
                           topLeft: Radius.circular(12.r),
                           bottomLeft: Radius.circular(12.r),
                         ),
-                        child: Image.asset(
-                          widget.auction.imageUrl,
-                          fit: BoxFit.cover,
-                        ),
+                        child: widget.auction.imageUrl.startsWith('http')
+                            ? CachedNetworkImage(
+                                imageUrl: widget.auction.imageUrl,
+                                fit: BoxFit.cover,
+                                placeholder: (context, url) => Container(
+                                  color: AppColors.grey.shade200,
+                                  child: const Center(
+                                    child: CircularProgressIndicator(),
+                                  ),
+                                ),
+                                errorWidget: (context, url, error) => Container(
+                                  color: AppColors.grey.shade200,
+                                  child: const Icon(Icons.error),
+                                ),
+                              )
+                            : Image.asset(
+                                widget.auction.imageUrl,
+                                fit: BoxFit.cover,
+                              ),
                       ),
                     ),
                     Positioned(
