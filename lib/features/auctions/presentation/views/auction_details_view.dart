@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -74,24 +76,6 @@ class _AuctionDetailsViewState extends State<AuctionDetailsView> {
       return highestBidderName ?? "لم يبدأ بعد";
     } catch (e) {
       return "لم يبدأ بعد";
-    }
-  }
-
-  Duration _calculateCountdown(AuctionDetailsData data) {
-    try {
-      final endTimeStr = data.auction.endTime;
-      if (endTimeStr.isEmpty) return Duration.zero;
-
-      // Parse the end time (assuming format like "2025-01-20 12:00:00" or ISO format)
-      final endTime = DateTime.tryParse(endTimeStr);
-      if (endTime == null) return Duration.zero;
-
-      final now = DateTime.now();
-      final difference = endTime.difference(now);
-
-      return difference.isNegative ? Duration.zero : difference;
-    } catch (e) {
-      return Duration.zero;
     }
   }
 
@@ -201,7 +185,6 @@ class _AuctionDetailsViewState extends State<AuctionDetailsView> {
                     final highestBidderName = _getHighestBidderName(
                       auctionDetails,
                     );
-                    final countdown = _calculateCountdown(auctionDetails);
                     final currentPrice = auctionDetails.auction.currentPrice;
                     final minimumIncrease =
                         auctionDetails.auction.minimumIncrease;
@@ -260,7 +243,6 @@ class _AuctionDetailsViewState extends State<AuctionDetailsView> {
                             _AuctionStatusSectionWrapper(
                               auctionDetails: auctionDetails,
                               highestBidderName: highestBidderName,
-                              countdown: countdown,
                             ),
                             hGap15,
                             Row(
@@ -396,35 +378,219 @@ class _AuctionDetailsViewState extends State<AuctionDetailsView> {
 }
 
 // Wrapper widget to handle auction status section with API data
-class _AuctionStatusSectionWrapper extends StatelessWidget {
+class _AuctionStatusSectionWrapper extends StatefulWidget {
   const _AuctionStatusSectionWrapper({
     required this.auctionDetails,
     required this.highestBidderName,
-    required this.countdown,
   });
 
   final AuctionDetailsData auctionDetails;
   final String highestBidderName;
-  final Duration countdown;
+
+  @override
+  State<_AuctionStatusSectionWrapper> createState() =>
+      _AuctionStatusSectionWrapperState();
+}
+
+class _AuctionStatusSectionWrapperState
+    extends State<_AuctionStatusSectionWrapper> {
+  late Duration _countdown;
+  Timer? _timer;
+
+  Duration _calculateCountdown() {
+    try {
+      final date = widget.auctionDetails.auction.date;
+      final endTime = widget.auctionDetails.auction.endTime;
+      final startTime = widget.auctionDetails.auction.startTime;
+
+      // Debug: Print the values we're working with
+      debugPrint('Auction countdown calculation:');
+      debugPrint('  date: $date');
+      debugPrint('  endTime: $endTime');
+      debugPrint('  startTime: $startTime');
+
+      if (date.isEmpty) {
+        debugPrint('  ERROR: date is empty');
+        return Duration.zero;
+      }
+
+      final now = DateTime.now();
+      DateTime? targetDateTime;
+
+      // Try to parse as ISO format first (e.g., "2025-01-20T12:00:00" or "2025-01-20 12:00:00")
+      DateTime? parsedDate;
+      if (date.contains('T') || date.contains(' ')) {
+        // Try ISO format or date-time format
+        parsedDate = DateTime.tryParse(date);
+        if (parsedDate != null) {
+          debugPrint('  Parsed date as ISO/DateTime: $parsedDate');
+        }
+      }
+
+      // If ISO parsing failed or date doesn't contain time, parse manually
+      if (parsedDate == null) {
+        // Parse date (format: YYYY-MM-DD)
+        final dateParts = date.split('-');
+        if (dateParts.length != 3) {
+          debugPrint(
+            '  ERROR: date format invalid, parts: ${dateParts.length}',
+          );
+          return Duration.zero;
+        }
+
+        final year = int.tryParse(dateParts[0]);
+        final month = int.tryParse(dateParts[1]);
+        final day = int.tryParse(dateParts[2]);
+
+        if (year == null || month == null || day == null) {
+          debugPrint(
+            '  ERROR: date parsing failed - year: $year, month: $month, day: $day',
+          );
+          return Duration.zero;
+        }
+
+        // If end_time is available, use it
+        if (endTime.isNotEmpty) {
+          // Parse end time (format: HH:mm:ss or HH:mm)
+          final timeParts = endTime.split(':');
+          if (timeParts.length >= 2) {
+            final hour = int.tryParse(timeParts[0]);
+            final minute = int.tryParse(timeParts[1]);
+            final second = timeParts.length > 2
+                ? int.tryParse(timeParts[2]) ?? 0
+                : 0;
+
+            if (hour != null && minute != null) {
+              targetDateTime = DateTime(year, month, day, hour, minute, second);
+              debugPrint('  Calculated endDateTime: $targetDateTime');
+            } else {
+              debugPrint(
+                '  ERROR: time parsing failed - hour: $hour, minute: $minute',
+              );
+            }
+          }
+        } else if (startTime.isNotEmpty) {
+          // If no end_time, use start_time + some default duration (e.g., 24 hours)
+          final timeParts = startTime.split(':');
+          if (timeParts.length >= 2) {
+            final hour = int.tryParse(timeParts[0]);
+            final minute = int.tryParse(timeParts[1]);
+            final second = timeParts.length > 2
+                ? int.tryParse(timeParts[2]) ?? 0
+                : 0;
+
+            if (hour != null && minute != null) {
+              final startDateTime = DateTime(
+                year,
+                month,
+                day,
+                hour,
+                minute,
+                second,
+              );
+              // Default to 24 hours after start if no end_time
+              targetDateTime = startDateTime.add(const Duration(hours: 24));
+              debugPrint(
+                '  Calculated targetDateTime from startTime: $targetDateTime',
+              );
+            }
+          }
+        } else {
+          debugPrint('  ERROR: Both endTime and startTime are empty');
+        }
+      } else {
+        // Use parsed ISO date, but still need to apply end_time if available
+        if (endTime.isNotEmpty) {
+          final timeParts = endTime.split(':');
+          if (timeParts.length >= 2) {
+            final hour = int.tryParse(timeParts[0]);
+            final minute = int.tryParse(timeParts[1]);
+            final second = timeParts.length > 2
+                ? int.tryParse(timeParts[2]) ?? 0
+                : 0;
+
+            if (hour != null && minute != null) {
+              targetDateTime = DateTime(
+                parsedDate.year,
+                parsedDate.month,
+                parsedDate.day,
+                hour,
+                minute,
+                second,
+              );
+              debugPrint(
+                '  Calculated endDateTime from ISO date + endTime: $targetDateTime',
+              );
+            }
+          }
+        } else {
+          // If date already includes time, use it directly
+          targetDateTime = parsedDate;
+          debugPrint(
+            '  Using parsed ISO date as targetDateTime: $targetDateTime',
+          );
+        }
+      }
+
+      if (targetDateTime == null) {
+        debugPrint('  ERROR: targetDateTime is null');
+        return Duration.zero;
+      }
+
+      final difference = targetDateTime.difference(now);
+      debugPrint('  Now: $now');
+      debugPrint('  Target: $targetDateTime');
+      debugPrint(
+        '  Difference: $difference (${difference.inDays}d ${difference.inHours.remainder(24)}h ${difference.inMinutes.remainder(60)}m ${difference.inSeconds.remainder(60)}s)',
+      );
+
+      return difference.isNegative ? Duration.zero : difference;
+    } catch (e, stackTrace) {
+      // Log error for debugging
+      debugPrint('Error calculating countdown: $e');
+      debugPrint('Stack trace: $stackTrace');
+      return Duration.zero;
+    }
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _countdown = _calculateCountdown();
+    // Update countdown every second
+    _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
+      if (mounted) {
+        setState(() {
+          _countdown = _calculateCountdown();
+        });
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     // Convert API data to the format expected by AuctionStatusSection
     // For now, we'll create a custom widget that works directly with API data
-    final status = auctionDetails.status.toLowerCase();
+    final status = widget.auctionDetails.status.toLowerCase();
     final isEnded =
         status == 'منتهى' || status == 'ended' || status == 'finished';
 
     if (isEnded) {
       return _AuctionEndedSectionFromApi(
-        auctionDetails: auctionDetails,
-        highestBidderName: highestBidderName,
+        auctionDetails: widget.auctionDetails,
+        highestBidderName: widget.highestBidderName,
       );
     } else {
       return _AuctionActiveSectionFromApi(
-        auctionDetails: auctionDetails,
-        highestBidderName: highestBidderName,
-        countdown: countdown,
+        auctionDetails: widget.auctionDetails,
+        highestBidderName: widget.highestBidderName,
+        countdown: _countdown,
       );
     }
   }
@@ -446,10 +612,13 @@ class _AuctionActiveSectionFromApi extends StatelessWidget {
     if (duration.isNegative || duration.inSeconds <= 0) {
       return "00:00:00";
     }
-    final hours = duration.inHours;
+    // Format as HH:MM:SS (total hours, not just remainder)
+    // This matches the image format: "40:50:00 ساعة"
+    final totalHours = duration.inHours;
     final minutes = duration.inMinutes.remainder(60);
     final seconds = duration.inSeconds.remainder(60);
-    return "${hours.toString().padLeft(2, '0')}:${minutes.toString().padLeft(2, '0')}:${seconds.toString().padLeft(2, '0')}";
+
+    return "${totalHours.toString().padLeft(2, '0')}:${minutes.toString().padLeft(2, '0')}:${seconds.toString().padLeft(2, '0')}";
   }
 
   @override

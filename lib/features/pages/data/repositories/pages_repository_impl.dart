@@ -4,6 +4,8 @@ import 'package:taskora/features/pages/data/mappers/about_mapper.dart';
 import 'package:taskora/features/pages/data/mappers/privacy_policy_mapper.dart';
 import 'package:taskora/features/pages/data/mappers/faq_mapper.dart';
 import 'package:taskora/features/pages/data/mappers/contact_us_mapper.dart';
+import 'package:taskora/features/pages/data/models/send_message_request_body.dart';
+import 'package:taskora/features/pages/data/models/send_message_response_model.dart';
 import 'package:taskora/features/pages/domain/entities/about_entity.dart';
 import 'package:taskora/features/pages/domain/entities/privacy_policy_entity.dart';
 import 'package:taskora/features/pages/domain/entities/faq_entity.dart';
@@ -48,6 +50,18 @@ class PagesRepositoryImpl implements PagesRepository {
     try {
       final response = await _apiClient.getContactUs();
       return ContactUsMapper.toEntity(response.data);
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  @override
+  Future<SendMessageResponseModel> sendMessage(
+    SendMessageRequestBody request,
+  ) async {
+    try {
+      final response = await _apiClient.sendMessage(request);
+      return response;
     } catch (e) {
       rethrow;
     }

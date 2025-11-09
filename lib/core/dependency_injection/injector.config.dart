@@ -113,6 +113,8 @@ import 'package:taskora/features/pages/presentation/cubits/faq_cubit.dart'
     as _i102;
 import 'package:taskora/features/pages/presentation/cubits/privacy_policy_cubit.dart'
     as _i572;
+import 'package:taskora/features/pages/presentation/cubits/send_message_cubit.dart'
+    as _i270;
 import 'package:taskora/features/search/presentation/cubits/search_cubit.dart'
     as _i247;
 import 'package:taskora/features/service_details/data/repositories/service_details_repository.dart'
@@ -149,6 +151,7 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i572.PrivacyPolicyCubit>(() => appModule.privacyPolicyCubit);
     gh.factory<_i102.FaqCubit>(() => appModule.faqCubit);
     gh.factory<_i521.ContactUsCubit>(() => appModule.contactUsCubit);
+    gh.factory<_i270.SendMessageCubit>(() => appModule.sendMessageCubit);
     gh.factory<_i917.UserCubit>(() => appModule.userCubit);
     gh.factory<_i906.UpdateProfileCubit>(() => appModule.updateProfileCubit);
     gh.factory<_i103.LanguageCubit>(() => appModule.languageCubit);

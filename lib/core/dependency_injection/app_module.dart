@@ -33,6 +33,7 @@ import 'package:taskora/features/pages/presentation/cubits/about_cubit.dart';
 import 'package:taskora/features/pages/presentation/cubits/privacy_policy_cubit.dart';
 import 'package:taskora/features/pages/presentation/cubits/faq_cubit.dart';
 import 'package:taskora/features/pages/presentation/cubits/contact_us_cubit.dart';
+import 'package:taskora/features/pages/presentation/cubits/send_message_cubit.dart';
 import 'package:taskora/features/gifts/data/repositories/send_gift_repository.dart';
 import 'package:taskora/features/gifts/presentation/cubits/send_gift_cubit.dart';
 import 'package:taskora/features/main/orders/data/repositories/orders_repository.dart';
@@ -112,6 +113,9 @@ abstract class AppModule {
 
   @injectable
   ContactUsCubit get contactUsCubit => ContactUsCubit(pagesRepository);
+
+  @injectable
+  SendMessageCubit get sendMessageCubit => SendMessageCubit();
 
   /// <!------ User Cubit ------->
   @injectable

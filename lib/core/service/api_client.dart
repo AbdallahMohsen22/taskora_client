@@ -43,6 +43,8 @@ import 'package:taskora/features/pages/data/models/about_response_model.dart';
 import 'package:taskora/features/pages/data/models/contact_us_response_model.dart';
 import 'package:taskora/features/pages/data/models/faq_response_model.dart';
 import 'package:taskora/features/pages/data/models/privacy_policy_response_model.dart';
+import 'package:taskora/features/pages/data/models/send_message_request_body.dart';
+import 'package:taskora/features/pages/data/models/send_message_response_model.dart';
 import 'package:taskora/features/service_details/data/models/additional_services_response_model.dart';
 import 'package:taskora/features/service_details/data/models/services_details_response_model.dart';
 import 'package:taskora/features/services/data/models/get_all_services_response_model.dart';
@@ -143,6 +145,12 @@ abstract class ApiClient {
 
   @GET(ApiConstants.contactUsEndPoint)
   Future<ContactUsResponseModel> getContactUs();
+
+  @POST(ApiConstants.sendMessageEndPoint)
+  Future<SendMessageResponseModel> sendMessage(
+      @Body() SendMessageRequestBody sendMessageRequestBody,
+      );
+
 
   /// Gifts
   @GET(ApiConstants.getGiftCardsEndPoint)

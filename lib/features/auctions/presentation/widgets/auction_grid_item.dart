@@ -42,11 +42,16 @@ class _AuctionGridItemState extends State<AuctionGridItem>
   }
 
   String _formatCountdown(Duration countdown) {
+    if (countdown.isNegative || countdown.inSeconds <= 0) {
+      return "00:00:00";
+    }
     String twoDigits(int n) => n.toString().padLeft(2, "0");
-    final twoDigitMinutes = twoDigits(countdown.inMinutes.remainder(60));
-    final twoDigitSeconds = twoDigits(countdown.inSeconds.remainder(60));
-    return "${twoDigits(countdown.inHours)}:$twoDigitMinutes:$twoDigitSeconds";
+    final hours = countdown.inHours;
+    final minutes = countdown.inMinutes.remainder(60);
+    final seconds = countdown.inSeconds.remainder(60);
+    return "${twoDigits(hours)}:${twoDigits(minutes)}:${twoDigits(seconds)}";
   }
+
 
   @override
   Widget build(BuildContext context) {

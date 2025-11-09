@@ -30,6 +30,7 @@ import 'package:taskora/features/packages/presentation/cubits/subscription_cubit
 import 'package:taskora/features/packages/presentation/views/package_subscription_view.dart';
 import 'package:taskora/features/packages/presentation/views/package_subscription_arguments.dart';
 import 'package:taskora/features/packages/presentation/views/payment_web_view.dart';
+import 'package:taskora/features/pages/presentation/cubits/send_message_cubit.dart';
 import 'package:taskora/features/service_details/presentation/views/service_details_view.dart';
 import 'package:taskora/features/gifts/presentation/views/gifts_view.dart';
 import 'package:taskora/features/gifts/presentation/views/send_gift_view.dart';
@@ -156,7 +157,9 @@ class AppRouters {
         return _buildRoute(
           BlocProvider(
             create: (context) => di<ContactUsCubit>()..getContactUs(),
-            child: const TechnicalSupportView(),
+            child: BlocProvider(
+                create: (context) => di<SendMessageCubit>(),
+                child: const TechnicalSupportView()),
           ),
           isIOS,
           settings,

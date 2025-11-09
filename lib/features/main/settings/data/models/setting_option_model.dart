@@ -27,7 +27,7 @@ List<SettingOption> getSettingsOptions(BuildContext context) => [
       }
     },
   ),
-  SettingOption(title: context.tr.personal_details, onTap: () {}),
+  //SettingOption(title: context.tr.personal_details, onTap: () {}),
   SettingOption(
     title: context.tr.packages,
     onTap: () => context.pushNamed(Routes.packages),

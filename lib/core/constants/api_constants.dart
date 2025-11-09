@@ -45,6 +45,7 @@ class ApiConstants {
   static const privacyPolicyEndPoint = "v1/pages/privacy-policy";
   static const faqsEndPoint = "v1/pages/faqs";
   static const contactUsEndPoint = "v1/pages/app-setting";
+  static const sendMessageEndPoint = "v1/contact";
 
   /// Orders
   static const getAllOrdersEndPoint = "v1/orders";
