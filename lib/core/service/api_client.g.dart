@@ -329,6 +329,33 @@ class _ApiClient implements ApiClient {
   }
 
   @override
+  Future<GetAllServicesResponseModel> getAllServices() async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    final Map<String, dynamic>? _data = null;
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<GetAllServicesResponseModel>(Options(
+      method: 'GET',
+      headers: _headers,
+      extra: _extra,
+    )
+            .compose(
+              _dio.options,
+              'v1/services',
+              queryParameters: queryParameters,
+              data: _data,
+            )
+            .copyWith(
+                baseUrl: _combineBaseUrls(
+              _dio.options.baseUrl,
+              baseUrl,
+            ))));
+    final value = GetAllServicesResponseModel.fromJson(_result.data!);
+    return value;
+  }
+
+  @override
   Future<AdditionalServicesResponseModel> getAdditionalServices(
     int serviceId,
     int nearestBranchId,

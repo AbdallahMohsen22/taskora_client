@@ -49,6 +49,8 @@ import 'package:taskora/features/auctions/presentation/cubits/create_auction_cub
 import 'package:taskora/features/auctions/presentation/cubits/auction_form_data_cubit.dart';
 import 'package:taskora/features/auctions/presentation/cubits/auctions_cubit.dart';
 import 'package:taskora/features/auctions/data/repositories/auctions_repository.dart';
+import 'package:taskora/features/search/presentation/cubits/search_cubit.dart';
+import 'package:taskora/features/services/data/repositories/services_repository.dart';
 
 @module
 abstract class AppModule {
@@ -212,6 +214,16 @@ abstract class AppModule {
 
   @lazySingleton
   AuctionFormDataCubit get auctionFormDataCubit => AuctionFormDataCubit();
+
+  /// <!------ Services ------->
+  @factoryMethod
+  ServicesRepository getServicesRepository(
+    ApiClient apiClient,
+  ) => ServicesRepository(apiClient);
+
+  /// <!------ Search ------->
+  @injectable
+  SearchCubit get searchCubit => SearchCubit();
 
   // FCM Token Cubit provided via @injectable on the cubit class
 

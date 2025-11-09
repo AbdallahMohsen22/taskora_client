@@ -111,12 +111,16 @@ import 'package:taskora/features/pages/presentation/cubits/faq_cubit.dart'
     as _i102;
 import 'package:taskora/features/pages/presentation/cubits/privacy_policy_cubit.dart'
     as _i572;
+import 'package:taskora/features/search/presentation/cubits/search_cubit.dart'
+    as _i247;
 import 'package:taskora/features/service_details/data/repositories/service_details_repository.dart'
     as _i917;
 import 'package:taskora/features/service_details/domain/services/service_details_service.dart'
     as _i401;
 import 'package:taskora/features/service_details/presentation/cubits/service_details_cubit.dart'
     as _i656;
+import 'package:taskora/features/services/data/repositories/services_repository.dart'
+    as _i644;
 import 'package:taskora/features/sliders/data/repositories/sliders_repository.dart'
     as _i104;
 import 'package:taskora/features/sliders/presentation/cubits/sliders_cubit.dart'
@@ -163,6 +167,7 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i447.AdDetailsCubit>(() => appModule.adDetailsCubit);
     gh.factory<_i604.AuctionsCubit>(() => appModule.auctionsCubit);
     gh.factory<_i116.CreateAuctionCubit>(() => appModule.createAuctionCubit);
+    gh.factory<_i247.SearchCubit>(() => appModule.searchCubit);
     await gh.factoryAsync<_i361.Dio>(
       () => appModule.dio,
       preResolve: true,
@@ -206,6 +211,8 @@ extension GetItInjectableX on _i174.GetIt {
         () => appModule.getAdvertisementsRepository(gh<_i848.ApiClient>()));
     gh.factory<_i838.AuctionsRepository>(
         () => appModule.getAuctionsRepository(gh<_i848.ApiClient>()));
+    gh.factory<_i644.ServicesRepository>(
+        () => appModule.getServicesRepository(gh<_i848.ApiClient>()));
     gh.factory<_i41.LoginRepository>(
         () => _i41.LoginRepository(gh<_i848.ApiClient>()));
     gh.factory<_i938.RegisterRepository>(

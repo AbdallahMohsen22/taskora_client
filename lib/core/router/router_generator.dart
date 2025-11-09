@@ -49,9 +49,11 @@ import 'package:taskora/features/pages/presentation/cubits/about_cubit.dart';
 import 'package:taskora/features/pages/presentation/cubits/privacy_policy_cubit.dart';
 import 'package:taskora/features/pages/presentation/cubits/faq_cubit.dart';
 import 'package:taskora/features/pages/presentation/cubits/contact_us_cubit.dart';
+import 'package:taskora/features/search/presentation/cubits/search_cubit.dart';
 import 'package:taskora/features/nav_bar/nav_bar.dart';
 import 'package:taskora/features/packages/presentation/views/packages_view.dart';
 import 'package:taskora/features/services/presentation/views/services_page.dart';
+import 'package:taskora/features/search/presentation/views/search_screen.dart';
 import 'package:taskora/main_view.dart';
 import 'package:universal_platform/universal_platform.dart';
 
@@ -282,6 +284,16 @@ class AppRouters {
           PaymentWebView(
             paymentUrl: paymentUrl,
             onPaymentSuccess: onPaymentSuccess,
+          ),
+          isIOS,
+          settings,
+        );
+
+      case Routes.search:
+        return _buildRoute(
+          BlocProvider(
+            create: (context) => di<SearchCubit>(),
+            child: const SearchScreen(),
           ),
           isIOS,
           settings,

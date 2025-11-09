@@ -44,6 +44,7 @@ import 'package:taskora/features/pages/data/models/faq_response_model.dart';
 import 'package:taskora/features/pages/data/models/privacy_policy_response_model.dart';
 import 'package:taskora/features/service_details/data/models/additional_services_response_model.dart';
 import 'package:taskora/features/service_details/data/models/services_details_response_model.dart';
+import 'package:taskora/features/services/data/models/get_all_services_response_model.dart';
 import 'package:taskora/features/sliders/data/models/sliders_response_model.dart';
 
 part 'api_client.g.dart';
@@ -103,6 +104,10 @@ abstract class ApiClient {
   Future<ServicesDetailsResponseModel> getServicesDetails(
     @Path("serviceId") int serviceId,
   );
+
+  @GET(ApiConstants.getAllServicesEndPoint)
+  Future<GetAllServicesResponseModel> getAllServices();
+
 
   @GET(ApiConstants.additionalServicesEndPoint)
   Future<AdditionalServicesResponseModel> getAdditionalServices(
