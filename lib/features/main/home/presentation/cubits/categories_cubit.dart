@@ -26,7 +26,7 @@ class CategoriesCubit extends Cubit<CategoriesState> {
     try {
       final response = await _categoriesRepository.getCategories();
 
-      if (response.success == true && response.data?.data != null) {
+      if (response.success ?? false && response.data?.data != null) {
         _allCategories = response.data!.data!;
         _filteredCategories = _allCategories;
         emit(CategoriesLoaded(categories: _filteredCategories));
@@ -55,7 +55,7 @@ class CategoriesCubit extends Cubit<CategoriesState> {
     try {
       final response = await _categoriesRepository.searchCategories(query);
 
-      if (response.success == true && response.data?.data != null) {
+      if (response.success ?? false && response.data?.data != null) {
         _filteredCategories = response.data!.data!;
         emit(
           CategoriesLoaded(
@@ -86,7 +86,7 @@ class CategoriesCubit extends Cubit<CategoriesState> {
         categoryId,
       );
 
-      if (response.success == true && response.data?.data != null) {
+      if (response.success ?? false && response.data?.data != null) {
         emit(
           ServicesByCategoryLoaded(
             services: response.data!.data!,

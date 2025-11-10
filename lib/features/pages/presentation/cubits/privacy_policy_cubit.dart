@@ -5,9 +5,9 @@ import 'package:taskora/features/pages/domain/repositories/pages_repository.dart
 part 'privacy_policy_state.dart';
 
 class PrivacyPolicyCubit extends Cubit<PrivacyPolicyState> {
-  final PagesRepository _pagesRepository;
 
   PrivacyPolicyCubit(this._pagesRepository) : super(PrivacyPolicyInitial());
+  final PagesRepository _pagesRepository;
 
   Future<void> getPrivacyPolicy() async {
     emit(PrivacyPolicyLoading());

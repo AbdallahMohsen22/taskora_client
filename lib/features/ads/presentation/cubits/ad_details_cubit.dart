@@ -18,18 +18,23 @@ class AdDetailsCubit extends Cubit<AdDetailsState> {
     emit(const AdDetailsState.loading());
 
     try {
-      final response =
-          await _advertisementsRepository.getOneAdvertisement(advertisementId);
+      final response = await _advertisementsRepository.getOneAdvertisement(
+        advertisementId,
+      );
 
-      if (response.success == true && response.data != null) {
-        emit(AdDetailsState.success(
-          advertisementDetails: response.data!,
-        ));
+      if (response.success ?? false && response.data != null) {
+        emit(
+          AdDetailsState.success(
+            advertisementDetails: response.data!,
+          ),
+        );
         logI('Loaded advertisement details successfully');
       } else {
-        emit(AdDetailsState.error(
-          message: response.message ?? 'Failed to load advertisement details',
-        ));
+        emit(
+          AdDetailsState.error(
+            message: response.message ?? 'Failed to load advertisement details',
+          ),
+        );
         logE('Failed to load advertisement details: ${response.message}');
       }
     } catch (e) {
@@ -42,4 +47,3 @@ class AdDetailsCubit extends Cubit<AdDetailsState> {
     loadAdvertisementDetails(advertisementId);
   }
 }
-

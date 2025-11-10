@@ -8,12 +8,12 @@ import 'package:taskora/core/theme/app_text_styles.dart';
 import 'package:taskora/generated/assets.dart';
 
 class OrderDetailsWidget extends StatelessWidget {
-  final String? location;
 
   const OrderDetailsWidget({
     super.key,
     this.location,
   });
+  final String? location;
 
   @override
   Widget build(BuildContext context) {

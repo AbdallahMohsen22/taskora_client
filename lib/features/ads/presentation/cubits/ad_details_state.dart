@@ -14,4 +14,3 @@ class AdDetailsState with _$AdDetailsState {
     required String message,
   }) = _Error;
 }
-

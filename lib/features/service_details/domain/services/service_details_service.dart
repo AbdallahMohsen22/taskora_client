@@ -1,7 +1,7 @@
 import 'package:taskora/core/dependency_injection/injector.dart';
 import 'package:taskora/core/utils/logger.dart';
-import 'package:taskora/features/service_details/data/models/services_details_response_model.dart';
 import 'package:taskora/features/service_details/data/models/additional_services_response_model.dart';
+import 'package:taskora/features/service_details/data/models/services_details_response_model.dart';
 import 'package:taskora/features/service_details/data/repositories/service_details_repository.dart';
 
 class ServiceDetailsService {
@@ -16,7 +16,7 @@ class ServiceDetailsService {
         serviceId,
       );
 
-      if (response.success == true && response.data?.serviceDetails != null) {
+      if (response.success ?? false && response.data?.serviceDetails != null) {
         logI('Successfully fetched service details for service ID: $serviceId');
         return response.data!.serviceDetails;
       } else {

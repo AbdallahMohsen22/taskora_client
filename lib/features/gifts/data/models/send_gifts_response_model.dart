@@ -4,9 +4,6 @@ part 'send_gifts_response_model.g.dart';
 
 @JsonSerializable()
 class SendGiftsResponseModel {
-  final bool success;
-  final String message;
-  final dynamic data;
 
   SendGiftsResponseModel({
     required this.success,
@@ -16,6 +13,9 @@ class SendGiftsResponseModel {
 
   factory SendGiftsResponseModel.fromJson(Map<String, dynamic> json) =>
       _$SendGiftsResponseModelFromJson(json);
+  final bool success;
+  final String message;
+  final dynamic data;
 
   Map<String, dynamic> toJson() => _$SendGiftsResponseModelToJson(this);
 }

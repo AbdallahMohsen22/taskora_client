@@ -26,7 +26,7 @@ class CreateAdvertisementCubit extends Cubit<CreateAdvertisementState> {
         request,
       );
 
-      if (response.success == true) {
+      if (response.success ?? false) {
         emit(
           CreateAdvertisementState.success(
             message: response.message ?? 'Advertisement created successfully',

@@ -4,9 +4,6 @@ part 'get_all_packages_response_model.g.dart';
 
 @JsonSerializable()
 class GetAllPackagesResponseModel {
-  final bool? success;
-  final String? message;
-  final PackagesData? data;
 
   GetAllPackagesResponseModel({
     this.success,
@@ -16,12 +13,34 @@ class GetAllPackagesResponseModel {
 
   factory GetAllPackagesResponseModel.fromJson(Map<String, dynamic> json) =>
       _$GetAllPackagesResponseModelFromJson(json);
+  final bool? success;
+  final String? message;
+  final PackagesData? data;
 
   Map<String, dynamic> toJson() => _$GetAllPackagesResponseModelToJson(this);
 }
 
 @JsonSerializable()
 class PackagesData {
+
+  PackagesData({
+    this.currentPage,
+    this.data,
+    this.firstPageUrl,
+    this.from,
+    this.lastPage,
+    this.lastPageUrl,
+    this.links,
+    this.nextPageUrl,
+    this.path,
+    this.perPage,
+    this.prevPageUrl,
+    this.to,
+    this.total,
+  });
+
+  factory PackagesData.fromJson(Map<String, dynamic> json) =>
+      _$PackagesDataFromJson(json);
   @JsonKey(name: 'current_page')
   final int? currentPage;
   final List<PackageItem>? data;
@@ -43,30 +62,30 @@ class PackagesData {
   final int? to;
   final int? total;
 
-  PackagesData({
-    this.currentPage,
-    this.data,
-    this.firstPageUrl,
-    this.from,
-    this.lastPage,
-    this.lastPageUrl,
-    this.links,
-    this.nextPageUrl,
-    this.path,
-    this.perPage,
-    this.prevPageUrl,
-    this.to,
-    this.total,
-  });
-
-  factory PackagesData.fromJson(Map<String, dynamic> json) =>
-      _$PackagesDataFromJson(json);
-
   Map<String, dynamic> toJson() => _$PackagesDataToJson(this);
 }
 
 @JsonSerializable()
 class PackageItem {
+
+  PackageItem({
+    this.id,
+    this.titleAr,
+    this.titleEn,
+    this.type,
+    this.price,
+    this.scheduledBy,
+    this.packageMode,
+    this.image,
+    this.descriptionAr,
+    this.descriptionEn,
+    this.createdAt,
+    this.updatedAt,
+    this.services,
+  });
+
+  factory PackageItem.fromJson(Map<String, dynamic> json) =>
+      _$PackageItemFromJson(json);
   final int? id;
   @JsonKey(name: 'title_ar')
   final String? titleAr;
@@ -89,30 +108,30 @@ class PackageItem {
   final String? updatedAt;
   final List<ServiceItem>? services;
 
-  PackageItem({
-    this.id,
-    this.titleAr,
-    this.titleEn,
-    this.type,
-    this.price,
-    this.scheduledBy,
-    this.packageMode,
-    this.image,
-    this.descriptionAr,
-    this.descriptionEn,
-    this.createdAt,
-    this.updatedAt,
-    this.services,
-  });
-
-  factory PackageItem.fromJson(Map<String, dynamic> json) =>
-      _$PackageItemFromJson(json);
-
   Map<String, dynamic> toJson() => _$PackageItemToJson(this);
 }
 
 @JsonSerializable()
 class ServiceItem {
+
+  ServiceItem({
+    this.id,
+    this.nameAr,
+    this.nameEn,
+    this.price,
+    this.minutesCount,
+    this.descriptionAr,
+    this.descriptionEn,
+    this.image,
+    this.categoryId,
+    this.createdAt,
+    this.updatedAt,
+    this.pivot,
+    this.orderDetailsAttribute,
+  });
+
+  factory ServiceItem.fromJson(Map<String, dynamic> json) =>
+      _$ServiceItemFromJson(json);
   final int? id;
   @JsonKey(name: 'name_ar')
   final String? nameAr;
@@ -136,30 +155,21 @@ class ServiceItem {
   @JsonKey(name: 'order_datails_attribute')
   final List<OrderDetailsAttribute>? orderDetailsAttribute;
 
-  ServiceItem({
-    this.id,
-    this.nameAr,
-    this.nameEn,
-    this.price,
-    this.minutesCount,
-    this.descriptionAr,
-    this.descriptionEn,
-    this.image,
-    this.categoryId,
-    this.createdAt,
-    this.updatedAt,
-    this.pivot,
-    this.orderDetailsAttribute,
-  });
-
-  factory ServiceItem.fromJson(Map<String, dynamic> json) =>
-      _$ServiceItemFromJson(json);
-
   Map<String, dynamic> toJson() => _$ServiceItemToJson(this);
 }
 
 @JsonSerializable()
 class Pivot {
+
+  Pivot({
+    this.packageId,
+    this.serviceId,
+    this.serviceExecutionLimit,
+    this.createdAt,
+    this.updatedAt,
+  });
+
+  factory Pivot.fromJson(Map<String, dynamic> json) => _$PivotFromJson(json);
   @JsonKey(name: 'package_id')
   final int? packageId;
   @JsonKey(name: 'service_id')
@@ -171,28 +181,11 @@ class Pivot {
   @JsonKey(name: 'updated_at')
   final String? updatedAt;
 
-  Pivot({
-    this.packageId,
-    this.serviceId,
-    this.serviceExecutionLimit,
-    this.createdAt,
-    this.updatedAt,
-  });
-
-  factory Pivot.fromJson(Map<String, dynamic> json) => _$PivotFromJson(json);
-
   Map<String, dynamic> toJson() => _$PivotToJson(this);
 }
 
 @JsonSerializable()
 class OrderDetailsAttribute {
-  final int? id;
-  @JsonKey(name: 'name_ar')
-  final String? nameAr;
-  @JsonKey(name: 'name_en')
-  final String? nameEn;
-  @JsonKey(name: 'service_id')
-  final int? serviceId;
 
   OrderDetailsAttribute({
     this.id,
@@ -203,15 +196,19 @@ class OrderDetailsAttribute {
 
   factory OrderDetailsAttribute.fromJson(Map<String, dynamic> json) =>
       _$OrderDetailsAttributeFromJson(json);
+  final int? id;
+  @JsonKey(name: 'name_ar')
+  final String? nameAr;
+  @JsonKey(name: 'name_en')
+  final String? nameEn;
+  @JsonKey(name: 'service_id')
+  final int? serviceId;
 
   Map<String, dynamic> toJson() => _$OrderDetailsAttributeToJson(this);
 }
 
 @JsonSerializable()
 class PageLink {
-  final String? url;
-  final String? label;
-  final bool? active;
 
   PageLink({
     this.url,
@@ -221,6 +218,9 @@ class PageLink {
 
   factory PageLink.fromJson(Map<String, dynamic> json) =>
       _$PageLinkFromJson(json);
+  final String? url;
+  final String? label;
+  final bool? active;
 
   Map<String, dynamic> toJson() => _$PageLinkToJson(this);
 }

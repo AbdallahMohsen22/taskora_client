@@ -10,14 +10,13 @@ import 'package:taskora/core/shared/widgets/gaps.dart';
 import 'package:taskora/core/theme/app_colors.dart';
 import 'package:taskora/core/theme/app_text_styles.dart';
 import 'package:taskora/core/utils/dimensions.dart';
-import 'package:taskora/generated/l10n.dart';
-import 'package:toastification/toastification.dart';
-
 import 'package:taskora/features/auth/register/presentation/cubits/register_cubit.dart';
 import 'package:taskora/features/auth/register/presentation/cubits/register_state.dart';
 import 'package:taskora/features/auth/register/presentation/widget/register_form.dart';
 import 'package:taskora/features/auth/register/presentation/widget/terms_conditions_policy_row.dart';
 import 'package:taskora/generated/assets.dart';
+import 'package:taskora/generated/l10n.dart';
+import 'package:toastification/toastification.dart';
 
 class RegisterView extends StatefulWidget {
   const RegisterView({super.key});

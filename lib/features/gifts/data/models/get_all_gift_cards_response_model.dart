@@ -4,9 +4,6 @@ part 'get_all_gift_cards_response_model.g.dart';
 
 @JsonSerializable()
 class GetAllGiftCardsResponseModel {
-  final bool? success;
-  final String? message;
-  final List<GiftCardData>? data;
 
   GetAllGiftCardsResponseModel({
     this.success,
@@ -16,20 +13,15 @@ class GetAllGiftCardsResponseModel {
 
   factory GetAllGiftCardsResponseModel.fromJson(Map<String, dynamic> json) =>
       _$GetAllGiftCardsResponseModelFromJson(json);
+  final bool? success;
+  final String? message;
+  final List<GiftCardData>? data;
 
-  Map<String, dynamic> toJson() =>
-      _$GetAllGiftCardsResponseModelToJson(this);
+  Map<String, dynamic> toJson() => _$GetAllGiftCardsResponseModelToJson(this);
 }
 
 @JsonSerializable()
 class GiftCardData {
-  final int? id;
-  final String? image;
-  final String? title;
-  @JsonKey(name: 'created_at')
-  final String? createdAt;
-  @JsonKey(name: 'updated_at')
-  final String? updatedAt;
 
   GiftCardData({
     this.id,
@@ -41,6 +33,13 @@ class GiftCardData {
 
   factory GiftCardData.fromJson(Map<String, dynamic> json) =>
       _$GiftCardDataFromJson(json);
+  final int? id;
+  final String? image;
+  final String? title;
+  @JsonKey(name: 'created_at')
+  final String? createdAt;
+  @JsonKey(name: 'updated_at')
+  final String? updatedAt;
 
   Map<String, dynamic> toJson() => _$GiftCardDataToJson(this);
 }

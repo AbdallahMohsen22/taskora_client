@@ -3,14 +3,14 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:taskora/core/theme/app_colors.dart';
 
 class BuildFallbackImage extends StatelessWidget {
-  final double? height;
-  final double? width;
 
   const BuildFallbackImage({
     super.key,
     this.height,
     this.width,
   });
+  final double? height;
+  final double? width;
 
   @override
   Widget build(BuildContext context) {

@@ -8,19 +8,19 @@ import 'package:taskora/core/router/routes.dart';
 import 'package:taskora/core/shared/widgets/custom_sliver_app_bar.dart';
 import 'package:taskora/core/shared/widgets/gaps.dart';
 import 'package:taskora/core/theme/app_colors.dart';
-import 'package:taskora/core/utils/dimensions.dart';
 import 'package:taskora/core/theme/app_text_styles.dart';
+import 'package:taskora/core/utils/dimensions.dart';
+import 'package:taskora/core/utils/logger.dart';
 import 'package:taskora/features/booking/presentation/widgets/additional_info_widget.dart';
 import 'package:taskora/features/booking/presentation/widgets/booking_step_header.dart';
 import 'package:taskora/features/booking/presentation/widgets/help_us_improve_our_services_dialog.dart';
 import 'package:taskora/features/booking/presentation/widgets/order_details_widget.dart';
 import 'package:taskora/features/booking/presentation/widgets/total_service_container.dart';
 import 'package:taskora/features/booking/presentation/widgets/tracking_order_status_container.dart';
+import 'package:taskora/features/main/orders/data/order_details_response_model.dart';
 import 'package:taskora/features/main/orders/presentation/cubits/create_order_cubit.dart';
 import 'package:taskora/features/main/orders/presentation/cubits/create_order_state.dart';
 import 'package:taskora/features/main/orders/presentation/cubits/order_details_cubit.dart';
-import 'package:taskora/features/main/orders/data/order_details_response_model.dart';
-import 'package:taskora/core/utils/logger.dart';
 import 'package:taskora/generated/l10n.dart';
 import 'package:toastification/toastification.dart';
 
@@ -54,9 +54,9 @@ class _ThirdStepBookingViewState extends State<ThirdStepBookingView> {
         logI(
           'ThirdStepBookingView: Received orderId from route args: $orderIdFromArgs',
         );
-        if (orderIdFromArgs != null && this.orderId != orderIdFromArgs) {
+        if (orderIdFromArgs != null && orderId != orderIdFromArgs) {
           setState(() {
-            this.orderId = orderIdFromArgs;
+            orderId = orderIdFromArgs;
             // Reset last loaded order ID to allow loading new order
             _lastLoadedOrderId = null;
           });
@@ -424,21 +424,12 @@ class _ThirdStepBookingViewState extends State<ThirdStepBookingView> {
                                                   details.paymentMethod,
                                               subtotal: details.subTotalPrice,
                                               serviceFee:
-                                                  details.addedValue != null
-                                                  ? details.addedValue!
-                                                        .toStringAsFixed(2)
-                                                  : null,
+                                                  details.addedValue?.toStringAsFixed(2),
                                               total: details.totalPrice,
                                               discountValue:
-                                                  details.discountValue != null
-                                                  ? details.discountValue!
-                                                        .toStringAsFixed(2)
-                                                  : null,
+                                                  details.discountValue?.toStringAsFixed(2),
                                               addedValue:
-                                                  details.addedValue != null
-                                                  ? details.addedValue!
-                                                        .toStringAsFixed(2)
-                                                  : null,
+                                                  details.addedValue?.toStringAsFixed(2),
                                               pricePerService:
                                                   details.pricePerService,
                                               acceptPrice: details.acceptPrice,
@@ -711,7 +702,7 @@ class _ThirdStepBookingViewState extends State<ThirdStepBookingView> {
                   ],
                 ),
               );
-            }).toList(),
+            }),
           ],
         ),
       ),

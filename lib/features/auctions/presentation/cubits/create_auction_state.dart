@@ -13,6 +13,3 @@ class CreateAuctionState with _$CreateAuctionState {
     required String message,
   }) = _Error;
 }
-
-
-

@@ -1,7 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:injectable/injectable.dart';
 import 'package:taskora/core/dependency_injection/injector.dart';
 import 'package:taskora/features/gifts/data/models/send_gifts_request_model.dart';
 import 'package:taskora/features/gifts/domain/services/send_gift_service.dart';
@@ -57,4 +56,3 @@ class SendGiftCubit extends Cubit<SendGiftState> {
     return "An error occurred. Please try again.";
   }
 }
-

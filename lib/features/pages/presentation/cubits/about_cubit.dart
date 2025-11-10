@@ -5,9 +5,9 @@ import 'package:taskora/features/pages/domain/repositories/pages_repository.dart
 part 'about_state.dart';
 
 class AboutCubit extends Cubit<AboutState> {
-  final PagesRepository _pagesRepository;
 
   AboutCubit(this._pagesRepository) : super(AboutInitial());
+  final PagesRepository _pagesRepository;
 
   Future<void> getAboutApp() async {
     emit(AboutLoading());

@@ -89,7 +89,7 @@ class _CustomSliverAppBarState extends State<CustomSliverAppBar> {
                     wGap10,
                     Builder(
                       builder: (context) {
-                        String balanceText = '0.00';
+                        var balanceText = '0.00';
 
                         if (balanceState is BalanceSuccess) {
                           balanceText = balanceState.balanceData.balance;

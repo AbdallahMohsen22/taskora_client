@@ -19,7 +19,7 @@ class SlidersCubit extends Cubit<SlidersState> {
     try {
       final slidersResponse = await _slidersRepository.getSliders();
 
-      if (slidersResponse.success == true && slidersResponse.data != null) {
+      if (slidersResponse.success ?? false && slidersResponse.data != null) {
         emit(SlidersSuccess(sliders: slidersResponse.data!));
       } else {
         emit(

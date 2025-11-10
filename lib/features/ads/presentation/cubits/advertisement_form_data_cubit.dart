@@ -64,24 +64,6 @@ class AdvertisementFormDataCubit extends Cubit<AdvertisementFormData> {
 }
 
 class AdvertisementFormData {
-  // Step 1 data
-  final int? categoryId;
-  final String? title;
-  final String? shortDescription;
-  final String? description;
-  final ListingStatus? status;
-
-  // Step 2 data
-  final String? purpose;
-  final String? price;
-  final String? priceType1;
-  final String? priceType2;
-  final bool isFeatured;
-  final List<File> images;
-  final File? video;
-  final bool agreeToTerms;
-  final double? locationLat;
-  final double? locationLong;
 
   AdvertisementFormData({
     this.categoryId,
@@ -100,6 +82,24 @@ class AdvertisementFormData {
     this.locationLat,
     this.locationLong,
   });
+  // Step 1 data
+  final int? categoryId;
+  final String? title;
+  final String? shortDescription;
+  final String? description;
+  final ListingStatus? status;
+
+  // Step 2 data
+  final String? purpose;
+  final String? price;
+  final String? priceType1;
+  final String? priceType2;
+  final bool isFeatured;
+  final List<File> images;
+  final File? video;
+  final bool agreeToTerms;
+  final double? locationLat;
+  final double? locationLong;
 
   AdvertisementFormData copyWith({
     int? categoryId,

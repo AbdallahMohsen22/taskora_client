@@ -75,4 +75,3 @@ class SendMessageCubit extends Cubit<SendMessageState> {
     return 'An error occurred. Please try again.';
   }
 }
-

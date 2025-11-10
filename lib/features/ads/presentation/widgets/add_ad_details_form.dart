@@ -9,6 +9,7 @@ import 'package:taskora/core/dependency_injection/injector.dart';
 import 'package:taskora/core/extensions/context_extensions.dart';
 import 'package:taskora/core/router/routes.dart';
 import 'package:taskora/core/service/location_service.dart';
+import 'package:taskora/core/shared/enums.dart';
 import 'package:taskora/core/shared/widgets/checkbox_item.dart';
 import 'package:taskora/core/shared/widgets/custom_drop_down_menu.dart';
 import 'package:taskora/core/shared/widgets/custom_form_field.dart';
@@ -20,17 +21,16 @@ import 'package:taskora/features/ads/data/create_advertisement_request_model.dar
 import 'package:taskora/features/ads/presentation/cubits/advertisement_form_data_cubit.dart';
 import 'package:taskora/features/ads/presentation/cubits/create_advertisement_cubit.dart';
 import 'package:taskora/features/ads/presentation/cubits/create_advertisement_state.dart';
-import 'package:taskora/core/shared/enums.dart';
 import 'package:taskora/generated/assets.dart';
 import 'package:toastification/toastification.dart';
 
 class AdDetailsForm extends StatefulWidget {
-  final String purposeKey;
 
   const AdDetailsForm({
     required this.purposeKey,
     super.key,
   });
+  final String purposeKey;
 
   @override
   State<AdDetailsForm> createState() => _AdDetailsFormState();
@@ -97,7 +97,7 @@ class _AdDetailsFormState extends State<AdDetailsForm> {
 
   Future<void> _pickImages() async {
     try {
-      final List<XFile> images = await _imagePicker.pickMultiImage(
+      final images = await _imagePicker.pickMultiImage(
         imageQuality: 85,
       );
 

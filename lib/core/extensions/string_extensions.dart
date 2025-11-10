@@ -69,7 +69,7 @@ extension StringExtensions on String {
         // If still fails, filter out invalid runes and build a clean string
         // Valid Unicode range is 0x0000 to 0x10FFFF, excluding surrogates
         final validRunes = <int>[];
-        for (final rune in this.runes) {
+        for (final rune in runes) {
           // Valid Unicode scalar values (excluding surrogates)
           if (rune >= 0 && rune <= 0xD7FF ||
               rune >= 0xE000 && rune <= 0x10FFFF) {

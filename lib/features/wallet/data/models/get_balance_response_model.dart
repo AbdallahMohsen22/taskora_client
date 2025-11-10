@@ -4,9 +4,6 @@ part 'get_balance_response_model.g.dart';
 
 @JsonSerializable()
 class GetBalanceResponseModel {
-  final bool success;
-  final String message;
-  final BalanceData? data;
 
   GetBalanceResponseModel({
     required this.success,
@@ -16,15 +13,15 @@ class GetBalanceResponseModel {
 
   factory GetBalanceResponseModel.fromJson(Map<String, dynamic> json) =>
       _$GetBalanceResponseModelFromJson(json);
+  final bool success;
+  final String message;
+  final BalanceData? data;
 
   Map<String, dynamic> toJson() => _$GetBalanceResponseModelToJson(this);
 }
 
 @JsonSerializable()
 class BalanceData {
-  final String balance;
-  @JsonKey(name: 'reserved_balance')
-  final String reservedBalance;
 
   BalanceData({
     required this.balance,
@@ -33,6 +30,9 @@ class BalanceData {
 
   factory BalanceData.fromJson(Map<String, dynamic> json) =>
       _$BalanceDataFromJson(json);
+  final String balance;
+  @JsonKey(name: 'reserved_balance')
+  final String reservedBalance;
 
   Map<String, dynamic> toJson() => _$BalanceDataToJson(this);
 }

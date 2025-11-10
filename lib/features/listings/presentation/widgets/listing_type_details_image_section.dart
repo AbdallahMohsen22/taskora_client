@@ -45,8 +45,7 @@ class _ListingTypeDetailsImageSectionState
             // ),
           ),
           child: CachedNetworkImage(
-            imageUrl:
-            widget.image,
+            imageUrl: widget.image,
             height: 300.h,
             width: double.infinity,
             fit: BoxFit.cover,

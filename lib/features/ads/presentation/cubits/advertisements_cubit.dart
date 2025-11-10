@@ -20,14 +20,16 @@ class AdvertisementsCubit extends Cubit<AdvertisementsState> {
     try {
       final response = await _advertisementsRepository.getAllAdvertisements();
 
-      if (response.success == true && response.data != null) {
+      if (response.success ?? false && response.data != null) {
         final advertisementsData = response.data!;
 
         if (advertisementsData.data != null &&
             advertisementsData.data!.isNotEmpty) {
-          emit(AdvertisementsState.success(
-            advertisementsData: advertisementsData,
-          ));
+          emit(
+            AdvertisementsState.success(
+              advertisementsData: advertisementsData,
+            ),
+          );
           logI(
             'Loaded ${advertisementsData.data!.length} advertisements successfully',
           );
@@ -36,9 +38,11 @@ class AdvertisementsCubit extends Cubit<AdvertisementsState> {
           logW('No advertisements found');
         }
       } else {
-        emit(AdvertisementsState.error(
-          message: response.message ?? 'Failed to load advertisements',
-        ));
+        emit(
+          AdvertisementsState.error(
+            message: response.message ?? 'Failed to load advertisements',
+          ),
+        );
         logE('Failed to load advertisements: ${response.message}');
       }
     } catch (e) {
@@ -51,4 +55,3 @@ class AdvertisementsCubit extends Cubit<AdvertisementsState> {
     loadAdvertisements();
   }
 }
-

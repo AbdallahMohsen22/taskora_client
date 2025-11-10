@@ -72,31 +72,29 @@ class _FirstStepBookingViewState extends State<FirstStepBookingView> {
         }
 
         if (bookingData.startDate != null) {
-          cubit.setStartDate(bookingData.startDate!);
+          cubit.setStartDate(bookingData.startDate);
           _dateController.text = bookingData.startDate!;
         }
 
         if (bookingData.startTime != null) {
-          cubit.setStartTime(bookingData.startTime!);
+          cubit.setStartTime(bookingData.startTime);
           _timeController.text = bookingData.startTime!;
         }
 
         if (bookingData.orderDetails != null) {
-          cubit.setOrderDetails(bookingData.orderDetails!);
+          cubit.setOrderDetails(bookingData.orderDetails);
         }
 
         if (bookingData.quantity != null) {
-          cubit.setQuantity(bookingData.quantity!);
+          cubit.setQuantity(bookingData.quantity);
         }
 
         if (bookingData.discountValue != null) {
-          cubit.setDiscountValue(bookingData.discountValue!);
+          cubit.setDiscountValue(bookingData.discountValue);
         }
 
         // Set default type if not already set
-        if (selectedType == null) {
-          selectedType = bookingData.type;
-        }
+        selectedType ??= bookingData.type;
       });
     }
 

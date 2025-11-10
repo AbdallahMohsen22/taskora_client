@@ -14,19 +14,19 @@ class CategoriesLoading extends CategoriesState {
 }
 
 class CategoriesLoaded extends CategoriesState {
-  final List<CategoryItem> categories;
-  final String? searchQuery;
 
   const CategoriesLoaded({
     required this.categories,
     this.searchQuery,
   });
+  final List<CategoryItem> categories;
+  final String? searchQuery;
 }
 
 class CategoriesError extends CategoriesState {
-  final String message;
 
   const CategoriesError(this.message);
+  final String message;
 }
 
 class ServicesByCategoryLoading extends CategoriesState {
@@ -34,18 +34,18 @@ class ServicesByCategoryLoading extends CategoriesState {
 }
 
 class ServicesByCategoryLoaded extends CategoriesState {
-  final List<ServiceItemModel> services;
-  final int categoryId;
 
   const ServicesByCategoryLoaded({
     required this.services,
     required this.categoryId,
   });
+  final List<ServiceItemModel> services;
+  final int categoryId;
 }
 
 class ServicesByCategoryError extends CategoriesState {
-  final String message;
-  final int categoryId;
 
   const ServicesByCategoryError(this.message, this.categoryId);
+  final String message;
+  final int categoryId;
 }

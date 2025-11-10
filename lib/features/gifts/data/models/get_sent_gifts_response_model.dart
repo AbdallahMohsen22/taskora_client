@@ -4,9 +4,6 @@ part 'get_sent_gifts_response_model.g.dart';
 
 @JsonSerializable()
 class GetSentGiftsResponseModel {
-  final bool? success;
-  final String? message;
-  final SentGiftsData? data;
 
   GetSentGiftsResponseModel({
     this.success,
@@ -16,13 +13,34 @@ class GetSentGiftsResponseModel {
 
   factory GetSentGiftsResponseModel.fromJson(Map<String, dynamic> json) =>
       _$GetSentGiftsResponseModelFromJson(json);
+  final bool? success;
+  final String? message;
+  final SentGiftsData? data;
 
-  Map<String, dynamic> toJson() =>
-      _$GetSentGiftsResponseModelToJson(this);
+  Map<String, dynamic> toJson() => _$GetSentGiftsResponseModelToJson(this);
 }
 
 @JsonSerializable()
 class SentGiftsData {
+
+  SentGiftsData({
+    this.currentPage,
+    this.data,
+    this.firstPageUrl,
+    this.from,
+    this.lastPage,
+    this.lastPageUrl,
+    this.links,
+    this.nextPageUrl,
+    this.path,
+    this.perPage,
+    this.prevPageUrl,
+    this.to,
+    this.total,
+  });
+
+  factory SentGiftsData.fromJson(Map<String, dynamic> json) =>
+      _$SentGiftsDataFromJson(json);
   @JsonKey(name: 'current_page')
   final int? currentPage;
   final List<SentGiftItem>? data;
@@ -44,31 +62,27 @@ class SentGiftsData {
   final int? to;
   final int? total;
 
-  SentGiftsData({
-    this.currentPage,
-    this.data,
-    this.firstPageUrl,
-    this.from,
-    this.lastPage,
-    this.lastPageUrl,
-    this.links,
-    this.nextPageUrl,
-    this.path,
-    this.perPage,
-    this.prevPageUrl,
-    this.to,
-    this.total,
-  });
-
-  factory SentGiftsData.fromJson(Map<String, dynamic> json) =>
-      _$SentGiftsDataFromJson(json);
-
-  Map<String, dynamic> toJson() =>
-      _$SentGiftsDataToJson(this);
+  Map<String, dynamic> toJson() => _$SentGiftsDataToJson(this);
 }
 
 @JsonSerializable()
 class SentGiftItem {
+
+  SentGiftItem({
+    this.id,
+    this.firstName,
+    this.lastName,
+    this.phone,
+    this.amount,
+    this.cardId,
+    this.senderId,
+    this.createdAt,
+    this.updatedAt,
+    this.card,
+  });
+
+  factory SentGiftItem.fromJson(Map<String, dynamic> json) =>
+      _$SentGiftItemFromJson(json);
   final int? id;
   @JsonKey(name: 'first_name')
   final String? firstName;
@@ -86,35 +100,11 @@ class SentGiftItem {
   final String? updatedAt;
   final GiftCard? card;
 
-  SentGiftItem({
-    this.id,
-    this.firstName,
-    this.lastName,
-    this.phone,
-    this.amount,
-    this.cardId,
-    this.senderId,
-    this.createdAt,
-    this.updatedAt,
-    this.card,
-  });
-
-  factory SentGiftItem.fromJson(Map<String, dynamic> json) =>
-      _$SentGiftItemFromJson(json);
-
-  Map<String, dynamic> toJson() =>
-      _$SentGiftItemToJson(this);
+  Map<String, dynamic> toJson() => _$SentGiftItemToJson(this);
 }
 
 @JsonSerializable()
 class GiftCard {
-  final int? id;
-  final String? image;
-  final String? title;
-  @JsonKey(name: 'created_at')
-  final String? createdAt;
-  @JsonKey(name: 'updated_at')
-  final String? updatedAt;
 
   GiftCard({
     this.id,
@@ -126,16 +116,19 @@ class GiftCard {
 
   factory GiftCard.fromJson(Map<String, dynamic> json) =>
       _$GiftCardFromJson(json);
+  final int? id;
+  final String? image;
+  final String? title;
+  @JsonKey(name: 'created_at')
+  final String? createdAt;
+  @JsonKey(name: 'updated_at')
+  final String? updatedAt;
 
-  Map<String, dynamic> toJson() =>
-      _$GiftCardToJson(this);
+  Map<String, dynamic> toJson() => _$GiftCardToJson(this);
 }
 
 @JsonSerializable()
 class PaginationLink {
-  final String? url;
-  final String? label;
-  final bool? active;
 
   PaginationLink({
     this.url,
@@ -145,7 +138,9 @@ class PaginationLink {
 
   factory PaginationLink.fromJson(Map<String, dynamic> json) =>
       _$PaginationLinkFromJson(json);
+  final String? url;
+  final String? label;
+  final bool? active;
 
-  Map<String, dynamic> toJson() =>
-      _$PaginationLinkToJson(this);
+  Map<String, dynamic> toJson() => _$PaginationLinkToJson(this);
 }

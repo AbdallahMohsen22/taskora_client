@@ -4,9 +4,6 @@ part 'additional_services_response_model.g.dart';
 
 @JsonSerializable(explicitToJson: true)
 class AdditionalServicesResponseModel {
-  final bool success;
-  final String message;
-  final AdditionalServicesData data;
 
   AdditionalServicesResponseModel({
     required this.success,
@@ -16,6 +13,9 @@ class AdditionalServicesResponseModel {
 
   factory AdditionalServicesResponseModel.fromJson(Map<String, dynamic> json) =>
       _$AdditionalServicesResponseModelFromJson(json);
+  final bool success;
+  final String message;
+  final AdditionalServicesData data;
 
   Map<String, dynamic> toJson() =>
       _$AdditionalServicesResponseModelToJson(this);
@@ -23,6 +23,19 @@ class AdditionalServicesResponseModel {
 
 @JsonSerializable(explicitToJson: true)
 class AdditionalServicesData {
+
+  AdditionalServicesData({
+    required this.currentPage,
+    required this.data,
+    required this.firstPageUrl,
+    required this.lastPage, required this.lastPageUrl, required this.links, required this.path, required this.perPage, required this.total, this.from,
+    this.nextPageUrl,
+    this.prevPageUrl,
+    this.to,
+  });
+
+  factory AdditionalServicesData.fromJson(Map<String, dynamic> json) =>
+      _$AdditionalServicesDataFromJson(json);
   @JsonKey(name: 'current_page')
   final int currentPage;
   final List<AdditionalService> data;
@@ -44,30 +57,33 @@ class AdditionalServicesData {
   final int? to;
   final int total;
 
-  AdditionalServicesData({
-    required this.currentPage,
-    required this.data,
-    required this.firstPageUrl,
-    this.from,
-    required this.lastPage,
-    required this.lastPageUrl,
-    required this.links,
-    this.nextPageUrl,
-    required this.path,
-    required this.perPage,
-    this.prevPageUrl,
-    this.to,
-    required this.total,
-  });
-
-  factory AdditionalServicesData.fromJson(Map<String, dynamic> json) =>
-      _$AdditionalServicesDataFromJson(json);
-
   Map<String, dynamic> toJson() => _$AdditionalServicesDataToJson(this);
 }
 
 @JsonSerializable(explicitToJson: true)
 class AdditionalService {
+
+  AdditionalService({
+    required this.id,
+    required this.nameAr,
+    required this.nameEn,
+    required this.status,
+    required this.price,
+    required this.discount,
+    required this.priceAfterDiscount,
+    required this.descriptionAr,
+    required this.descriptionEn,
+    required this.isPopular,
+    required this.categoryId,
+    required this.serviceId,
+    required this.branchId,
+    required this.createdAt,
+    required this.updatedAt,
+    required this.images,
+  });
+
+  factory AdditionalService.fromJson(Map<String, dynamic> json) =>
+      _$AdditionalServiceFromJson(json);
   final int id;
   @JsonKey(name: 'name_ar')
   final String nameAr;
@@ -96,39 +112,11 @@ class AdditionalService {
   final String updatedAt;
   final List<AdditionalServiceImage> images;
 
-  AdditionalService({
-    required this.id,
-    required this.nameAr,
-    required this.nameEn,
-    required this.status,
-    required this.price,
-    required this.discount,
-    required this.priceAfterDiscount,
-    required this.descriptionAr,
-    required this.descriptionEn,
-    required this.isPopular,
-    required this.categoryId,
-    required this.serviceId,
-    required this.branchId,
-    required this.createdAt,
-    required this.updatedAt,
-    required this.images,
-  });
-
-  factory AdditionalService.fromJson(Map<String, dynamic> json) =>
-      _$AdditionalServiceFromJson(json);
-
   Map<String, dynamic> toJson() => _$AdditionalServiceToJson(this);
 }
 
 @JsonSerializable()
 class AdditionalServiceImage {
-  final int id;
-  final String path;
-  @JsonKey(name: 'imageable_type')
-  final String imageableType;
-  @JsonKey(name: 'imageable_id')
-  final int imageableId;
 
   AdditionalServiceImage({
     required this.id,
@@ -139,24 +127,28 @@ class AdditionalServiceImage {
 
   factory AdditionalServiceImage.fromJson(Map<String, dynamic> json) =>
       _$AdditionalServiceImageFromJson(json);
+  final int id;
+  final String path;
+  @JsonKey(name: 'imageable_type')
+  final String imageableType;
+  @JsonKey(name: 'imageable_id')
+  final int imageableId;
 
   Map<String, dynamic> toJson() => _$AdditionalServiceImageToJson(this);
 }
 
 @JsonSerializable()
 class AdditionalServiceLink {
-  final String? url;
-  final String label;
-  final bool active;
 
   AdditionalServiceLink({
-    this.url,
-    required this.label,
-    required this.active,
+    required this.label, required this.active, this.url,
   });
 
   factory AdditionalServiceLink.fromJson(Map<String, dynamic> json) =>
       _$AdditionalServiceLinkFromJson(json);
+  final String? url;
+  final String label;
+  final bool active;
 
   Map<String, dynamic> toJson() => _$AdditionalServiceLinkToJson(this);
 }

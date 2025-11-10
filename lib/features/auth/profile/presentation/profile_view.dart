@@ -48,7 +48,7 @@ class _ProfileViewState extends State<ProfileView> {
 
   Future<void> _pickImage() async {
     try {
-      final XFile? image = await _imagePicker.pickImage(
+      final image = await _imagePicker.pickImage(
         source: ImageSource.gallery,
         imageQuality: 85,
       );
@@ -97,7 +97,6 @@ class _ProfileViewState extends State<ProfileView> {
   @override
   Widget build(BuildContext context) {
     return PopScope(
-      canPop: true,
       onPopInvokedWithResult: (didPop, result) async {
         if (didPop) {
           // Reload user data when navigating back (device back button or app bar)
@@ -113,204 +112,208 @@ class _ProfileViewState extends State<ProfileView> {
         appBar: AppBar(
           title: Text(context.tr.personal_details),
         ),
-      body: BlocConsumer<UpdateProfileCubit, UpdateProfileState>(
-        listener: (context, state) {
-          state.whenOrNull(
-            success: (message) async {
-              // UpdateUser is already called in UpdateProfileCubit
-              // Reload user data to ensure cache is fresh
-              await context.read<UserCubit>().loadUser();
-              
-              context.defaultSnackBar(
-                title: context.tr.success,
-                description: message,
-                type: ToastificationType.success,
-              );
-              
-              // Pop back to settings after a small delay to ensure state is updated
-              await Future.delayed(const Duration(milliseconds: 100));
-              if (context.mounted) {
-                Navigator.of(context).pop(true);
-              }
-            },
-            error: (message) {
-              context.defaultSnackBar(
-                title: context.tr.error,
-                description: message,
-                type: ToastificationType.error,
-              );
-            },
-          );
-        },
-        builder: (context, updateState) {
-          return BlocBuilder<UserCubit, UserState>(
-            builder: (context, userState) {
-              // Load user data when state is loaded
-              userState.whenOrNull(
-                loaded: (_) {
-                  WidgetsBinding.instance.addPostFrameCallback((_) {
-                    final userCubit = context.read<UserCubit>();
-                    if (_firstNameController.text.isEmpty) {
-                      _loadUserData(userCubit);
-                    }
-                  });
-                },
-              );
+        body: BlocConsumer<UpdateProfileCubit, UpdateProfileState>(
+          listener: (context, state) {
+            state.whenOrNull(
+              success: (message) async {
+                // UpdateUser is already called in UpdateProfileCubit
+                // Reload user data to ensure cache is fresh
+                await context.read<UserCubit>().loadUser();
 
-              final isLoading = updateState.maybeWhen(
-                loading: () => true,
-                orElse: () => false,
-              );
+                context.defaultSnackBar(
+                  title: context.tr.success,
+                  description: message,
+                  type: ToastificationType.success,
+                );
 
-              return SingleChildScrollView(
-                padding: EdgeInsets.all(Dimensions.p16.w),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    hGap20,
-                    // Avatar Section
-                    GestureDetector(
-                      onTap: _pickImage,
-                      child: Stack(
-                        children: [
-                          Container(
-                            width: 120.w,
-                            height: 120.w,
-                            decoration: BoxDecoration(
-                              shape: BoxShape.circle,
-                              border: Border.all(
-                                color: AppColors.primary,
-                                width: 2,
-                              ),
-                            ),
-                            child: ClipOval(
-                              child: _selectedAvatar != null
-                                  ? Image.file(
-                                      _selectedAvatar!,
-                                      fit: BoxFit.cover,
-                                    )
-                                  : _currentAvatarUrl != null &&
-                                          _currentAvatarUrl!.isNotEmpty
-                                      ? CachedNetworkImage(
-                                          imageUrl:
-                                              '${ApiConstants.imageUrl}$_currentAvatarUrl',
-                                          fit: BoxFit.cover,
-                                          placeholder: (context, url) =>
-                                              Container(
-                                            color: AppColors.grey.shade200,
-                                            child: const Center(
-                                              child:
-                                                  CircularProgressIndicator(),
-                                            ),
-                                          ),
-                                          errorWidget: (context, url, error) =>
-                                              Icon(
-                                            Icons.person,
-                                            size: 60.w,
-                                            color: AppColors.grey.shade400,
-                                          ),
-                                        )
-                                      : Container(
-                                          color: AppColors.grey.shade200,
-                                          child: Icon(
-                                            Icons.person,
-                                            size: 60.w,
-                                            color: AppColors.grey.shade400,
-                                          ),
-                                        ),
-                            ),
-                          ),
-                          Positioned(
-                            bottom: 0,
-                            right: 0,
-                            child: Container(
-                              width: 36.w,
-                              height: 36.w,
+                // Pop back to settings after a small delay to ensure state is updated
+                await Future.delayed(const Duration(milliseconds: 100));
+                if (context.mounted) {
+                  Navigator.of(context).pop(true);
+                }
+              },
+              error: (message) {
+                context.defaultSnackBar(
+                  title: context.tr.error,
+                  description: message,
+                  type: ToastificationType.error,
+                );
+              },
+            );
+          },
+          builder: (context, updateState) {
+            return BlocBuilder<UserCubit, UserState>(
+              builder: (context, userState) {
+                // Load user data when state is loaded
+                userState.whenOrNull(
+                  loaded: (_) {
+                    WidgetsBinding.instance.addPostFrameCallback((_) {
+                      final userCubit = context.read<UserCubit>();
+                      if (_firstNameController.text.isEmpty) {
+                        _loadUserData(userCubit);
+                      }
+                    });
+                  },
+                );
+
+                final isLoading = updateState.maybeWhen(
+                  loading: () => true,
+                  orElse: () => false,
+                );
+
+                return SingleChildScrollView(
+                  padding: EdgeInsets.all(Dimensions.p16.w),
+                  child: Column(
+                    children: [
+                      hGap20,
+                      // Avatar Section
+                      GestureDetector(
+                        onTap: _pickImage,
+                        child: Stack(
+                          children: [
+                            Container(
+                              width: 120.w,
+                              height: 120.w,
                               decoration: BoxDecoration(
-                                color: AppColors.primary,
                                 shape: BoxShape.circle,
                                 border: Border.all(
-                                  color: AppColors.white,
+                                  color: AppColors.primary,
                                   width: 2,
                                 ),
                               ),
-                              child: Icon(
-                                Icons.camera_alt,
-                                size: 20.w,
-                                color: AppColors.white,
+                              child: ClipOval(
+                                child: _selectedAvatar != null
+                                    ? Image.file(
+                                        _selectedAvatar!,
+                                        fit: BoxFit.cover,
+                                      )
+                                    : _currentAvatarUrl != null &&
+                                          _currentAvatarUrl!.isNotEmpty
+                                    ? CachedNetworkImage(
+                                        imageUrl:
+                                            '${ApiConstants.imageUrl}$_currentAvatarUrl',
+                                        fit: BoxFit.cover,
+                                        placeholder: (context, url) =>
+                                            ColoredBox(
+                                              color: AppColors.grey.shade200,
+                                              child: const Center(
+                                                child:
+                                                    CircularProgressIndicator(),
+                                              ),
+                                            ),
+                                        errorWidget: (context, url, error) =>
+                                            Icon(
+                                              Icons.person,
+                                              size: 60.w,
+                                              color: AppColors.grey.shade400,
+                                            ),
+                                      )
+                                    : ColoredBox(
+                                        color: AppColors.grey.shade200,
+                                        child: Icon(
+                                          Icons.person,
+                                          size: 60.w,
+                                          color: AppColors.grey.shade400,
+                                        ),
+                                      ),
                               ),
                             ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    hGap30,
-                    // Form Fields
-                    CustomFormField(
-                      controller: _firstNameController,
-                      stream: const Stream.empty(),
-                      onChanged: (_) {},
-                      label: context.tr.firstName,
-                      keyboardType: TextInputType.name,
-                      nextAction: TextInputAction.next,
-                    ),
-                    hGap15,
-                    CustomFormField(
-                      controller: _lastNameController,
-                      stream: const Stream.empty(),
-                      onChanged: (_) {},
-                      label: context.tr.lastName,
-                      keyboardType: TextInputType.name,
-                      nextAction: TextInputAction.next,
-                    ),
-                    hGap15,
-                    CustomFormField(
-                      controller: _emailController,
-                      stream: const Stream.empty(),
-                      onChanged: (_) {},
-                      label: context.tr.email,
-                      keyboardType: TextInputType.emailAddress,
-                      nextAction: TextInputAction.next,
-                    ),
-                    hGap15,
-                    CustomFormField(
-                      controller: _phoneController,
-                      stream: const Stream.empty(),
-                      onChanged: (_) {},
-                      label: context.tr.phoneNumber,
-                      keyboardType: TextInputType.phone,
-                      nextAction: TextInputAction.done,
-                    ),
-                    hGap35,
-                    // Update Button
-                    if (isLoading) const CircularProgressIndicator() else ElevatedButton(
-                      onPressed: isLoading
-                          ? null
-                          : () => _updateProfile(
-                        context.read<UpdateProfileCubit>(),
-                      ),
-                      style: ElevatedButton.styleFrom(
-                        elevation: 0,
-                        side: const BorderSide(color: AppColors.successGreen),
-                        backgroundColor: AppColors.white,
-                        foregroundColor: AppColors.successGreen,
-                      ),
-                      child: Text(
-                        context.tr.update,
-                        style: CustomTextStyle.kTextStyleF14.copyWith(
-                          color: AppColors.successGreen,
-                          fontWeight: FontWeight.w500,
+                            Positioned(
+                              bottom: 0,
+                              right: 0,
+                              child: Container(
+                                width: 36.w,
+                                height: 36.w,
+                                decoration: BoxDecoration(
+                                  color: AppColors.primary,
+                                  shape: BoxShape.circle,
+                                  border: Border.all(
+                                    color: AppColors.white,
+                                    width: 2,
+                                  ),
+                                ),
+                                child: Icon(
+                                  Icons.camera_alt,
+                                  size: 20.w,
+                                  color: AppColors.white,
+                                ),
+                              ),
+                            ),
+                          ],
                         ),
                       ),
-                    ),
-                    hGap20,
-                  ],
-                ),
-              );
-            },
-          );
-        },
-      ),
+                      hGap30,
+                      // Form Fields
+                      CustomFormField(
+                        controller: _firstNameController,
+                        stream: const Stream.empty(),
+                        onChanged: (_) {},
+                        label: context.tr.firstName,
+                        keyboardType: TextInputType.name,
+                        nextAction: TextInputAction.next,
+                      ),
+                      hGap15,
+                      CustomFormField(
+                        controller: _lastNameController,
+                        stream: const Stream.empty(),
+                        onChanged: (_) {},
+                        label: context.tr.lastName,
+                        keyboardType: TextInputType.name,
+                        nextAction: TextInputAction.next,
+                      ),
+                      hGap15,
+                      CustomFormField(
+                        controller: _emailController,
+                        stream: const Stream.empty(),
+                        onChanged: (_) {},
+                        label: context.tr.email,
+                        keyboardType: TextInputType.emailAddress,
+                        nextAction: TextInputAction.next,
+                      ),
+                      hGap15,
+                      CustomFormField(
+                        controller: _phoneController,
+                        stream: const Stream.empty(),
+                        onChanged: (_) {},
+                        label: context.tr.phoneNumber,
+                        keyboardType: TextInputType.phone,
+                        nextAction: TextInputAction.done,
+                      ),
+                      hGap35,
+                      // Update Button
+                      if (isLoading)
+                        const CircularProgressIndicator()
+                      else
+                        ElevatedButton(
+                          onPressed: isLoading
+                              ? null
+                              : () => _updateProfile(
+                                  context.read<UpdateProfileCubit>(),
+                                ),
+                          style: ElevatedButton.styleFrom(
+                            elevation: 0,
+                            side: const BorderSide(
+                              color: AppColors.successGreen,
+                            ),
+                            backgroundColor: AppColors.white,
+                            foregroundColor: AppColors.successGreen,
+                          ),
+                          child: Text(
+                            context.tr.update,
+                            style: CustomTextStyle.kTextStyleF14.copyWith(
+                              color: AppColors.successGreen,
+                              fontWeight: FontWeight.w500,
+                            ),
+                          ),
+                        ),
+                      hGap20,
+                    ],
+                  ),
+                );
+              },
+            );
+          },
+        ),
       ),
     );
   }

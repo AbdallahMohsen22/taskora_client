@@ -4,10 +4,6 @@ part 'send_message_request_body.g.dart';
 
 @JsonSerializable()
 class SendMessageRequestBody {
-  final String name;
-  final String phone;
-  final String title;
-  final String description;
 
   SendMessageRequestBody({
     required this.name,
@@ -18,6 +14,10 @@ class SendMessageRequestBody {
 
   factory SendMessageRequestBody.fromJson(Map<String, dynamic> json) =>
       _$SendMessageRequestBodyFromJson(json);
+  final String name;
+  final String phone;
+  final String title;
+  final String description;
 
   Map<String, dynamic> toJson() => _$SendMessageRequestBodyToJson(this);
 }

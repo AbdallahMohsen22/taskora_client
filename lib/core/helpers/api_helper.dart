@@ -2,7 +2,6 @@ import 'dart:collection';
 
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:dio/dio.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:intl/intl.dart';
@@ -43,6 +42,7 @@ Future<Either<Failure, T>> executeAndHandleError<T>(
     return left(DataSource.noInternetConnection.getFailure());
   }
 }
+
 bool isEnglish() {
   if (Intl.getCurrentLocale() == 'en') {
     return true;
@@ -52,11 +52,11 @@ bool isEnglish() {
 }
 
 String shortCurrencyFormat(
-    String currencyCode,
-    String symbol,
-    String? locale,
-    num amount,
-    ) {
+  String currencyCode,
+  String symbol,
+  String? locale,
+  num amount,
+) {
   final shortFormat = NumberFormat.currency(
     locale: locale,
     name: currencyCode,
@@ -65,11 +65,11 @@ String shortCurrencyFormat(
 }
 
 String explicitCurrencyFormat(
-    String currencyCode,
-    String symbol,
-    String? locale,
-    num amount,
-    ) {
+  String currencyCode,
+  String symbol,
+  String? locale,
+  num amount,
+) {
   final shortFormat = NumberFormat.currency(
     locale: locale,
     name: currencyCode,
@@ -80,11 +80,11 @@ String explicitCurrencyFormat(
 }
 
 String defaultCurrencyFormat(
-    String currencyCode,
-    String symbol,
-    String locale,
-    double amount,
-    ) {
+  String currencyCode,
+  String symbol,
+  String locale,
+  double amount,
+) {
   final format = NumberFormat.currency(
     name: currencyCode,
     symbol: symbol,

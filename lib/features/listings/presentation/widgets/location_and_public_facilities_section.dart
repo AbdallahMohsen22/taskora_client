@@ -37,7 +37,7 @@ class LocationAndPublicFacilitiesSection extends StatelessWidget {
   void _viewLocationOnMap(BuildContext context) {
     double? lat;
     double? lng;
-    
+
     if (auctionLocation != null) {
       lat = double.tryParse(auctionLocation!.lat);
       lng = double.tryParse(auctionLocation!.longValue);
@@ -45,7 +45,7 @@ class LocationAndPublicFacilitiesSection extends StatelessWidget {
       lat = double.tryParse(location!.lat ?? '');
       lng = double.tryParse(location!.long ?? '');
     }
-    
+
     if (lat == null || lng == null) {
       return;
     }
@@ -62,7 +62,8 @@ class LocationAndPublicFacilitiesSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final hasLocation = (auctionLocation != null &&
+    final hasLocation =
+        (auctionLocation != null &&
             auctionLocation!.lat.isNotEmpty &&
             auctionLocation!.longValue.isNotEmpty) ||
         (location != null &&
@@ -92,14 +93,13 @@ class LocationAndPublicFacilitiesSection extends StatelessWidget {
                 borderRadius: BorderRadius.circular(10.r),
                 border: Border.all(
                   color: AppColors.primaryBlue.withValues(alpha: 0.3),
-                  width: 1,
                 ),
               ),
               child: Row(
                 children: [
                   SvgPicture.asset(
                     Assets.svgsLocation,
-                    colorFilter: ColorFilter.mode(
+                    colorFilter: const ColorFilter.mode(
                       AppColors.primaryBlue,
                       BlendMode.srcIn,
                     ),

@@ -141,7 +141,7 @@ class _AddAuctionsDetailsFormState extends State<AddAuctionsDetailsForm> {
 
   Future<void> _pickImages() async {
     try {
-      final List<XFile> images = await _imagePicker.pickMultiImage(
+      final images = await _imagePicker.pickMultiImage(
         imageQuality: 85,
       );
 
@@ -165,7 +165,7 @@ class _AddAuctionsDetailsFormState extends State<AddAuctionsDetailsForm> {
 
   Future<void> _pickVideo() async {
     try {
-      final XFile? video = await _imagePicker.pickVideo(
+      final video = await _imagePicker.pickVideo(
         source: ImageSource.gallery,
       );
 

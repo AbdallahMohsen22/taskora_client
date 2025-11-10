@@ -27,7 +27,7 @@ class ServiceDetailsCubit extends Cubit<ServiceDetailsState> {
 
       if (serviceDetails != null) {
         // Load additional services if nearestBranchId is provided
-        List<AdditionalService> additionalServices = [];
+        var additionalServices = <AdditionalService>[];
         if (nearestBranchId != null) {
           final additionalServicesResult = await _serviceDetailsService
               .getAdditionalServices(

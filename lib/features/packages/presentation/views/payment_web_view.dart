@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:taskora/generated/l10n.dart';
-import 'package:toastification/toastification.dart';
-import 'package:webview_flutter/webview_flutter.dart';
-import 'package:url_launcher/url_launcher.dart';
 import 'package:taskora/core/extensions/context_extensions.dart';
 import 'package:taskora/core/shared/widgets/gaps.dart';
 import 'package:taskora/core/theme/app_colors.dart';
 import 'package:taskora/core/theme/app_text_styles.dart';
 import 'package:taskora/core/utils/logger.dart';
+import 'package:taskora/generated/l10n.dart';
+import 'package:toastification/toastification.dart';
+import 'package:url_launcher/url_launcher.dart';
+import 'package:webview_flutter/webview_flutter.dart';
 
 class PaymentWebView extends StatefulWidget {
   const PaymentWebView({
@@ -145,7 +145,7 @@ class _PaymentWebViewState extends State<PaymentWebView> {
     ];
 
     final urlLower = url.toLowerCase();
-    return successPatterns.any((pattern) => urlLower.contains(pattern));
+    return successPatterns.any(urlLower.contains);
   }
 
   Future<void> _openInExternalBrowser() async {
@@ -244,7 +244,7 @@ class _PaymentWebViewState extends State<PaymentWebView> {
   }
 
   Widget _buildLoadingState() {
-    return Container(
+    return ColoredBox(
       color: AppColors.white,
       child: Center(
         child: Column(
@@ -305,7 +305,7 @@ class _PaymentWebViewState extends State<PaymentWebView> {
                 });
                 _controller.reload();
               },
-              child: Text('Retry'),
+              child: const Text('Retry'),
             ),
             hGap15,
             ElevatedButton(
@@ -313,7 +313,7 @@ class _PaymentWebViewState extends State<PaymentWebView> {
               style: ElevatedButton.styleFrom(
                 backgroundColor: AppColors.primaryBlue,
               ),
-              child: Text('Open in Browser'),
+              child: const Text('Open in Browser'),
             ),
             hGap15,
             TextButton(

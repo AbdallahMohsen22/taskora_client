@@ -7,13 +7,13 @@ class AboutInitial extends AboutState {}
 class AboutLoading extends AboutState {}
 
 class AboutLoaded extends AboutState {
-  final AboutEntity aboutData;
 
   AboutLoaded(this.aboutData);
+  final AboutEntity aboutData;
 }
 
 class AboutError extends AboutState {
-  final String message;
 
   AboutError(this.message);
+  final String message;
 }

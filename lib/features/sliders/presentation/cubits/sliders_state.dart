@@ -13,13 +13,13 @@ class SlidersLoading extends SlidersState {
 }
 
 class SlidersSuccess extends SlidersState {
-  final List<SliderData> sliders;
 
   const SlidersSuccess({required this.sliders});
+  final List<SliderData> sliders;
 }
 
 class SlidersError extends SlidersState {
-  final String message;
 
   const SlidersError({required this.message});
+  final String message;
 }

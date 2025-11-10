@@ -4,9 +4,6 @@ part 'review_order_response_model.g.dart';
 
 @JsonSerializable()
 class ReviewOrderResponseModel {
-  final bool success;
-  final String message;
-  final dynamic data;
 
   ReviewOrderResponseModel({
     required this.success,
@@ -16,6 +13,9 @@ class ReviewOrderResponseModel {
 
   factory ReviewOrderResponseModel.fromJson(Map<String, dynamic> json) =>
       _$ReviewOrderResponseModelFromJson(json);
+  final bool success;
+  final String message;
+  final dynamic data;
 
   Map<String, dynamic> toJson() => _$ReviewOrderResponseModelToJson(this);
 }

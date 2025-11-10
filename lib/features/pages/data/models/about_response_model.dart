@@ -4,9 +4,6 @@ part 'about_response_model.g.dart';
 
 @JsonSerializable(explicitToJson: true)
 class AboutResponseModel {
-  final bool? success;
-  final String? message;
-  final AboutData? data;
 
   AboutResponseModel({
     this.success,
@@ -16,19 +13,15 @@ class AboutResponseModel {
 
   factory AboutResponseModel.fromJson(Map<String, dynamic> json) =>
       _$AboutResponseModelFromJson(json);
+  final bool? success;
+  final String? message;
+  final AboutData? data;
 
   Map<String, dynamic> toJson() => _$AboutResponseModelToJson(this);
 }
 
 @JsonSerializable()
 class AboutData {
-  final int? id;
-
-  @JsonKey(name: 'description_ar')
-  final String? descriptionAr;
-
-  @JsonKey(name: 'description_en')
-  final String? descriptionEn;
 
   AboutData({
     this.id,
@@ -38,6 +31,13 @@ class AboutData {
 
   factory AboutData.fromJson(Map<String, dynamic> json) =>
       _$AboutDataFromJson(json);
+  final int? id;
+
+  @JsonKey(name: 'description_ar')
+  final String? descriptionAr;
+
+  @JsonKey(name: 'description_en')
+  final String? descriptionEn;
 
   Map<String, dynamic> toJson() => _$AboutDataToJson(this);
 }

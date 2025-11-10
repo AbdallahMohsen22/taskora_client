@@ -5,9 +5,9 @@ import 'package:taskora/features/pages/domain/repositories/pages_repository.dart
 part 'faq_state.dart';
 
 class FaqCubit extends Cubit<FaqState> {
-  final PagesRepository _pagesRepository;
 
   FaqCubit(this._pagesRepository) : super(FaqInitial());
+  final PagesRepository _pagesRepository;
 
   Future<void> getFaqs() async {
     emit(FaqLoading());

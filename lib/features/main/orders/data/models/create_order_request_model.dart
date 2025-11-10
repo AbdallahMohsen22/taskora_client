@@ -6,6 +6,21 @@ part 'create_order_request_model.g.dart';
   includeIfNull: false,
 )
 class CreateOrderRequestModel {
+
+  CreateOrderRequestModel({
+    required this.itemNumber,
+    required this.serviceId,
+    required this.paymentMethod,
+    required this.isScheduled,
+    required this.type, required this.nearestBranchId, this.startDate,
+    this.startTime,
+    this.orderDetails,
+    this.quantity,
+    this.discountValue,
+  });
+
+  factory CreateOrderRequestModel.fromJson(Map<String, dynamic> json) =>
+      _$CreateOrderRequestModelFromJson(json);
   @JsonKey(name: 'item_number')
   final String itemNumber;
   @JsonKey(name: 'service_id')
@@ -27,23 +42,6 @@ class CreateOrderRequestModel {
   final String type; // "pre-priced" or "technician-pricing"
   @JsonKey(name: 'nearest_branch_id')
   final int nearestBranchId;
-
-  CreateOrderRequestModel({
-    required this.itemNumber,
-    required this.serviceId,
-    required this.paymentMethod,
-    required this.isScheduled,
-    this.startDate,
-    this.startTime,
-    this.orderDetails,
-    this.quantity,
-    this.discountValue,
-    required this.type,
-    required this.nearestBranchId,
-  });
-
-  factory CreateOrderRequestModel.fromJson(Map<String, dynamic> json) =>
-      _$CreateOrderRequestModelFromJson(json);
 
   Map<String, dynamic> toJson() {
     final json = _$CreateOrderRequestModelToJson(this);

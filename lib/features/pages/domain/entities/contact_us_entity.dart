@@ -1,20 +1,4 @@
 class ContactUsEntity {
-  final int? id;
-  final String? phone;
-  final String? email;
-  final String? address;
-  final String? whatsappNumber;
-  final String? taxNumber;
-  final int? addedValue;
-  final int? documentGracePeriod;
-  final int? forwardAfterMinutes;
-  final String? facebook;
-  final String? instagram;
-  final String? twitter;
-  final String? tiktok;
-  final String? snapchat;
-  final String? youTube;
-  final String? whatsApp;
 
   ContactUsEntity({
     this.id,
@@ -34,4 +18,20 @@ class ContactUsEntity {
     this.youTube,
     this.whatsApp,
   });
+  final int? id;
+  final String? phone;
+  final String? email;
+  final String? address;
+  final String? whatsappNumber;
+  final String? taxNumber;
+  final int? addedValue;
+  final int? documentGracePeriod;
+  final int? forwardAfterMinutes;
+  final String? facebook;
+  final String? instagram;
+  final String? twitter;
+  final String? tiktok;
+  final String? snapchat;
+  final String? youTube;
+  final String? whatsApp;
 }

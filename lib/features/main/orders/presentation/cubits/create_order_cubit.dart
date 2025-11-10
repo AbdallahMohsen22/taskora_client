@@ -147,7 +147,7 @@ class CreateOrderCubit extends Cubit<CreateOrderState> {
         orderDetails: _orderDetails,
         // Only send quantity if additional services are selected
         // For pre-priced orders, omit quantity entirely if no additional services
-        quantity: _quantity?.isNotEmpty == true ? _quantity : null,
+        quantity: _quantity?.isNotEmpty ?? false ? _quantity : null,
         discountValue: _discountValue,
         type: _type!,
         nearestBranchId: _nearestBranchId!,
@@ -155,7 +155,7 @@ class CreateOrderCubit extends Cubit<CreateOrderState> {
 
       final response = await _ordersRepository.createOrder(requestModel);
 
-      if (response.success == true) {
+      if (response.success ?? false) {
         emit(
           CreateOrderState.success(
             paymentUrl: response.data?.paymentUrl,

@@ -7,7 +7,6 @@ class ServicesRepository {
   final ApiClient _apiClient;
 
   Future<GetAllServicesResponseModel> getAllServices() async {
-    return await _apiClient.getAllServices();
+    return _apiClient.getAllServices();
   }
 }
-

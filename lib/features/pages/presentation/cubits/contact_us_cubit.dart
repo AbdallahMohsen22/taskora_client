@@ -5,9 +5,9 @@ import 'package:taskora/features/pages/domain/repositories/pages_repository.dart
 part 'contact_us_state.dart';
 
 class ContactUsCubit extends Cubit<ContactUsState> {
-  final PagesRepository _pagesRepository;
 
   ContactUsCubit(this._pagesRepository) : super(ContactUsInitial());
+  final PagesRepository _pagesRepository;
 
   Future<void> getContactUs() async {
     emit(ContactUsLoading());

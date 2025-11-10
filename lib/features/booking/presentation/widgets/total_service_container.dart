@@ -7,14 +7,6 @@ import 'package:taskora/core/theme/app_text_styles.dart';
 import 'package:taskora/features/booking/presentation/widgets/total_service_container_item.dart';
 
 class TotalServiceContainer extends StatelessWidget {
-  final String? paymentMethod;
-  final String? subtotal;
-  final String? serviceFee;
-  final String? total;
-  final String? discountValue;
-  final String? addedValue;
-  final String? pricePerService;
-  final String? acceptPrice;
 
   const TotalServiceContainer({
     super.key,
@@ -27,6 +19,14 @@ class TotalServiceContainer extends StatelessWidget {
     this.pricePerService,
     this.acceptPrice,
   });
+  final String? paymentMethod;
+  final String? subtotal;
+  final String? serviceFee;
+  final String? total;
+  final String? discountValue;
+  final String? addedValue;
+  final String? pricePerService;
+  final String? acceptPrice;
 
   @override
   Widget build(BuildContext context) {

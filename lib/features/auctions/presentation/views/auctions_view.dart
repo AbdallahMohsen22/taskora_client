@@ -110,7 +110,9 @@ class _AuctionsViewState extends State<AuctionsView> {
                         }),
                         child: ListingTypeLayoutButton(
                           text: context.tr.daily,
-                          selected: isListingTypeSelected(ListingTypeTabs.daily),
+                          selected: isListingTypeSelected(
+                            ListingTypeTabs.daily,
+                          ),
                         ),
                       ),
                       wGap5,
@@ -120,7 +122,9 @@ class _AuctionsViewState extends State<AuctionsView> {
                         }),
                         child: ListingTypeLayoutButton(
                           text: context.tr.weekly,
-                          selected: isListingTypeSelected(ListingTypeTabs.weekly),
+                          selected: isListingTypeSelected(
+                            ListingTypeTabs.weekly,
+                          ),
                         ),
                       ),
                     ],

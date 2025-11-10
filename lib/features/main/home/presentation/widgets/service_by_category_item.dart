@@ -28,7 +28,6 @@ class ServiceByCategoryItem extends StatelessWidget {
         borderRadius: BorderRadius.circular(12.r),
         border: Border.all(
           color: Colors.grey.shade200,
-          width: 1,
         ),
       ),
       child: Row(

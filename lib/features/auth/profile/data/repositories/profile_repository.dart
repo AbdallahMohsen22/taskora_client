@@ -46,6 +46,3 @@ class ProfileRepository {
     return UpdateProfileResponseModel.fromJson(response.data);
   }
 }
-
-
-

@@ -69,7 +69,7 @@ class OrdersCubit extends Cubit<OrdersState> {
         page: currentPageNum,
       );
 
-      if (response.success == true && response.data != null) {
+      if (response.success ?? false && response.data != null) {
         final ordersData = response.data!;
         logI(
           'API Response: current_page=${ordersData.currentPage}, items=${ordersData.data?.length}, nextPageUrl=${ordersData.nextPageUrl}',
@@ -114,7 +114,6 @@ class OrdersCubit extends Cubit<OrdersState> {
             emit(
               OrdersState.success(
                 ordersData: updatedData,
-                isLoadingMore: false,
               ),
             );
             logI(
@@ -128,7 +127,7 @@ class OrdersCubit extends Cubit<OrdersState> {
             _isLoadingMore = false;
 
             emit(
-              OrdersState.success(ordersData: ordersData, isLoadingMore: false),
+              OrdersState.success(ordersData: ordersData),
             );
             logI('Loaded orders successfully for page ${page ?? 1}');
           }
@@ -141,7 +140,6 @@ class OrdersCubit extends Cubit<OrdersState> {
                 emit(
                   OrdersState.success(
                     ordersData: ordersData,
-                    isLoadingMore: false,
                   ),
                 );
               },

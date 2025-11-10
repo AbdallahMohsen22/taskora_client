@@ -7,8 +7,8 @@ extension ProductToAuctionMapper on Product {
   AuctionModel toAuctionModel() {
     // Parse auction date and end time
     DateTime? auctionEndDateTime;
-    Duration countdown = Duration.zero;
-    String statusText = status ?? "غير محدد";
+    var countdown = Duration.zero;
+    var statusText = status ?? "غير محدد";
 
     try {
       // Parse date (format: YYYY-MM-DD)
@@ -47,7 +47,7 @@ extension ProductToAuctionMapper on Product {
     }
 
     // Get highest bidder name
-    String highestBidName = "لم يبدأ بعد";
+    var highestBidName = "لم يبدأ بعد";
     if (auction_bids != null && auction_bids!.isNotEmpty) {
       // Sort by bid amount (descending) and get the first one
       final sortedBids = List<AuctionBid>.from(auction_bids!)
@@ -87,7 +87,7 @@ extension ProductToAuctionMapper on Product {
     }
 
     // Map type string to AuctionTabs enum
-    AuctionTabs auctionType = AuctionTabs.all;
+    var auctionType = AuctionTabs.all;
     if (type != null) {
       final typeLower = type!.toLowerCase();
       if (typeLower == 'previous' || typeLower == 'previousauctions') {
@@ -127,7 +127,7 @@ extension ProductToAuctionMapper on Product {
     return AuctionModel(
       id: (id ?? 0).toString(),
       title: title ?? '',
-      description: (short_description?.isNotEmpty == true)
+      description: (short_description?.isNotEmpty ?? false)
           ? short_description!
           : (description ?? ''),
       imageUrl: imageUrl,
@@ -138,9 +138,6 @@ extension ProductToAuctionMapper on Product {
       priceAfterDiscount: priceAfterDiscount,
       priceBeforeDiscount: priceBeforeDiscount,
       date: auctionDate,
-      isFollowed: false,
-      isFavourite: false,
     );
   }
 }
-

@@ -62,23 +62,6 @@ class AuctionFormDataCubit extends Cubit<AuctionFormData> {
 }
 
 class AuctionFormData {
-  // Step 1 data
-  final int? categoryId;
-  final String? title;
-  final String? shortDescription;
-  final String? description;
-  final ListingStatus? status;
-
-  // Step 2 data
-  final String? price;
-  final double? locationLat;
-  final double? locationLong;
-  final String? date; // Format: YYYY-MM-DD
-  final String? startTime; // Format: HH:mm
-  final String? minimumIncrease;
-  final List<File> images;
-  final File? video;
-  final bool agreeToTerms;
 
   AuctionFormData({
     this.categoryId,
@@ -96,6 +79,23 @@ class AuctionFormData {
     this.video,
     this.agreeToTerms = false,
   });
+  // Step 1 data
+  final int? categoryId;
+  final String? title;
+  final String? shortDescription;
+  final String? description;
+  final ListingStatus? status;
+
+  // Step 2 data
+  final String? price;
+  final double? locationLat;
+  final double? locationLong;
+  final String? date; // Format: YYYY-MM-DD
+  final String? startTime; // Format: HH:mm
+  final String? minimumIncrease;
+  final List<File> images;
+  final File? video;
+  final bool agreeToTerms;
 
   AuctionFormData copyWith({
     int? categoryId,
@@ -131,6 +131,3 @@ class AuctionFormData {
     );
   }
 }
-
-
-

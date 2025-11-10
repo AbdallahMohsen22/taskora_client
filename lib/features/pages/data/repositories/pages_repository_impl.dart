@@ -1,15 +1,15 @@
 import 'package:taskora/core/dependency_injection/injector.dart';
 import 'package:taskora/core/service/api_client.dart';
 import 'package:taskora/features/pages/data/mappers/about_mapper.dart';
-import 'package:taskora/features/pages/data/mappers/privacy_policy_mapper.dart';
-import 'package:taskora/features/pages/data/mappers/faq_mapper.dart';
 import 'package:taskora/features/pages/data/mappers/contact_us_mapper.dart';
+import 'package:taskora/features/pages/data/mappers/faq_mapper.dart';
+import 'package:taskora/features/pages/data/mappers/privacy_policy_mapper.dart';
 import 'package:taskora/features/pages/data/models/send_message_request_body.dart';
 import 'package:taskora/features/pages/data/models/send_message_response_model.dart';
 import 'package:taskora/features/pages/domain/entities/about_entity.dart';
-import 'package:taskora/features/pages/domain/entities/privacy_policy_entity.dart';
-import 'package:taskora/features/pages/domain/entities/faq_entity.dart';
 import 'package:taskora/features/pages/domain/entities/contact_us_entity.dart';
+import 'package:taskora/features/pages/domain/entities/faq_entity.dart';
+import 'package:taskora/features/pages/domain/entities/privacy_policy_entity.dart';
 import 'package:taskora/features/pages/domain/repositories/pages_repository.dart';
 
 class PagesRepositoryImpl implements PagesRepository {

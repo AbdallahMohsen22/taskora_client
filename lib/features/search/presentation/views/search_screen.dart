@@ -97,7 +97,7 @@ class _SearchScreenState extends State<SearchScreen> {
                 ),
                 focusedBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(12.r),
-                  borderSide: BorderSide(color: AppColors.primaryBlue),
+                  borderSide: const BorderSide(color: AppColors.primaryBlue),
                 ),
               ),
             ),

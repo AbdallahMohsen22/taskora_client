@@ -1,16 +1,6 @@
 import 'dart:io';
 
-class CreateAdvertisementRequestModel {
-  final int categoryId;
-  final String title;
-  final String price;
-  final String shortDescription;
-  final String description;
-  final double locationLat;
-  final double locationLong;
-  final int isDistinct; // 0 or 1
-  final File? videoPath; // optional
-  final List<File> images; // required
+class CreateAdvertisementRequestModel { // required
 
   CreateAdvertisementRequestModel({
     required this.categoryId,
@@ -21,9 +11,18 @@ class CreateAdvertisementRequestModel {
     required this.locationLat,
     required this.locationLong,
     required this.isDistinct,
-    this.videoPath,
-    required this.images,
+    required this.images, this.videoPath,
   });
+  final int categoryId;
+  final String title;
+  final String price;
+  final String shortDescription;
+  final String description;
+  final double locationLat;
+  final double locationLong;
+  final int isDistinct; // 0 or 1
+  final File? videoPath; // optional
+  final List<File> images;
 
   /// Creates a FormData map from the model for API submission
   /// Based on Postman form-data structure
@@ -43,5 +42,3 @@ class CreateAdvertisementRequestModel {
     return formData;
   }
 }
-
-

@@ -241,7 +241,7 @@ class _SettingsViewState extends State<SettingsView>
                         _buildStateWidget(state, context),
                         hGap35,
                         ...options.map(
-                              (e) => SettingsItem(
+                          (e) => SettingsItem(
                             title: e.title,
                             onTap: e.onTap,
                           ),

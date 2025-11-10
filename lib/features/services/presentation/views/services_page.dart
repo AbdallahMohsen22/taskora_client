@@ -9,8 +9,8 @@ import 'package:taskora/core/shared/widgets/gaps.dart';
 import 'package:taskora/core/theme/app_colors.dart';
 import 'package:taskora/core/theme/app_text_styles.dart';
 import 'package:taskora/core/utils/dimensions.dart';
-import 'package:taskora/features/main/home/data/models/technical_service_model.dart';
 import 'package:taskora/features/main/home/data/models/categories_response_model.dart';
+import 'package:taskora/features/main/home/data/models/technical_service_model.dart';
 import 'package:taskora/features/main/home/presentation/cubits/categories_cubit.dart';
 import 'package:taskora/features/main/home/presentation/cubits/categories_state.dart';
 import 'package:taskora/features/main/home/presentation/widgets/carousel_service_widget.dart';
@@ -292,7 +292,6 @@ class _ServicesPageState extends State<ServicesPage>
               final item = items[index];
               return ServiceListItem(
                 item: item,
-                serviceId: null, // Technical services don't have service IDs
               );
             } else {
               return Padding(

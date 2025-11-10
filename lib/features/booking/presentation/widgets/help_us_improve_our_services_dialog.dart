@@ -70,7 +70,6 @@ class _HelpUsImproveOurServicesDialogState
               builder: (context) => const ThanksForYourTimeDialog(),
             );
           } else if (state is ReviewOrderError) {
-
             context.defaultSnackBar(
               title: S.of(context).common_error,
               description: state.message,

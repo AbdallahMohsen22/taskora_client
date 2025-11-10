@@ -17,12 +17,14 @@ class AuctionsGridView extends StatelessWidget {
   final List<Product> auctions;
 
   List<AuctionModel> _filterAuctions() {
-    final auctionModels = auctions.map((product) => product.toAuctionModel()).toList();
-    
+    final auctionModels = auctions
+        .map((product) => product.toAuctionModel())
+        .toList();
+
     if (tab == AuctionTabs.all) {
       return auctionModels;
     }
-    
+
     return auctionModels.where((auction) => auction.type == tab).toList();
   }
 

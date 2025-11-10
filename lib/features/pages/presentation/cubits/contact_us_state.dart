@@ -7,13 +7,13 @@ class ContactUsInitial extends ContactUsState {}
 class ContactUsLoading extends ContactUsState {}
 
 class ContactUsLoaded extends ContactUsState {
-  final ContactUsEntity contactUsData;
 
   ContactUsLoaded(this.contactUsData);
+  final ContactUsEntity contactUsData;
 }
 
 class ContactUsError extends ContactUsState {
-  final String message;
 
   ContactUsError(this.message);
+  final String message;
 }

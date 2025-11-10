@@ -12,7 +12,8 @@ part of 'search_state.dart';
 T _$identity<T>(T value) => value;
 
 final _privateConstructorUsedError = UnsupportedError(
-    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
+  'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
+);
 
 /// @nodoc
 mixin _$SearchState {
@@ -24,8 +25,7 @@ mixin _$SearchState {
     required TResult Function(List<ServiceItem> filteredServices) searchResults,
     required TResult Function() empty,
     required TResult Function(String message) error,
-  }) =>
-      throw _privateConstructorUsedError;
+  }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? initial,
@@ -34,8 +34,7 @@ mixin _$SearchState {
     TResult? Function(List<ServiceItem> filteredServices)? searchResults,
     TResult? Function()? empty,
     TResult? Function(String message)? error,
-  }) =>
-      throw _privateConstructorUsedError;
+  }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? initial,
@@ -45,8 +44,7 @@ mixin _$SearchState {
     TResult Function()? empty,
     TResult Function(String message)? error,
     required TResult orElse(),
-  }) =>
-      throw _privateConstructorUsedError;
+  }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
     required TResult Function(_Initial value) initial,
@@ -55,8 +53,7 @@ mixin _$SearchState {
     required TResult Function(_SearchResults value) searchResults,
     required TResult Function(_Empty value) empty,
     required TResult Function(_Error value) error,
-  }) =>
-      throw _privateConstructorUsedError;
+  }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
     TResult? Function(_Initial value)? initial,
@@ -65,8 +62,7 @@ mixin _$SearchState {
     TResult? Function(_SearchResults value)? searchResults,
     TResult? Function(_Empty value)? empty,
     TResult? Function(_Error value)? error,
-  }) =>
-      throw _privateConstructorUsedError;
+  }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
     TResult Function(_Initial value)? initial,
@@ -76,15 +72,15 @@ mixin _$SearchState {
     TResult Function(_Empty value)? empty,
     TResult Function(_Error value)? error,
     required TResult orElse(),
-  }) =>
-      throw _privateConstructorUsedError;
+  }) => throw _privateConstructorUsedError;
 }
 
 /// @nodoc
 abstract class $SearchStateCopyWith<$Res> {
   factory $SearchStateCopyWith(
-          SearchState value, $Res Function(SearchState) then) =
-      _$SearchStateCopyWithImpl<$Res, SearchState>;
+    SearchState value,
+    $Res Function(SearchState) then,
+  ) = _$SearchStateCopyWithImpl<$Res, SearchState>;
 }
 
 /// @nodoc
@@ -101,8 +97,9 @@ class _$SearchStateCopyWithImpl<$Res, $Val extends SearchState>
 /// @nodoc
 abstract class _$$InitialImplCopyWith<$Res> {
   factory _$$InitialImplCopyWith(
-          _$InitialImpl value, $Res Function(_$InitialImpl) then) =
-      __$$InitialImplCopyWithImpl<$Res>;
+    _$InitialImpl value,
+    $Res Function(_$InitialImpl) then,
+  ) = __$$InitialImplCopyWithImpl<$Res>;
 }
 
 /// @nodoc
@@ -110,8 +107,9 @@ class __$$InitialImplCopyWithImpl<$Res>
     extends _$SearchStateCopyWithImpl<$Res, _$InitialImpl>
     implements _$$InitialImplCopyWith<$Res> {
   __$$InitialImplCopyWithImpl(
-      _$InitialImpl _value, $Res Function(_$InitialImpl) _then)
-      : super(_value, _then);
+    _$InitialImpl _value,
+    $Res Function(_$InitialImpl) _then,
+  ) : super(_value, _then);
 }
 
 /// @nodoc
@@ -227,8 +225,9 @@ abstract class _Initial implements SearchState {
 /// @nodoc
 abstract class _$$LoadingImplCopyWith<$Res> {
   factory _$$LoadingImplCopyWith(
-          _$LoadingImpl value, $Res Function(_$LoadingImpl) then) =
-      __$$LoadingImplCopyWithImpl<$Res>;
+    _$LoadingImpl value,
+    $Res Function(_$LoadingImpl) then,
+  ) = __$$LoadingImplCopyWithImpl<$Res>;
 }
 
 /// @nodoc
@@ -236,8 +235,9 @@ class __$$LoadingImplCopyWithImpl<$Res>
     extends _$SearchStateCopyWithImpl<$Res, _$LoadingImpl>
     implements _$$LoadingImplCopyWith<$Res> {
   __$$LoadingImplCopyWithImpl(
-      _$LoadingImpl _value, $Res Function(_$LoadingImpl) _then)
-      : super(_value, _then);
+    _$LoadingImpl _value,
+    $Res Function(_$LoadingImpl) _then,
+  ) : super(_value, _then);
 }
 
 /// @nodoc
@@ -353,8 +353,9 @@ abstract class _Loading implements SearchState {
 /// @nodoc
 abstract class _$$SuccessImplCopyWith<$Res> {
   factory _$$SuccessImplCopyWith(
-          _$SuccessImpl value, $Res Function(_$SuccessImpl) then) =
-      __$$SuccessImplCopyWithImpl<$Res>;
+    _$SuccessImpl value,
+    $Res Function(_$SuccessImpl) then,
+  ) = __$$SuccessImplCopyWithImpl<$Res>;
   @useResult
   $Res call({List<ServiceItem> services});
 }
@@ -364,20 +365,23 @@ class __$$SuccessImplCopyWithImpl<$Res>
     extends _$SearchStateCopyWithImpl<$Res, _$SuccessImpl>
     implements _$$SuccessImplCopyWith<$Res> {
   __$$SuccessImplCopyWithImpl(
-      _$SuccessImpl _value, $Res Function(_$SuccessImpl) _then)
-      : super(_value, _then);
+    _$SuccessImpl _value,
+    $Res Function(_$SuccessImpl) _then,
+  ) : super(_value, _then);
 
   @pragma('vm:prefer-inline')
   @override
   $Res call({
     Object? services = null,
   }) {
-    return _then(_$SuccessImpl(
-      services: null == services
-          ? _value._services
-          : services // ignore: cast_nullable_to_non_nullable
-              as List<ServiceItem>,
-    ));
+    return _then(
+      _$SuccessImpl(
+        services: null == services
+            ? _value._services
+            : services // ignore: cast_nullable_to_non_nullable
+                  as List<ServiceItem>,
+      ),
+    );
   }
 }
 
@@ -385,7 +389,7 @@ class __$$SuccessImplCopyWithImpl<$Res>
 
 class _$SuccessImpl implements _Success {
   const _$SuccessImpl({required final List<ServiceItem> services})
-      : _services = services;
+    : _services = services;
 
   final List<ServiceItem> _services;
   @override
@@ -518,8 +522,9 @@ abstract class _Success implements SearchState {
 /// @nodoc
 abstract class _$$SearchResultsImplCopyWith<$Res> {
   factory _$$SearchResultsImplCopyWith(
-          _$SearchResultsImpl value, $Res Function(_$SearchResultsImpl) then) =
-      __$$SearchResultsImplCopyWithImpl<$Res>;
+    _$SearchResultsImpl value,
+    $Res Function(_$SearchResultsImpl) then,
+  ) = __$$SearchResultsImplCopyWithImpl<$Res>;
   @useResult
   $Res call({List<ServiceItem> filteredServices});
 }
@@ -529,20 +534,23 @@ class __$$SearchResultsImplCopyWithImpl<$Res>
     extends _$SearchStateCopyWithImpl<$Res, _$SearchResultsImpl>
     implements _$$SearchResultsImplCopyWith<$Res> {
   __$$SearchResultsImplCopyWithImpl(
-      _$SearchResultsImpl _value, $Res Function(_$SearchResultsImpl) _then)
-      : super(_value, _then);
+    _$SearchResultsImpl _value,
+    $Res Function(_$SearchResultsImpl) _then,
+  ) : super(_value, _then);
 
   @pragma('vm:prefer-inline')
   @override
   $Res call({
     Object? filteredServices = null,
   }) {
-    return _then(_$SearchResultsImpl(
-      filteredServices: null == filteredServices
-          ? _value._filteredServices
-          : filteredServices // ignore: cast_nullable_to_non_nullable
-              as List<ServiceItem>,
-    ));
+    return _then(
+      _$SearchResultsImpl(
+        filteredServices: null == filteredServices
+            ? _value._filteredServices
+            : filteredServices // ignore: cast_nullable_to_non_nullable
+                  as List<ServiceItem>,
+      ),
+    );
   }
 }
 
@@ -550,7 +558,7 @@ class __$$SearchResultsImplCopyWithImpl<$Res>
 
 class _$SearchResultsImpl implements _SearchResults {
   const _$SearchResultsImpl({required final List<ServiceItem> filteredServices})
-      : _filteredServices = filteredServices;
+    : _filteredServices = filteredServices;
 
   final List<ServiceItem> _filteredServices;
   @override
@@ -571,13 +579,17 @@ class _$SearchResultsImpl implements _SearchResults {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _$SearchResultsImpl &&
-            const DeepCollectionEquality()
-                .equals(other._filteredServices, _filteredServices));
+            const DeepCollectionEquality().equals(
+              other._filteredServices,
+              _filteredServices,
+            ));
   }
 
   @override
   int get hashCode => Object.hash(
-      runtimeType, const DeepCollectionEquality().hash(_filteredServices));
+    runtimeType,
+    const DeepCollectionEquality().hash(_filteredServices),
+  );
 
   @JsonKey(ignore: true)
   @override
@@ -673,9 +685,9 @@ class _$SearchResultsImpl implements _SearchResults {
 }
 
 abstract class _SearchResults implements SearchState {
-  const factory _SearchResults(
-          {required final List<ServiceItem> filteredServices}) =
-      _$SearchResultsImpl;
+  const factory _SearchResults({
+    required final List<ServiceItem> filteredServices,
+  }) = _$SearchResultsImpl;
 
   List<ServiceItem> get filteredServices;
   @JsonKey(ignore: true)
@@ -686,8 +698,9 @@ abstract class _SearchResults implements SearchState {
 /// @nodoc
 abstract class _$$EmptyImplCopyWith<$Res> {
   factory _$$EmptyImplCopyWith(
-          _$EmptyImpl value, $Res Function(_$EmptyImpl) then) =
-      __$$EmptyImplCopyWithImpl<$Res>;
+    _$EmptyImpl value,
+    $Res Function(_$EmptyImpl) then,
+  ) = __$$EmptyImplCopyWithImpl<$Res>;
 }
 
 /// @nodoc
@@ -695,8 +708,9 @@ class __$$EmptyImplCopyWithImpl<$Res>
     extends _$SearchStateCopyWithImpl<$Res, _$EmptyImpl>
     implements _$$EmptyImplCopyWith<$Res> {
   __$$EmptyImplCopyWithImpl(
-      _$EmptyImpl _value, $Res Function(_$EmptyImpl) _then)
-      : super(_value, _then);
+    _$EmptyImpl _value,
+    $Res Function(_$EmptyImpl) _then,
+  ) : super(_value, _then);
 }
 
 /// @nodoc
@@ -812,8 +826,9 @@ abstract class _Empty implements SearchState {
 /// @nodoc
 abstract class _$$ErrorImplCopyWith<$Res> {
   factory _$$ErrorImplCopyWith(
-          _$ErrorImpl value, $Res Function(_$ErrorImpl) then) =
-      __$$ErrorImplCopyWithImpl<$Res>;
+    _$ErrorImpl value,
+    $Res Function(_$ErrorImpl) then,
+  ) = __$$ErrorImplCopyWithImpl<$Res>;
   @useResult
   $Res call({String message});
 }
@@ -823,20 +838,23 @@ class __$$ErrorImplCopyWithImpl<$Res>
     extends _$SearchStateCopyWithImpl<$Res, _$ErrorImpl>
     implements _$$ErrorImplCopyWith<$Res> {
   __$$ErrorImplCopyWithImpl(
-      _$ErrorImpl _value, $Res Function(_$ErrorImpl) _then)
-      : super(_value, _then);
+    _$ErrorImpl _value,
+    $Res Function(_$ErrorImpl) _then,
+  ) : super(_value, _then);
 
   @pragma('vm:prefer-inline')
   @override
   $Res call({
     Object? message = null,
   }) {
-    return _then(_$ErrorImpl(
-      message: null == message
-          ? _value.message
-          : message // ignore: cast_nullable_to_non_nullable
-              as String,
-    ));
+    return _then(
+      _$ErrorImpl(
+        message: null == message
+            ? _value.message
+            : message // ignore: cast_nullable_to_non_nullable
+                  as String,
+      ),
+    );
   }
 }
 

@@ -4,6 +4,15 @@ part 'subscripe_packages_request_body.g.dart';
 
 @JsonSerializable(explicitToJson: true)
 class SubscripePackagesRequestBody {
+
+  SubscripePackagesRequestBody({
+    required this.packageId,
+    required this.dates,
+    required this.paymentMethod, this.discountValue,
+  });
+
+  factory SubscripePackagesRequestBody.fromJson(Map<String, dynamic> json) =>
+      _$SubscripePackagesRequestBodyFromJson(json);
   @JsonKey(name: 'package_id')
   final int packageId;
 
@@ -17,23 +26,11 @@ class SubscripePackagesRequestBody {
   @JsonKey(name: 'payment_method')
   final String paymentMethod;
 
-  SubscripePackagesRequestBody({
-    required this.packageId,
-    required this.dates,
-    this.discountValue,
-    required this.paymentMethod,
-  });
-
-  factory SubscripePackagesRequestBody.fromJson(Map<String, dynamic> json) =>
-      _$SubscripePackagesRequestBodyFromJson(json);
-
   Map<String, dynamic> toJson() => _$SubscripePackagesRequestBodyToJson(this);
 }
 
 @JsonSerializable()
 class SubscriptionDate {
-  final String date;
-  final String time;
 
   SubscriptionDate({
     required this.date,
@@ -42,6 +39,8 @@ class SubscriptionDate {
 
   factory SubscriptionDate.fromJson(Map<String, dynamic> json) =>
       _$SubscriptionDateFromJson(json);
+  final String date;
+  final String time;
 
   Map<String, dynamic> toJson() => _$SubscriptionDateToJson(this);
 }

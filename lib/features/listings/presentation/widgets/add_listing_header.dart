@@ -20,11 +20,11 @@ class AddListingHeader extends StatelessWidget {
         backgroundColor: AppColors.grey.shade100,
         child: Center(
           child: IconButton(
-            icon: Icon(Icons.arrow_back_ios,size: 20.sp),
+            icon: Icon(Icons.arrow_back_ios, size: 20.sp),
             color: AppColors.primaryBlue,
-             onPressed: () {
+            onPressed: () {
               Navigator.pop(context);
-             },
+            },
           ),
         ),
       ),

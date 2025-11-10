@@ -4,6 +4,17 @@ part 'send_gifts_request_model.g.dart';
 
 @JsonSerializable()
 class SendGiftsRequestModel {
+
+  SendGiftsRequestModel({
+    required this.firstName,
+    required this.lastName,
+    required this.phone,
+    required this.amount,
+    required this.cardId,
+  });
+
+  factory SendGiftsRequestModel.fromJson(Map<String, dynamic> json) =>
+      _$SendGiftsRequestModelFromJson(json);
   @JsonKey(name: 'first_name')
   final String firstName;
 
@@ -16,16 +27,5 @@ class SendGiftsRequestModel {
   @JsonKey(name: 'card_id')
   final int cardId;
 
-  SendGiftsRequestModel({
-    required this.firstName,
-    required this.lastName,
-    required this.phone,
-    required this.amount,
-    required this.cardId,
-  });
-
   Map<String, dynamic> toJson() => _$SendGiftsRequestModelToJson(this);
-
-  factory SendGiftsRequestModel.fromJson(Map<String, dynamic> json) =>
-      _$SendGiftsRequestModelFromJson(json);
 }

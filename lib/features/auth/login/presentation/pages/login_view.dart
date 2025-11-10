@@ -9,12 +9,11 @@ import 'package:taskora/core/shared/widgets/gaps.dart';
 import 'package:taskora/core/theme/app_colors.dart';
 import 'package:taskora/core/theme/app_text_styles.dart';
 import 'package:taskora/core/utils/dimensions.dart';
-import 'package:taskora/generated/l10n.dart';
-import 'package:toastification/toastification.dart';
-
 import 'package:taskora/features/auth/login/presentation/cubits/login_cubit.dart';
 import 'package:taskora/features/auth/login/presentation/cubits/login_state.dart';
 import 'package:taskora/features/auth/login/presentation/widget/login_form.dart';
+import 'package:taskora/generated/l10n.dart';
+import 'package:toastification/toastification.dart';
 
 class LoginView extends StatefulWidget {
   const LoginView({super.key});

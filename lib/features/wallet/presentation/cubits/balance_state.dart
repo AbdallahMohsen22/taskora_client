@@ -13,14 +13,13 @@ class BalanceLoading extends BalanceState {
 }
 
 class BalanceSuccess extends BalanceState {
-  final BalanceData balanceData;
 
   const BalanceSuccess({required this.balanceData});
+  final BalanceData balanceData;
 }
 
 class BalanceError extends BalanceState {
-  final String message;
 
   const BalanceError({required this.message});
+  final String message;
 }
-

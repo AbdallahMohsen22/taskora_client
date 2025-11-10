@@ -25,7 +25,7 @@ class UserCubit extends Cubit<UserState> {
       }
     } catch (e) {
       logE('Error loading user: $e');
-      emit(UserState.error(message: 'Failed to load user'));
+      emit(const UserState.error(message: 'Failed to load user'));
     }
   }
 
@@ -36,7 +36,7 @@ class UserCubit extends Cubit<UserState> {
       logI('User updated successfully');
     } catch (e) {
       logE('Error updating user: $e');
-      emit(UserState.error(message: 'Failed to update user'));
+      emit(const UserState.error(message: 'Failed to update user'));
     }
   }
 
@@ -50,5 +50,3 @@ class UserCubit extends Cubit<UserState> {
     }
   }
 }
-
-

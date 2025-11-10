@@ -157,7 +157,6 @@ class _SendGiftViewState extends State<SendGiftView> {
           _amountController.clear();
           setState(() => _selectedCard = null);
         } else if (state is SendGiftError) {
-
           context.defaultSnackBar(
             title: S.of(context).common_error,
             description: state.message,

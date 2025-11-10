@@ -14,7 +14,7 @@ class FaqListView extends StatelessWidget {
           return const SliverToBoxAdapter(
             child: Center(
               child: Padding(
-                padding: EdgeInsets.all(20.0),
+                padding: EdgeInsets.all(20),
                 child: CircularProgressIndicator(),
               ),
             ),
@@ -24,7 +24,7 @@ class FaqListView extends StatelessWidget {
             return const SliverToBoxAdapter(
               child: Center(
                 child: Padding(
-                  padding: EdgeInsets.all(20.0),
+                  padding: EdgeInsets.all(20),
                   child: Text('No FAQs available'),
                 ),
               ),
@@ -42,7 +42,7 @@ class FaqListView extends StatelessWidget {
           return SliverToBoxAdapter(
             child: Center(
               child: Padding(
-                padding: const EdgeInsets.all(20.0),
+                padding: const EdgeInsets.all(20),
                 child: Text('Error: ${state.message}'),
               ),
             ),

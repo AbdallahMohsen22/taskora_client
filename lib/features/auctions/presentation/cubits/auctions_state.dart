@@ -15,4 +15,3 @@ class AuctionsState with _$AuctionsState {
     required String message,
   }) = _Error;
 }
-

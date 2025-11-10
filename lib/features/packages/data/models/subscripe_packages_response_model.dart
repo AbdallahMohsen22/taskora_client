@@ -4,9 +4,6 @@ part 'subscripe_packages_response_model.g.dart';
 
 @JsonSerializable(explicitToJson: true)
 class SubscripePackagesResponseModel {
-  final bool success;
-  final String message;
-  final SubscripePackagesData? data;
 
   SubscripePackagesResponseModel({
     required this.success,
@@ -16,14 +13,15 @@ class SubscripePackagesResponseModel {
 
   factory SubscripePackagesResponseModel.fromJson(Map<String, dynamic> json) =>
       _$SubscripePackagesResponseModelFromJson(json);
+  final bool success;
+  final String message;
+  final SubscripePackagesData? data;
 
   Map<String, dynamic> toJson() => _$SubscripePackagesResponseModelToJson(this);
 }
 
 @JsonSerializable()
 class SubscripePackagesData {
-  @JsonKey(name: 'payment_url')
-  final String paymentUrl;
 
   SubscripePackagesData({
     required this.paymentUrl,
@@ -31,6 +29,8 @@ class SubscripePackagesData {
 
   factory SubscripePackagesData.fromJson(Map<String, dynamic> json) =>
       _$SubscripePackagesDataFromJson(json);
+  @JsonKey(name: 'payment_url')
+  final String paymentUrl;
 
   Map<String, dynamic> toJson() => _$SubscripePackagesDataToJson(this);
 }

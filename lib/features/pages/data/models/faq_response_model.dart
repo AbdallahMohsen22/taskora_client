@@ -4,9 +4,6 @@ part 'faq_response_model.g.dart';
 
 @JsonSerializable(explicitToJson: true)
 class FaqResponseModel {
-  final bool? success;
-  final String? message;
-  final List<FaqData>? data;
 
   FaqResponseModel({
     this.success,
@@ -16,12 +13,28 @@ class FaqResponseModel {
 
   factory FaqResponseModel.fromJson(Map<String, dynamic> json) =>
       _$FaqResponseModelFromJson(json);
+  final bool? success;
+  final String? message;
+  final List<FaqData>? data;
 
   Map<String, dynamic> toJson() => _$FaqResponseModelToJson(this);
 }
 
 @JsonSerializable()
 class FaqData {
+
+  FaqData({
+    this.id,
+    this.questionAr,
+    this.questionEn,
+    this.answerAr,
+    this.answerEn,
+    this.createdAt,
+    this.updatedAt,
+  });
+
+  factory FaqData.fromJson(Map<String, dynamic> json) =>
+      _$FaqDataFromJson(json);
   final int? id;
 
   @JsonKey(name: 'question_ar')
@@ -41,19 +54,6 @@ class FaqData {
 
   @JsonKey(name: 'updated_at')
   final String? updatedAt;
-
-  FaqData({
-    this.id,
-    this.questionAr,
-    this.questionEn,
-    this.answerAr,
-    this.answerEn,
-    this.createdAt,
-    this.updatedAt,
-  });
-
-  factory FaqData.fromJson(Map<String, dynamic> json) =>
-      _$FaqDataFromJson(json);
 
   Map<String, dynamic> toJson() => _$FaqDataToJson(this);
 }

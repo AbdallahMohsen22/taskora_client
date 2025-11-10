@@ -3,7 +3,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:taskora/core/utils/logger.dart';
 import 'package:taskora/features/main/orders/data/models/get_all_orders_response_model.dart';
 import 'package:taskora/features/main/orders/presentation/cubits/orders_cubit.dart';
-import 'package:taskora/features/main/orders/presentation/cubits/orders_state.dart';
 import 'package:taskora/features/main/orders/presentation/widgets/order_item.dart';
 
 class OrdersList extends StatefulWidget {
@@ -65,7 +64,7 @@ class _OrdersListState extends State<OrdersList> {
           // Loading indicator at the bottom
           return const Center(
             child: Padding(
-              padding: EdgeInsets.all(16.0),
+              padding: EdgeInsets.all(16),
               child: CircularProgressIndicator(),
             ),
           );

@@ -14,7 +14,7 @@ class PackagesService {
     try {
       final response = await _packagesRepository.getAllPackages();
 
-      if (response.success == true && response.data != null) {
+      if (response.success ?? false && response.data != null) {
         logI(
           'Successfully fetched ${response.data!.data?.length ?? 0} packages',
         );

@@ -4,31 +4,24 @@ part 'privacy_policy_response_model.g.dart';
 
 @JsonSerializable(explicitToJson: true)
 class PrivacyPolicyResponseModel {
-  final bool? success;
-  final String? message;
-  final PrivacyPolicyData? data;
 
   PrivacyPolicyResponseModel({
-     this.success,
-     this.message,
-     this.data,
+    this.success,
+    this.message,
+    this.data,
   });
 
   factory PrivacyPolicyResponseModel.fromJson(Map<String, dynamic> json) =>
       _$PrivacyPolicyResponseModelFromJson(json);
+  final bool? success;
+  final String? message;
+  final PrivacyPolicyData? data;
 
   Map<String, dynamic> toJson() => _$PrivacyPolicyResponseModelToJson(this);
 }
 
 @JsonSerializable()
 class PrivacyPolicyData {
-  final int? id;
-
-  @JsonKey(name: 'description_ar')
-  final String? descriptionAr;
-
-  @JsonKey(name: 'description_en')
-  final String? descriptionEn;
 
   PrivacyPolicyData({
     this.id,
@@ -38,6 +31,13 @@ class PrivacyPolicyData {
 
   factory PrivacyPolicyData.fromJson(Map<String, dynamic> json) =>
       _$PrivacyPolicyDataFromJson(json);
+  final int? id;
+
+  @JsonKey(name: 'description_ar')
+  final String? descriptionAr;
+
+  @JsonKey(name: 'description_en')
+  final String? descriptionEn;
 
   Map<String, dynamic> toJson() => _$PrivacyPolicyDataToJson(this);
 }

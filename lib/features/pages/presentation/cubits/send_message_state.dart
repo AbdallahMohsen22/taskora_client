@@ -13,14 +13,13 @@ class SendMessageLoading extends SendMessageState {
 }
 
 class SendMessageSuccess extends SendMessageState {
-  final SendMessageResponseModel response;
 
   const SendMessageSuccess({required this.response});
+  final SendMessageResponseModel response;
 }
 
 class SendMessageError extends SendMessageState {
-  final String message;
 
   const SendMessageError({required this.message});
+  final String message;
 }
-

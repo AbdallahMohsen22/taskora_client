@@ -10,4 +10,3 @@ class SendGiftRepository {
     return _apiClient.sendGift(request);
   }
 }
-

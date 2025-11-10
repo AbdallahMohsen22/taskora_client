@@ -124,6 +124,4 @@ class ServiceSearchItem extends StatelessWidget {
       ),
     );
   }
-
 }
-

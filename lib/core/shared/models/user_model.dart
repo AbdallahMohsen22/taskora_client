@@ -35,13 +35,13 @@ class UserModel {
         locationMap = {
           'lat': locationData['lat'] != null
               ? (locationData['lat'] is num
-              ? (locationData['lat'] as num).toDouble()
-              : double.tryParse(locationData['lat'].toString()))
+                    ? (locationData['lat'] as num).toDouble()
+                    : double.tryParse(locationData['lat'].toString()))
               : null,
           'long': locationData['long'] != null
               ? (locationData['long'] is num
-              ? (locationData['long'] as num).toDouble()
-              : double.tryParse(locationData['long'].toString()))
+                    ? (locationData['long'] as num).toDouble()
+                    : double.tryParse(locationData['long'].toString()))
               : null,
         };
       }
@@ -115,13 +115,13 @@ class UserModel {
     return UserLocation(
       lat: location!['lat'] != null
           ? (location!['lat'] is num
-          ? (location!['lat'] as num).toDouble()
-          : double.tryParse(location!['lat'].toString()))
+                ? (location!['lat'] as num).toDouble()
+                : double.tryParse(location!['lat'].toString()))
           : null,
       lng: location!['long'] != null
           ? (location!['long'] is num
-          ? (location!['long'] as num).toDouble()
-          : double.tryParse(location!['long'].toString()))
+                ? (location!['long'] as num).toDouble()
+                : double.tryParse(location!['long'].toString()))
           : null,
     );
   }

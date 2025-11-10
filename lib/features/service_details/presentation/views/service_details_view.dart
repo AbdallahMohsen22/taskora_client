@@ -172,8 +172,6 @@ class _ServiceDetailsViewState extends State<ServiceDetailsView> {
                 nearestBranchId: servicesDetailsData.nearestBranchId,
                 servicesDetailsData: servicesDetailsData,
                 additionalServices: additionalServices,
-                itemNumber: '1', // Default quantity
-                type: 'pre-priced', // Default type
                 selectedAdditionalServices:
                     _selectedAdditionalServices.isNotEmpty
                     ? _selectedAdditionalServices
@@ -410,7 +408,7 @@ class _ServiceDetailsViewState extends State<ServiceDetailsView> {
                           },
                           child: Container(
                             padding: EdgeInsets.all(8.r),
-                            child: Icon(
+                            child: const Icon(
                               Icons.remove_circle_outline,
                               size: 20,
                               color: AppColors.primaryBlue,
@@ -442,7 +440,7 @@ class _ServiceDetailsViewState extends State<ServiceDetailsView> {
                           },
                           child: Container(
                             padding: EdgeInsets.all(8.r),
-                            child: Icon(
+                            child: const Icon(
                               Icons.add_circle_outline,
                               size: 20,
                               color: AppColors.primaryBlue,
@@ -466,7 +464,6 @@ class _ServiceDetailsViewState extends State<ServiceDetailsView> {
                         backgroundColor: AppColors.successGreen,
                       ),
                     );
-
                   },
                   style: ElevatedButton.styleFrom(
                     backgroundColor: AppColors.primaryBlue,

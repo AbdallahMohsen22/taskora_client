@@ -54,24 +54,24 @@ class CategoryItemWidget extends StatelessWidget {
                   borderRadius: BorderRadius.circular(8.r),
                   child: category.image != null && category.image!.isNotEmpty
                       ? CachedNetworkImage(
-                    imageUrl: "${ApiConstants.imageUrl}${category.image}",
-                    height: 160.h,
-                    width: double.infinity,
-                    fit: BoxFit.cover,
-                    errorWidget: (context, error, stackTrace) {
-                      return const BuildFallbackImage();
-                    },
-                    progressIndicatorBuilder:
-                        (context, child, loadingProgress) {
-                      return Container(
-                        height: 160.h,
-                        color: AppColors.grey.withValues(alpha: 0.1),
-                        child: const Center(
-                          child: CircularProgressIndicator(),
-                        ),
-                      );
-                    },
-                  )
+                          imageUrl: "${ApiConstants.imageUrl}${category.image}",
+                          height: 160.h,
+                          width: double.infinity,
+                          fit: BoxFit.cover,
+                          errorWidget: (context, error, stackTrace) {
+                            return const BuildFallbackImage();
+                          },
+                          progressIndicatorBuilder:
+                              (context, child, loadingProgress) {
+                                return Container(
+                                  height: 160.h,
+                                  color: AppColors.grey.withValues(alpha: 0.1),
+                                  child: const Center(
+                                    child: CircularProgressIndicator(),
+                                  ),
+                                );
+                              },
+                        )
                       : const BuildFallbackImage(),
                 ),
               ),

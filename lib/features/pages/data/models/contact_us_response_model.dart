@@ -4,9 +4,6 @@ part 'contact_us_response_model.g.dart';
 
 @JsonSerializable(explicitToJson: true)
 class ContactUsResponseModel {
-  final bool? success;
-  final String? message;
-  final ContactUsData? data;
 
   ContactUsResponseModel({
     this.success,
@@ -16,12 +13,37 @@ class ContactUsResponseModel {
 
   factory ContactUsResponseModel.fromJson(Map<String, dynamic> json) =>
       _$ContactUsResponseModelFromJson(json);
+  final bool? success;
+  final String? message;
+  final ContactUsData? data;
 
   Map<String, dynamic> toJson() => _$ContactUsResponseModelToJson(this);
 }
 
 @JsonSerializable()
 class ContactUsData {
+
+  ContactUsData({
+    this.id,
+    this.phone,
+    this.email,
+    this.address,
+    this.whatsappNumber,
+    this.taxNumber,
+    this.addedValue,
+    this.documentGracePeriod,
+    this.forwardAfterMinutes,
+    this.facebook,
+    this.instagram,
+    this.twitter,
+    this.tiktok,
+    this.snapchat,
+    this.youTube,
+    this.whatsApp,
+  });
+
+  factory ContactUsData.fromJson(Map<String, dynamic> json) =>
+      _$ContactUsDataFromJson(json);
   final int? id;
   final String? phone;
   final String? email;
@@ -49,28 +71,6 @@ class ContactUsData {
   final String? snapchat;
   final String? youTube;
   final String? whatsApp;
-
-  ContactUsData({
-    this.id,
-    this.phone,
-    this.email,
-    this.address,
-    this.whatsappNumber,
-    this.taxNumber,
-    this.addedValue,
-    this.documentGracePeriod,
-    this.forwardAfterMinutes,
-    this.facebook,
-    this.instagram,
-    this.twitter,
-    this.tiktok,
-    this.snapchat,
-    this.youTube,
-    this.whatsApp,
-  });
-
-  factory ContactUsData.fromJson(Map<String, dynamic> json) =>
-      _$ContactUsDataFromJson(json);
 
   Map<String, dynamic> toJson() => _$ContactUsDataToJson(this);
 }

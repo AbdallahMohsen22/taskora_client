@@ -4,9 +4,6 @@ part 'accept_price_response_model.g.dart';
 
 @JsonSerializable()
 class AcceptPriceResponseModel {
-  final bool? success;
-  final String? message;
-  final AcceptPriceData? data;
 
   AcceptPriceResponseModel({
     this.success,
@@ -16,17 +13,15 @@ class AcceptPriceResponseModel {
 
   factory AcceptPriceResponseModel.fromJson(Map<String, dynamic> json) =>
       _$AcceptPriceResponseModelFromJson(json);
+  final bool? success;
+  final String? message;
+  final AcceptPriceData? data;
 
   Map<String, dynamic> toJson() => _$AcceptPriceResponseModelToJson(this);
 }
 
 @JsonSerializable()
 class AcceptPriceData {
-  @JsonKey(name: 'payment_url')
-  final String? paymentUrl;
-
-  @JsonKey(name: 'order_id')
-  final int? orderId;
 
   AcceptPriceData({
     this.paymentUrl,
@@ -35,6 +30,11 @@ class AcceptPriceData {
 
   factory AcceptPriceData.fromJson(Map<String, dynamic> json) =>
       _$AcceptPriceDataFromJson(json);
+  @JsonKey(name: 'payment_url')
+  final String? paymentUrl;
+
+  @JsonKey(name: 'order_id')
+  final int? orderId;
 
   Map<String, dynamic> toJson() => _$AcceptPriceDataToJson(this);
 }

@@ -1,30 +1,12 @@
-import 'package:taskora/features/service_details/data/models/services_details_response_model.dart';
 import 'package:taskora/features/service_details/data/models/additional_services_response_model.dart';
+import 'package:taskora/features/service_details/data/models/services_details_response_model.dart';
 
 /// Data class to pass all required information from ServiceDetailsView to booking flow
-class BookingData {
-  final int serviceId;
-  final int? nearestBranchId;
-  final String itemNumber; // quantity as string
-  final String type; // "pre-priced" or "technician-pricing"
-  final String? paymentMethod; // "credit" or "cash" - can be null initially
-  final int? isScheduled; // 0 or 1 - can be null initially
-  final String? startDate; // can be null initially
-  final String? startTime; // can be null initially
-  final Map<String, String>? orderDetails; // can be null initially
-  final Map<String, int>?
-  quantity; // additional services quantity - can be null initially
-  final double? discountValue; // can be null initially
-  final ServicesDetailsData?
-  servicesDetailsData; // Full service details for reference
-  final List<AdditionalService>
-  additionalServices; // Additional services available
+class BookingData { // Additional services available
 
   const BookingData({
     required this.serviceId,
-    this.nearestBranchId,
-    required this.itemNumber,
-    required this.type,
+    required this.itemNumber, required this.type, this.nearestBranchId,
     this.paymentMethod,
     this.isScheduled,
     this.startDate,
@@ -39,8 +21,7 @@ class BookingData {
   /// Create BookingData from ServiceDetailsView with sensible defaults
   factory BookingData.fromServiceDetails({
     required int serviceId,
-    int? nearestBranchId,
-    required ServicesDetailsData servicesDetailsData,
+    required ServicesDetailsData servicesDetailsData, int? nearestBranchId,
     List<AdditionalService> additionalServices = const [],
     String itemNumber = '1',
     String type = 'pre-priced',
@@ -57,6 +38,22 @@ class BookingData {
       quantity: selectedAdditionalServices,
     );
   }
+  final int serviceId;
+  final int? nearestBranchId;
+  final String itemNumber; // quantity as string
+  final String type; // "pre-priced" or "technician-pricing"
+  final String? paymentMethod; // "credit" or "cash" - can be null initially
+  final int? isScheduled; // 0 or 1 - can be null initially
+  final String? startDate; // can be null initially
+  final String? startTime; // can be null initially
+  final Map<String, String>? orderDetails; // can be null initially
+  final Map<String, int>?
+  quantity; // additional services quantity - can be null initially
+  final double? discountValue; // can be null initially
+  final ServicesDetailsData?
+  servicesDetailsData; // Full service details for reference
+  final List<AdditionalService>
+  additionalServices;
 
   /// Copy with method for updating specific fields
   BookingData copyWith({
@@ -108,8 +105,9 @@ class BookingData {
     if (nearestBranchId == null) missing.add('Branch ID');
     if (itemNumber.isEmpty) missing.add('Item Number (quantity)');
     if (type.isEmpty) missing.add('Type');
-    if (paymentMethod == null || paymentMethod!.isEmpty)
+    if (paymentMethod == null || paymentMethod!.isEmpty) {
       missing.add('Payment Method');
+    }
     if (isScheduled == null) missing.add('Scheduled Status');
 
     // If scheduled, date and time are required

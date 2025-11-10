@@ -4,9 +4,6 @@ part 'location_updated_response_model.g.dart';
 
 @JsonSerializable()
 class LocationUpdatedResponseModel {
-  final bool? success;
-  final String? message;
-  final UserData? data;
 
   LocationUpdatedResponseModel({
     this.success,
@@ -16,12 +13,39 @@ class LocationUpdatedResponseModel {
 
   factory LocationUpdatedResponseModel.fromJson(Map<String, dynamic> json) =>
       _$LocationUpdatedResponseModelFromJson(json);
+  final bool? success;
+  final String? message;
+  final UserData? data;
 
   Map<String, dynamic> toJson() => _$LocationUpdatedResponseModelToJson(this);
 }
 
 @JsonSerializable()
 class UserData {
+
+  UserData({
+    this.id,
+    this.role,
+    this.firstName,
+    this.lastName,
+    this.avatar,
+    this.email,
+    this.phone,
+    this.address,
+    this.emailVerifiedAt,
+    this.otp,
+    this.otpExpiresAt,
+    this.fcmDeviceToken,
+    this.status,
+    this.areaId,
+    this.balance,
+    this.location,
+    this.createdAt,
+    this.updatedAt,
+  });
+
+  factory UserData.fromJson(Map<String, dynamic> json) =>
+      _$UserDataFromJson(json);
   final int? id;
   final String? role;
   @JsonKey(name: 'first_name')
@@ -49,38 +73,11 @@ class UserData {
   @JsonKey(name: 'updated_at')
   final String? updatedAt;
 
-  UserData({
-    this.id,
-    this.role,
-    this.firstName,
-    this.lastName,
-    this.avatar,
-    this.email,
-    this.phone,
-    this.address,
-    this.emailVerifiedAt,
-    this.otp,
-    this.otpExpiresAt,
-    this.fcmDeviceToken,
-    this.status,
-    this.areaId,
-    this.balance,
-    this.location,
-    this.createdAt,
-    this.updatedAt,
-  });
-
-  factory UserData.fromJson(Map<String, dynamic> json) =>
-      _$UserDataFromJson(json);
-
   Map<String, dynamic> toJson() => _$UserDataToJson(this);
 }
 
 @JsonSerializable()
 class UserLocation {
-  final double? lat;
-  @JsonKey(name: 'long')
-  final double? lng;
 
   UserLocation({
     this.lat,
@@ -89,6 +86,9 @@ class UserLocation {
 
   factory UserLocation.fromJson(Map<String, dynamic> json) =>
       _$UserLocationFromJson(json);
+  final double? lat;
+  @JsonKey(name: 'long')
+  final double? lng;
 
   Map<String, dynamic> toJson() => _$UserLocationToJson(this);
 }

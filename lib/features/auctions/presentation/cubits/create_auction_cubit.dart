@@ -22,8 +22,8 @@ class CreateAuctionCubit extends Cubit<CreateAuctionState> {
     const arabicIndic = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
     const ascii = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
 
-    String result = value;
-    for (int i = 0; i < arabicIndic.length; i++) {
+    var result = value;
+    for (var i = 0; i < arabicIndic.length; i++) {
       result = result.replaceAll(arabicIndic[i], ascii[i]);
     }
     return result;
@@ -112,7 +112,7 @@ class CreateAuctionCubit extends Cubit<CreateAuctionState> {
       logI('startTime: $startTime');
       logI('minimumIncrease: $minimumIncrease');
       logI('images count: ${request.images.length}');
-      for (int i = 0; i < request.images.length; i++) {
+      for (var i = 0; i < request.images.length; i++) {
         logI('  image[$i]: ${request.images[i].path}');
       }
       logI('=====================================');

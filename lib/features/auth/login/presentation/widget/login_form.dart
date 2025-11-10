@@ -10,7 +10,8 @@ import 'package:taskora/core/utils/dimensions.dart';
 
 class LoginForm extends StatefulWidget {
   const LoginForm({
-    required this.onFormChanged, super.key,
+    required this.onFormChanged,
+    super.key,
   });
 
   final Function({

@@ -7,7 +7,7 @@ class FaqMapper {
       return [];
     }
 
-    return dataList.map((data) => toEntity(data)).toList();
+    return dataList.map(toEntity).toList();
   }
 
   static FaqEntity toEntity(FaqData data) {

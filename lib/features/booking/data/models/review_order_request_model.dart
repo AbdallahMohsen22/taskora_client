@@ -4,6 +4,19 @@ part 'review_order_request_model.g.dart';
 
 @JsonSerializable()
 class ReviewOrderRequestModel {
+
+  ReviewOrderRequestModel({
+    required this.orderId,
+    required this.serviceQualityRating,
+    required this.punctualityRating,
+    required this.easyOfDealingRating,
+    required this.priceVsQualityRating,
+    required this.generalRating,
+    required this.review,
+  });
+
+  factory ReviewOrderRequestModel.fromJson(Map<String, dynamic> json) =>
+      _$ReviewOrderRequestModelFromJson(json);
   @JsonKey(name: 'order_id')
   final int orderId;
 
@@ -23,19 +36,6 @@ class ReviewOrderRequestModel {
   final int generalRating;
 
   final String review;
-
-  ReviewOrderRequestModel({
-    required this.orderId,
-    required this.serviceQualityRating,
-    required this.punctualityRating,
-    required this.easyOfDealingRating,
-    required this.priceVsQualityRating,
-    required this.generalRating,
-    required this.review,
-  });
-
-  factory ReviewOrderRequestModel.fromJson(Map<String, dynamic> json) =>
-      _$ReviewOrderRequestModelFromJson(json);
 
   Map<String, dynamic> toJson() => _$ReviewOrderRequestModelToJson(this);
 }

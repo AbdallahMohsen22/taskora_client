@@ -12,7 +12,8 @@ part of 'location_state.dart';
 T _$identity<T>(T value) => value;
 
 final _privateConstructorUsedError = UnsupportedError(
-    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
+  'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
+);
 
 /// @nodoc
 mixin _$LocationState {
@@ -30,15 +31,17 @@ mixin _$LocationState {
 /// @nodoc
 abstract class $LocationStateCopyWith<$Res> {
   factory $LocationStateCopyWith(
-          LocationState value, $Res Function(LocationState) then) =
-      _$LocationStateCopyWithImpl<$Res, LocationState>;
+    LocationState value,
+    $Res Function(LocationState) then,
+  ) = _$LocationStateCopyWithImpl<$Res, LocationState>;
   @useResult
-  $Res call(
-      {List<LocationModel> savedLocations,
-      LocationModel? selectedLocation,
-      bool isLoading,
-      String? errorMessage,
-      int selectedIndex});
+  $Res call({
+    List<LocationModel> savedLocations,
+    LocationModel? selectedLocation,
+    bool isLoading,
+    String? errorMessage,
+    int selectedIndex,
+  });
 
   $LocationModelCopyWith<$Res>? get selectedLocation;
 }
@@ -62,28 +65,31 @@ class _$LocationStateCopyWithImpl<$Res, $Val extends LocationState>
     Object? errorMessage = freezed,
     Object? selectedIndex = null,
   }) {
-    return _then(_value.copyWith(
-      savedLocations: null == savedLocations
-          ? _value.savedLocations
-          : savedLocations // ignore: cast_nullable_to_non_nullable
-              as List<LocationModel>,
-      selectedLocation: freezed == selectedLocation
-          ? _value.selectedLocation
-          : selectedLocation // ignore: cast_nullable_to_non_nullable
-              as LocationModel?,
-      isLoading: null == isLoading
-          ? _value.isLoading
-          : isLoading // ignore: cast_nullable_to_non_nullable
-              as bool,
-      errorMessage: freezed == errorMessage
-          ? _value.errorMessage
-          : errorMessage // ignore: cast_nullable_to_non_nullable
-              as String?,
-      selectedIndex: null == selectedIndex
-          ? _value.selectedIndex
-          : selectedIndex // ignore: cast_nullable_to_non_nullable
-              as int,
-    ) as $Val);
+    return _then(
+      _value.copyWith(
+            savedLocations: null == savedLocations
+                ? _value.savedLocations
+                : savedLocations // ignore: cast_nullable_to_non_nullable
+                      as List<LocationModel>,
+            selectedLocation: freezed == selectedLocation
+                ? _value.selectedLocation
+                : selectedLocation // ignore: cast_nullable_to_non_nullable
+                      as LocationModel?,
+            isLoading: null == isLoading
+                ? _value.isLoading
+                : isLoading // ignore: cast_nullable_to_non_nullable
+                      as bool,
+            errorMessage: freezed == errorMessage
+                ? _value.errorMessage
+                : errorMessage // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            selectedIndex: null == selectedIndex
+                ? _value.selectedIndex
+                : selectedIndex // ignore: cast_nullable_to_non_nullable
+                      as int,
+          )
+          as $Val,
+    );
   }
 
   @override
@@ -103,16 +109,18 @@ class _$LocationStateCopyWithImpl<$Res, $Val extends LocationState>
 abstract class _$$LocationStateImplCopyWith<$Res>
     implements $LocationStateCopyWith<$Res> {
   factory _$$LocationStateImplCopyWith(
-          _$LocationStateImpl value, $Res Function(_$LocationStateImpl) then) =
-      __$$LocationStateImplCopyWithImpl<$Res>;
+    _$LocationStateImpl value,
+    $Res Function(_$LocationStateImpl) then,
+  ) = __$$LocationStateImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call(
-      {List<LocationModel> savedLocations,
-      LocationModel? selectedLocation,
-      bool isLoading,
-      String? errorMessage,
-      int selectedIndex});
+  $Res call({
+    List<LocationModel> savedLocations,
+    LocationModel? selectedLocation,
+    bool isLoading,
+    String? errorMessage,
+    int selectedIndex,
+  });
 
   @override
   $LocationModelCopyWith<$Res>? get selectedLocation;
@@ -123,8 +131,9 @@ class __$$LocationStateImplCopyWithImpl<$Res>
     extends _$LocationStateCopyWithImpl<$Res, _$LocationStateImpl>
     implements _$$LocationStateImplCopyWith<$Res> {
   __$$LocationStateImplCopyWithImpl(
-      _$LocationStateImpl _value, $Res Function(_$LocationStateImpl) _then)
-      : super(_value, _then);
+    _$LocationStateImpl _value,
+    $Res Function(_$LocationStateImpl) _then,
+  ) : super(_value, _then);
 
   @pragma('vm:prefer-inline')
   @override
@@ -135,41 +144,43 @@ class __$$LocationStateImplCopyWithImpl<$Res>
     Object? errorMessage = freezed,
     Object? selectedIndex = null,
   }) {
-    return _then(_$LocationStateImpl(
-      savedLocations: null == savedLocations
-          ? _value._savedLocations
-          : savedLocations // ignore: cast_nullable_to_non_nullable
-              as List<LocationModel>,
-      selectedLocation: freezed == selectedLocation
-          ? _value.selectedLocation
-          : selectedLocation // ignore: cast_nullable_to_non_nullable
-              as LocationModel?,
-      isLoading: null == isLoading
-          ? _value.isLoading
-          : isLoading // ignore: cast_nullable_to_non_nullable
-              as bool,
-      errorMessage: freezed == errorMessage
-          ? _value.errorMessage
-          : errorMessage // ignore: cast_nullable_to_non_nullable
-              as String?,
-      selectedIndex: null == selectedIndex
-          ? _value.selectedIndex
-          : selectedIndex // ignore: cast_nullable_to_non_nullable
-              as int,
-    ));
+    return _then(
+      _$LocationStateImpl(
+        savedLocations: null == savedLocations
+            ? _value._savedLocations
+            : savedLocations // ignore: cast_nullable_to_non_nullable
+                  as List<LocationModel>,
+        selectedLocation: freezed == selectedLocation
+            ? _value.selectedLocation
+            : selectedLocation // ignore: cast_nullable_to_non_nullable
+                  as LocationModel?,
+        isLoading: null == isLoading
+            ? _value.isLoading
+            : isLoading // ignore: cast_nullable_to_non_nullable
+                  as bool,
+        errorMessage: freezed == errorMessage
+            ? _value.errorMessage
+            : errorMessage // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        selectedIndex: null == selectedIndex
+            ? _value.selectedIndex
+            : selectedIndex // ignore: cast_nullable_to_non_nullable
+                  as int,
+      ),
+    );
   }
 }
 
 /// @nodoc
 
 class _$LocationStateImpl implements _LocationState {
-  const _$LocationStateImpl(
-      {final List<LocationModel> savedLocations = const [],
-      this.selectedLocation,
-      this.isLoading = false,
-      this.errorMessage,
-      this.selectedIndex = 0})
-      : _savedLocations = savedLocations;
+  const _$LocationStateImpl({
+    final List<LocationModel> savedLocations = const [],
+    this.selectedLocation,
+    this.isLoading = false,
+    this.errorMessage,
+    this.selectedIndex = 0,
+  }) : _savedLocations = savedLocations;
 
   final List<LocationModel> _savedLocations;
   @override
@@ -201,8 +212,10 @@ class _$LocationStateImpl implements _LocationState {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _$LocationStateImpl &&
-            const DeepCollectionEquality()
-                .equals(other._savedLocations, _savedLocations) &&
+            const DeepCollectionEquality().equals(
+              other._savedLocations,
+              _savedLocations,
+            ) &&
             (identical(other.selectedLocation, selectedLocation) ||
                 other.selectedLocation == selectedLocation) &&
             (identical(other.isLoading, isLoading) ||
@@ -215,12 +228,13 @@ class _$LocationStateImpl implements _LocationState {
 
   @override
   int get hashCode => Object.hash(
-      runtimeType,
-      const DeepCollectionEquality().hash(_savedLocations),
-      selectedLocation,
-      isLoading,
-      errorMessage,
-      selectedIndex);
+    runtimeType,
+    const DeepCollectionEquality().hash(_savedLocations),
+    selectedLocation,
+    isLoading,
+    errorMessage,
+    selectedIndex,
+  );
 
   @JsonKey(ignore: true)
   @override
@@ -230,12 +244,13 @@ class _$LocationStateImpl implements _LocationState {
 }
 
 abstract class _LocationState implements LocationState {
-  const factory _LocationState(
-      {final List<LocationModel> savedLocations,
-      final LocationModel? selectedLocation,
-      final bool isLoading,
-      final String? errorMessage,
-      final int selectedIndex}) = _$LocationStateImpl;
+  const factory _LocationState({
+    final List<LocationModel> savedLocations,
+    final LocationModel? selectedLocation,
+    final bool isLoading,
+    final String? errorMessage,
+    final int selectedIndex,
+  }) = _$LocationStateImpl;
 
   @override
   List<LocationModel> get savedLocations;

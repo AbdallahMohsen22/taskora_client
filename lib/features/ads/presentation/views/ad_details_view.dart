@@ -65,113 +65,121 @@ class _AdDetailsViewState extends State<AdDetailsView> {
     return BlocProvider.value(
       value: di<AdDetailsCubit>()..loadAdvertisementDetails(advertisementId),
       child: Scaffold(
-      body: SafeArea(
-        child: CustomScrollView(
-          slivers: [
-            CustomSliverAppBar(
-              locationFuture: LocationProvider.getLocation(),
-            ),
-            BlocBuilder<AdDetailsCubit, AdDetailsState>(
-              builder: (context, state) {
-                return SliverPadding(
-                  padding: const EdgeInsets.symmetric(horizontal: Dimensions.p16),
-                  sliver: state.when(
-                    initial: () => const SliverToBoxAdapter(
-                      child: SizedBox.shrink(),
+        body: SafeArea(
+          child: CustomScrollView(
+            slivers: [
+              CustomSliverAppBar(
+                locationFuture: LocationProvider.getLocation(),
+              ),
+              BlocBuilder<AdDetailsCubit, AdDetailsState>(
+                builder: (context, state) {
+                  return SliverPadding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: Dimensions.p16,
                     ),
-                    loading: () => const SliverToBoxAdapter(
-                      child: Center(
-                        child: CircularProgressIndicator(),
+                    sliver: state.when(
+                      initial: () => const SliverToBoxAdapter(
+                        child: SizedBox.shrink(),
                       ),
-                    ),
-                    success: (advertisementDetails) {
-                      final firstImage = advertisementDetails.images != null &&
-                              advertisementDetails.images!.isNotEmpty
-                          ? _getImageUrl(advertisementDetails.images!.first.path)
-                          : '';
+                      loading: () => const SliverToBoxAdapter(
+                        child: Center(
+                          child: CircularProgressIndicator(),
+                        ),
+                      ),
+                      success: (advertisementDetails) {
+                        final firstImage =
+                            advertisementDetails.images != null &&
+                                advertisementDetails.images!.isNotEmpty
+                            ? _getImageUrl(
+                                advertisementDetails.images!.first.path,
+                              )
+                            : '';
 
-                      return SliverList(
-                        delegate: SliverChildListDelegate.fixed(
-                          [
-                            hGap25,
-                            if (firstImage.isNotEmpty)
-                              ListingTypeDetailsImageSection(
-                                listingType: ListingType.advertisement,
-                                image: firstImage,
-                              ),
-                            // hGap25,
-                            // ListingTypeDetailsImagesList(
-                            //   listingType: ListingType.advertisement,
-                            //   image: firstImage,
-                            // ),
-                            hGap25,
-                            ListingTypeNumberSection(
-                              listingType: ListingType.advertisement,
-                              status: advertisementDetails.status,
-                              sku: advertisementDetails.SKU,
-                            ),
-                            hGap15,
-                            ListingTypeDetailsSection(
-                              listingType: ListingType.advertisement,
-                              price: advertisementDetails.price
-                            ),
-                            hGap25,
-                            const ContactTheAdvertiserSection(),
-                            hGap25,
-                            ListingTypeAdvantagesSection(
-                              description: advertisementDetails.description,
-                              shortDescription: advertisementDetails.shortDescription,
-                            ),
-                            hGap25,
-                            LocationAndPublicFacilitiesSection(
-                              location: advertisementDetails.location,
-                            ),
-                            hGap25,
-                            ElevatedButton(
-                              style: ElevatedButton.styleFrom(
-                                elevation: 0,
-                                backgroundColor: AppColors.white,
-                                foregroundColor: AppColors.primaryBlue,
-                                side: const BorderSide(
-                                  color: AppColors.primaryBlue,
+                        return SliverList(
+                          delegate: SliverChildListDelegate.fixed(
+                            [
+                              hGap25,
+                              if (firstImage.isNotEmpty)
+                                ListingTypeDetailsImageSection(
+                                  listingType: ListingType.advertisement,
+                                  image: firstImage,
                                 ),
+                              // hGap25,
+                              // ListingTypeDetailsImagesList(
+                              //   listingType: ListingType.advertisement,
+                              //   image: firstImage,
+                              // ),
+                              hGap25,
+                              ListingTypeNumberSection(
+                                listingType: ListingType.advertisement,
+                                status: advertisementDetails.status,
+                                sku: advertisementDetails.SKU,
                               ),
-                              onPressed: () {
-                                context.pushNamed(Routes.firstStepBooking);
-                              },
-                              child: Text(context.tr.secure_payment),
-                            ),
-                            hGap25,
-                            const AdDetailsRatingsSection(),
-                            hGap25,
-                          ],
-                        ),
-                      );
-                    },
-                    error: (message) => SliverToBoxAdapter(
-                      child: Center(
-                        child: Column(
-                          children: [
-                            Text(message),
-                            ElevatedButton(
-                              onPressed: () {
-                                context
-                                    .read<AdDetailsCubit>()
-                                    .loadAdvertisementDetails(advertisementId);
-                              },
-                              child: const Text('Retry'),
-                            ),
-                          ],
+                              hGap15,
+                              ListingTypeDetailsSection(
+                                listingType: ListingType.advertisement,
+                                price: advertisementDetails.price,
+                              ),
+                              hGap25,
+                              const ContactTheAdvertiserSection(),
+                              hGap25,
+                              ListingTypeAdvantagesSection(
+                                description: advertisementDetails.description,
+                                shortDescription:
+                                    advertisementDetails.shortDescription,
+                              ),
+                              hGap25,
+                              LocationAndPublicFacilitiesSection(
+                                location: advertisementDetails.location,
+                              ),
+                              hGap25,
+                              ElevatedButton(
+                                style: ElevatedButton.styleFrom(
+                                  elevation: 0,
+                                  backgroundColor: AppColors.white,
+                                  foregroundColor: AppColors.primaryBlue,
+                                  side: const BorderSide(
+                                    color: AppColors.primaryBlue,
+                                  ),
+                                ),
+                                onPressed: () {
+                                  context.pushNamed(Routes.firstStepBooking);
+                                },
+                                child: Text(context.tr.secure_payment),
+                              ),
+                              hGap25,
+                              const AdDetailsRatingsSection(),
+                              hGap25,
+                            ],
+                          ),
+                        );
+                      },
+                      error: (message) => SliverToBoxAdapter(
+                        child: Center(
+                          child: Column(
+                            children: [
+                              Text(message),
+                              ElevatedButton(
+                                onPressed: () {
+                                  context
+                                      .read<AdDetailsCubit>()
+                                      .loadAdvertisementDetails(
+                                        advertisementId,
+                                      );
+                                },
+                                child: const Text('Retry'),
+                              ),
+                            ],
+                          ),
                         ),
                       ),
                     ),
-                  ),
-                );
-              },
-            ),
-          ],
+                  );
+                },
+              ),
+            ],
+          ),
         ),
-      ),
       ),
     );
   }

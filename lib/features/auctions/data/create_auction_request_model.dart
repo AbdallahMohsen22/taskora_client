@@ -1,18 +1,6 @@
 import 'dart:io';
 
-class CreateAuctionRequestModel {
-  final int categoryId;
-  final String title;
-  final String price;
-  final String shortDescription;
-  final String description;
-  final double locationLat;
-  final double locationLong;
-  final String date; // Format: YYYY-MM-DD
-  final String startTime; // Format: HH:mm
-  final String minimumIncrease;
-  final File? videoPath; // optional
-  final List<File> images; // required
+class CreateAuctionRequestModel { // required
 
   CreateAuctionRequestModel({
     required this.categoryId,
@@ -25,9 +13,20 @@ class CreateAuctionRequestModel {
     required this.date,
     required this.startTime,
     required this.minimumIncrease,
-    this.videoPath,
-    required this.images,
+    required this.images, this.videoPath,
   });
+  final int categoryId;
+  final String title;
+  final String price;
+  final String shortDescription;
+  final String description;
+  final double locationLat;
+  final double locationLong;
+  final String date; // Format: YYYY-MM-DD
+  final String startTime; // Format: HH:mm
+  final String minimumIncrease;
+  final File? videoPath; // optional
+  final List<File> images;
 
   /// Creates a FormData map from the model for API submission
   /// Based on Postman form-data structure
@@ -49,6 +48,3 @@ class CreateAuctionRequestModel {
     return formData;
   }
 }
-
-
-

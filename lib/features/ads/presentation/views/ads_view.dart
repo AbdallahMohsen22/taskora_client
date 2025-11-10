@@ -51,160 +51,160 @@ class _AdsViewState extends State<AdsView> with SingleTickerProviderStateMixin {
     return BlocProvider.value(
       value: di<AdvertisementsCubit>()..loadAdvertisements(),
       child: Scaffold(
-      body: SafeArea(
-        child: CustomScrollView(
-          slivers: [
-            CustomSliverAppBar(
-              locationFuture: LocationProvider.getLocation(),
-              currentTab: Tabs.offers,
-            ),
-            SliverToBoxAdapter(child: hGap20),
-            SliverToBoxAdapter(
-              child: Row(
-                children: [
-                  GestureDetector(
-                    onTap: () {
-                      setState(() {
-                        selectedLayout = StoreTabs.list;
-                      });
-                    },
-                    child: ListingTypeLayoutButton(
-                      text: context.tr.list,
-                      selected: isLayoutSelected(StoreTabs.list),
-                    ),
-                  ),
-                  wGap5,
-                  GestureDetector(
-                    onTap: () {
-                      setState(() {
-                        selectedLayout = StoreTabs.grid;
-                      });
-                    },
-                    child: ListingTypeLayoutButton(
-                      text: context.tr.grid,
-                      selected: isLayoutSelected(StoreTabs.grid),
-                    ),
-                  ),
-                  const Spacer(),
-                  Padding(
-                    padding: EdgeInsets.all(8.r),
-                    child: GestureDetector(
-                      onTap: () {},
-                      child: Container(
-                        padding: EdgeInsets.all(8.r),
-                        decoration: BoxDecoration(
-                          color: AppColors.white,
-                          borderRadius: BorderRadius.circular(12.r),
-                          border: Border.all(color: AppColors.grey.shade200),
-                        ),
-                        child: SvgPicture.asset(Assets.svgsFilter),
-                      ),
-                    ),
-                  ),
-                ],
+        body: SafeArea(
+          child: CustomScrollView(
+            slivers: [
+              CustomSliverAppBar(
+                locationFuture: LocationProvider.getLocation(),
+                currentTab: Tabs.offers,
               ),
-            ),
-            SliverToBoxAdapter(child: hGap10),
-            SliverToBoxAdapter(
-              child: Padding(
-                padding: EdgeInsets.symmetric(horizontal: Dimensions.p16.w),
+              SliverToBoxAdapter(child: hGap20),
+              SliverToBoxAdapter(
                 child: Row(
                   children: [
-                    AdTabButton(
-                      tab: ListingTypeTabs.all,
-                      selectedTab: selectedTab,
-                      text: context.tr.all,
+                    GestureDetector(
                       onTap: () {
                         setState(() {
-                          selectedTab = ListingTypeTabs.all;
+                          selectedLayout = StoreTabs.list;
                         });
                       },
+                      child: ListingTypeLayoutButton(
+                        text: context.tr.list,
+                        selected: isLayoutSelected(StoreTabs.list),
+                      ),
                     ),
-                    wGap10,
-                    AdTabButton(
-                      tab: ListingTypeTabs.daily,
-                      selectedTab: selectedTab,
-                      text: context.tr.daily,
+                    wGap5,
+                    GestureDetector(
                       onTap: () {
                         setState(() {
-                          selectedTab = ListingTypeTabs.daily;
+                          selectedLayout = StoreTabs.grid;
                         });
                       },
+                      child: ListingTypeLayoutButton(
+                        text: context.tr.grid,
+                        selected: isLayoutSelected(StoreTabs.grid),
+                      ),
                     ),
-                    wGap10,
-                    AdTabButton(
-                      tab: ListingTypeTabs.weekly,
-                      selectedTab: selectedTab,
-                      text: context.tr.weekly,
-                      onTap: () {
-                        setState(() {
-                          selectedTab = ListingTypeTabs.weekly;
-                        });
-                      },
+                    const Spacer(),
+                    Padding(
+                      padding: EdgeInsets.all(8.r),
+                      child: GestureDetector(
+                        onTap: () {},
+                        child: Container(
+                          padding: EdgeInsets.all(8.r),
+                          decoration: BoxDecoration(
+                            color: AppColors.white,
+                            borderRadius: BorderRadius.circular(12.r),
+                            border: Border.all(color: AppColors.grey.shade200),
+                          ),
+                          child: SvgPicture.asset(Assets.svgsFilter),
+                        ),
+                      ),
                     ),
                   ],
                 ),
               ),
-            ),
-            SliverToBoxAdapter(child: hGap8),
-            BlocBuilder<AdvertisementsCubit, AdvertisementsState>(
-              builder: (context, state) {
-                return SliverPadding(
-                  padding: EdgeInsets.symmetric(
-                    horizontal: Dimensions.p16.w,
-                    vertical: Dimensions.p10.h,
+              SliverToBoxAdapter(child: hGap10),
+              SliverToBoxAdapter(
+                child: Padding(
+                  padding: EdgeInsets.symmetric(horizontal: Dimensions.p16.w),
+                  child: Row(
+                    children: [
+                      AdTabButton(
+                        tab: ListingTypeTabs.all,
+                        selectedTab: selectedTab,
+                        text: context.tr.all,
+                        onTap: () {
+                          setState(() {
+                            selectedTab = ListingTypeTabs.all;
+                          });
+                        },
+                      ),
+                      wGap10,
+                      AdTabButton(
+                        tab: ListingTypeTabs.daily,
+                        selectedTab: selectedTab,
+                        text: context.tr.daily,
+                        onTap: () {
+                          setState(() {
+                            selectedTab = ListingTypeTabs.daily;
+                          });
+                        },
+                      ),
+                      wGap10,
+                      AdTabButton(
+                        tab: ListingTypeTabs.weekly,
+                        selectedTab: selectedTab,
+                        text: context.tr.weekly,
+                        onTap: () {
+                          setState(() {
+                            selectedTab = ListingTypeTabs.weekly;
+                          });
+                        },
+                      ),
+                    ],
                   ),
-                  sliver: state.when(
-                    initial: () => const SliverToBoxAdapter(
-                      child: SizedBox.shrink(),
+                ),
+              ),
+              SliverToBoxAdapter(child: hGap8),
+              BlocBuilder<AdvertisementsCubit, AdvertisementsState>(
+                builder: (context, state) {
+                  return SliverPadding(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: Dimensions.p16.w,
+                      vertical: Dimensions.p10.h,
                     ),
-                    loading: () => const SliverToBoxAdapter(
-                      child: Center(
-                        child: CircularProgressIndicator(),
+                    sliver: state.when(
+                      initial: () => const SliverToBoxAdapter(
+                        child: SizedBox.shrink(),
                       ),
-                    ),
-                    success: (advertisementsData) {
-                      return isLayoutSelected(StoreTabs.list)
-                          ? AdsListView(
-                              tab: selectedTab,
-                              advertisements: advertisementsData.data ?? [],
-                            )
-                          : AdsGridView(
-                              tab: selectedTab,
-                              advertisements: advertisementsData.data ?? [],
-                            );
-                    },
-                    empty: () => const SliverToBoxAdapter(
-                      child: Center(
-                        child: Text('No advertisements found'),
+                      loading: () => const SliverToBoxAdapter(
+                        child: Center(
+                          child: CircularProgressIndicator(),
+                        ),
                       ),
-                    ),
-                    error: (message) => SliverToBoxAdapter(
-                      child: Center(
-                        child: Column(
-                          children: [
-                            Text(message),
-                            ElevatedButton(
-                              onPressed: () {
-                                context
-                                    .read<AdvertisementsCubit>()
-                                    .loadAdvertisements();
-                              },
-                              child: const Text('Retry'),
-                            ),
-                          ],
+                      success: (advertisementsData) {
+                        return isLayoutSelected(StoreTabs.list)
+                            ? AdsListView(
+                                tab: selectedTab,
+                                advertisements: advertisementsData.data ?? [],
+                              )
+                            : AdsGridView(
+                                tab: selectedTab,
+                                advertisements: advertisementsData.data ?? [],
+                              );
+                      },
+                      empty: () => const SliverToBoxAdapter(
+                        child: Center(
+                          child: Text('No advertisements found'),
+                        ),
+                      ),
+                      error: (message) => SliverToBoxAdapter(
+                        child: Center(
+                          child: Column(
+                            children: [
+                              Text(message),
+                              ElevatedButton(
+                                onPressed: () {
+                                  context
+                                      .read<AdvertisementsCubit>()
+                                      .loadAdvertisements();
+                                },
+                                child: const Text('Retry'),
+                              ),
+                            ],
+                          ),
                         ),
                       ),
                     ),
-                  ),
-                );
-              },
-            ),
+                  );
+                },
+              ),
 
-            SliverToBoxAdapter(child: hGap20),
-          ],
+              SliverToBoxAdapter(child: hGap20),
+            ],
+          ),
         ),
-      ),
       ),
     );
   }

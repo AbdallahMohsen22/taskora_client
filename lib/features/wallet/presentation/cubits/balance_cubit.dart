@@ -36,4 +36,3 @@ class BalanceCubit extends Cubit<BalanceState> {
     getMyBalance();
   }
 }
-

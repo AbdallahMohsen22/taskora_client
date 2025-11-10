@@ -14,7 +14,7 @@ class GiftCardsService {
     try {
       final response = await _giftCardsRepository.getGiftCards();
 
-      if (response.success == true && response.data != null) {
+      if (response.success ?? false && response.data != null) {
         logI(
           'Successfully fetched ${response.data!.length} gift cards',
         );

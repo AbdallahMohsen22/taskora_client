@@ -91,13 +91,13 @@ class _AuctionListItemState extends State<AuctionListItem>
                             ? CachedNetworkImage(
                                 imageUrl: widget.auction.imageUrl,
                                 fit: BoxFit.cover,
-                                placeholder: (context, url) => Container(
+                                placeholder: (context, url) => ColoredBox(
                                   color: AppColors.grey.shade200,
                                   child: const Center(
                                     child: CircularProgressIndicator(),
                                   ),
                                 ),
-                                errorWidget: (context, url, error) => Container(
+                                errorWidget: (context, url, error) => ColoredBox(
                                   color: AppColors.grey.shade200,
                                   child: const Icon(Icons.error),
                                 ),

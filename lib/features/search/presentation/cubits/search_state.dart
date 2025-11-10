@@ -17,6 +17,4 @@ class SearchState with _$SearchState {
   const factory SearchState.error({
     required String message,
   }) = _Error;
-
 }
-

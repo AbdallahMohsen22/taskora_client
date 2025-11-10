@@ -8,12 +8,12 @@ class AuctionsRepository {
   final ApiClient _apiClient;
 
   Future<GetAllAuctionsResponseModel> getAllAuctions() async {
-    return await _apiClient.getAllAuctions();
+    return _apiClient.getAllAuctions();
   }
 
   Future<OneAuctionDetailsResponseModel> getOneAuction(
     int auctionId,
   ) async {
-    return await _apiClient.getOneAuction(auctionId);
+    return _apiClient.getOneAuction(auctionId);
   }
 }

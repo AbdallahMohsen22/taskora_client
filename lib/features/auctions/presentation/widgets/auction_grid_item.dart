@@ -52,7 +52,6 @@ class _AuctionGridItemState extends State<AuctionGridItem>
     return "${twoDigits(hours)}:${twoDigits(minutes)}:${twoDigits(seconds)}";
   }
 
-
   @override
   Widget build(BuildContext context) {
     final width = MediaQuery.sizeOf(context).width;
@@ -96,13 +95,13 @@ class _AuctionGridItemState extends State<AuctionGridItem>
                           ? CachedNetworkImage(
                               imageUrl: widget.auction.imageUrl,
                               fit: BoxFit.cover,
-                              placeholder: (context, url) => Container(
+                              placeholder: (context, url) => ColoredBox(
                                 color: AppColors.grey.shade200,
                                 child: const Center(
                                   child: CircularProgressIndicator(),
                                 ),
                               ),
-                              errorWidget: (context, url, error) => Container(
+                              errorWidget: (context, url, error) => ColoredBox(
                                 color: AppColors.grey.shade200,
                                 child: const Icon(Icons.error),
                               ),

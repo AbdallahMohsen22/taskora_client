@@ -112,7 +112,6 @@ abstract class ApiClient {
   @GET(ApiConstants.getAllServicesEndPoint)
   Future<GetAllServicesResponseModel> getAllServices();
 
-
   @GET(ApiConstants.additionalServicesEndPoint)
   Future<AdditionalServicesResponseModel> getAdditionalServices(
     @Path("serviceId") int serviceId,
@@ -149,9 +148,8 @@ abstract class ApiClient {
 
   @POST(ApiConstants.sendMessageEndPoint)
   Future<SendMessageResponseModel> sendMessage(
-      @Body() SendMessageRequestBody sendMessageRequestBody,
-      );
-
+    @Body() SendMessageRequestBody sendMessageRequestBody,
+  );
 
   /// Gifts
   @GET(ApiConstants.getGiftCardsEndPoint)
@@ -236,13 +234,10 @@ abstract class ApiClient {
 
   @GET(ApiConstants.getOneAuctionEndPoint)
   Future<OneAuctionDetailsResponseModel> getOneAuction(
-      @Path("auctionId") int auctionId,
-      );
-
+    @Path("auctionId") int auctionId,
+  );
 
   /// Wallet
   @GET(ApiConstants.getMyBalanceEndPoint)
   Future<GetBalanceResponseModel> getMyBalance();
-
-
 }

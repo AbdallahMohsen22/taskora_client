@@ -4,9 +4,6 @@ part 'one_advertisement_details_response_model.g.dart';
 
 @JsonSerializable()
 class OneAdvertisementDetailsResponseModel {
-  final bool? success;
-  final String? message;
-  final AdvertisementDetails? data;
 
   OneAdvertisementDetailsResponseModel({
     this.success,
@@ -14,14 +11,43 @@ class OneAdvertisementDetailsResponseModel {
     this.data,
   });
 
-  factory OneAdvertisementDetailsResponseModel.fromJson(Map<String, dynamic> json) =>
-      _$OneAdvertisementDetailsResponseModelFromJson(json);
+  factory OneAdvertisementDetailsResponseModel.fromJson(
+    Map<String, dynamic> json,
+  ) => _$OneAdvertisementDetailsResponseModelFromJson(json);
+  final bool? success;
+  final String? message;
+  final AdvertisementDetails? data;
 
-  Map<String, dynamic> toJson() => _$OneAdvertisementDetailsResponseModelToJson(this);
+  Map<String, dynamic> toJson() =>
+      _$OneAdvertisementDetailsResponseModelToJson(this);
 }
 
 @JsonSerializable()
 class AdvertisementDetails {
+
+  AdvertisementDetails({
+    this.id,
+    this.title,
+    this.price,
+    this.SKU,
+    this.location,
+    this.videoPath,
+    this.status,
+    this.sellerPhone,
+    this.shortDescription,
+    this.description,
+    this.isDistinct,
+    this.type,
+    this.categoryId,
+    this.userId,
+    this.createdAt,
+    this.updatedAt,
+    this.viewsNumber,
+    this.images,
+  });
+
+  factory AdvertisementDetails.fromJson(Map<String, dynamic> json) =>
+      _$AdvertisementDetailsFromJson(json);
   final int? id;
   final String? title;
   final int? price;
@@ -50,37 +76,11 @@ class AdvertisementDetails {
   final int? viewsNumber;
   final List<AdvertisementImage>? images;
 
-  AdvertisementDetails({
-    this.id,
-    this.title,
-    this.price,
-    this.SKU,
-    this.location,
-    this.videoPath,
-    this.status,
-    this.sellerPhone,
-    this.shortDescription,
-    this.description,
-    this.isDistinct,
-    this.type,
-    this.categoryId,
-    this.userId,
-    this.createdAt,
-    this.updatedAt,
-    this.viewsNumber,
-    this.images,
-  });
-
-  factory AdvertisementDetails.fromJson(Map<String, dynamic> json) =>
-      _$AdvertisementDetailsFromJson(json);
-
   Map<String, dynamic> toJson() => _$AdvertisementDetailsToJson(this);
 }
 
 @JsonSerializable()
 class AdvertisementLocation {
-  final String? lat;
-  final String? long;
 
   AdvertisementLocation({
     this.lat,
@@ -89,18 +89,14 @@ class AdvertisementLocation {
 
   factory AdvertisementLocation.fromJson(Map<String, dynamic> json) =>
       _$AdvertisementLocationFromJson(json);
+  final String? lat;
+  final String? long;
 
   Map<String, dynamic> toJson() => _$AdvertisementLocationToJson(this);
 }
 
 @JsonSerializable()
 class AdvertisementImage {
-  final int? id;
-  final String? path;
-  @JsonKey(name: 'imageable_type')
-  final String? imageableType;
-  @JsonKey(name: 'imageable_id')
-  final int? imageableId;
 
   AdvertisementImage({
     this.id,
@@ -111,6 +107,12 @@ class AdvertisementImage {
 
   factory AdvertisementImage.fromJson(Map<String, dynamic> json) =>
       _$AdvertisementImageFromJson(json);
+  final int? id;
+  final String? path;
+  @JsonKey(name: 'imageable_type')
+  final String? imageableType;
+  @JsonKey(name: 'imageable_id')
+  final int? imageableId;
 
   Map<String, dynamic> toJson() => _$AdvertisementImageToJson(this);
 }

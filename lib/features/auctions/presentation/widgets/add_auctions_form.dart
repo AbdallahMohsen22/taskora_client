@@ -3,10 +3,10 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:taskora/core/extensions/context_extensions.dart';
 import 'package:taskora/core/router/routes.dart';
+import 'package:taskora/core/shared/enums.dart';
 import 'package:taskora/core/shared/widgets/custom_drop_down_menu.dart';
 import 'package:taskora/core/shared/widgets/custom_form_field.dart';
 import 'package:taskora/core/shared/widgets/gaps.dart';
-import 'package:taskora/core/shared/enums.dart';
 import 'package:taskora/features/auctions/presentation/cubits/auction_form_data_cubit.dart';
 import 'package:taskora/features/listings/presentation/widgets/listing_status_field.dart';
 import 'package:taskora/features/main/home/presentation/cubits/categories_cubit.dart';
@@ -111,7 +111,7 @@ class _AddAuctionsFormState extends State<AddAuctionsForm> {
           // Category Dropdown
           BlocBuilder<CategoriesCubit, CategoriesState>(
             builder: (context, state) {
-              List<DropdownMenuEntry<String>> entries = [];
+              var entries = <DropdownMenuEntry<String>>[];
               if (state is CategoriesLoaded) {
                 entries = state.categories.map((category) {
                   final isArabic =

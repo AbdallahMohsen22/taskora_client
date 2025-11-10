@@ -20,6 +20,7 @@ class ApiConstants {
   static const verifyAccountEndPoint = "v2/auth/check-otp";
   static const updateFcmTokenEndPoint = "v2/auth/update-fcm-token";
   static const updateProfileEndPoint = "v1/profile/update";
+
   /// Services
   static const searchCategoriesEndPoint =
       "v1/categories?query={categoryName}"; // categoryName is a query parameter for filtering
@@ -65,8 +66,10 @@ class ApiConstants {
   /// Advertisements
   static const createAdvertisementsEndPoint = "v1/advertisements";
   static const getAllAdvertisementsEndPoint = "v1/advertisements";
-  static const getOneAdvertisementEndPoint = "v1/advertisements/{advertisementId}";
-  static const updateAdvertisementEndPoint = "v1/advertisements/{advertisementId}";
+  static const getOneAdvertisementEndPoint =
+      "v1/advertisements/{advertisementId}";
+  static const updateAdvertisementEndPoint =
+      "v1/advertisements/{advertisementId}";
 
   /// Auction
   static const createAuctionEndPoint = "v1/auctions";
@@ -76,5 +79,4 @@ class ApiConstants {
 
   /// Wallet
   static const getMyBalanceEndPoint = "v1/wallets/my-balance";
-
 }

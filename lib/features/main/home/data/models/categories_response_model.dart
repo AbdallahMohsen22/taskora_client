@@ -4,9 +4,6 @@ part 'categories_response_model.g.dart';
 
 @JsonSerializable()
 class CategoriesResponseModel {
-  final bool? success;
-  final String? message;
-  final CategoriesData? data;
 
   CategoriesResponseModel({
     this.success,
@@ -16,12 +13,34 @@ class CategoriesResponseModel {
 
   factory CategoriesResponseModel.fromJson(Map<String, dynamic> json) =>
       _$CategoriesResponseModelFromJson(json);
+  final bool? success;
+  final String? message;
+  final CategoriesData? data;
 
   Map<String, dynamic> toJson() => _$CategoriesResponseModelToJson(this);
 }
 
 @JsonSerializable()
 class CategoriesData {
+
+  CategoriesData({
+    this.currentPage,
+    this.data,
+    this.firstPageUrl,
+    this.from,
+    this.lastPage,
+    this.lastPageUrl,
+    this.links,
+    this.nextPageUrl,
+    this.path,
+    this.perPage,
+    this.prevPageUrl,
+    this.to,
+    this.total,
+  });
+
+  factory CategoriesData.fromJson(Map<String, dynamic> json) =>
+      _$CategoriesDataFromJson(json);
   @JsonKey(name: 'current_page')
   final int? currentPage;
   final List<CategoryItem>? data;
@@ -43,41 +62,11 @@ class CategoriesData {
   final int? to;
   final int? total;
 
-  CategoriesData({
-    this.currentPage,
-    this.data,
-    this.firstPageUrl,
-    this.from,
-    this.lastPage,
-    this.lastPageUrl,
-    this.links,
-    this.nextPageUrl,
-    this.path,
-    this.perPage,
-    this.prevPageUrl,
-    this.to,
-    this.total,
-  });
-
-  factory CategoriesData.fromJson(Map<String, dynamic> json) =>
-      _$CategoriesDataFromJson(json);
-
   Map<String, dynamic> toJson() => _$CategoriesDataToJson(this);
 }
 
 @JsonSerializable()
 class CategoryItem {
-  final int? id;
-  @JsonKey(name: 'name_ar')
-  final String? nameAr;
-  @JsonKey(name: 'name_en')
-  final String? nameEn;
-  final String? image;
-  final int? status;
-  @JsonKey(name: 'created_at')
-  final String? createdAt;
-  @JsonKey(name: 'updated_at')
-  final String? updatedAt;
 
   CategoryItem({
     this.id,
@@ -91,15 +80,23 @@ class CategoryItem {
 
   factory CategoryItem.fromJson(Map<String, dynamic> json) =>
       _$CategoryItemFromJson(json);
+  final int? id;
+  @JsonKey(name: 'name_ar')
+  final String? nameAr;
+  @JsonKey(name: 'name_en')
+  final String? nameEn;
+  final String? image;
+  final int? status;
+  @JsonKey(name: 'created_at')
+  final String? createdAt;
+  @JsonKey(name: 'updated_at')
+  final String? updatedAt;
 
   Map<String, dynamic> toJson() => _$CategoryItemToJson(this);
 }
 
 @JsonSerializable()
 class PageLink {
-  final String? url;
-  final String? label;
-  final bool? active;
 
   PageLink({
     this.url,
@@ -109,6 +106,9 @@ class PageLink {
 
   factory PageLink.fromJson(Map<String, dynamic> json) =>
       _$PageLinkFromJson(json);
+  final String? url;
+  final String? label;
+  final bool? active;
 
   Map<String, dynamic> toJson() => _$PageLinkToJson(this);
 }

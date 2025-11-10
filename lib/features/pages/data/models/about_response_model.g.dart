@@ -23,13 +23,13 @@ Map<String, dynamic> _$AboutResponseModelToJson(AboutResponseModel instance) =>
     };
 
 AboutData _$AboutDataFromJson(Map<String, dynamic> json) => AboutData(
-      id: (json['id'] as num?)?.toInt(),
-      descriptionAr: json['description_ar'] as String?,
-      descriptionEn: json['description_en'] as String?,
-    );
+  id: (json['id'] as num?)?.toInt(),
+  descriptionAr: json['description_ar'] as String?,
+  descriptionEn: json['description_en'] as String?,
+);
 
 Map<String, dynamic> _$AboutDataToJson(AboutData instance) => <String, dynamic>{
-      'id': instance.id,
-      'description_ar': instance.descriptionAr,
-      'description_en': instance.descriptionEn,
-    };
+  'id': instance.id,
+  'description_ar': instance.descriptionAr,
+  'description_en': instance.descriptionEn,
+};

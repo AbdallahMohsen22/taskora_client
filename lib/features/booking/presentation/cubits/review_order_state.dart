@@ -11,11 +11,11 @@ class ReviewOrderLoading extends ReviewOrderState {
 }
 
 class ReviewOrderSuccess extends ReviewOrderState {
-  final String message;
   const ReviewOrderSuccess(this.message);
+  final String message;
 }
 
 class ReviewOrderError extends ReviewOrderState {
-  final String message;
   const ReviewOrderError(this.message);
+  final String message;
 }

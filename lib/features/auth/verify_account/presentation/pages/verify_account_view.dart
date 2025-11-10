@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-import 'package:taskora/core/dependency_injection/injector.dart';
 import 'package:taskora/core/extensions/context_extensions.dart';
 import 'package:taskora/core/extensions/theme_extensions.dart';
 import 'package:taskora/core/router/routes.dart';
@@ -10,13 +9,13 @@ import 'package:taskora/core/shared/widgets/gaps.dart';
 import 'package:taskora/core/theme/app_colors.dart';
 import 'package:taskora/core/theme/app_text_styles.dart';
 import 'package:taskora/core/utils/dimensions.dart';
-import 'package:taskora/generated/l10n.dart';
-import 'package:toastification/toastification.dart';
 import 'package:taskora/features/auth/verify_account/presentation/cubits/resend_otp_cubit.dart';
 import 'package:taskora/features/auth/verify_account/presentation/cubits/resend_otp_state.dart';
-import 'package:taskora/features/auth/verify_account/presentation/widget/otp_form.dart';
 import 'package:taskora/features/auth/verify_account/presentation/cubits/verify_account_cubit.dart';
 import 'package:taskora/features/auth/verify_account/presentation/cubits/verify_account_state.dart';
+import 'package:taskora/features/auth/verify_account/presentation/widget/otp_form.dart';
+import 'package:taskora/generated/l10n.dart';
+import 'package:toastification/toastification.dart';
 
 class VerifyAccountView extends StatelessWidget {
   const VerifyAccountView({
@@ -28,7 +27,7 @@ class VerifyAccountView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    String otp = "";
+    var otp = "";
     return BlocConsumer<ResendOtpCubit, ResendOtpState>(
       listener: (context, state) {
         state.when(
@@ -172,8 +171,7 @@ class VerifyAccountView extends StatelessWidget {
                         Text(
                           context.tr.alreadyHaveAccount,
                           style: CustomTextStyle.kTextStyleF16.copyWith(
-                            color:
-                                context.customColors.secondaryBlack.shade500,
+                            color: context.customColors.secondaryBlack.shade500,
                             fontWeight: Dimensions.w400Regular,
                           ),
                         ),

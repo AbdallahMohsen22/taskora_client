@@ -4,9 +4,6 @@ part 'location_updated_request_body.g.dart';
 
 @JsonSerializable()
 class LocationUpdatedRequestBody {
-  final LocationData? location;
-  @JsonKey(name: '_method')
-  final String? method;
 
   LocationUpdatedRequestBody({
     this.location,
@@ -15,15 +12,15 @@ class LocationUpdatedRequestBody {
 
   factory LocationUpdatedRequestBody.fromJson(Map<String, dynamic> json) =>
       _$LocationUpdatedRequestBodyFromJson(json);
+  final LocationData? location;
+  @JsonKey(name: '_method')
+  final String? method;
 
   Map<String, dynamic> toJson() => _$LocationUpdatedRequestBodyToJson(this);
 }
 
 @JsonSerializable()
 class LocationData {
-  final double? lat;
-  @JsonKey(name: 'long')
-  final double? lng;
 
   LocationData({
     this.lat,
@@ -32,6 +29,9 @@ class LocationData {
 
   factory LocationData.fromJson(Map<String, dynamic> json) =>
       _$LocationDataFromJson(json);
+  final double? lat;
+  @JsonKey(name: 'long')
+  final double? lng;
 
   Map<String, dynamic> toJson() => _$LocationDataToJson(this);
 }

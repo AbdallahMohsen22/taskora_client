@@ -108,7 +108,7 @@ class _PackageSubscriptionViewState extends State<PackageSubscriptionView> {
               } else {
                 context.defaultSnackBar(
                   title: S.of(context).common_error,
-                  description:  'Payment URL not found, please try again.',
+                  description: 'Payment URL not found, please try again.',
                   type: ToastificationType.error,
                 );
               }
@@ -118,7 +118,7 @@ class _PackageSubscriptionViewState extends State<PackageSubscriptionView> {
               Navigator.of(context).pop();
               context.defaultSnackBar(
                 title: S.of(context).common_error,
-                description:  message,
+                description: message,
                 type: ToastificationType.error,
               );
             },
@@ -201,7 +201,7 @@ class _PackageSubscriptionViewState extends State<PackageSubscriptionView> {
         ),
         hGap15,
         ...widget.packageSubscription.package.services!.map(
-          (service) => _buildServiceCard(service),
+          _buildServiceCard,
         ),
       ],
     );
@@ -593,7 +593,7 @@ class _PackageSubscriptionViewState extends State<PackageSubscriptionView> {
       final selectedCount = _selectedServiceCounts[serviceId] ?? 1;
 
       // Check if we have all required dates for the selected count
-      for (int i = 0; i < selectedCount; i++) {
+      for (var i = 0; i < selectedCount; i++) {
         final executionKey = i.toString();
         if (!serviceDates.containsKey(executionKey) ||
             serviceDates[executionKey]!.date.isEmpty ||

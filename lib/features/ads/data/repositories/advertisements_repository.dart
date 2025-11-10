@@ -13,7 +13,7 @@ class AdvertisementsRepository {
     CreateAdvertisementRequestModel request,
   ) async {
     // Call the API client method - Retrofit will handle File to MultipartFile conversion
-    return await _apiClient.createAdvertisements(
+    return _apiClient.createAdvertisements(
       request.categoryId,
       request.title,
       request.price,
@@ -28,12 +28,12 @@ class AdvertisementsRepository {
   }
 
   Future<GetAllAdvertisementResponseModel> getAllAdvertisements() async {
-    return await _apiClient.getAllAdvertisements();
+    return _apiClient.getAllAdvertisements();
   }
 
   Future<OneAdvertisementDetailsResponseModel> getOneAdvertisement(
     int advertisementId,
   ) async {
-    return await _apiClient.getOneAdvertisement(advertisementId);
+    return _apiClient.getOneAdvertisement(advertisementId);
   }
 }

@@ -13,9 +13,9 @@ class GiftCardsLoading extends GiftCardsState {
 }
 
 class GiftCardsSuccess extends GiftCardsState {
-  final List<GiftCardData> giftCards;
 
   const GiftCardsSuccess({required this.giftCards});
+  final List<GiftCardData> giftCards;
 }
 
 class GiftCardsEmpty extends GiftCardsState {
@@ -23,7 +23,7 @@ class GiftCardsEmpty extends GiftCardsState {
 }
 
 class GiftCardsError extends GiftCardsState {
-  final String message;
 
   const GiftCardsError({required this.message});
+  final String message;
 }

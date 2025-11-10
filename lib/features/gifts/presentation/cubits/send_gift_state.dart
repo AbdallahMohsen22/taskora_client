@@ -13,14 +13,13 @@ class SendGiftLoading extends SendGiftState {
 }
 
 class SendGiftSuccess extends SendGiftState {
-  final SendGiftsResponseModel response;
 
   const SendGiftSuccess({required this.response});
+  final SendGiftsResponseModel response;
 }
 
 class SendGiftError extends SendGiftState {
-  final String message;
 
   const SendGiftError({required this.message});
+  final String message;
 }
-

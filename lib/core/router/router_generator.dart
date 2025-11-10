@@ -25,13 +25,6 @@ import 'package:taskora/features/booking/presentation/views/second_step_booking_
 import 'package:taskora/features/booking/presentation/views/third_step_booking_view.dart';
 import 'package:taskora/features/cart/presentation/views/cart_view.dart';
 import 'package:taskora/features/gifts/presentation/cubits/send_gift_cubit.dart';
-import 'package:taskora/features/main/orders/presentation/cubits/create_order_cubit.dart';
-import 'package:taskora/features/packages/presentation/cubits/subscription_cubit.dart';
-import 'package:taskora/features/packages/presentation/views/package_subscription_view.dart';
-import 'package:taskora/features/packages/presentation/views/package_subscription_arguments.dart';
-import 'package:taskora/features/packages/presentation/views/payment_web_view.dart';
-import 'package:taskora/features/pages/presentation/cubits/send_message_cubit.dart';
-import 'package:taskora/features/service_details/presentation/views/service_details_view.dart';
 import 'package:taskora/features/gifts/presentation/views/gifts_view.dart';
 import 'package:taskora/features/gifts/presentation/views/send_gift_view.dart';
 import 'package:taskora/features/listings/presentation/views/add_listing_view.dart';
@@ -43,18 +36,25 @@ import 'package:taskora/features/location/presentation/views/select_location_vie
 import 'package:taskora/features/location/presentation/views/view_location_on_map_view.dart';
 import 'package:taskora/features/main/home/presentation/cubits/categories_cubit.dart';
 import 'package:taskora/features/main/home/presentation/views/services_by_category_view.dart';
+import 'package:taskora/features/main/orders/presentation/cubits/create_order_cubit.dart';
 import 'package:taskora/features/main/settings/presentation/views/about_app_view.dart';
 import 'package:taskora/features/main/settings/presentation/views/privacy_policy_view.dart';
 import 'package:taskora/features/main/settings/presentation/views/technical_support_view.dart';
-import 'package:taskora/features/pages/presentation/cubits/about_cubit.dart';
-import 'package:taskora/features/pages/presentation/cubits/privacy_policy_cubit.dart';
-import 'package:taskora/features/pages/presentation/cubits/faq_cubit.dart';
-import 'package:taskora/features/pages/presentation/cubits/contact_us_cubit.dart';
-import 'package:taskora/features/search/presentation/cubits/search_cubit.dart';
 import 'package:taskora/features/nav_bar/nav_bar.dart';
+import 'package:taskora/features/packages/presentation/cubits/subscription_cubit.dart';
+import 'package:taskora/features/packages/presentation/views/package_subscription_arguments.dart';
+import 'package:taskora/features/packages/presentation/views/package_subscription_view.dart';
 import 'package:taskora/features/packages/presentation/views/packages_view.dart';
-import 'package:taskora/features/services/presentation/views/services_page.dart';
+import 'package:taskora/features/packages/presentation/views/payment_web_view.dart';
+import 'package:taskora/features/pages/presentation/cubits/about_cubit.dart';
+import 'package:taskora/features/pages/presentation/cubits/contact_us_cubit.dart';
+import 'package:taskora/features/pages/presentation/cubits/faq_cubit.dart';
+import 'package:taskora/features/pages/presentation/cubits/privacy_policy_cubit.dart';
+import 'package:taskora/features/pages/presentation/cubits/send_message_cubit.dart';
+import 'package:taskora/features/search/presentation/cubits/search_cubit.dart';
 import 'package:taskora/features/search/presentation/views/search_screen.dart';
+import 'package:taskora/features/service_details/presentation/views/service_details_view.dart';
+import 'package:taskora/features/services/presentation/views/services_page.dart';
 import 'package:taskora/main_view.dart';
 import 'package:universal_platform/universal_platform.dart';
 
@@ -133,7 +133,7 @@ class AppRouters {
       case Routes.orderDetails:
         return _buildRoute(const CartView(), isIOS, settings);
 
-        case Routes.cart:
+      case Routes.cart:
         return _buildRoute(const CartView(), isIOS, settings);
       case Routes.aboutApp:
         return _buildRoute(
@@ -158,8 +158,9 @@ class AppRouters {
           BlocProvider(
             create: (context) => di<ContactUsCubit>()..getContactUs(),
             child: BlocProvider(
-                create: (context) => di<SendMessageCubit>(),
-                child: const TechnicalSupportView()),
+              create: (context) => di<SendMessageCubit>(),
+              child: const TechnicalSupportView(),
+            ),
           ),
           isIOS,
           settings,
@@ -201,8 +202,9 @@ class AppRouters {
       case Routes.thirdStepBooking:
         return _buildRoute(
           BlocProvider(
-              create: (context) => di<CreateOrderCubit>(),
-              child: const ThirdStepBookingView()),
+            create: (context) => di<CreateOrderCubit>(),
+            child: const ThirdStepBookingView(),
+          ),
           isIOS,
           settings,
         );
@@ -224,14 +226,22 @@ class AppRouters {
         return _buildRoute(const AddAuctionsDetailsView(), isIOS, settings);
       case Routes.adDetails:
         return _buildRoute(
-            BlocProvider(
-                create: (context) => di<AdvertisementsCubit>(),
-                child: const AdDetailsView()), isIOS, settings);
+          BlocProvider(
+            create: (context) => di<AdvertisementsCubit>(),
+            child: const AdDetailsView(),
+          ),
+          isIOS,
+          settings,
+        );
       case Routes.ads:
         return _buildRoute(
-            BlocProvider(
+          BlocProvider(
             create: (context) => di<AdvertisementsCubit>(),
-            child: const AdsView()), isIOS, settings);
+            child: const AdsView(),
+          ),
+          isIOS,
+          settings,
+        );
       case Routes.auctions:
         return _buildRoute(const AuctionsView(), isIOS, settings);
       case Routes.auctionDetails:

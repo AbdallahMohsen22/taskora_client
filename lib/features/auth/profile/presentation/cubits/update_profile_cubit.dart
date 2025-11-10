@@ -2,8 +2,8 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:taskora/core/database/user_cache_service.dart';
-import 'package:taskora/core/shared/models/user_model.dart';
 import 'package:taskora/core/shared/cubits/user_cubit/user_cubit.dart';
+import 'package:taskora/core/shared/models/user_model.dart';
 import 'package:taskora/core/utils/logger.dart';
 import 'package:taskora/features/auth/profile/data/models/update_profile_request_model.dart';
 import 'package:taskora/features/auth/profile/data/repositories/profile_repository.dart';
@@ -25,7 +25,7 @@ class UpdateProfileCubit extends Cubit<UpdateProfileState> {
 
       final response = await _repository.updateProfile(request);
 
-      if (response.success == true && response.data != null) {
+      if (response.success ?? false && response.data != null) {
         // Convert UserData to UserModel and save to cache
         final userData = response.data!;
         final userModel = UserModel(
@@ -51,7 +51,6 @@ class UpdateProfileCubit extends Cubit<UpdateProfileState> {
                   'long': userData.location!.long,
                 }
               : null,
-          whatsappNumber: null, // Not in response
         );
 
         // Save updated user to cache
@@ -86,7 +85,7 @@ class UpdateProfileCubit extends Cubit<UpdateProfileState> {
     } catch (e) {
       logE('Error updating profile: $e');
       emit(
-        UpdateProfileState.error(
+        const UpdateProfileState.error(
           message: 'An error occurred while updating profile',
         ),
       );

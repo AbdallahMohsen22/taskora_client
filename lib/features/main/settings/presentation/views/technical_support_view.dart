@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:taskora/core/dependency_injection/injector.dart';
 import 'package:taskora/core/extensions/context_extensions.dart';
 import 'package:taskora/core/helpers/location_provider.dart';
 import 'package:taskora/core/shared/widgets/custom_form_field.dart';
@@ -112,7 +111,7 @@ class _TechnicalSupportViewState extends State<TechnicalSupportView> {
                               if (state is ContactUsLoading) {
                                 return const Center(
                                   child: Padding(
-                                    padding: EdgeInsets.all(20.0),
+                                    padding: EdgeInsets.all(20),
                                     child: CircularProgressIndicator(),
                                   ),
                                 );
@@ -230,7 +229,7 @@ class _TechnicalSupportViewState extends State<TechnicalSupportView> {
                               } else if (state is ContactUsError) {
                                 return Center(
                                   child: Padding(
-                                    padding: const EdgeInsets.all(20.0),
+                                    padding: const EdgeInsets.all(20),
                                     child: Text(
                                       'Error loading contact information',
                                       style: CustomTextStyle.kTextStyleF14

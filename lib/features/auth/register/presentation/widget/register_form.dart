@@ -11,8 +11,7 @@ import 'package:taskora/generated/l10n.dart';
 
 class RegisterForm extends StatefulWidget {
   const RegisterForm({
-    super.key,
-    required this.onFormChanged,
+    required this.onFormChanged, super.key,
   });
 
   final Function({

@@ -5,18 +5,15 @@ import 'package:taskora/core/theme/app_text_styles.dart';
 import 'package:taskora/features/gifts/data/models/get_all_gift_cards_response_model.dart';
 
 class GiftCardDropdown extends StatelessWidget {
+
+  const GiftCardDropdown({
+    required this.giftCards, required this.onChanged, required this.hintText, super.key,
+    this.selectedCard,
+  });
   final List<GiftCardData> giftCards;
   final GiftCardData? selectedCard;
   final ValueChanged<GiftCardData?> onChanged;
   final String hintText;
-
-  const GiftCardDropdown({
-    super.key,
-    required this.giftCards,
-    this.selectedCard,
-    required this.onChanged,
-    required this.hintText,
-  });
 
   @override
   Widget build(BuildContext context) {

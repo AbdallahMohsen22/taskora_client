@@ -57,7 +57,7 @@ class _AuctionDetailsViewState extends State<AuctionDetailsView> {
       double maxBid = 0;
       String? highestBidderName;
 
-      for (var bid in data.auctionBids) {
+      for (final bid in data.auctionBids) {
         if (bid is Map<String, dynamic>) {
           final bidAmount =
               double.tryParse(bid['bids_amount']?.toString() ?? '0') ?? 0;
@@ -95,7 +95,7 @@ class _AuctionDetailsViewState extends State<AuctionDetailsView> {
     }
 
     if (auctionId == null) {
-      return Scaffold(
+      return const Scaffold(
         body: SafeArea(
           child: Center(
             child: Text('Invalid Auction ID'),
@@ -129,7 +129,7 @@ class _AuctionDetailsViewState extends State<AuctionDetailsView> {
                     return const SliverToBoxAdapter(
                       child: Center(
                         child: Padding(
-                          padding: EdgeInsets.all(20.0),
+                          padding: EdgeInsets.all(20),
                           child: CircularProgressIndicator(),
                         ),
                       ),
@@ -145,7 +145,7 @@ class _AuctionDetailsViewState extends State<AuctionDetailsView> {
                       return SliverToBoxAdapter(
                         child: Center(
                           child: Padding(
-                            padding: const EdgeInsets.all(20.0),
+                            padding: const EdgeInsets.all(20),
                             child: Text(
                               message,
                               style: CustomTextStyle.kTextStyleF14.copyWith(
@@ -159,7 +159,7 @@ class _AuctionDetailsViewState extends State<AuctionDetailsView> {
                       return SliverToBoxAdapter(
                         child: Center(
                           child: Padding(
-                            padding: const EdgeInsets.all(20.0),
+                            padding: const EdgeInsets.all(20),
                             child: Text(
                               'An error occurred',
                               style: CustomTextStyle.kTextStyleF14.copyWith(
@@ -351,7 +351,7 @@ class _AuctionDetailsViewState extends State<AuctionDetailsView> {
                     return SliverToBoxAdapter(
                       child: Center(
                         child: Padding(
-                          padding: const EdgeInsets.all(20.0),
+                          padding: const EdgeInsets.all(20),
                           child: Text(
                             'Failed to load auction details',
                             style: CustomTextStyle.kTextStyleF14.copyWith(

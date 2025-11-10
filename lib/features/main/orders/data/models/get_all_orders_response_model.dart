@@ -4,9 +4,6 @@ part 'get_all_orders_response_model.g.dart';
 
 @JsonSerializable()
 class GetAllOrdersResponseModel {
-  final bool? success;
-  final String? message;
-  final OrdersData? data;
 
   GetAllOrdersResponseModel({
     this.success,
@@ -16,12 +13,34 @@ class GetAllOrdersResponseModel {
 
   factory GetAllOrdersResponseModel.fromJson(Map<String, dynamic> json) =>
       _$GetAllOrdersResponseModelFromJson(json);
+  final bool? success;
+  final String? message;
+  final OrdersData? data;
 
   Map<String, dynamic> toJson() => _$GetAllOrdersResponseModelToJson(this);
 }
 
 @JsonSerializable()
 class OrdersData {
+
+  OrdersData({
+    this.currentPage,
+    this.data,
+    this.firstPageUrl,
+    this.from,
+    this.lastPage,
+    this.lastPageUrl,
+    this.links,
+    this.nextPageUrl,
+    this.path,
+    this.perPage,
+    this.prevPageUrl,
+    this.to,
+    this.total,
+  });
+
+  factory OrdersData.fromJson(Map<String, dynamic> json) =>
+      _$OrdersDataFromJson(json);
   @JsonKey(name: 'current_page')
   final int? currentPage;
   final List<OrdersModel>? data;
@@ -43,30 +62,37 @@ class OrdersData {
   final int? to;
   final int? total;
 
-  OrdersData({
-    this.currentPage,
-    this.data,
-    this.firstPageUrl,
-    this.from,
-    this.lastPage,
-    this.lastPageUrl,
-    this.links,
-    this.nextPageUrl,
-    this.path,
-    this.perPage,
-    this.prevPageUrl,
-    this.to,
-    this.total,
-  });
-
-  factory OrdersData.fromJson(Map<String, dynamic> json) =>
-      _$OrdersDataFromJson(json);
-
   Map<String, dynamic> toJson() => _$OrdersDataToJson(this);
 }
 
 @JsonSerializable()
 class OrdersModel {
+
+  OrdersModel({
+    this.id,
+    this.orderNumber,
+    this.isPaid,
+    this.isScheduled,
+    this.startDate,
+    this.endDate,
+    this.serviceId,
+    this.branchId,
+    this.technicianId,
+    this.userId,
+    this.status,
+    this.type,
+    this.createdAt,
+    this.updatedAt,
+    this.orderDetailsAttributesValue,
+    this.service,
+    this.additionalServices,
+    this.branch,
+    this.technician,
+    this.details,
+  });
+
+  factory OrdersModel.fromJson(Map<String, dynamic> json) =>
+      _$OrdersModelFromJson(json);
   final int? id;
   @JsonKey(name: 'order_number')
   final int? orderNumber;
@@ -101,42 +127,11 @@ class OrdersModel {
   final dynamic technician;
   final OrderDetails? details;
 
-  OrdersModel({
-    this.id,
-    this.orderNumber,
-    this.isPaid,
-    this.isScheduled,
-    this.startDate,
-    this.endDate,
-    this.serviceId,
-    this.branchId,
-    this.technicianId,
-    this.userId,
-    this.status,
-    this.type,
-    this.createdAt,
-    this.updatedAt,
-    this.orderDetailsAttributesValue,
-    this.service,
-    this.additionalServices,
-    this.branch,
-    this.technician,
-    this.details,
-  });
-
-  factory OrdersModel.fromJson(Map<String, dynamic> json) =>
-      _$OrdersModelFromJson(json);
-
   Map<String, dynamic> toJson() => _$OrdersModelToJson(this);
 }
 
 @JsonSerializable()
 class Service {
-  @JsonKey(name: 'name_ar')
-  final String? nameAr;
-  @JsonKey(name: 'name_en')
-  final String? nameEn;
-  final int? id;
 
   Service({
     this.nameAr,
@@ -146,12 +141,33 @@ class Service {
 
   factory Service.fromJson(Map<String, dynamic> json) =>
       _$ServiceFromJson(json);
+  @JsonKey(name: 'name_ar')
+  final String? nameAr;
+  @JsonKey(name: 'name_en')
+  final String? nameEn;
+  final int? id;
 
   Map<String, dynamic> toJson() => _$ServiceToJson(this);
 }
 
 @JsonSerializable()
 class OrderDetails {
+
+  OrderDetails({
+    this.id,
+    this.itemNumber,
+    this.discountValue,
+    this.addedValue,
+    this.pricePerService,
+    this.subTotalPrice,
+    this.totalPrice,
+    this.acceptPrice,
+    this.paymentMethod,
+    this.orderId,
+  });
+
+  factory OrderDetails.fromJson(Map<String, dynamic> json) =>
+      _$OrderDetailsFromJson(json);
   final int? id;
   @JsonKey(name: 'item_number')
   final int? itemNumber;
@@ -172,30 +188,11 @@ class OrderDetails {
   @JsonKey(name: 'order_id')
   final int? orderId;
 
-  OrderDetails({
-    this.id,
-    this.itemNumber,
-    this.discountValue,
-    this.addedValue,
-    this.pricePerService,
-    this.subTotalPrice,
-    this.totalPrice,
-    this.acceptPrice,
-    this.paymentMethod,
-    this.orderId,
-  });
-
-  factory OrderDetails.fromJson(Map<String, dynamic> json) =>
-      _$OrderDetailsFromJson(json);
-
   Map<String, dynamic> toJson() => _$OrderDetailsToJson(this);
 }
 
 @JsonSerializable()
 class PageLink {
-  final String? url;
-  final String? label;
-  final bool? active;
 
   PageLink({
     this.url,
@@ -205,6 +202,9 @@ class PageLink {
 
   factory PageLink.fromJson(Map<String, dynamic> json) =>
       _$PageLinkFromJson(json);
+  final String? url;
+  final String? label;
+  final bool? active;
 
   Map<String, dynamic> toJson() => _$PageLinkToJson(this);
 }

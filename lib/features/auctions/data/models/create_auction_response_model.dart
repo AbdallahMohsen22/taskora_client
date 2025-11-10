@@ -4,11 +4,6 @@ part 'create_auction_response_model.g.dart';
 
 @JsonSerializable()
 class CreateAuctionResponseModel {
-  final bool success;
-  final String message;
-
-  @JsonKey()
-  final Map<String, dynamic>? data;
 
   CreateAuctionResponseModel({
     required this.success,
@@ -18,6 +13,11 @@ class CreateAuctionResponseModel {
 
   factory CreateAuctionResponseModel.fromJson(Map<String, dynamic> json) =>
       _$CreateAuctionResponseModelFromJson(json);
+  final bool success;
+  final String message;
+
+  @JsonKey()
+  final Map<String, dynamic>? data;
 
   Map<String, dynamic> toJson() => _$CreateAuctionResponseModelToJson(this);
 }

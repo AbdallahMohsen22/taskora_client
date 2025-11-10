@@ -22,7 +22,7 @@ class OrderDetailsCubit extends Cubit<OrderDetailsState> {
     try {
       final response = await _ordersRepository.getOrderDetails(orderId);
 
-      if (response.success == true && response.data != null) {
+      if (response.success ?? false && response.data != null) {
         logI('Order details loaded successfully for orderId: $orderId');
         emit(OrderDetailsState.success(orderDetails: response.data!));
       } else {

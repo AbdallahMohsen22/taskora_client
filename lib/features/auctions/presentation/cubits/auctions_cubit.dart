@@ -19,13 +19,15 @@ class AuctionsCubit extends Cubit<AuctionsState> {
     try {
       final response = await _auctionsRepository.getAllAuctions();
 
-      if (response.success == true) {
+      if (response.success ?? false) {
         final auctionsData = response.data;
 
         if (auctionsData?.data != null && auctionsData!.data!.isNotEmpty) {
-          emit(AuctionsState.success(
-            auctionsData: auctionsData,
-          ));
+          emit(
+            AuctionsState.success(
+              auctionsData: auctionsData,
+            ),
+          );
           logI(
             'Loaded ${auctionsData.data?.length} auctions successfully',
           );
@@ -34,9 +36,11 @@ class AuctionsCubit extends Cubit<AuctionsState> {
           logW('No auctions found');
         }
       } else {
-        emit(AuctionsState.error(
-          message: response.message ?? 'Failed to load auctions',
-        ));
+        emit(
+          AuctionsState.error(
+            message: response.message ?? 'Failed to load auctions',
+          ),
+        );
         logE('Failed to load auctions: ${response.message}');
       }
     } catch (e, stackTrace) {
@@ -50,4 +54,3 @@ class AuctionsCubit extends Cubit<AuctionsState> {
     loadAuctions();
   }
 }
-
