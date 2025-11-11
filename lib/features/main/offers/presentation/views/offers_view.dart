@@ -30,10 +30,6 @@ class OffersView extends StatelessWidget {
     }
   }
 
-  // bool _isOfferAvailable(OfferItem offer) {
-  //   // Check if offer is active (status == 1) AND not expired
-  //   return offer.status == 1 && !_isOfferExpired(offer);
-  // }
 
   String _getOfferStatusText(OfferItem offer, BuildContext context) {
     if (_isOfferExpired(offer)) {
