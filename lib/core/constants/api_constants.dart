@@ -79,4 +79,8 @@ class ApiConstants {
 
   /// Wallet
   static const getMyBalanceEndPoint = "v1/wallets/my-balance";
+
+  /// Offers
+  static const getAllOffersEndPoint = "v1/offers";
+  static const getOneOfferEndPoint = "v1/get-coupon";
 }

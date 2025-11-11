@@ -83,7 +83,7 @@ class Assets {
   static const String svgsRiyal = 'assets/svgs/riyal.svg';
   static const String svgsSearch = 'assets/svgs/search.svg';
   static const String svgsService = 'assets/svgs/service.svg';
-  static const String svgsTaskora = 'assets/svgs/taskora.svg';
+  //static const String svgsTaskora = 'assets/svgs/taskora.svg';
   static const String svgsTime = 'assets/svgs/time.svg';
   static const String svgsVisaOrMasterCard =
       'assets/svgs/visa_or_master_card.svg';

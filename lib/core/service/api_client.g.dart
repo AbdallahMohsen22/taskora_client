@@ -22,20 +22,18 @@ class _ApiClient implements ApiClient {
 
   @override
   Future<RegisterResponseModel> register(
-    RegisterRequestModel registerRequestModel,
-  ) async {
+      RegisterRequestModel registerRequestModel) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
     final _data = <String, dynamic>{};
     _data.addAll(registerRequestModel.toJson());
     final _result = await _dio.fetch<Map<String, dynamic>>(
-      _setStreamType<RegisterResponseModel>(
-        Options(
-              method: 'POST',
-              headers: _headers,
-              extra: _extra,
-            )
+        _setStreamType<RegisterResponseModel>(Options(
+      method: 'POST',
+      headers: _headers,
+      extra: _extra,
+    )
             .compose(
               _dio.options,
               'v2/auth/register',
@@ -43,13 +41,10 @@ class _ApiClient implements ApiClient {
               data: _data,
             )
             .copyWith(
-              baseUrl: _combineBaseUrls(
-                _dio.options.baseUrl,
-                baseUrl,
-              ),
-            ),
-      ),
-    );
+                baseUrl: _combineBaseUrls(
+              _dio.options.baseUrl,
+              baseUrl,
+            ))));
     final value = RegisterResponseModel.fromJson(_result.data!);
     return value;
   }
@@ -61,13 +56,12 @@ class _ApiClient implements ApiClient {
     final _headers = <String, dynamic>{};
     final _data = <String, dynamic>{};
     _data.addAll(loginRequestModel.toJson());
-    final _result = await _dio.fetch<Map<String, dynamic>>(
-      _setStreamType<LoginResponseModel>(
-        Options(
-              method: 'POST',
-              headers: _headers,
-              extra: _extra,
-            )
+    final _result = await _dio
+        .fetch<Map<String, dynamic>>(_setStreamType<LoginResponseModel>(Options(
+      method: 'POST',
+      headers: _headers,
+      extra: _extra,
+    )
             .compose(
               _dio.options,
               'v2/auth/login',
@@ -75,33 +69,28 @@ class _ApiClient implements ApiClient {
               data: _data,
             )
             .copyWith(
-              baseUrl: _combineBaseUrls(
-                _dio.options.baseUrl,
-                baseUrl,
-              ),
-            ),
-      ),
-    );
+                baseUrl: _combineBaseUrls(
+              _dio.options.baseUrl,
+              baseUrl,
+            ))));
     final value = LoginResponseModel.fromJson(_result.data!);
     return value;
   }
 
   @override
   Future<ResendOtpResponseModel> resendOtp(
-    ResendOtpRequestModel resendOtpRequestModel,
-  ) async {
+      ResendOtpRequestModel resendOtpRequestModel) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
     final _data = <String, dynamic>{};
     _data.addAll(resendOtpRequestModel.toJson());
     final _result = await _dio.fetch<Map<String, dynamic>>(
-      _setStreamType<ResendOtpResponseModel>(
-        Options(
-              method: 'POST',
-              headers: _headers,
-              extra: _extra,
-            )
+        _setStreamType<ResendOtpResponseModel>(Options(
+      method: 'POST',
+      headers: _headers,
+      extra: _extra,
+    )
             .compose(
               _dio.options,
               'v2/auth/resend-code',
@@ -109,33 +98,28 @@ class _ApiClient implements ApiClient {
               data: _data,
             )
             .copyWith(
-              baseUrl: _combineBaseUrls(
-                _dio.options.baseUrl,
-                baseUrl,
-              ),
-            ),
-      ),
-    );
+                baseUrl: _combineBaseUrls(
+              _dio.options.baseUrl,
+              baseUrl,
+            ))));
     final value = ResendOtpResponseModel.fromJson(_result.data!);
     return value;
   }
 
   @override
   Future<VerifyAccountResponseModel> verifyAccount(
-    VerifyAccountRequestModel verifyAccountRequestModel,
-  ) async {
+      VerifyAccountRequestModel verifyAccountRequestModel) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
     final _data = <String, dynamic>{};
     _data.addAll(verifyAccountRequestModel.toJson());
     final _result = await _dio.fetch<Map<String, dynamic>>(
-      _setStreamType<VerifyAccountResponseModel>(
-        Options(
-              method: 'POST',
-              headers: _headers,
-              extra: _extra,
-            )
+        _setStreamType<VerifyAccountResponseModel>(Options(
+      method: 'POST',
+      headers: _headers,
+      extra: _extra,
+    )
             .compose(
               _dio.options,
               'v2/auth/check-otp',
@@ -143,32 +127,27 @@ class _ApiClient implements ApiClient {
               data: _data,
             )
             .copyWith(
-              baseUrl: _combineBaseUrls(
-                _dio.options.baseUrl,
-                baseUrl,
-              ),
-            ),
-      ),
-    );
+                baseUrl: _combineBaseUrls(
+              _dio.options.baseUrl,
+              baseUrl,
+            ))));
     final value = VerifyAccountResponseModel.fromJson(_result.data!);
     return value;
   }
 
   @override
   Future<UpdateProfileResponseModel> updateProfile(
-    UpdateProfileRequestModel updateProfileRequestModel,
-  ) async {
+      UpdateProfileRequestModel updateProfileRequestModel) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
     final _data = updateProfileRequestModel;
     final _result = await _dio.fetch<Map<String, dynamic>>(
-      _setStreamType<UpdateProfileResponseModel>(
-        Options(
-              method: 'POST',
-              headers: _headers,
-              extra: _extra,
-            )
+        _setStreamType<UpdateProfileResponseModel>(Options(
+      method: 'POST',
+      headers: _headers,
+      extra: _extra,
+    )
             .compose(
               _dio.options,
               'v1/profile/update',
@@ -176,33 +155,28 @@ class _ApiClient implements ApiClient {
               data: _data,
             )
             .copyWith(
-              baseUrl: _combineBaseUrls(
-                _dio.options.baseUrl,
-                baseUrl,
-              ),
-            ),
-      ),
-    );
+                baseUrl: _combineBaseUrls(
+              _dio.options.baseUrl,
+              baseUrl,
+            ))));
     final value = UpdateProfileResponseModel.fromJson(_result.data!);
     return value;
   }
 
   @override
   Future<UpdateFcmTokenResponseModel> updateFcmToken(
-    UpdateFcmTokenRequestModel body,
-  ) async {
+      UpdateFcmTokenRequestModel body) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
     final _data = <String, dynamic>{};
     _data.addAll(body.toJson());
     final _result = await _dio.fetch<Map<String, dynamic>>(
-      _setStreamType<UpdateFcmTokenResponseModel>(
-        Options(
-              method: 'PATCH',
-              headers: _headers,
-              extra: _extra,
-            )
+        _setStreamType<UpdateFcmTokenResponseModel>(Options(
+      method: 'PATCH',
+      headers: _headers,
+      extra: _extra,
+    )
             .compose(
               _dio.options,
               'v2/auth/update-fcm-token',
@@ -210,13 +184,10 @@ class _ApiClient implements ApiClient {
               data: _data,
             )
             .copyWith(
-              baseUrl: _combineBaseUrls(
-                _dio.options.baseUrl,
-                baseUrl,
-              ),
-            ),
-      ),
-    );
+                baseUrl: _combineBaseUrls(
+              _dio.options.baseUrl,
+              baseUrl,
+            ))));
     final value = UpdateFcmTokenResponseModel.fromJson(_result.data!);
     return value;
   }
@@ -228,12 +199,11 @@ class _ApiClient implements ApiClient {
     final _headers = <String, dynamic>{};
     final Map<String, dynamic>? _data = null;
     final _result = await _dio.fetch<Map<String, dynamic>>(
-      _setStreamType<SlidersResponseModel>(
-        Options(
-              method: 'GET',
-              headers: _headers,
-              extra: _extra,
-            )
+        _setStreamType<SlidersResponseModel>(Options(
+      method: 'GET',
+      headers: _headers,
+      extra: _extra,
+    )
             .compose(
               _dio.options,
               'v1/sliders',
@@ -241,13 +211,10 @@ class _ApiClient implements ApiClient {
               data: _data,
             )
             .copyWith(
-              baseUrl: _combineBaseUrls(
-                _dio.options.baseUrl,
-                baseUrl,
-              ),
-            ),
-      ),
-    );
+                baseUrl: _combineBaseUrls(
+              _dio.options.baseUrl,
+              baseUrl,
+            ))));
     final value = SlidersResponseModel.fromJson(_result.data!);
     return value;
   }
@@ -259,12 +226,11 @@ class _ApiClient implements ApiClient {
     final _headers = <String, dynamic>{};
     final Map<String, dynamic>? _data = null;
     final _result = await _dio.fetch<Map<String, dynamic>>(
-      _setStreamType<CategoriesResponseModel>(
-        Options(
-              method: 'GET',
-              headers: _headers,
-              extra: _extra,
-            )
+        _setStreamType<CategoriesResponseModel>(Options(
+      method: 'GET',
+      headers: _headers,
+      extra: _extra,
+    )
             .compose(
               _dio.options,
               'v1/categories',
@@ -272,13 +238,10 @@ class _ApiClient implements ApiClient {
               data: _data,
             )
             .copyWith(
-              baseUrl: _combineBaseUrls(
-                _dio.options.baseUrl,
-                baseUrl,
-              ),
-            ),
-      ),
-    );
+                baseUrl: _combineBaseUrls(
+              _dio.options.baseUrl,
+              baseUrl,
+            ))));
     final value = CategoriesResponseModel.fromJson(_result.data!);
     return value;
   }
@@ -290,12 +253,11 @@ class _ApiClient implements ApiClient {
     final _headers = <String, dynamic>{};
     final Map<String, dynamic>? _data = null;
     final _result = await _dio.fetch<Map<String, dynamic>>(
-      _setStreamType<CategoriesResponseModel>(
-        Options(
-              method: 'GET',
-              headers: _headers,
-              extra: _extra,
-            )
+        _setStreamType<CategoriesResponseModel>(Options(
+      method: 'GET',
+      headers: _headers,
+      extra: _extra,
+    )
             .compose(
               _dio.options,
               'v1/categories?query=${categoryName}',
@@ -303,32 +265,27 @@ class _ApiClient implements ApiClient {
               data: _data,
             )
             .copyWith(
-              baseUrl: _combineBaseUrls(
-                _dio.options.baseUrl,
-                baseUrl,
-              ),
-            ),
-      ),
-    );
+                baseUrl: _combineBaseUrls(
+              _dio.options.baseUrl,
+              baseUrl,
+            ))));
     final value = CategoriesResponseModel.fromJson(_result.data!);
     return value;
   }
 
   @override
   Future<ServicesByCategoryResponseModel> getServicesByCategoryId(
-    int categoryId,
-  ) async {
+      int categoryId) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
     final Map<String, dynamic>? _data = null;
     final _result = await _dio.fetch<Map<String, dynamic>>(
-      _setStreamType<ServicesByCategoryResponseModel>(
-        Options(
-              method: 'GET',
-              headers: _headers,
-              extra: _extra,
-            )
+        _setStreamType<ServicesByCategoryResponseModel>(Options(
+      method: 'GET',
+      headers: _headers,
+      extra: _extra,
+    )
             .compose(
               _dio.options,
               'v1/categories/${categoryId}/services',
@@ -336,13 +293,10 @@ class _ApiClient implements ApiClient {
               data: _data,
             )
             .copyWith(
-              baseUrl: _combineBaseUrls(
-                _dio.options.baseUrl,
-                baseUrl,
-              ),
-            ),
-      ),
-    );
+                baseUrl: _combineBaseUrls(
+              _dio.options.baseUrl,
+              baseUrl,
+            ))));
     final value = ServicesByCategoryResponseModel.fromJson(_result.data!);
     return value;
   }
@@ -354,12 +308,11 @@ class _ApiClient implements ApiClient {
     final _headers = <String, dynamic>{};
     final Map<String, dynamic>? _data = null;
     final _result = await _dio.fetch<Map<String, dynamic>>(
-      _setStreamType<ServicesDetailsResponseModel>(
-        Options(
-              method: 'GET',
-              headers: _headers,
-              extra: _extra,
-            )
+        _setStreamType<ServicesDetailsResponseModel>(Options(
+      method: 'GET',
+      headers: _headers,
+      extra: _extra,
+    )
             .compose(
               _dio.options,
               'v1/services/${serviceId}',
@@ -367,13 +320,10 @@ class _ApiClient implements ApiClient {
               data: _data,
             )
             .copyWith(
-              baseUrl: _combineBaseUrls(
-                _dio.options.baseUrl,
-                baseUrl,
-              ),
-            ),
-      ),
-    );
+                baseUrl: _combineBaseUrls(
+              _dio.options.baseUrl,
+              baseUrl,
+            ))));
     final value = ServicesDetailsResponseModel.fromJson(_result.data!);
     return value;
   }
@@ -385,12 +335,11 @@ class _ApiClient implements ApiClient {
     final _headers = <String, dynamic>{};
     final Map<String, dynamic>? _data = null;
     final _result = await _dio.fetch<Map<String, dynamic>>(
-      _setStreamType<GetAllServicesResponseModel>(
-        Options(
-              method: 'GET',
-              headers: _headers,
-              extra: _extra,
-            )
+        _setStreamType<GetAllServicesResponseModel>(Options(
+      method: 'GET',
+      headers: _headers,
+      extra: _extra,
+    )
             .compose(
               _dio.options,
               'v1/services',
@@ -398,13 +347,10 @@ class _ApiClient implements ApiClient {
               data: _data,
             )
             .copyWith(
-              baseUrl: _combineBaseUrls(
-                _dio.options.baseUrl,
-                baseUrl,
-              ),
-            ),
-      ),
-    );
+                baseUrl: _combineBaseUrls(
+              _dio.options.baseUrl,
+              baseUrl,
+            ))));
     final value = GetAllServicesResponseModel.fromJson(_result.data!);
     return value;
   }
@@ -416,17 +362,16 @@ class _ApiClient implements ApiClient {
   ) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{
-      r'nearest_branch_id': nearestBranchId,
+      r'nearest_branch_id': nearestBranchId
     };
     final _headers = <String, dynamic>{};
     final Map<String, dynamic>? _data = null;
     final _result = await _dio.fetch<Map<String, dynamic>>(
-      _setStreamType<AdditionalServicesResponseModel>(
-        Options(
-              method: 'GET',
-              headers: _headers,
-              extra: _extra,
-            )
+        _setStreamType<AdditionalServicesResponseModel>(Options(
+      method: 'GET',
+      headers: _headers,
+      extra: _extra,
+    )
             .compose(
               _dio.options,
               'v1/services/${serviceId}/additional-services?nearest_branch_id={nearest_branch_id}',
@@ -434,33 +379,28 @@ class _ApiClient implements ApiClient {
               data: _data,
             )
             .copyWith(
-              baseUrl: _combineBaseUrls(
-                _dio.options.baseUrl,
-                baseUrl,
-              ),
-            ),
-      ),
-    );
+                baseUrl: _combineBaseUrls(
+              _dio.options.baseUrl,
+              baseUrl,
+            ))));
     final value = AdditionalServicesResponseModel.fromJson(_result.data!);
     return value;
   }
 
   @override
   Future<LocationUpdatedResponseModel> updateLocation(
-    LocationUpdatedRequestBody locationUpdatedRequestBody,
-  ) async {
+      LocationUpdatedRequestBody locationUpdatedRequestBody) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
     final _data = <String, dynamic>{};
     _data.addAll(locationUpdatedRequestBody.toJson());
     final _result = await _dio.fetch<Map<String, dynamic>>(
-      _setStreamType<LocationUpdatedResponseModel>(
-        Options(
-              method: 'PATCH',
-              headers: _headers,
-              extra: _extra,
-            )
+        _setStreamType<LocationUpdatedResponseModel>(Options(
+      method: 'PATCH',
+      headers: _headers,
+      extra: _extra,
+    )
             .compose(
               _dio.options,
               'v1/profile/update-location',
@@ -468,13 +408,10 @@ class _ApiClient implements ApiClient {
               data: _data,
             )
             .copyWith(
-              baseUrl: _combineBaseUrls(
-                _dio.options.baseUrl,
-                baseUrl,
-              ),
-            ),
-      ),
-    );
+                baseUrl: _combineBaseUrls(
+              _dio.options.baseUrl,
+              baseUrl,
+            ))));
     final value = LocationUpdatedResponseModel.fromJson(_result.data!);
     return value;
   }
@@ -486,12 +423,11 @@ class _ApiClient implements ApiClient {
     final _headers = <String, dynamic>{};
     final Map<String, dynamic>? _data = null;
     final _result = await _dio.fetch<Map<String, dynamic>>(
-      _setStreamType<GetAllPackagesResponseModel>(
-        Options(
-              method: 'GET',
-              headers: _headers,
-              extra: _extra,
-            )
+        _setStreamType<GetAllPackagesResponseModel>(Options(
+      method: 'GET',
+      headers: _headers,
+      extra: _extra,
+    )
             .compose(
               _dio.options,
               'v1/packages',
@@ -499,33 +435,28 @@ class _ApiClient implements ApiClient {
               data: _data,
             )
             .copyWith(
-              baseUrl: _combineBaseUrls(
-                _dio.options.baseUrl,
-                baseUrl,
-              ),
-            ),
-      ),
-    );
+                baseUrl: _combineBaseUrls(
+              _dio.options.baseUrl,
+              baseUrl,
+            ))));
     final value = GetAllPackagesResponseModel.fromJson(_result.data!);
     return value;
   }
 
   @override
   Future<SubscripePackagesResponseModel> subscribePackages(
-    SubscripePackagesRequestBody subscripePackagesRequestBody,
-  ) async {
+      SubscripePackagesRequestBody subscripePackagesRequestBody) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
     final _data = <String, dynamic>{};
     _data.addAll(subscripePackagesRequestBody.toJson());
     final _result = await _dio.fetch<Map<String, dynamic>>(
-      _setStreamType<SubscripePackagesResponseModel>(
-        Options(
-              method: 'POST',
-              headers: _headers,
-              extra: _extra,
-            )
+        _setStreamType<SubscripePackagesResponseModel>(Options(
+      method: 'POST',
+      headers: _headers,
+      extra: _extra,
+    )
             .compose(
               _dio.options,
               'v1/packages/subscriptions/subscripe',
@@ -533,13 +464,10 @@ class _ApiClient implements ApiClient {
               data: _data,
             )
             .copyWith(
-              baseUrl: _combineBaseUrls(
-                _dio.options.baseUrl,
-                baseUrl,
-              ),
-            ),
-      ),
-    );
+                baseUrl: _combineBaseUrls(
+              _dio.options.baseUrl,
+              baseUrl,
+            ))));
     final value = SubscripePackagesResponseModel.fromJson(_result.data!);
     return value;
   }
@@ -550,13 +478,12 @@ class _ApiClient implements ApiClient {
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
     final Map<String, dynamic>? _data = null;
-    final _result = await _dio.fetch<Map<String, dynamic>>(
-      _setStreamType<AboutResponseModel>(
-        Options(
-              method: 'GET',
-              headers: _headers,
-              extra: _extra,
-            )
+    final _result = await _dio
+        .fetch<Map<String, dynamic>>(_setStreamType<AboutResponseModel>(Options(
+      method: 'GET',
+      headers: _headers,
+      extra: _extra,
+    )
             .compose(
               _dio.options,
               'v1/pages/about',
@@ -564,13 +491,10 @@ class _ApiClient implements ApiClient {
               data: _data,
             )
             .copyWith(
-              baseUrl: _combineBaseUrls(
-                _dio.options.baseUrl,
-                baseUrl,
-              ),
-            ),
-      ),
-    );
+                baseUrl: _combineBaseUrls(
+              _dio.options.baseUrl,
+              baseUrl,
+            ))));
     final value = AboutResponseModel.fromJson(_result.data!);
     return value;
   }
@@ -582,12 +506,11 @@ class _ApiClient implements ApiClient {
     final _headers = <String, dynamic>{};
     final Map<String, dynamic>? _data = null;
     final _result = await _dio.fetch<Map<String, dynamic>>(
-      _setStreamType<PrivacyPolicyResponseModel>(
-        Options(
-              method: 'GET',
-              headers: _headers,
-              extra: _extra,
-            )
+        _setStreamType<PrivacyPolicyResponseModel>(Options(
+      method: 'GET',
+      headers: _headers,
+      extra: _extra,
+    )
             .compose(
               _dio.options,
               'v1/pages/privacy-policy',
@@ -595,13 +518,10 @@ class _ApiClient implements ApiClient {
               data: _data,
             )
             .copyWith(
-              baseUrl: _combineBaseUrls(
-                _dio.options.baseUrl,
-                baseUrl,
-              ),
-            ),
-      ),
-    );
+                baseUrl: _combineBaseUrls(
+              _dio.options.baseUrl,
+              baseUrl,
+            ))));
     final value = PrivacyPolicyResponseModel.fromJson(_result.data!);
     return value;
   }
@@ -612,13 +532,12 @@ class _ApiClient implements ApiClient {
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
     final Map<String, dynamic>? _data = null;
-    final _result = await _dio.fetch<Map<String, dynamic>>(
-      _setStreamType<FaqResponseModel>(
-        Options(
-              method: 'GET',
-              headers: _headers,
-              extra: _extra,
-            )
+    final _result = await _dio
+        .fetch<Map<String, dynamic>>(_setStreamType<FaqResponseModel>(Options(
+      method: 'GET',
+      headers: _headers,
+      extra: _extra,
+    )
             .compose(
               _dio.options,
               'v1/pages/faqs',
@@ -626,13 +545,10 @@ class _ApiClient implements ApiClient {
               data: _data,
             )
             .copyWith(
-              baseUrl: _combineBaseUrls(
-                _dio.options.baseUrl,
-                baseUrl,
-              ),
-            ),
-      ),
-    );
+                baseUrl: _combineBaseUrls(
+              _dio.options.baseUrl,
+              baseUrl,
+            ))));
     final value = FaqResponseModel.fromJson(_result.data!);
     return value;
   }
@@ -644,12 +560,11 @@ class _ApiClient implements ApiClient {
     final _headers = <String, dynamic>{};
     final Map<String, dynamic>? _data = null;
     final _result = await _dio.fetch<Map<String, dynamic>>(
-      _setStreamType<ContactUsResponseModel>(
-        Options(
-              method: 'GET',
-              headers: _headers,
-              extra: _extra,
-            )
+        _setStreamType<ContactUsResponseModel>(Options(
+      method: 'GET',
+      headers: _headers,
+      extra: _extra,
+    )
             .compose(
               _dio.options,
               'v1/pages/app-setting',
@@ -657,33 +572,28 @@ class _ApiClient implements ApiClient {
               data: _data,
             )
             .copyWith(
-              baseUrl: _combineBaseUrls(
-                _dio.options.baseUrl,
-                baseUrl,
-              ),
-            ),
-      ),
-    );
+                baseUrl: _combineBaseUrls(
+              _dio.options.baseUrl,
+              baseUrl,
+            ))));
     final value = ContactUsResponseModel.fromJson(_result.data!);
     return value;
   }
 
   @override
   Future<SendMessageResponseModel> sendMessage(
-    SendMessageRequestBody sendMessageRequestBody,
-  ) async {
+      SendMessageRequestBody sendMessageRequestBody) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
     final _data = <String, dynamic>{};
     _data.addAll(sendMessageRequestBody.toJson());
     final _result = await _dio.fetch<Map<String, dynamic>>(
-      _setStreamType<SendMessageResponseModel>(
-        Options(
-              method: 'POST',
-              headers: _headers,
-              extra: _extra,
-            )
+        _setStreamType<SendMessageResponseModel>(Options(
+      method: 'POST',
+      headers: _headers,
+      extra: _extra,
+    )
             .compose(
               _dio.options,
               'v1/contact',
@@ -691,13 +601,10 @@ class _ApiClient implements ApiClient {
               data: _data,
             )
             .copyWith(
-              baseUrl: _combineBaseUrls(
-                _dio.options.baseUrl,
-                baseUrl,
-              ),
-            ),
-      ),
-    );
+                baseUrl: _combineBaseUrls(
+              _dio.options.baseUrl,
+              baseUrl,
+            ))));
     final value = SendMessageResponseModel.fromJson(_result.data!);
     return value;
   }
@@ -709,12 +616,11 @@ class _ApiClient implements ApiClient {
     final _headers = <String, dynamic>{};
     final Map<String, dynamic>? _data = null;
     final _result = await _dio.fetch<Map<String, dynamic>>(
-      _setStreamType<GetAllGiftCardsResponseModel>(
-        Options(
-              method: 'GET',
-              headers: _headers,
-              extra: _extra,
-            )
+        _setStreamType<GetAllGiftCardsResponseModel>(Options(
+      method: 'GET',
+      headers: _headers,
+      extra: _extra,
+    )
             .compose(
               _dio.options,
               'v1/gifts/cards',
@@ -722,33 +628,28 @@ class _ApiClient implements ApiClient {
               data: _data,
             )
             .copyWith(
-              baseUrl: _combineBaseUrls(
-                _dio.options.baseUrl,
-                baseUrl,
-              ),
-            ),
-      ),
-    );
+                baseUrl: _combineBaseUrls(
+              _dio.options.baseUrl,
+              baseUrl,
+            ))));
     final value = GetAllGiftCardsResponseModel.fromJson(_result.data!);
     return value;
   }
 
   @override
   Future<SendGiftsResponseModel> sendGift(
-    SendGiftsRequestModel sendGiftsRequestModel,
-  ) async {
+      SendGiftsRequestModel sendGiftsRequestModel) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
     final _data = <String, dynamic>{};
     _data.addAll(sendGiftsRequestModel.toJson());
     final _result = await _dio.fetch<Map<String, dynamic>>(
-      _setStreamType<SendGiftsResponseModel>(
-        Options(
-              method: 'POST',
-              headers: _headers,
-              extra: _extra,
-            )
+        _setStreamType<SendGiftsResponseModel>(Options(
+      method: 'POST',
+      headers: _headers,
+      extra: _extra,
+    )
             .compose(
               _dio.options,
               'v1/gifts',
@@ -756,13 +657,10 @@ class _ApiClient implements ApiClient {
               data: _data,
             )
             .copyWith(
-              baseUrl: _combineBaseUrls(
-                _dio.options.baseUrl,
-                baseUrl,
-              ),
-            ),
-      ),
-    );
+                baseUrl: _combineBaseUrls(
+              _dio.options.baseUrl,
+              baseUrl,
+            ))));
     final value = SendGiftsResponseModel.fromJson(_result.data!);
     return value;
   }
@@ -774,12 +672,11 @@ class _ApiClient implements ApiClient {
     final _headers = <String, dynamic>{};
     final Map<String, dynamic>? _data = null;
     final _result = await _dio.fetch<Map<String, dynamic>>(
-      _setStreamType<GetSentGiftsResponseModel>(
-        Options(
-              method: 'GET',
-              headers: _headers,
-              extra: _extra,
-            )
+        _setStreamType<GetSentGiftsResponseModel>(Options(
+      method: 'GET',
+      headers: _headers,
+      extra: _extra,
+    )
             .compose(
               _dio.options,
               'v1/gifts/sended',
@@ -787,13 +684,10 @@ class _ApiClient implements ApiClient {
               data: _data,
             )
             .copyWith(
-              baseUrl: _combineBaseUrls(
-                _dio.options.baseUrl,
-                baseUrl,
-              ),
-            ),
-      ),
-    );
+                baseUrl: _combineBaseUrls(
+              _dio.options.baseUrl,
+              baseUrl,
+            ))));
     final value = GetSentGiftsResponseModel.fromJson(_result.data!);
     return value;
   }
@@ -805,12 +699,11 @@ class _ApiClient implements ApiClient {
     final _headers = <String, dynamic>{};
     final Map<String, dynamic>? _data = null;
     final _result = await _dio.fetch<Map<String, dynamic>>(
-      _setStreamType<GetReceivedGiftsResponseModel>(
-        Options(
-              method: 'GET',
-              headers: _headers,
-              extra: _extra,
-            )
+        _setStreamType<GetReceivedGiftsResponseModel>(Options(
+      method: 'GET',
+      headers: _headers,
+      extra: _extra,
+    )
             .compose(
               _dio.options,
               'v1/gifts/received',
@@ -818,13 +711,10 @@ class _ApiClient implements ApiClient {
               data: _data,
             )
             .copyWith(
-              baseUrl: _combineBaseUrls(
-                _dio.options.baseUrl,
-                baseUrl,
-              ),
-            ),
-      ),
-    );
+                baseUrl: _combineBaseUrls(
+              _dio.options.baseUrl,
+              baseUrl,
+            ))));
     final value = GetReceivedGiftsResponseModel.fromJson(_result.data!);
     return value;
   }
@@ -837,12 +727,11 @@ class _ApiClient implements ApiClient {
     final _headers = <String, dynamic>{};
     final Map<String, dynamic>? _data = null;
     final _result = await _dio.fetch<Map<String, dynamic>>(
-      _setStreamType<GetAllOrdersResponseModel>(
-        Options(
-              method: 'GET',
-              headers: _headers,
-              extra: _extra,
-            )
+        _setStreamType<GetAllOrdersResponseModel>(Options(
+      method: 'GET',
+      headers: _headers,
+      extra: _extra,
+    )
             .compose(
               _dio.options,
               'v1/orders',
@@ -850,33 +739,28 @@ class _ApiClient implements ApiClient {
               data: _data,
             )
             .copyWith(
-              baseUrl: _combineBaseUrls(
-                _dio.options.baseUrl,
-                baseUrl,
-              ),
-            ),
-      ),
-    );
+                baseUrl: _combineBaseUrls(
+              _dio.options.baseUrl,
+              baseUrl,
+            ))));
     final value = GetAllOrdersResponseModel.fromJson(_result.data!);
     return value;
   }
 
   @override
   Future<CreateOrderResponseModel> createOrder(
-    CreateOrderRequestModel createOrderRequestModel,
-  ) async {
+      CreateOrderRequestModel createOrderRequestModel) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
     final _data = <String, dynamic>{};
     _data.addAll(createOrderRequestModel.toJson());
     final _result = await _dio.fetch<Map<String, dynamic>>(
-      _setStreamType<CreateOrderResponseModel>(
-        Options(
-              method: 'POST',
-              headers: _headers,
-              extra: _extra,
-            )
+        _setStreamType<CreateOrderResponseModel>(Options(
+      method: 'POST',
+      headers: _headers,
+      extra: _extra,
+    )
             .compose(
               _dio.options,
               'v1/orders/create',
@@ -884,33 +768,28 @@ class _ApiClient implements ApiClient {
               data: _data,
             )
             .copyWith(
-              baseUrl: _combineBaseUrls(
-                _dio.options.baseUrl,
-                baseUrl,
-              ),
-            ),
-      ),
-    );
+                baseUrl: _combineBaseUrls(
+              _dio.options.baseUrl,
+              baseUrl,
+            ))));
     final value = CreateOrderResponseModel.fromJson(_result.data!);
     return value;
   }
 
   @override
   Future<ReviewOrderResponseModel> reviewOrder(
-    ReviewOrderRequestModel reviewOrderRequestModel,
-  ) async {
+      ReviewOrderRequestModel reviewOrderRequestModel) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
     final _data = <String, dynamic>{};
     _data.addAll(reviewOrderRequestModel.toJson());
     final _result = await _dio.fetch<Map<String, dynamic>>(
-      _setStreamType<ReviewOrderResponseModel>(
-        Options(
-              method: 'POST',
-              headers: _headers,
-              extra: _extra,
-            )
+        _setStreamType<ReviewOrderResponseModel>(Options(
+      method: 'POST',
+      headers: _headers,
+      extra: _extra,
+    )
             .compose(
               _dio.options,
               'v1/orders/review',
@@ -918,13 +797,10 @@ class _ApiClient implements ApiClient {
               data: _data,
             )
             .copyWith(
-              baseUrl: _combineBaseUrls(
-                _dio.options.baseUrl,
-                baseUrl,
-              ),
-            ),
-      ),
-    );
+                baseUrl: _combineBaseUrls(
+              _dio.options.baseUrl,
+              baseUrl,
+            ))));
     final value = ReviewOrderResponseModel.fromJson(_result.data!);
     return value;
   }
@@ -936,12 +812,11 @@ class _ApiClient implements ApiClient {
     final _headers = <String, dynamic>{};
     final Map<String, dynamic>? _data = null;
     final _result = await _dio.fetch<Map<String, dynamic>>(
-      _setStreamType<OrderDetailsResponseModel>(
-        Options(
-              method: 'GET',
-              headers: _headers,
-              extra: _extra,
-            )
+        _setStreamType<OrderDetailsResponseModel>(Options(
+      method: 'GET',
+      headers: _headers,
+      extra: _extra,
+    )
             .compose(
               _dio.options,
               'v1/orders/${orderId}',
@@ -949,13 +824,10 @@ class _ApiClient implements ApiClient {
               data: _data,
             )
             .copyWith(
-              baseUrl: _combineBaseUrls(
-                _dio.options.baseUrl,
-                baseUrl,
-              ),
-            ),
-      ),
-    );
+                baseUrl: _combineBaseUrls(
+              _dio.options.baseUrl,
+              baseUrl,
+            ))));
     final value = OrderDetailsResponseModel.fromJson(_result.data!);
     return value;
   }
@@ -976,73 +848,51 @@ class _ApiClient implements ApiClient {
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
     final _data = FormData();
-    _data.fields.add(
-      MapEntry(
-        'category_id',
-        categoryId.toString(),
-      ),
-    );
-    _data.fields.add(
-      MapEntry(
-        'title',
-        title,
-      ),
-    );
-    _data.fields.add(
-      MapEntry(
-        'price',
-        price,
-      ),
-    );
-    _data.fields.add(
-      MapEntry(
-        'short_description',
-        shortDescription,
-      ),
-    );
-    _data.fields.add(
-      MapEntry(
-        'description',
-        description,
-      ),
-    );
-    _data.fields.add(
-      MapEntry(
-        'location[lat]',
-        locationLat,
-      ),
-    );
-    _data.fields.add(
-      MapEntry(
-        'location[long]',
-        locationLong,
-      ),
-    );
-    _data.fields.add(
-      MapEntry(
-        'is_distinct',
-        isDistinct.toString(),
-      ),
-    );
-    _data.files.addAll(
-      images.map(
-        (i) => MapEntry(
-          'images[]',
-          MultipartFile.fromFileSync(
-            i.path,
-            filename: i.path.split(Platform.pathSeparator).last,
-          ),
-        ),
-      ),
-    );
+    _data.fields.add(MapEntry(
+      'category_id',
+      categoryId.toString(),
+    ));
+    _data.fields.add(MapEntry(
+      'title',
+      title,
+    ));
+    _data.fields.add(MapEntry(
+      'price',
+      price,
+    ));
+    _data.fields.add(MapEntry(
+      'short_description',
+      shortDescription,
+    ));
+    _data.fields.add(MapEntry(
+      'description',
+      description,
+    ));
+    _data.fields.add(MapEntry(
+      'location[lat]',
+      locationLat,
+    ));
+    _data.fields.add(MapEntry(
+      'location[long]',
+      locationLong,
+    ));
+    _data.fields.add(MapEntry(
+      'is_distinct',
+      isDistinct.toString(),
+    ));
+    _data.files.addAll(images.map((i) => MapEntry(
+        'images[]',
+        MultipartFile.fromFileSync(
+          i.path,
+          filename: i.path.split(Platform.pathSeparator).last,
+        ))));
     final _result = await _dio.fetch<Map<String, dynamic>>(
-      _setStreamType<CreateAdvertisementResponseModel>(
-        Options(
-              method: 'POST',
-              headers: _headers,
-              extra: _extra,
-              contentType: 'multipart/form-data',
-            )
+        _setStreamType<CreateAdvertisementResponseModel>(Options(
+      method: 'POST',
+      headers: _headers,
+      extra: _extra,
+      contentType: 'multipart/form-data',
+    )
             .compose(
               _dio.options,
               'v1/advertisements',
@@ -1050,13 +900,10 @@ class _ApiClient implements ApiClient {
               data: _data,
             )
             .copyWith(
-              baseUrl: _combineBaseUrls(
-                _dio.options.baseUrl,
-                baseUrl,
-              ),
-            ),
-      ),
-    );
+                baseUrl: _combineBaseUrls(
+              _dio.options.baseUrl,
+              baseUrl,
+            ))));
     final value = CreateAdvertisementResponseModel.fromJson(_result.data!);
     return value;
   }
@@ -1068,12 +915,11 @@ class _ApiClient implements ApiClient {
     final _headers = <String, dynamic>{};
     final Map<String, dynamic>? _data = null;
     final _result = await _dio.fetch<Map<String, dynamic>>(
-      _setStreamType<GetAllAdvertisementResponseModel>(
-        Options(
-              method: 'GET',
-              headers: _headers,
-              extra: _extra,
-            )
+        _setStreamType<GetAllAdvertisementResponseModel>(Options(
+      method: 'GET',
+      headers: _headers,
+      extra: _extra,
+    )
             .compose(
               _dio.options,
               'v1/advertisements',
@@ -1081,32 +927,27 @@ class _ApiClient implements ApiClient {
               data: _data,
             )
             .copyWith(
-              baseUrl: _combineBaseUrls(
-                _dio.options.baseUrl,
-                baseUrl,
-              ),
-            ),
-      ),
-    );
+                baseUrl: _combineBaseUrls(
+              _dio.options.baseUrl,
+              baseUrl,
+            ))));
     final value = GetAllAdvertisementResponseModel.fromJson(_result.data!);
     return value;
   }
 
   @override
   Future<OneAdvertisementDetailsResponseModel> getOneAdvertisement(
-    int advertisementId,
-  ) async {
+      int advertisementId) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
     final Map<String, dynamic>? _data = null;
     final _result = await _dio.fetch<Map<String, dynamic>>(
-      _setStreamType<OneAdvertisementDetailsResponseModel>(
-        Options(
-              method: 'GET',
-              headers: _headers,
-              extra: _extra,
-            )
+        _setStreamType<OneAdvertisementDetailsResponseModel>(Options(
+      method: 'GET',
+      headers: _headers,
+      extra: _extra,
+    )
             .compose(
               _dio.options,
               'v1/advertisements/${advertisementId}',
@@ -1114,13 +955,10 @@ class _ApiClient implements ApiClient {
               data: _data,
             )
             .copyWith(
-              baseUrl: _combineBaseUrls(
-                _dio.options.baseUrl,
-                baseUrl,
-              ),
-            ),
-      ),
-    );
+                baseUrl: _combineBaseUrls(
+              _dio.options.baseUrl,
+              baseUrl,
+            ))));
     final value = OneAdvertisementDetailsResponseModel.fromJson(_result.data!);
     return value;
   }
@@ -1143,85 +981,59 @@ class _ApiClient implements ApiClient {
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
     final _data = FormData();
-    _data.fields.add(
-      MapEntry(
-        'category_id',
-        categoryId.toString(),
-      ),
-    );
-    _data.fields.add(
-      MapEntry(
-        'title',
-        title,
-      ),
-    );
-    _data.fields.add(
-      MapEntry(
-        'price',
-        price,
-      ),
-    );
-    _data.fields.add(
-      MapEntry(
-        'short_description',
-        shortDescription,
-      ),
-    );
-    _data.fields.add(
-      MapEntry(
-        'description',
-        description,
-      ),
-    );
-    _data.fields.add(
-      MapEntry(
-        'location[lat]',
-        locationLat,
-      ),
-    );
-    _data.fields.add(
-      MapEntry(
-        'location[long]',
-        locationLong,
-      ),
-    );
-    _data.fields.add(
-      MapEntry(
-        'date',
-        date,
-      ),
-    );
-    _data.fields.add(
-      MapEntry(
-        'start_time',
-        startTime,
-      ),
-    );
-    _data.fields.add(
-      MapEntry(
-        'minimum_increase',
-        minimumIncrease,
-      ),
-    );
-    _data.files.addAll(
-      images.map(
-        (i) => MapEntry(
-          'images[]',
-          MultipartFile.fromFileSync(
-            i.path,
-            filename: i.path.split(Platform.pathSeparator).last,
-          ),
-        ),
-      ),
-    );
+    _data.fields.add(MapEntry(
+      'category_id',
+      categoryId.toString(),
+    ));
+    _data.fields.add(MapEntry(
+      'title',
+      title,
+    ));
+    _data.fields.add(MapEntry(
+      'price',
+      price,
+    ));
+    _data.fields.add(MapEntry(
+      'short_description',
+      shortDescription,
+    ));
+    _data.fields.add(MapEntry(
+      'description',
+      description,
+    ));
+    _data.fields.add(MapEntry(
+      'location[lat]',
+      locationLat,
+    ));
+    _data.fields.add(MapEntry(
+      'location[long]',
+      locationLong,
+    ));
+    _data.fields.add(MapEntry(
+      'date',
+      date,
+    ));
+    _data.fields.add(MapEntry(
+      'start_time',
+      startTime,
+    ));
+    _data.fields.add(MapEntry(
+      'minimum_increase',
+      minimumIncrease,
+    ));
+    _data.files.addAll(images.map((i) => MapEntry(
+        'images[]',
+        MultipartFile.fromFileSync(
+          i.path,
+          filename: i.path.split(Platform.pathSeparator).last,
+        ))));
     final _result = await _dio.fetch<Map<String, dynamic>>(
-      _setStreamType<CreateAuctionResponseModel>(
-        Options(
-              method: 'POST',
-              headers: _headers,
-              extra: _extra,
-              contentType: 'multipart/form-data',
-            )
+        _setStreamType<CreateAuctionResponseModel>(Options(
+      method: 'POST',
+      headers: _headers,
+      extra: _extra,
+      contentType: 'multipart/form-data',
+    )
             .compose(
               _dio.options,
               'v1/auctions',
@@ -1229,13 +1041,10 @@ class _ApiClient implements ApiClient {
               data: _data,
             )
             .copyWith(
-              baseUrl: _combineBaseUrls(
-                _dio.options.baseUrl,
-                baseUrl,
-              ),
-            ),
-      ),
-    );
+                baseUrl: _combineBaseUrls(
+              _dio.options.baseUrl,
+              baseUrl,
+            ))));
     final value = CreateAuctionResponseModel.fromJson(_result.data!);
     return value;
   }
@@ -1247,12 +1056,11 @@ class _ApiClient implements ApiClient {
     final _headers = <String, dynamic>{};
     final Map<String, dynamic>? _data = null;
     final _result = await _dio.fetch<Map<String, dynamic>>(
-      _setStreamType<GetAllAuctionsResponseModel>(
-        Options(
-              method: 'GET',
-              headers: _headers,
-              extra: _extra,
-            )
+        _setStreamType<GetAllAuctionsResponseModel>(Options(
+      method: 'GET',
+      headers: _headers,
+      extra: _extra,
+    )
             .compose(
               _dio.options,
               'v1/auctions',
@@ -1260,13 +1068,10 @@ class _ApiClient implements ApiClient {
               data: _data,
             )
             .copyWith(
-              baseUrl: _combineBaseUrls(
-                _dio.options.baseUrl,
-                baseUrl,
-              ),
-            ),
-      ),
-    );
+                baseUrl: _combineBaseUrls(
+              _dio.options.baseUrl,
+              baseUrl,
+            ))));
     final value = GetAllAuctionsResponseModel.fromJson(_result.data!);
     return value;
   }
@@ -1278,12 +1083,11 @@ class _ApiClient implements ApiClient {
     final _headers = <String, dynamic>{};
     final Map<String, dynamic>? _data = null;
     final _result = await _dio.fetch<Map<String, dynamic>>(
-      _setStreamType<OneAuctionDetailsResponseModel>(
-        Options(
-              method: 'GET',
-              headers: _headers,
-              extra: _extra,
-            )
+        _setStreamType<OneAuctionDetailsResponseModel>(Options(
+      method: 'GET',
+      headers: _headers,
+      extra: _extra,
+    )
             .compose(
               _dio.options,
               'v1/auctions/${auctionId}',
@@ -1291,13 +1095,10 @@ class _ApiClient implements ApiClient {
               data: _data,
             )
             .copyWith(
-              baseUrl: _combineBaseUrls(
-                _dio.options.baseUrl,
-                baseUrl,
-              ),
-            ),
-      ),
-    );
+                baseUrl: _combineBaseUrls(
+              _dio.options.baseUrl,
+              baseUrl,
+            ))));
     final value = OneAuctionDetailsResponseModel.fromJson(_result.data!);
     return value;
   }
@@ -1309,12 +1110,11 @@ class _ApiClient implements ApiClient {
     final _headers = <String, dynamic>{};
     final Map<String, dynamic>? _data = null;
     final _result = await _dio.fetch<Map<String, dynamic>>(
-      _setStreamType<GetBalanceResponseModel>(
-        Options(
-              method: 'GET',
-              headers: _headers,
-              extra: _extra,
-            )
+        _setStreamType<GetBalanceResponseModel>(Options(
+      method: 'GET',
+      headers: _headers,
+      extra: _extra,
+    )
             .compose(
               _dio.options,
               'v1/wallets/my-balance',
@@ -1322,14 +1122,65 @@ class _ApiClient implements ApiClient {
               data: _data,
             )
             .copyWith(
-              baseUrl: _combineBaseUrls(
-                _dio.options.baseUrl,
-                baseUrl,
-              ),
-            ),
-      ),
-    );
+                baseUrl: _combineBaseUrls(
+              _dio.options.baseUrl,
+              baseUrl,
+            ))));
     final value = GetBalanceResponseModel.fromJson(_result.data!);
+    return value;
+  }
+
+  @override
+  Future<GetAllOffersResponseModel> getAllOffers() async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    final Map<String, dynamic>? _data = null;
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<GetAllOffersResponseModel>(Options(
+      method: 'GET',
+      headers: _headers,
+      extra: _extra,
+    )
+            .compose(
+              _dio.options,
+              'v1/offers',
+              queryParameters: queryParameters,
+              data: _data,
+            )
+            .copyWith(
+                baseUrl: _combineBaseUrls(
+              _dio.options.baseUrl,
+              baseUrl,
+            ))));
+    final value = GetAllOffersResponseModel.fromJson(_result.data!);
+    return value;
+  }
+
+  @override
+  Future<GetAllOffersResponseModel> getOneOffer(String coupon) async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{r'coupon': coupon};
+    final _headers = <String, dynamic>{};
+    final Map<String, dynamic>? _data = null;
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<GetAllOffersResponseModel>(Options(
+      method: 'GET',
+      headers: _headers,
+      extra: _extra,
+    )
+            .compose(
+              _dio.options,
+              'get-coupon',
+              queryParameters: queryParameters,
+              data: _data,
+            )
+            .copyWith(
+                baseUrl: _combineBaseUrls(
+              _dio.options.baseUrl,
+              baseUrl,
+            ))));
+    final value = GetAllOffersResponseModel.fromJson(_result.data!);
     return value;
   }
 

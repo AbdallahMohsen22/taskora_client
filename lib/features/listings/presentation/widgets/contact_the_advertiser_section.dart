@@ -29,13 +29,13 @@ class ContactTheAdvertiserSection extends StatelessWidget {
         children: [
           Row(
             children: [
-              SvgPicture.asset(
-                Assets.svgsTaskora,
-                colorFilter: const ColorFilter.mode(
-                  AppColors.primaryBlue,
-                  BlendMode.srcIn,
-                ),
-              ),
+              // SvgPicture.asset(
+              //   Assets.svgsTaskora,
+              //   colorFilter: const ColorFilter.mode(
+              //     AppColors.primaryBlue,
+              //     BlendMode.srcIn,
+              //   ),
+              // ),
               wGap10,
               Text(
                 context.tr.contact_the_advertiser,

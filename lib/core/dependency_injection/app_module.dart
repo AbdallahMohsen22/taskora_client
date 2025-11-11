@@ -32,6 +32,9 @@ import 'package:taskora/features/location/domain/services/location_update_servic
 import 'package:taskora/features/location/presentation/cubits/add_location/add_location_cubit.dart';
 import 'package:taskora/features/location/presentation/cubits/location_list/location_list_cubit.dart';
 import 'package:taskora/features/main/home/presentation/cubits/categories_cubit.dart';
+import 'package:taskora/features/main/offers/data/repositories/offers_repository.dart';
+import 'package:taskora/features/main/offers/domain/services/offers_service.dart';
+import 'package:taskora/features/main/offers/presentation/cubits/offers_cubit.dart';
 import 'package:taskora/features/main/orders/data/repositories/orders_repository.dart';
 import 'package:taskora/features/main/orders/presentation/cubits/create_order_cubit.dart';
 import 'package:taskora/features/main/orders/presentation/cubits/order_details_cubit.dart';
@@ -85,6 +88,15 @@ abstract class AppModule {
 
   @injectable
   PackagesCubit get packagesCubit => PackagesCubit();
+
+  @lazySingleton
+  OffersRepository get offersRepository => OffersRepository();
+
+  @lazySingleton
+  OffersService get offersService => OffersService();
+
+  @injectable
+  OffersCubit get offersCubit => OffersCubit();
 
   @injectable
   SubscriptionCubit get subscriptionCubit => SubscriptionCubit();

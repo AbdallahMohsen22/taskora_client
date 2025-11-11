@@ -2,7 +2,6 @@
 
 import 'package:taskora/core/shared/models/user_model.dart';
 import 'package:taskora/features/auth/profile/data/models/update_profile_response_model.dart' show UserData;
-import 'package:taskora/features/location/data/models/location_updated_response_model.dart' show UserData;
 
 /// A utility class for managing a static instance of [UserData].
 ///

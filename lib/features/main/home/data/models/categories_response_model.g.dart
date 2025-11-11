@@ -7,22 +7,22 @@ part of 'categories_response_model.dart';
 // **************************************************************************
 
 CategoriesResponseModel _$CategoriesResponseModelFromJson(
-  Map<String, dynamic> json,
-) => CategoriesResponseModel(
-  success: json['success'] as bool?,
-  message: json['message'] as String?,
-  data: json['data'] == null
-      ? null
-      : CategoriesData.fromJson(json['data'] as Map<String, dynamic>),
-);
+        Map<String, dynamic> json) =>
+    CategoriesResponseModel(
+      success: json['success'] as bool?,
+      message: json['message'] as String?,
+      data: json['data'] == null
+          ? null
+          : CategoriesData.fromJson(json['data'] as Map<String, dynamic>),
+    );
 
 Map<String, dynamic> _$CategoriesResponseModelToJson(
-  CategoriesResponseModel instance,
-) => <String, dynamic>{
-  'success': instance.success,
-  'message': instance.message,
-  'data': instance.data,
-};
+        CategoriesResponseModel instance) =>
+    <String, dynamic>{
+      'success': instance.success,
+      'message': instance.message,
+      'data': instance.data,
+    };
 
 CategoriesData _$CategoriesDataFromJson(Map<String, dynamic> json) =>
     CategoriesData(
@@ -63,14 +63,14 @@ Map<String, dynamic> _$CategoriesDataToJson(CategoriesData instance) =>
     };
 
 CategoryItem _$CategoryItemFromJson(Map<String, dynamic> json) => CategoryItem(
-  id: (json['id'] as num?)?.toInt(),
-  nameAr: json['name_ar'] as String?,
-  nameEn: json['name_en'] as String?,
-  image: json['image'] as String?,
-  status: (json['status'] as num?)?.toInt(),
-  createdAt: json['created_at'] as String?,
-  updatedAt: json['updated_at'] as String?,
-);
+      id: (json['id'] as num?)?.toInt(),
+      nameAr: json['name_ar'] as String?,
+      nameEn: json['name_en'] as String?,
+      image: json['image'] as String?,
+      status: (json['status'] as num?)?.toInt(),
+      createdAt: json['created_at'] as String?,
+      updatedAt: json['updated_at'] as String?,
+    );
 
 Map<String, dynamic> _$CategoryItemToJson(CategoryItem instance) =>
     <String, dynamic>{
@@ -84,13 +84,13 @@ Map<String, dynamic> _$CategoryItemToJson(CategoryItem instance) =>
     };
 
 PageLink _$PageLinkFromJson(Map<String, dynamic> json) => PageLink(
-  url: json['url'] as String?,
-  label: json['label'] as String?,
-  active: json['active'] as bool?,
-);
+      url: json['url'] as String?,
+      label: json['label'] as String?,
+      active: json['active'] as bool?,
+    );
 
 Map<String, dynamic> _$PageLinkToJson(PageLink instance) => <String, dynamic>{
-  'url': instance.url,
-  'label': instance.label,
-  'active': instance.active,
-};
+      'url': instance.url,
+      'label': instance.label,
+      'active': instance.active,
+    };

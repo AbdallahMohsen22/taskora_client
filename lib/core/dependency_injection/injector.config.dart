@@ -83,6 +83,12 @@ import 'package:taskora/features/main/home/data/repositories/categories_reposito
     as _i991;
 import 'package:taskora/features/main/home/presentation/cubits/categories_cubit.dart'
     as _i194;
+import 'package:taskora/features/main/offers/data/repositories/offers_repository.dart'
+    as _i853;
+import 'package:taskora/features/main/offers/domain/services/offers_service.dart'
+    as _i48;
+import 'package:taskora/features/main/offers/presentation/cubits/offers_cubit.dart'
+    as _i100;
 import 'package:taskora/features/main/orders/data/repositories/orders_repository.dart'
     as _i944;
 import 'package:taskora/features/main/orders/presentation/cubits/create_order_cubit.dart'
@@ -135,7 +141,7 @@ import 'package:taskora/features/wallet/presentation/cubits/balance_cubit.dart'
     as _i767;
 
 extension GetItInjectableX on _i174.GetIt {
-  // initializes the registration of main-scope dependencies inside of GetIt
+// initializes the registration of main-scope dependencies inside of GetIt
   Future<_i174.GetIt> init({
     String? environment,
     _i526.EnvironmentFilter? environmentFilter,
@@ -149,6 +155,7 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i532.LocationListCubit>(() => appModule.locationListCubit);
     gh.factory<_i110.AddLocationCubit>(() => appModule.addLocationCubit);
     gh.factory<_i875.PackagesCubit>(() => appModule.packagesCubit);
+    gh.factory<_i100.OffersCubit>(() => appModule.offersCubit);
     gh.factory<_i477.SubscriptionCubit>(() => appModule.subscriptionCubit);
     gh.factory<_i656.ServiceDetailsCubit>(() => appModule.serviceDetailsCubit);
     gh.factory<_i1058.AboutCubit>(() => appModule.aboutCubit);
@@ -171,8 +178,7 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i545.OrderDetailsCubit>(() => appModule.orderDetailsCubit);
     gh.factory<_i60.SendGiftCubit>(() => appModule.sendGiftCubit);
     gh.factory<_i522.CreateAdvertisementCubit>(
-      () => appModule.createAdvertisementCubit,
-    );
+        () => appModule.createAdvertisementCubit);
     gh.factory<_i89.AdvertisementsCubit>(() => appModule.advertisementsCubit);
     gh.factory<_i447.AdDetailsCubit>(() => appModule.adDetailsCubit);
     gh.factory<_i604.AuctionsCubit>(() => appModule.auctionsCubit);
@@ -193,78 +199,57 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i12.SendGiftService>(() => _i12.SendGiftService());
     gh.factory<_i791.GiftCardsCubit>(() => _i791.GiftCardsCubit());
     gh.lazySingleton<_i136.LocationUpdateRepository>(
-      () => appModule.locationUpdateRepository,
-    );
+        () => appModule.locationUpdateRepository);
     gh.lazySingleton<_i928.LocationUpdateService>(
-      () => appModule.locationUpdateService,
-    );
+        () => appModule.locationUpdateService);
     gh.lazySingleton<_i218.PackagesRepository>(
-      () => appModule.packagesRepository,
-    );
+        () => appModule.packagesRepository);
     gh.lazySingleton<_i105.PackagesService>(() => appModule.packagesService);
+    gh.lazySingleton<_i853.OffersRepository>(() => appModule.offersRepository);
+    gh.lazySingleton<_i48.OffersService>(() => appModule.offersService);
     gh.lazySingleton<_i917.ServiceDetailsRepository>(
-      () => appModule.serviceDetailsRepository,
-    );
+        () => appModule.serviceDetailsRepository);
     gh.lazySingleton<_i401.ServiceDetailsService>(
-      () => appModule.serviceDetailsService,
-    );
+        () => appModule.serviceDetailsService);
     gh.lazySingleton<_i140.PagesRepository>(() => appModule.pagesRepository);
     gh.lazySingleton<_i944.OrdersRepository>(() => appModule.ordersRepository);
     gh.lazySingleton<_i616.SendGiftRepository>(
-      () => appModule.sendGiftRepository,
-    );
+        () => appModule.sendGiftRepository);
     gh.lazySingleton<_i686.AdvertisementFormDataCubit>(
-      () => appModule.advertisementFormDataCubit,
-    );
+        () => appModule.advertisementFormDataCubit);
     gh.lazySingleton<_i225.AuctionFormDataCubit>(
-      () => appModule.auctionFormDataCubit,
-    );
+        () => appModule.auctionFormDataCubit);
     gh.lazySingleton<_i126.WalletRepository>(() => appModule.walletRepository);
     gh.lazySingleton<_i37.LocationService>(
-      () => appModule.getLocationService(),
-    );
+        () => appModule.getLocationService());
     gh.lazySingleton<_i848.ApiClient>(
-      () => appModule.getApiClient(gh<_i361.Dio>()),
-    );
-    gh.factory<_i438.ProfileRepository>(
-      () => appModule.getProfileRepository(
-        gh<_i848.ApiClient>(),
-        gh<_i361.Dio>(),
-      ),
-    );
+        () => appModule.getApiClient(gh<_i361.Dio>()));
+    gh.factory<_i438.ProfileRepository>(() => appModule.getProfileRepository(
+          gh<_i848.ApiClient>(),
+          gh<_i361.Dio>(),
+        ));
     gh.factory<_i591.AdvertisementsRepository>(
-      () => appModule.getAdvertisementsRepository(gh<_i848.ApiClient>()),
-    );
+        () => appModule.getAdvertisementsRepository(gh<_i848.ApiClient>()));
     gh.factory<_i838.AuctionsRepository>(
-      () => appModule.getAuctionsRepository(gh<_i848.ApiClient>()),
-    );
+        () => appModule.getAuctionsRepository(gh<_i848.ApiClient>()));
     gh.factory<_i644.ServicesRepository>(
-      () => appModule.getServicesRepository(gh<_i848.ApiClient>()),
-    );
+        () => appModule.getServicesRepository(gh<_i848.ApiClient>()));
     gh.factory<_i41.LoginRepository>(
-      () => _i41.LoginRepository(gh<_i848.ApiClient>()),
-    );
+        () => _i41.LoginRepository(gh<_i848.ApiClient>()));
     gh.factory<_i938.RegisterRepository>(
-      () => _i938.RegisterRepository(gh<_i848.ApiClient>()),
-    );
+        () => _i938.RegisterRepository(gh<_i848.ApiClient>()));
     gh.factory<_i549.ResendOtpRepository>(
-      () => _i549.ResendOtpRepository(gh<_i848.ApiClient>()),
-    );
+        () => _i549.ResendOtpRepository(gh<_i848.ApiClient>()));
     gh.factory<_i224.VerifyAccountRepository>(
-      () => _i224.VerifyAccountRepository(gh<_i848.ApiClient>()),
-    );
+        () => _i224.VerifyAccountRepository(gh<_i848.ApiClient>()));
     gh.factory<_i991.CategoriesRepository>(
-      () => _i991.CategoriesRepository(gh<_i848.ApiClient>()),
-    );
+        () => _i991.CategoriesRepository(gh<_i848.ApiClient>()));
     gh.factory<_i613.FcmTokenRepository>(
-      () => _i613.FcmTokenRepository(gh<_i848.ApiClient>()),
-    );
+        () => _i613.FcmTokenRepository(gh<_i848.ApiClient>()));
     gh.factory<_i104.SlidersRepository>(
-      () => _i104.SlidersRepository(gh<_i848.ApiClient>()),
-    );
+        () => _i104.SlidersRepository(gh<_i848.ApiClient>()));
     gh.factory<_i780.FcmTokenCubit>(
-      () => _i780.FcmTokenCubit(gh<_i613.FcmTokenRepository>()),
-    );
+        () => _i780.FcmTokenCubit(gh<_i613.FcmTokenRepository>()));
     return this;
   }
 }

@@ -7,22 +7,22 @@ part of 'order_details_response_model.dart';
 // **************************************************************************
 
 OrderDetailsResponseModel _$OrderDetailsResponseModelFromJson(
-  Map<String, dynamic> json,
-) => OrderDetailsResponseModel(
-  success: json['success'] as bool?,
-  message: json['message'] as String?,
-  data: json['data'] == null
-      ? null
-      : OrderDetailsData.fromJson(json['data'] as Map<String, dynamic>),
-);
+        Map<String, dynamic> json) =>
+    OrderDetailsResponseModel(
+      success: json['success'] as bool?,
+      message: json['message'] as String?,
+      data: json['data'] == null
+          ? null
+          : OrderDetailsData.fromJson(json['data'] as Map<String, dynamic>),
+    );
 
 Map<String, dynamic> _$OrderDetailsResponseModelToJson(
-  OrderDetailsResponseModel instance,
-) => <String, dynamic>{
-  'success': instance.success,
-  'message': instance.message,
-  'data': instance.data,
-};
+        OrderDetailsResponseModel instance) =>
+    <String, dynamic>{
+      'success': instance.success,
+      'message': instance.message,
+      'data': instance.data,
+    };
 
 OrderDetailsData _$OrderDetailsDataFromJson(Map<String, dynamic> json) =>
     OrderDetailsData(
@@ -46,11 +46,8 @@ OrderDetailsData _$OrderDetailsDataFromJson(Map<String, dynamic> json) =>
           ? null
           : Service.fromJson(json['service'] as Map<String, dynamic>),
       additionalServices: (json['additional_services'] as List<dynamic>?)
-          ?.map(
-            (e) => OrderDetailsAdditionalService.fromJson(
-              e as Map<String, dynamic>,
-            ),
-          )
+          ?.map((e) =>
+              OrderDetailsAdditionalService.fromJson(e as Map<String, dynamic>))
           .toList(),
       branch: json['branch'] == null
           ? null
@@ -88,74 +85,73 @@ Map<String, dynamic> _$OrderDetailsDataToJson(OrderDetailsData instance) =>
     };
 
 Service _$ServiceFromJson(Map<String, dynamic> json) => Service(
-  nameAr: json['name_ar'] as String?,
-  nameEn: json['name_en'] as String?,
-  id: (json['id'] as num?)?.toInt(),
-);
+      nameAr: json['name_ar'] as String?,
+      nameEn: json['name_en'] as String?,
+      id: (json['id'] as num?)?.toInt(),
+    );
 
 Map<String, dynamic> _$ServiceToJson(Service instance) => <String, dynamic>{
-  'name_ar': instance.nameAr,
-  'name_en': instance.nameEn,
-  'id': instance.id,
-};
+      'name_ar': instance.nameAr,
+      'name_en': instance.nameEn,
+      'id': instance.id,
+    };
 
 OrderDetailsAdditionalService _$OrderDetailsAdditionalServiceFromJson(
-  Map<String, dynamic> json,
-) => OrderDetailsAdditionalService(
-  nameAr: json['name_ar'] as String?,
-  nameEn: json['name_en'] as String?,
-  id: (json['id'] as num?)?.toInt(),
-  pivot: json['pivot'] == null
-      ? null
-      : OrderDetailsAdditionalServicePivot.fromJson(
-          json['pivot'] as Map<String, dynamic>,
-        ),
-);
+        Map<String, dynamic> json) =>
+    OrderDetailsAdditionalService(
+      nameAr: json['name_ar'] as String?,
+      nameEn: json['name_en'] as String?,
+      id: (json['id'] as num?)?.toInt(),
+      pivot: json['pivot'] == null
+          ? null
+          : OrderDetailsAdditionalServicePivot.fromJson(
+              json['pivot'] as Map<String, dynamic>),
+    );
 
 Map<String, dynamic> _$OrderDetailsAdditionalServiceToJson(
-  OrderDetailsAdditionalService instance,
-) => <String, dynamic>{
-  'name_ar': instance.nameAr,
-  'name_en': instance.nameEn,
-  'id': instance.id,
-  'pivot': instance.pivot,
-};
+        OrderDetailsAdditionalService instance) =>
+    <String, dynamic>{
+      'name_ar': instance.nameAr,
+      'name_en': instance.nameEn,
+      'id': instance.id,
+      'pivot': instance.pivot,
+    };
 
 OrderDetailsAdditionalServicePivot _$OrderDetailsAdditionalServicePivotFromJson(
-  Map<String, dynamic> json,
-) => OrderDetailsAdditionalServicePivot(
-  orderId: (json['order_id'] as num?)?.toInt(),
-  additionalServiceId: (json['additional_service_id'] as num?)?.toInt(),
-  quantity: (json['quantity'] as num?)?.toInt(),
-  pricePerItem: json['price_per_item'] as String?,
-);
+        Map<String, dynamic> json) =>
+    OrderDetailsAdditionalServicePivot(
+      orderId: (json['order_id'] as num?)?.toInt(),
+      additionalServiceId: (json['additional_service_id'] as num?)?.toInt(),
+      quantity: (json['quantity'] as num?)?.toInt(),
+      pricePerItem: json['price_per_item'] as String?,
+    );
 
 Map<String, dynamic> _$OrderDetailsAdditionalServicePivotToJson(
-  OrderDetailsAdditionalServicePivot instance,
-) => <String, dynamic>{
-  'order_id': instance.orderId,
-  'additional_service_id': instance.additionalServiceId,
-  'quantity': instance.quantity,
-  'price_per_item': instance.pricePerItem,
-};
+        OrderDetailsAdditionalServicePivot instance) =>
+    <String, dynamic>{
+      'order_id': instance.orderId,
+      'additional_service_id': instance.additionalServiceId,
+      'quantity': instance.quantity,
+      'price_per_item': instance.pricePerItem,
+    };
 
 Branch _$BranchFromJson(Map<String, dynamic> json) => Branch(
-  nameAr: json['name_ar'] as String?,
-  nameEn: json['name_en'] as String?,
-  id: (json['id'] as num?)?.toInt(),
-);
+      nameAr: json['name_ar'] as String?,
+      nameEn: json['name_en'] as String?,
+      id: (json['id'] as num?)?.toInt(),
+    );
 
 Map<String, dynamic> _$BranchToJson(Branch instance) => <String, dynamic>{
-  'name_ar': instance.nameAr,
-  'name_en': instance.nameEn,
-  'id': instance.id,
-};
+      'name_ar': instance.nameAr,
+      'name_en': instance.nameEn,
+      'id': instance.id,
+    };
 
 Technician _$TechnicianFromJson(Map<String, dynamic> json) => Technician(
-  firstName: json['first_name'] as String?,
-  lastName: json['last_name'] as String?,
-  id: (json['id'] as num?)?.toInt(),
-);
+      firstName: json['first_name'] as String?,
+      lastName: json['last_name'] as String?,
+      id: (json['id'] as num?)?.toInt(),
+    );
 
 Map<String, dynamic> _$TechnicianToJson(Technician instance) =>
     <String, dynamic>{

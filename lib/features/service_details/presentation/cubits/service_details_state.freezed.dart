@@ -12,8 +12,7 @@ part of 'service_details_state.dart';
 T _$identity<T>(T value) => value;
 
 final _privateConstructorUsedError = UnsupportedError(
-  'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
-);
+    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
 
 /// @nodoc
 mixin _$ServiceDetailsState {
@@ -21,39 +20,36 @@ mixin _$ServiceDetailsState {
   TResult when<TResult extends Object?>({
     required TResult Function() initial,
     required TResult Function() loading,
-    required TResult Function(
-      ServicesDetailsData servicesDetailsData,
-      List<AdditionalService> additionalServices,
-    )
-    success,
+    required TResult Function(ServicesDetailsData servicesDetailsData,
+            List<AdditionalService> additionalServices)
+        success,
     required TResult Function() empty,
     required TResult Function(String message) error,
-  }) => throw _privateConstructorUsedError;
+  }) =>
+      throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? initial,
     TResult? Function()? loading,
-    TResult? Function(
-      ServicesDetailsData servicesDetailsData,
-      List<AdditionalService> additionalServices,
-    )?
-    success,
+    TResult? Function(ServicesDetailsData servicesDetailsData,
+            List<AdditionalService> additionalServices)?
+        success,
     TResult? Function()? empty,
     TResult? Function(String message)? error,
-  }) => throw _privateConstructorUsedError;
+  }) =>
+      throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? initial,
     TResult Function()? loading,
-    TResult Function(
-      ServicesDetailsData servicesDetailsData,
-      List<AdditionalService> additionalServices,
-    )?
-    success,
+    TResult Function(ServicesDetailsData servicesDetailsData,
+            List<AdditionalService> additionalServices)?
+        success,
     TResult Function()? empty,
     TResult Function(String message)? error,
     required TResult orElse(),
-  }) => throw _privateConstructorUsedError;
+  }) =>
+      throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
     required TResult Function(_Initial value) initial,
@@ -61,7 +57,8 @@ mixin _$ServiceDetailsState {
     required TResult Function(_Success value) success,
     required TResult Function(_Empty value) empty,
     required TResult Function(_Error value) error,
-  }) => throw _privateConstructorUsedError;
+  }) =>
+      throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
     TResult? Function(_Initial value)? initial,
@@ -69,7 +66,8 @@ mixin _$ServiceDetailsState {
     TResult? Function(_Success value)? success,
     TResult? Function(_Empty value)? empty,
     TResult? Function(_Error value)? error,
-  }) => throw _privateConstructorUsedError;
+  }) =>
+      throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
     TResult Function(_Initial value)? initial,
@@ -78,15 +76,15 @@ mixin _$ServiceDetailsState {
     TResult Function(_Empty value)? empty,
     TResult Function(_Error value)? error,
     required TResult orElse(),
-  }) => throw _privateConstructorUsedError;
+  }) =>
+      throw _privateConstructorUsedError;
 }
 
 /// @nodoc
 abstract class $ServiceDetailsStateCopyWith<$Res> {
   factory $ServiceDetailsStateCopyWith(
-    ServiceDetailsState value,
-    $Res Function(ServiceDetailsState) then,
-  ) = _$ServiceDetailsStateCopyWithImpl<$Res, ServiceDetailsState>;
+          ServiceDetailsState value, $Res Function(ServiceDetailsState) then) =
+      _$ServiceDetailsStateCopyWithImpl<$Res, ServiceDetailsState>;
 }
 
 /// @nodoc
@@ -103,9 +101,8 @@ class _$ServiceDetailsStateCopyWithImpl<$Res, $Val extends ServiceDetailsState>
 /// @nodoc
 abstract class _$$InitialImplCopyWith<$Res> {
   factory _$$InitialImplCopyWith(
-    _$InitialImpl value,
-    $Res Function(_$InitialImpl) then,
-  ) = __$$InitialImplCopyWithImpl<$Res>;
+          _$InitialImpl value, $Res Function(_$InitialImpl) then) =
+      __$$InitialImplCopyWithImpl<$Res>;
 }
 
 /// @nodoc
@@ -113,9 +110,8 @@ class __$$InitialImplCopyWithImpl<$Res>
     extends _$ServiceDetailsStateCopyWithImpl<$Res, _$InitialImpl>
     implements _$$InitialImplCopyWith<$Res> {
   __$$InitialImplCopyWithImpl(
-    _$InitialImpl _value,
-    $Res Function(_$InitialImpl) _then,
-  ) : super(_value, _then);
+      _$InitialImpl _value, $Res Function(_$InitialImpl) _then)
+      : super(_value, _then);
 }
 
 /// @nodoc
@@ -142,11 +138,9 @@ class _$InitialImpl implements _Initial {
   TResult when<TResult extends Object?>({
     required TResult Function() initial,
     required TResult Function() loading,
-    required TResult Function(
-      ServicesDetailsData servicesDetailsData,
-      List<AdditionalService> additionalServices,
-    )
-    success,
+    required TResult Function(ServicesDetailsData servicesDetailsData,
+            List<AdditionalService> additionalServices)
+        success,
     required TResult Function() empty,
     required TResult Function(String message) error,
   }) {
@@ -158,11 +152,9 @@ class _$InitialImpl implements _Initial {
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? initial,
     TResult? Function()? loading,
-    TResult? Function(
-      ServicesDetailsData servicesDetailsData,
-      List<AdditionalService> additionalServices,
-    )?
-    success,
+    TResult? Function(ServicesDetailsData servicesDetailsData,
+            List<AdditionalService> additionalServices)?
+        success,
     TResult? Function()? empty,
     TResult? Function(String message)? error,
   }) {
@@ -174,11 +166,9 @@ class _$InitialImpl implements _Initial {
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? initial,
     TResult Function()? loading,
-    TResult Function(
-      ServicesDetailsData servicesDetailsData,
-      List<AdditionalService> additionalServices,
-    )?
-    success,
+    TResult Function(ServicesDetailsData servicesDetailsData,
+            List<AdditionalService> additionalServices)?
+        success,
     TResult Function()? empty,
     TResult Function(String message)? error,
     required TResult orElse(),
@@ -237,9 +227,8 @@ abstract class _Initial implements ServiceDetailsState {
 /// @nodoc
 abstract class _$$LoadingImplCopyWith<$Res> {
   factory _$$LoadingImplCopyWith(
-    _$LoadingImpl value,
-    $Res Function(_$LoadingImpl) then,
-  ) = __$$LoadingImplCopyWithImpl<$Res>;
+          _$LoadingImpl value, $Res Function(_$LoadingImpl) then) =
+      __$$LoadingImplCopyWithImpl<$Res>;
 }
 
 /// @nodoc
@@ -247,9 +236,8 @@ class __$$LoadingImplCopyWithImpl<$Res>
     extends _$ServiceDetailsStateCopyWithImpl<$Res, _$LoadingImpl>
     implements _$$LoadingImplCopyWith<$Res> {
   __$$LoadingImplCopyWithImpl(
-    _$LoadingImpl _value,
-    $Res Function(_$LoadingImpl) _then,
-  ) : super(_value, _then);
+      _$LoadingImpl _value, $Res Function(_$LoadingImpl) _then)
+      : super(_value, _then);
 }
 
 /// @nodoc
@@ -276,11 +264,9 @@ class _$LoadingImpl implements _Loading {
   TResult when<TResult extends Object?>({
     required TResult Function() initial,
     required TResult Function() loading,
-    required TResult Function(
-      ServicesDetailsData servicesDetailsData,
-      List<AdditionalService> additionalServices,
-    )
-    success,
+    required TResult Function(ServicesDetailsData servicesDetailsData,
+            List<AdditionalService> additionalServices)
+        success,
     required TResult Function() empty,
     required TResult Function(String message) error,
   }) {
@@ -292,11 +278,9 @@ class _$LoadingImpl implements _Loading {
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? initial,
     TResult? Function()? loading,
-    TResult? Function(
-      ServicesDetailsData servicesDetailsData,
-      List<AdditionalService> additionalServices,
-    )?
-    success,
+    TResult? Function(ServicesDetailsData servicesDetailsData,
+            List<AdditionalService> additionalServices)?
+        success,
     TResult? Function()? empty,
     TResult? Function(String message)? error,
   }) {
@@ -308,11 +292,9 @@ class _$LoadingImpl implements _Loading {
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? initial,
     TResult Function()? loading,
-    TResult Function(
-      ServicesDetailsData servicesDetailsData,
-      List<AdditionalService> additionalServices,
-    )?
-    success,
+    TResult Function(ServicesDetailsData servicesDetailsData,
+            List<AdditionalService> additionalServices)?
+        success,
     TResult Function()? empty,
     TResult Function(String message)? error,
     required TResult orElse(),
@@ -371,14 +353,12 @@ abstract class _Loading implements ServiceDetailsState {
 /// @nodoc
 abstract class _$$SuccessImplCopyWith<$Res> {
   factory _$$SuccessImplCopyWith(
-    _$SuccessImpl value,
-    $Res Function(_$SuccessImpl) then,
-  ) = __$$SuccessImplCopyWithImpl<$Res>;
+          _$SuccessImpl value, $Res Function(_$SuccessImpl) then) =
+      __$$SuccessImplCopyWithImpl<$Res>;
   @useResult
-  $Res call({
-    ServicesDetailsData servicesDetailsData,
-    List<AdditionalService> additionalServices,
-  });
+  $Res call(
+      {ServicesDetailsData servicesDetailsData,
+      List<AdditionalService> additionalServices});
 }
 
 /// @nodoc
@@ -386,9 +366,8 @@ class __$$SuccessImplCopyWithImpl<$Res>
     extends _$ServiceDetailsStateCopyWithImpl<$Res, _$SuccessImpl>
     implements _$$SuccessImplCopyWith<$Res> {
   __$$SuccessImplCopyWithImpl(
-    _$SuccessImpl _value,
-    $Res Function(_$SuccessImpl) _then,
-  ) : super(_value, _then);
+      _$SuccessImpl _value, $Res Function(_$SuccessImpl) _then)
+      : super(_value, _then);
 
   @pragma('vm:prefer-inline')
   @override
@@ -396,28 +375,26 @@ class __$$SuccessImplCopyWithImpl<$Res>
     Object? servicesDetailsData = null,
     Object? additionalServices = null,
   }) {
-    return _then(
-      _$SuccessImpl(
-        servicesDetailsData: null == servicesDetailsData
-            ? _value.servicesDetailsData
-            : servicesDetailsData // ignore: cast_nullable_to_non_nullable
-                  as ServicesDetailsData,
-        additionalServices: null == additionalServices
-            ? _value._additionalServices
-            : additionalServices // ignore: cast_nullable_to_non_nullable
-                  as List<AdditionalService>,
-      ),
-    );
+    return _then(_$SuccessImpl(
+      servicesDetailsData: null == servicesDetailsData
+          ? _value.servicesDetailsData
+          : servicesDetailsData // ignore: cast_nullable_to_non_nullable
+              as ServicesDetailsData,
+      additionalServices: null == additionalServices
+          ? _value._additionalServices
+          : additionalServices // ignore: cast_nullable_to_non_nullable
+              as List<AdditionalService>,
+    ));
   }
 }
 
 /// @nodoc
 
 class _$SuccessImpl implements _Success {
-  const _$SuccessImpl({
-    required this.servicesDetailsData,
-    final List<AdditionalService> additionalServices = const [],
-  }) : _additionalServices = additionalServices;
+  const _$SuccessImpl(
+      {required this.servicesDetailsData,
+      final List<AdditionalService> additionalServices = const []})
+      : _additionalServices = additionalServices;
 
   @override
   final ServicesDetailsData servicesDetailsData;
@@ -443,18 +420,13 @@ class _$SuccessImpl implements _Success {
             other is _$SuccessImpl &&
             (identical(other.servicesDetailsData, servicesDetailsData) ||
                 other.servicesDetailsData == servicesDetailsData) &&
-            const DeepCollectionEquality().equals(
-              other._additionalServices,
-              _additionalServices,
-            ));
+            const DeepCollectionEquality()
+                .equals(other._additionalServices, _additionalServices));
   }
 
   @override
-  int get hashCode => Object.hash(
-    runtimeType,
-    servicesDetailsData,
-    const DeepCollectionEquality().hash(_additionalServices),
-  );
+  int get hashCode => Object.hash(runtimeType, servicesDetailsData,
+      const DeepCollectionEquality().hash(_additionalServices));
 
   @JsonKey(ignore: true)
   @override
@@ -467,11 +439,9 @@ class _$SuccessImpl implements _Success {
   TResult when<TResult extends Object?>({
     required TResult Function() initial,
     required TResult Function() loading,
-    required TResult Function(
-      ServicesDetailsData servicesDetailsData,
-      List<AdditionalService> additionalServices,
-    )
-    success,
+    required TResult Function(ServicesDetailsData servicesDetailsData,
+            List<AdditionalService> additionalServices)
+        success,
     required TResult Function() empty,
     required TResult Function(String message) error,
   }) {
@@ -483,11 +453,9 @@ class _$SuccessImpl implements _Success {
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? initial,
     TResult? Function()? loading,
-    TResult? Function(
-      ServicesDetailsData servicesDetailsData,
-      List<AdditionalService> additionalServices,
-    )?
-    success,
+    TResult? Function(ServicesDetailsData servicesDetailsData,
+            List<AdditionalService> additionalServices)?
+        success,
     TResult? Function()? empty,
     TResult? Function(String message)? error,
   }) {
@@ -499,11 +467,9 @@ class _$SuccessImpl implements _Success {
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? initial,
     TResult Function()? loading,
-    TResult Function(
-      ServicesDetailsData servicesDetailsData,
-      List<AdditionalService> additionalServices,
-    )?
-    success,
+    TResult Function(ServicesDetailsData servicesDetailsData,
+            List<AdditionalService> additionalServices)?
+        success,
     TResult Function()? empty,
     TResult Function(String message)? error,
     required TResult orElse(),
@@ -556,10 +522,9 @@ class _$SuccessImpl implements _Success {
 }
 
 abstract class _Success implements ServiceDetailsState {
-  const factory _Success({
-    required final ServicesDetailsData servicesDetailsData,
-    final List<AdditionalService> additionalServices,
-  }) = _$SuccessImpl;
+  const factory _Success(
+      {required final ServicesDetailsData servicesDetailsData,
+      final List<AdditionalService> additionalServices}) = _$SuccessImpl;
 
   ServicesDetailsData get servicesDetailsData;
   List<AdditionalService> get additionalServices;
@@ -571,9 +536,8 @@ abstract class _Success implements ServiceDetailsState {
 /// @nodoc
 abstract class _$$EmptyImplCopyWith<$Res> {
   factory _$$EmptyImplCopyWith(
-    _$EmptyImpl value,
-    $Res Function(_$EmptyImpl) then,
-  ) = __$$EmptyImplCopyWithImpl<$Res>;
+          _$EmptyImpl value, $Res Function(_$EmptyImpl) then) =
+      __$$EmptyImplCopyWithImpl<$Res>;
 }
 
 /// @nodoc
@@ -581,9 +545,8 @@ class __$$EmptyImplCopyWithImpl<$Res>
     extends _$ServiceDetailsStateCopyWithImpl<$Res, _$EmptyImpl>
     implements _$$EmptyImplCopyWith<$Res> {
   __$$EmptyImplCopyWithImpl(
-    _$EmptyImpl _value,
-    $Res Function(_$EmptyImpl) _then,
-  ) : super(_value, _then);
+      _$EmptyImpl _value, $Res Function(_$EmptyImpl) _then)
+      : super(_value, _then);
 }
 
 /// @nodoc
@@ -610,11 +573,9 @@ class _$EmptyImpl implements _Empty {
   TResult when<TResult extends Object?>({
     required TResult Function() initial,
     required TResult Function() loading,
-    required TResult Function(
-      ServicesDetailsData servicesDetailsData,
-      List<AdditionalService> additionalServices,
-    )
-    success,
+    required TResult Function(ServicesDetailsData servicesDetailsData,
+            List<AdditionalService> additionalServices)
+        success,
     required TResult Function() empty,
     required TResult Function(String message) error,
   }) {
@@ -626,11 +587,9 @@ class _$EmptyImpl implements _Empty {
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? initial,
     TResult? Function()? loading,
-    TResult? Function(
-      ServicesDetailsData servicesDetailsData,
-      List<AdditionalService> additionalServices,
-    )?
-    success,
+    TResult? Function(ServicesDetailsData servicesDetailsData,
+            List<AdditionalService> additionalServices)?
+        success,
     TResult? Function()? empty,
     TResult? Function(String message)? error,
   }) {
@@ -642,11 +601,9 @@ class _$EmptyImpl implements _Empty {
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? initial,
     TResult Function()? loading,
-    TResult Function(
-      ServicesDetailsData servicesDetailsData,
-      List<AdditionalService> additionalServices,
-    )?
-    success,
+    TResult Function(ServicesDetailsData servicesDetailsData,
+            List<AdditionalService> additionalServices)?
+        success,
     TResult Function()? empty,
     TResult Function(String message)? error,
     required TResult orElse(),
@@ -705,9 +662,8 @@ abstract class _Empty implements ServiceDetailsState {
 /// @nodoc
 abstract class _$$ErrorImplCopyWith<$Res> {
   factory _$$ErrorImplCopyWith(
-    _$ErrorImpl value,
-    $Res Function(_$ErrorImpl) then,
-  ) = __$$ErrorImplCopyWithImpl<$Res>;
+          _$ErrorImpl value, $Res Function(_$ErrorImpl) then) =
+      __$$ErrorImplCopyWithImpl<$Res>;
   @useResult
   $Res call({String message});
 }
@@ -717,23 +673,20 @@ class __$$ErrorImplCopyWithImpl<$Res>
     extends _$ServiceDetailsStateCopyWithImpl<$Res, _$ErrorImpl>
     implements _$$ErrorImplCopyWith<$Res> {
   __$$ErrorImplCopyWithImpl(
-    _$ErrorImpl _value,
-    $Res Function(_$ErrorImpl) _then,
-  ) : super(_value, _then);
+      _$ErrorImpl _value, $Res Function(_$ErrorImpl) _then)
+      : super(_value, _then);
 
   @pragma('vm:prefer-inline')
   @override
   $Res call({
     Object? message = null,
   }) {
-    return _then(
-      _$ErrorImpl(
-        message: null == message
-            ? _value.message
-            : message // ignore: cast_nullable_to_non_nullable
-                  as String,
-      ),
-    );
+    return _then(_$ErrorImpl(
+      message: null == message
+          ? _value.message
+          : message // ignore: cast_nullable_to_non_nullable
+              as String,
+    ));
   }
 }
 
@@ -772,11 +725,9 @@ class _$ErrorImpl implements _Error {
   TResult when<TResult extends Object?>({
     required TResult Function() initial,
     required TResult Function() loading,
-    required TResult Function(
-      ServicesDetailsData servicesDetailsData,
-      List<AdditionalService> additionalServices,
-    )
-    success,
+    required TResult Function(ServicesDetailsData servicesDetailsData,
+            List<AdditionalService> additionalServices)
+        success,
     required TResult Function() empty,
     required TResult Function(String message) error,
   }) {
@@ -788,11 +739,9 @@ class _$ErrorImpl implements _Error {
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? initial,
     TResult? Function()? loading,
-    TResult? Function(
-      ServicesDetailsData servicesDetailsData,
-      List<AdditionalService> additionalServices,
-    )?
-    success,
+    TResult? Function(ServicesDetailsData servicesDetailsData,
+            List<AdditionalService> additionalServices)?
+        success,
     TResult? Function()? empty,
     TResult? Function(String message)? error,
   }) {
@@ -804,11 +753,9 @@ class _$ErrorImpl implements _Error {
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? initial,
     TResult Function()? loading,
-    TResult Function(
-      ServicesDetailsData servicesDetailsData,
-      List<AdditionalService> additionalServices,
-    )?
-    success,
+    TResult Function(ServicesDetailsData servicesDetailsData,
+            List<AdditionalService> additionalServices)?
+        success,
     TResult Function()? empty,
     TResult Function(String message)? error,
     required TResult orElse(),

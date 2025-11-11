@@ -57,7 +57,7 @@ class CategoryItemWidget extends StatelessWidget {
                           imageUrl: "${ApiConstants.imageUrl}${category.image}",
                           height: 160.h,
                           width: double.infinity,
-                          fit: BoxFit.cover,
+                          fit: BoxFit.contain,
                           errorWidget: (context, error, stackTrace) {
                             return const BuildFallbackImage();
                           },

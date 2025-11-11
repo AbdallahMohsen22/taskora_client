@@ -12,8 +12,7 @@ part of 'google_maps_state.dart';
 T _$identity<T>(T value) => value;
 
 final _privateConstructorUsedError = UnsupportedError(
-  'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
-);
+    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
 
 /// @nodoc
 mixin _$GoogleMapsState {
@@ -31,17 +30,15 @@ mixin _$GoogleMapsState {
 /// @nodoc
 abstract class $GoogleMapsStateCopyWith<$Res> {
   factory $GoogleMapsStateCopyWith(
-    GoogleMapsState value,
-    $Res Function(GoogleMapsState) then,
-  ) = _$GoogleMapsStateCopyWithImpl<$Res, GoogleMapsState>;
+          GoogleMapsState value, $Res Function(GoogleMapsState) then) =
+      _$GoogleMapsStateCopyWithImpl<$Res, GoogleMapsState>;
   @useResult
-  $Res call({
-    LatLng? selectedLocation,
-    Set<Marker> markers,
-    bool isMapReady,
-    bool isLoadingCurrentLocation,
-    String? address,
-  });
+  $Res call(
+      {LatLng? selectedLocation,
+      Set<Marker> markers,
+      bool isMapReady,
+      bool isLoadingCurrentLocation,
+      String? address});
 }
 
 /// @nodoc
@@ -63,50 +60,45 @@ class _$GoogleMapsStateCopyWithImpl<$Res, $Val extends GoogleMapsState>
     Object? isLoadingCurrentLocation = null,
     Object? address = freezed,
   }) {
-    return _then(
-      _value.copyWith(
-            selectedLocation: freezed == selectedLocation
-                ? _value.selectedLocation
-                : selectedLocation // ignore: cast_nullable_to_non_nullable
-                      as LatLng?,
-            markers: null == markers
-                ? _value.markers
-                : markers // ignore: cast_nullable_to_non_nullable
-                      as Set<Marker>,
-            isMapReady: null == isMapReady
-                ? _value.isMapReady
-                : isMapReady // ignore: cast_nullable_to_non_nullable
-                      as bool,
-            isLoadingCurrentLocation: null == isLoadingCurrentLocation
-                ? _value.isLoadingCurrentLocation
-                : isLoadingCurrentLocation // ignore: cast_nullable_to_non_nullable
-                      as bool,
-            address: freezed == address
-                ? _value.address
-                : address // ignore: cast_nullable_to_non_nullable
-                      as String?,
-          )
-          as $Val,
-    );
+    return _then(_value.copyWith(
+      selectedLocation: freezed == selectedLocation
+          ? _value.selectedLocation
+          : selectedLocation // ignore: cast_nullable_to_non_nullable
+              as LatLng?,
+      markers: null == markers
+          ? _value.markers
+          : markers // ignore: cast_nullable_to_non_nullable
+              as Set<Marker>,
+      isMapReady: null == isMapReady
+          ? _value.isMapReady
+          : isMapReady // ignore: cast_nullable_to_non_nullable
+              as bool,
+      isLoadingCurrentLocation: null == isLoadingCurrentLocation
+          ? _value.isLoadingCurrentLocation
+          : isLoadingCurrentLocation // ignore: cast_nullable_to_non_nullable
+              as bool,
+      address: freezed == address
+          ? _value.address
+          : address // ignore: cast_nullable_to_non_nullable
+              as String?,
+    ) as $Val);
   }
 }
 
 /// @nodoc
 abstract class _$$GoogleMapsStateImplCopyWith<$Res>
     implements $GoogleMapsStateCopyWith<$Res> {
-  factory _$$GoogleMapsStateImplCopyWith(
-    _$GoogleMapsStateImpl value,
-    $Res Function(_$GoogleMapsStateImpl) then,
-  ) = __$$GoogleMapsStateImplCopyWithImpl<$Res>;
+  factory _$$GoogleMapsStateImplCopyWith(_$GoogleMapsStateImpl value,
+          $Res Function(_$GoogleMapsStateImpl) then) =
+      __$$GoogleMapsStateImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({
-    LatLng? selectedLocation,
-    Set<Marker> markers,
-    bool isMapReady,
-    bool isLoadingCurrentLocation,
-    String? address,
-  });
+  $Res call(
+      {LatLng? selectedLocation,
+      Set<Marker> markers,
+      bool isMapReady,
+      bool isLoadingCurrentLocation,
+      String? address});
 }
 
 /// @nodoc
@@ -114,9 +106,8 @@ class __$$GoogleMapsStateImplCopyWithImpl<$Res>
     extends _$GoogleMapsStateCopyWithImpl<$Res, _$GoogleMapsStateImpl>
     implements _$$GoogleMapsStateImplCopyWith<$Res> {
   __$$GoogleMapsStateImplCopyWithImpl(
-    _$GoogleMapsStateImpl _value,
-    $Res Function(_$GoogleMapsStateImpl) _then,
-  ) : super(_value, _then);
+      _$GoogleMapsStateImpl _value, $Res Function(_$GoogleMapsStateImpl) _then)
+      : super(_value, _then);
 
   @pragma('vm:prefer-inline')
   @override
@@ -127,43 +118,41 @@ class __$$GoogleMapsStateImplCopyWithImpl<$Res>
     Object? isLoadingCurrentLocation = null,
     Object? address = freezed,
   }) {
-    return _then(
-      _$GoogleMapsStateImpl(
-        selectedLocation: freezed == selectedLocation
-            ? _value.selectedLocation
-            : selectedLocation // ignore: cast_nullable_to_non_nullable
-                  as LatLng?,
-        markers: null == markers
-            ? _value._markers
-            : markers // ignore: cast_nullable_to_non_nullable
-                  as Set<Marker>,
-        isMapReady: null == isMapReady
-            ? _value.isMapReady
-            : isMapReady // ignore: cast_nullable_to_non_nullable
-                  as bool,
-        isLoadingCurrentLocation: null == isLoadingCurrentLocation
-            ? _value.isLoadingCurrentLocation
-            : isLoadingCurrentLocation // ignore: cast_nullable_to_non_nullable
-                  as bool,
-        address: freezed == address
-            ? _value.address
-            : address // ignore: cast_nullable_to_non_nullable
-                  as String?,
-      ),
-    );
+    return _then(_$GoogleMapsStateImpl(
+      selectedLocation: freezed == selectedLocation
+          ? _value.selectedLocation
+          : selectedLocation // ignore: cast_nullable_to_non_nullable
+              as LatLng?,
+      markers: null == markers
+          ? _value._markers
+          : markers // ignore: cast_nullable_to_non_nullable
+              as Set<Marker>,
+      isMapReady: null == isMapReady
+          ? _value.isMapReady
+          : isMapReady // ignore: cast_nullable_to_non_nullable
+              as bool,
+      isLoadingCurrentLocation: null == isLoadingCurrentLocation
+          ? _value.isLoadingCurrentLocation
+          : isLoadingCurrentLocation // ignore: cast_nullable_to_non_nullable
+              as bool,
+      address: freezed == address
+          ? _value.address
+          : address // ignore: cast_nullable_to_non_nullable
+              as String?,
+    ));
   }
 }
 
 /// @nodoc
 
 class _$GoogleMapsStateImpl implements _GoogleMapsState {
-  const _$GoogleMapsStateImpl({
-    this.selectedLocation,
-    final Set<Marker> markers = const {},
-    this.isMapReady = false,
-    this.isLoadingCurrentLocation = false,
-    this.address,
-  }) : _markers = markers;
+  const _$GoogleMapsStateImpl(
+      {this.selectedLocation,
+      final Set<Marker> markers = const {},
+      this.isMapReady = false,
+      this.isLoadingCurrentLocation = false,
+      this.address})
+      : _markers = markers;
 
   @override
   final LatLng? selectedLocation;
@@ -201,41 +190,35 @@ class _$GoogleMapsStateImpl implements _GoogleMapsState {
             (identical(other.isMapReady, isMapReady) ||
                 other.isMapReady == isMapReady) &&
             (identical(
-                  other.isLoadingCurrentLocation,
-                  isLoadingCurrentLocation,
-                ) ||
+                    other.isLoadingCurrentLocation, isLoadingCurrentLocation) ||
                 other.isLoadingCurrentLocation == isLoadingCurrentLocation) &&
             (identical(other.address, address) || other.address == address));
   }
 
   @override
   int get hashCode => Object.hash(
-    runtimeType,
-    selectedLocation,
-    const DeepCollectionEquality().hash(_markers),
-    isMapReady,
-    isLoadingCurrentLocation,
-    address,
-  );
+      runtimeType,
+      selectedLocation,
+      const DeepCollectionEquality().hash(_markers),
+      isMapReady,
+      isLoadingCurrentLocation,
+      address);
 
   @JsonKey(ignore: true)
   @override
   @pragma('vm:prefer-inline')
   _$$GoogleMapsStateImplCopyWith<_$GoogleMapsStateImpl> get copyWith =>
       __$$GoogleMapsStateImplCopyWithImpl<_$GoogleMapsStateImpl>(
-        this,
-        _$identity,
-      );
+          this, _$identity);
 }
 
 abstract class _GoogleMapsState implements GoogleMapsState {
-  const factory _GoogleMapsState({
-    final LatLng? selectedLocation,
-    final Set<Marker> markers,
-    final bool isMapReady,
-    final bool isLoadingCurrentLocation,
-    final String? address,
-  }) = _$GoogleMapsStateImpl;
+  const factory _GoogleMapsState(
+      {final LatLng? selectedLocation,
+      final Set<Marker> markers,
+      final bool isMapReady,
+      final bool isLoadingCurrentLocation,
+      final String? address}) = _$GoogleMapsStateImpl;
 
   @override
   LatLng? get selectedLocation;

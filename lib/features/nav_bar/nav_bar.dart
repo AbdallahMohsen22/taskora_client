@@ -6,12 +6,13 @@ import 'package:taskora/core/dependency_injection/injector.dart';
 import 'package:taskora/core/extensions/context_extensions.dart';
 import 'package:taskora/core/shared/cubits/user_cubit/user_cubit.dart';
 import 'package:taskora/core/shared/widgets/default_dialog.dart';
+import 'package:taskora/features/ads/presentation/views/ads_view.dart';
 import 'package:taskora/features/main/home/presentation/views/home_view.dart';
+import 'package:taskora/features/main/offers/presentation/cubits/offers_cubit.dart';
 import 'package:taskora/features/main/offers/presentation/views/offers_view.dart';
 import 'package:taskora/features/main/orders/presentation/cubits/orders_cubit.dart';
 import 'package:taskora/features/main/orders/presentation/views/orders_view.dart';
 import 'package:taskora/features/main/settings/presentation/views/settings_view.dart';
-import 'package:taskora/features/main/store/presentation/views/store_view.dart';
 import 'package:taskora/generated/assets.dart';
 
 class NavBar extends StatefulWidget {
@@ -67,6 +68,7 @@ class _NavBarState extends State<NavBar> {
       child: MultiBlocProvider(
         providers: [
           BlocProvider.value(value: di<OrdersCubit>()..loadOrders()),
+          BlocProvider.value(value: di<OffersCubit>()..loadOffers()),
           BlocProvider.value(value: di<UserCubit>()),
         ],
         child: Scaffold(
@@ -77,7 +79,7 @@ class _NavBarState extends State<NavBar> {
                 HomeView(),
                 OrdersView(),
                 OffersView(),
-                StoreView(),
+                AdsView(),  //StoreView()
                 SettingsView(),
               ],
             ),
@@ -102,7 +104,7 @@ class _NavBarState extends State<NavBar> {
               BottomNavigationBarItem(
                 icon: SvgPicture.asset(Assets.svgsInactiveStore),
                 activeIcon: SvgPicture.asset(Assets.svgsActiveStore),
-                label: context.tr.store,
+                label: context.tr.advertisements,
               ),
               BottomNavigationBarItem(
                 icon: SvgPicture.asset(Assets.svgsInactiveSettings),

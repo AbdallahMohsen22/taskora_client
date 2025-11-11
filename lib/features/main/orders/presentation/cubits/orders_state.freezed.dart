@@ -12,8 +12,7 @@ part of 'orders_state.dart';
 T _$identity<T>(T value) => value;
 
 final _privateConstructorUsedError = UnsupportedError(
-  'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
-);
+    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
 
 /// @nodoc
 mixin _$OrdersState {
@@ -22,10 +21,11 @@ mixin _$OrdersState {
     required TResult Function() initial,
     required TResult Function() loading,
     required TResult Function(OrdersData ordersData, bool isLoadingMore)
-    success,
+        success,
     required TResult Function() empty,
     required TResult Function(String message) error,
-  }) => throw _privateConstructorUsedError;
+  }) =>
+      throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? initial,
@@ -33,7 +33,8 @@ mixin _$OrdersState {
     TResult? Function(OrdersData ordersData, bool isLoadingMore)? success,
     TResult? Function()? empty,
     TResult? Function(String message)? error,
-  }) => throw _privateConstructorUsedError;
+  }) =>
+      throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? initial,
@@ -42,7 +43,8 @@ mixin _$OrdersState {
     TResult Function()? empty,
     TResult Function(String message)? error,
     required TResult orElse(),
-  }) => throw _privateConstructorUsedError;
+  }) =>
+      throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
     required TResult Function(_Initial value) initial,
@@ -50,7 +52,8 @@ mixin _$OrdersState {
     required TResult Function(_Success value) success,
     required TResult Function(_Empty value) empty,
     required TResult Function(_Error value) error,
-  }) => throw _privateConstructorUsedError;
+  }) =>
+      throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
     TResult? Function(_Initial value)? initial,
@@ -58,7 +61,8 @@ mixin _$OrdersState {
     TResult? Function(_Success value)? success,
     TResult? Function(_Empty value)? empty,
     TResult? Function(_Error value)? error,
-  }) => throw _privateConstructorUsedError;
+  }) =>
+      throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
     TResult Function(_Initial value)? initial,
@@ -67,15 +71,15 @@ mixin _$OrdersState {
     TResult Function(_Empty value)? empty,
     TResult Function(_Error value)? error,
     required TResult orElse(),
-  }) => throw _privateConstructorUsedError;
+  }) =>
+      throw _privateConstructorUsedError;
 }
 
 /// @nodoc
 abstract class $OrdersStateCopyWith<$Res> {
   factory $OrdersStateCopyWith(
-    OrdersState value,
-    $Res Function(OrdersState) then,
-  ) = _$OrdersStateCopyWithImpl<$Res, OrdersState>;
+          OrdersState value, $Res Function(OrdersState) then) =
+      _$OrdersStateCopyWithImpl<$Res, OrdersState>;
 }
 
 /// @nodoc
@@ -92,9 +96,8 @@ class _$OrdersStateCopyWithImpl<$Res, $Val extends OrdersState>
 /// @nodoc
 abstract class _$$InitialImplCopyWith<$Res> {
   factory _$$InitialImplCopyWith(
-    _$InitialImpl value,
-    $Res Function(_$InitialImpl) then,
-  ) = __$$InitialImplCopyWithImpl<$Res>;
+          _$InitialImpl value, $Res Function(_$InitialImpl) then) =
+      __$$InitialImplCopyWithImpl<$Res>;
 }
 
 /// @nodoc
@@ -102,9 +105,8 @@ class __$$InitialImplCopyWithImpl<$Res>
     extends _$OrdersStateCopyWithImpl<$Res, _$InitialImpl>
     implements _$$InitialImplCopyWith<$Res> {
   __$$InitialImplCopyWithImpl(
-    _$InitialImpl _value,
-    $Res Function(_$InitialImpl) _then,
-  ) : super(_value, _then);
+      _$InitialImpl _value, $Res Function(_$InitialImpl) _then)
+      : super(_value, _then);
 }
 
 /// @nodoc
@@ -132,7 +134,7 @@ class _$InitialImpl implements _Initial {
     required TResult Function() initial,
     required TResult Function() loading,
     required TResult Function(OrdersData ordersData, bool isLoadingMore)
-    success,
+        success,
     required TResult Function() empty,
     required TResult Function(String message) error,
   }) {
@@ -215,9 +217,8 @@ abstract class _Initial implements OrdersState {
 /// @nodoc
 abstract class _$$LoadingImplCopyWith<$Res> {
   factory _$$LoadingImplCopyWith(
-    _$LoadingImpl value,
-    $Res Function(_$LoadingImpl) then,
-  ) = __$$LoadingImplCopyWithImpl<$Res>;
+          _$LoadingImpl value, $Res Function(_$LoadingImpl) then) =
+      __$$LoadingImplCopyWithImpl<$Res>;
 }
 
 /// @nodoc
@@ -225,9 +226,8 @@ class __$$LoadingImplCopyWithImpl<$Res>
     extends _$OrdersStateCopyWithImpl<$Res, _$LoadingImpl>
     implements _$$LoadingImplCopyWith<$Res> {
   __$$LoadingImplCopyWithImpl(
-    _$LoadingImpl _value,
-    $Res Function(_$LoadingImpl) _then,
-  ) : super(_value, _then);
+      _$LoadingImpl _value, $Res Function(_$LoadingImpl) _then)
+      : super(_value, _then);
 }
 
 /// @nodoc
@@ -255,7 +255,7 @@ class _$LoadingImpl implements _Loading {
     required TResult Function() initial,
     required TResult Function() loading,
     required TResult Function(OrdersData ordersData, bool isLoadingMore)
-    success,
+        success,
     required TResult Function() empty,
     required TResult Function(String message) error,
   }) {
@@ -338,9 +338,8 @@ abstract class _Loading implements OrdersState {
 /// @nodoc
 abstract class _$$SuccessImplCopyWith<$Res> {
   factory _$$SuccessImplCopyWith(
-    _$SuccessImpl value,
-    $Res Function(_$SuccessImpl) then,
-  ) = __$$SuccessImplCopyWithImpl<$Res>;
+          _$SuccessImpl value, $Res Function(_$SuccessImpl) then) =
+      __$$SuccessImplCopyWithImpl<$Res>;
   @useResult
   $Res call({OrdersData ordersData, bool isLoadingMore});
 }
@@ -350,9 +349,8 @@ class __$$SuccessImplCopyWithImpl<$Res>
     extends _$OrdersStateCopyWithImpl<$Res, _$SuccessImpl>
     implements _$$SuccessImplCopyWith<$Res> {
   __$$SuccessImplCopyWithImpl(
-    _$SuccessImpl _value,
-    $Res Function(_$SuccessImpl) _then,
-  ) : super(_value, _then);
+      _$SuccessImpl _value, $Res Function(_$SuccessImpl) _then)
+      : super(_value, _then);
 
   @pragma('vm:prefer-inline')
   @override
@@ -360,18 +358,16 @@ class __$$SuccessImplCopyWithImpl<$Res>
     Object? ordersData = null,
     Object? isLoadingMore = null,
   }) {
-    return _then(
-      _$SuccessImpl(
-        ordersData: null == ordersData
-            ? _value.ordersData
-            : ordersData // ignore: cast_nullable_to_non_nullable
-                  as OrdersData,
-        isLoadingMore: null == isLoadingMore
-            ? _value.isLoadingMore
-            : isLoadingMore // ignore: cast_nullable_to_non_nullable
-                  as bool,
-      ),
-    );
+    return _then(_$SuccessImpl(
+      ordersData: null == ordersData
+          ? _value.ordersData
+          : ordersData // ignore: cast_nullable_to_non_nullable
+              as OrdersData,
+      isLoadingMore: null == isLoadingMore
+          ? _value.isLoadingMore
+          : isLoadingMore // ignore: cast_nullable_to_non_nullable
+              as bool,
+    ));
   }
 }
 
@@ -417,7 +413,7 @@ class _$SuccessImpl implements _Success {
     required TResult Function() initial,
     required TResult Function() loading,
     required TResult Function(OrdersData ordersData, bool isLoadingMore)
-    success,
+        success,
     required TResult Function() empty,
     required TResult Function(String message) error,
   }) {
@@ -494,10 +490,9 @@ class _$SuccessImpl implements _Success {
 }
 
 abstract class _Success implements OrdersState {
-  const factory _Success({
-    required final OrdersData ordersData,
-    final bool isLoadingMore,
-  }) = _$SuccessImpl;
+  const factory _Success(
+      {required final OrdersData ordersData,
+      final bool isLoadingMore}) = _$SuccessImpl;
 
   OrdersData get ordersData;
   bool get isLoadingMore;
@@ -509,9 +504,8 @@ abstract class _Success implements OrdersState {
 /// @nodoc
 abstract class _$$EmptyImplCopyWith<$Res> {
   factory _$$EmptyImplCopyWith(
-    _$EmptyImpl value,
-    $Res Function(_$EmptyImpl) then,
-  ) = __$$EmptyImplCopyWithImpl<$Res>;
+          _$EmptyImpl value, $Res Function(_$EmptyImpl) then) =
+      __$$EmptyImplCopyWithImpl<$Res>;
 }
 
 /// @nodoc
@@ -519,9 +513,8 @@ class __$$EmptyImplCopyWithImpl<$Res>
     extends _$OrdersStateCopyWithImpl<$Res, _$EmptyImpl>
     implements _$$EmptyImplCopyWith<$Res> {
   __$$EmptyImplCopyWithImpl(
-    _$EmptyImpl _value,
-    $Res Function(_$EmptyImpl) _then,
-  ) : super(_value, _then);
+      _$EmptyImpl _value, $Res Function(_$EmptyImpl) _then)
+      : super(_value, _then);
 }
 
 /// @nodoc
@@ -549,7 +542,7 @@ class _$EmptyImpl implements _Empty {
     required TResult Function() initial,
     required TResult Function() loading,
     required TResult Function(OrdersData ordersData, bool isLoadingMore)
-    success,
+        success,
     required TResult Function() empty,
     required TResult Function(String message) error,
   }) {
@@ -632,9 +625,8 @@ abstract class _Empty implements OrdersState {
 /// @nodoc
 abstract class _$$ErrorImplCopyWith<$Res> {
   factory _$$ErrorImplCopyWith(
-    _$ErrorImpl value,
-    $Res Function(_$ErrorImpl) then,
-  ) = __$$ErrorImplCopyWithImpl<$Res>;
+          _$ErrorImpl value, $Res Function(_$ErrorImpl) then) =
+      __$$ErrorImplCopyWithImpl<$Res>;
   @useResult
   $Res call({String message});
 }
@@ -644,23 +636,20 @@ class __$$ErrorImplCopyWithImpl<$Res>
     extends _$OrdersStateCopyWithImpl<$Res, _$ErrorImpl>
     implements _$$ErrorImplCopyWith<$Res> {
   __$$ErrorImplCopyWithImpl(
-    _$ErrorImpl _value,
-    $Res Function(_$ErrorImpl) _then,
-  ) : super(_value, _then);
+      _$ErrorImpl _value, $Res Function(_$ErrorImpl) _then)
+      : super(_value, _then);
 
   @pragma('vm:prefer-inline')
   @override
   $Res call({
     Object? message = null,
   }) {
-    return _then(
-      _$ErrorImpl(
-        message: null == message
-            ? _value.message
-            : message // ignore: cast_nullable_to_non_nullable
-                  as String,
-      ),
-    );
+    return _then(_$ErrorImpl(
+      message: null == message
+          ? _value.message
+          : message // ignore: cast_nullable_to_non_nullable
+              as String,
+    ));
   }
 }
 
@@ -700,7 +689,7 @@ class _$ErrorImpl implements _Error {
     required TResult Function() initial,
     required TResult Function() loading,
     required TResult Function(OrdersData ordersData, bool isLoadingMore)
-    success,
+        success,
     required TResult Function() empty,
     required TResult Function(String message) error,
   }) {

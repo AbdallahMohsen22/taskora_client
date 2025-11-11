@@ -7,22 +7,22 @@ part of 'privacy_policy_response_model.dart';
 // **************************************************************************
 
 PrivacyPolicyResponseModel _$PrivacyPolicyResponseModelFromJson(
-  Map<String, dynamic> json,
-) => PrivacyPolicyResponseModel(
-  success: json['success'] as bool?,
-  message: json['message'] as String?,
-  data: json['data'] == null
-      ? null
-      : PrivacyPolicyData.fromJson(json['data'] as Map<String, dynamic>),
-);
+        Map<String, dynamic> json) =>
+    PrivacyPolicyResponseModel(
+      success: json['success'] as bool?,
+      message: json['message'] as String?,
+      data: json['data'] == null
+          ? null
+          : PrivacyPolicyData.fromJson(json['data'] as Map<String, dynamic>),
+    );
 
 Map<String, dynamic> _$PrivacyPolicyResponseModelToJson(
-  PrivacyPolicyResponseModel instance,
-) => <String, dynamic>{
-  'success': instance.success,
-  'message': instance.message,
-  'data': instance.data?.toJson(),
-};
+        PrivacyPolicyResponseModel instance) =>
+    <String, dynamic>{
+      'success': instance.success,
+      'message': instance.message,
+      'data': instance.data?.toJson(),
+    };
 
 PrivacyPolicyData _$PrivacyPolicyDataFromJson(Map<String, dynamic> json) =>
     PrivacyPolicyData(
