@@ -50,12 +50,12 @@ class _FirstStepBookingViewState extends State<FirstStepBookingView> {
 
     if (bookingData != null) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        final cubit = CreateOrderCubit.get(context);
+        final cubit = CreateOrderCubit.get(context)
 
         // Set all available data from BookingData
-        cubit.setServiceId(bookingData.serviceId);
-        cubit.setItemNumber(bookingData.itemNumber);
-        cubit.setType(bookingData.type);
+        ..setServiceId(bookingData.serviceId)
+        ..setItemNumber(bookingData.itemNumber)
+        ..setType(bookingData.type);
 
         if (bookingData.nearestBranchId != null) {
           cubit.setNearestBranchId(bookingData.nearestBranchId!);

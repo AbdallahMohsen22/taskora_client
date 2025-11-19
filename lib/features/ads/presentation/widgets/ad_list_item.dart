@@ -213,8 +213,16 @@ class _AdListItemState extends State<AdListItem> {
                             color: AppColors.white,
                           ),
                         ),
+                        // onPressed: () {
+                        //   //context.pushNamed(Routes.cart);
+                        // },
                         onPressed: () {
-                          context.pushNamed(Routes.cart);
+                          if (widget.advertisement.id != null) {
+                            context.pushNamed(
+                              Routes.adDetails,
+                              arguments: widget.advertisement.id,
+                            );
+                          }
                         },
                       ),
                     ],

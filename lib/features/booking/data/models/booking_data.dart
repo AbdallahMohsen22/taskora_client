@@ -2,11 +2,14 @@ import 'package:taskora/features/service_details/data/models/additional_services
 import 'package:taskora/features/service_details/data/models/services_details_response_model.dart';
 
 /// Data class to pass all required information from ServiceDetailsView to booking flow
-class BookingData { // Additional services available
+class BookingData {
+  // Additional services available
 
   const BookingData({
     required this.serviceId,
-    required this.itemNumber, required this.type, this.nearestBranchId,
+    required this.itemNumber,
+    required this.type,
+    this.nearestBranchId,
     this.paymentMethod,
     this.isScheduled,
     this.startDate,
@@ -21,23 +24,44 @@ class BookingData { // Additional services available
   /// Create BookingData from ServiceDetailsView with sensible defaults
   factory BookingData.fromServiceDetails({
     required int serviceId,
-    required ServicesDetailsData servicesDetailsData, int? nearestBranchId,
+    required ServicesDetailsData servicesDetailsData,
+    int? nearestBranchId,
     List<AdditionalService> additionalServices = const [],
     String itemNumber = '1',
-    String type = 'pre-priced',
+    String? type, // If not provided, will be determined from service price
     Map<String, int>?
     selectedAdditionalServices, // Map of additional service ID to quantity
   }) {
+    // Determine type based on service price if not explicitly provided
+    final determinedType = type ?? _determineTypeFromPrice(servicesDetailsData);
+
     return BookingData(
       serviceId: serviceId,
       nearestBranchId: nearestBranchId ?? servicesDetailsData.nearestBranchId,
       itemNumber: itemNumber,
-      type: type,
+      type: determinedType,
       servicesDetailsData: servicesDetailsData,
       additionalServices: additionalServices,
       quantity: selectedAdditionalServices,
     );
   }
+
+  /// Determine type based on service price
+  /// Returns "technician-pricing" if price is null, empty, or "0"
+  /// Returns "pre-priced" if service has a valid price
+  static String _determineTypeFromPrice(
+    ServicesDetailsData servicesDetailsData,
+  ) {
+    final price = servicesDetailsData.serviceDetails?.price;
+
+    // Check if price is null, empty, or "0"
+    if (price == null || price.isEmpty || price == '0') {
+      return 'technician-pricing';
+    }
+
+    return 'pre-priced';
+  }
+
   final int serviceId;
   final int? nearestBranchId;
   final String itemNumber; // quantity as string
@@ -52,8 +76,7 @@ class BookingData { // Additional services available
   final double? discountValue; // can be null initially
   final ServicesDetailsData?
   servicesDetailsData; // Full service details for reference
-  final List<AdditionalService>
-  additionalServices;
+  final List<AdditionalService> additionalServices;
 
   /// Copy with method for updating specific fields
   BookingData copyWith({

@@ -1171,7 +1171,7 @@ class _ApiClient implements ApiClient {
     )
             .compose(
               _dio.options,
-              'get-coupon',
+              'v1/get-coupon',
               queryParameters: queryParameters,
               data: _data,
             )

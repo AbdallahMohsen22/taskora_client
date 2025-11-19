@@ -61,6 +61,8 @@ import 'package:taskora/features/auth/verify_account/presentation/cubits/verify_
     as _i287;
 import 'package:taskora/features/booking/presentation/cubits/review_order_cubit.dart'
     as _i139;
+import 'package:taskora/features/gifts/data/repositories/gift_cards_repository.dart'
+    as _i392;
 import 'package:taskora/features/gifts/data/repositories/send_gift_repository.dart'
     as _i616;
 import 'package:taskora/features/gifts/domain/services/gift_cards_service.dart'
@@ -195,9 +197,7 @@ extension GetItInjectableX on _i174.GetIt {
       preResolve: true,
     );
     gh.factory<_i467.AppCubit>(() => appModule.getAppCubit());
-    gh.factory<_i188.GiftCardsService>(() => _i188.GiftCardsService());
     gh.factory<_i12.SendGiftService>(() => _i12.SendGiftService());
-    gh.factory<_i791.GiftCardsCubit>(() => _i791.GiftCardsCubit());
     gh.lazySingleton<_i136.LocationUpdateRepository>(
         () => appModule.locationUpdateRepository);
     gh.lazySingleton<_i928.LocationUpdateService>(
@@ -242,14 +242,20 @@ extension GetItInjectableX on _i174.GetIt {
         () => _i549.ResendOtpRepository(gh<_i848.ApiClient>()));
     gh.factory<_i224.VerifyAccountRepository>(
         () => _i224.VerifyAccountRepository(gh<_i848.ApiClient>()));
+    gh.factory<_i392.GiftCardsRepository>(
+        () => _i392.GiftCardsRepository(gh<_i848.ApiClient>()));
     gh.factory<_i991.CategoriesRepository>(
         () => _i991.CategoriesRepository(gh<_i848.ApiClient>()));
     gh.factory<_i613.FcmTokenRepository>(
         () => _i613.FcmTokenRepository(gh<_i848.ApiClient>()));
     gh.factory<_i104.SlidersRepository>(
         () => _i104.SlidersRepository(gh<_i848.ApiClient>()));
+    gh.factory<_i188.GiftCardsService>(
+        () => _i188.GiftCardsService(gh<_i392.GiftCardsRepository>()));
     gh.factory<_i780.FcmTokenCubit>(
         () => _i780.FcmTokenCubit(gh<_i613.FcmTokenRepository>()));
+    gh.factory<_i791.GiftCardsCubit>(
+        () => _i791.GiftCardsCubit(gh<_i188.GiftCardsService>()));
     return this;
   }
 }

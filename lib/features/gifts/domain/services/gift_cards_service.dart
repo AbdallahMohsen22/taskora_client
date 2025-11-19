@@ -1,12 +1,13 @@
 import 'package:injectable/injectable.dart';
-import 'package:taskora/core/dependency_injection/injector.dart';
 import 'package:taskora/core/utils/logger.dart';
 import 'package:taskora/features/gifts/data/models/get_all_gift_cards_response_model.dart';
 import 'package:taskora/features/gifts/data/repositories/gift_cards_repository.dart';
 
 @injectable
 class GiftCardsService {
-  final GiftCardsRepository _giftCardsRepository = di<GiftCardsRepository>();
+  const GiftCardsService(this._giftCardsRepository);
+
+  final GiftCardsRepository _giftCardsRepository;
 
   /// Gets all gift cards from the API
   /// Returns null if failed, otherwise returns the gift cards data

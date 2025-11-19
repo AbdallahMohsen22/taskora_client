@@ -39,7 +39,7 @@ class CreateOrderRequestModel {
   final Map<String, int>? quantity; // additional service id as key and quantity as value
   @JsonKey(name: 'discount_value')
   final double? discountValue; // discount value not percentage
-  final String type; // "pre-priced" or "technician-pricing"
+  final String type; // "pre-priced" if service has price or "technician-pricing" if service price is determined by technician
   @JsonKey(name: 'nearest_branch_id')
   final int nearestBranchId;
 

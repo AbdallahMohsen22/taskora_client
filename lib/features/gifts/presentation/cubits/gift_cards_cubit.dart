@@ -2,18 +2,17 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
-import 'package:taskora/core/dependency_injection/injector.dart';
 import 'package:taskora/features/gifts/domain/services/gift_cards_service.dart';
 import 'package:taskora/features/gifts/presentation/cubits/gift_cards_state.dart';
 
 @injectable
 class GiftCardsCubit extends Cubit<GiftCardsState> {
-  GiftCardsCubit() : super(const GiftCardsInitial());
+  GiftCardsCubit(this._giftCardsService) : super(const GiftCardsInitial());
 
   static GiftCardsCubit get(BuildContext context) =>
       BlocProvider.of<GiftCardsCubit>(context);
 
-  final GiftCardsService _giftCardsService = di<GiftCardsService>();
+  final GiftCardsService _giftCardsService;
 
   Future<void> getGiftCards() async {
     emit(const GiftCardsLoading());
