@@ -169,6 +169,7 @@ class _AdDetailsViewState extends State<AdDetailsView> {
                                   ],
                                   child: AdDetailsRatingsSection(
                                     productId: advertisementDetails.id!,
+                                    reviews: advertisementDetails.reviews,
                                   ),
                                 )
                               else

@@ -30,6 +30,15 @@ import 'package:taskora/features/listings/presentation/widgets/listing_type_deta
 import 'package:taskora/features/listings/presentation/widgets/listing_type_number_section.dart';
 import 'package:taskora/features/listings/presentation/widgets/location_and_public_facilities_section.dart';
 import 'package:taskora/features/main/home/presentation/widgets/carousel_service_widget.dart';
+import 'package:taskora/features/ads/presentation/widgets/review_item.dart';
+import 'package:taskora/core/shared/models/review_model.dart';
+import 'package:taskora/features/ads/presentation/widgets/rating_summary_item.dart';
+import 'package:taskora/core/shared/widgets/custom_form_field.dart';
+import 'package:taskora/features/comments/presentation/cubits/post_review_cubit.dart';
+import 'package:taskora/features/comments/presentation/cubits/post_review_state.dart';
+import 'package:taskora/generated/assets.dart';
+import 'package:intl/intl.dart';
+import 'package:toastification/toastification.dart';
 
 class AuctionDetailsView extends StatefulWidget {
   const AuctionDetailsView({super.key});
@@ -312,9 +321,22 @@ class _AuctionDetailsViewState extends State<AuctionDetailsView> {
                                 BlocProvider(
                                   create: (_) => di<PostCommentCubit>(),
                                 ),
+                                BlocProvider(
+                                  create: (_) => PostReviewCubit(),
+                                ),
                               ],
-                              child: AuctionsCommentsSection(
-                                productId: auctionDetails.id,
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  AuctionsCommentsSection(
+                                    productId: auctionDetails.id,
+                                  ),
+                                  hGap25,
+                                  _AuctionReviewsSection(
+                                    reviews: auctionDetails.reviews,
+                                    productId: auctionDetails.id,
+                                  ),
+                                ],
                               ),
                             ),
                             hGap20,
@@ -841,6 +863,205 @@ class _AuctionEndedSectionFromApi extends StatelessWidget {
         ),
         hGap20,
       ],
+    );
+  }
+}
+
+// Reviews section for auctions
+class _AuctionReviewsSection extends StatefulWidget {
+  const _AuctionReviewsSection({
+    required this.reviews,
+    required this.productId,
+  });
+
+  final List<AuctionReviewModel> reviews;
+  final int productId;
+
+  @override
+  State<_AuctionReviewsSection> createState() =>
+      _AuctionReviewsSectionState();
+}
+
+class _AuctionReviewsSectionState extends State<_AuctionReviewsSection> {
+  late final TextEditingController _reviewController;
+  String _currentReview = '';
+  int _selectedRating = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    _reviewController = TextEditingController();
+  }
+
+  @override
+  void dispose() {
+    _reviewController.dispose();
+    super.dispose();
+  }
+
+  String _formatDate(String? value) {
+    if (value == null || value.isEmpty) return '';
+    final parsed = DateTime.tryParse(value);
+    if (parsed == null) return value;
+    return DateFormat('dd MMM yyyy, HH:mm').format(parsed.toLocal());
+  }
+
+  void _handleReviewSubmit(BuildContext context, int productId) {
+    final text = _currentReview.trim();
+    if (text.isEmpty || _selectedRating == 0) return;
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      context.read<PostReviewCubit>().submit(
+            productId: productId,
+            rating: _selectedRating,
+            review: text,
+          );
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocListener<PostReviewCubit, PostReviewState>(
+      listener: (context, state) {
+        if (state is PostReviewSuccess) {
+          _reviewController.clear();
+          setState(() {
+            _currentReview = '';
+            _selectedRating = 0;
+          });
+          FocusScope.of(context).unfocus();
+          context.scaffoldMessenger.showSnackBar(
+            SnackBar(
+              content: Text(
+                state.response.message ?? context.tr.operation_done_successfully,
+              ),
+            ),
+          );
+          context.read<PostReviewCubit>().reset();
+        } else if (state is PostReviewError) {
+          context.scaffoldMessenger.showSnackBar(
+            SnackBar(content: Text(state.message)),
+          );
+        }
+      },
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          /// Reviews section
+          Text(
+            context.tr.reviews,
+            style: CustomTextStyle.kTextStyleF14.copyWith(
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+          hGap25,
+          const RatingSummaryItem(),
+          hGap20,
+          if (widget.reviews.isNotEmpty)
+            ...widget.reviews.map(
+              (review) => Padding(
+                padding: const EdgeInsets.only(bottom: 15),
+                child: ReviewItem(
+                  review: ReviewModel(
+                    name: 'User ${review.userId}',
+                    imageUrl: Assets.imagesReviewImage,
+                    reviewText: review.review,
+                    rating: review.rating,
+                    daysAgo: _formatDate(review.createdAt),
+                  ),
+                ),
+              ),
+            ),
+          if (widget.reviews.isEmpty)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 15),
+              child: Text(
+                context.tr.No_results_found,
+                style: CustomTextStyle.kTextStyleF14,
+              ),
+            ),
+          hGap15,
+          Align(
+            alignment: Alignment.centerRight,
+            heightFactor: 1,
+            child: Wrap(
+              spacing: 4.w,
+              children: List.generate(
+                5,
+                (index) {
+                  final starValue = index + 1;
+                  final isFilled = starValue <= _selectedRating;
+                  return IconButton(
+                    padding: EdgeInsets.zero,
+                    constraints: BoxConstraints.tight(Size(32.w, 32.w)),
+                    onPressed: () {
+                      setState(() {
+                        _selectedRating = starValue;
+                      });
+                    },
+                    icon: Icon(
+                      Icons.star,
+                      color: isFilled
+                          ? AppColors.brightYellow
+                          : AppColors.grey.shade400,
+                      size: 28.sp,
+                    ),
+                  );
+                },
+              ),
+            ),
+          ),
+          hGap25,
+          CustomFormField(
+            controller: _reviewController,
+            hint: context.tr.review,
+            stream: const Stream.empty(),
+            maxLines: 4,
+            onChanged: (value) {
+              setState(() {
+                _currentReview = value;
+              });
+            },
+            trailingButton: SizedBox(
+              width: 60.w,
+              height: 40.h,
+              child: Align(
+                alignment: Alignment.centerRight,
+                child: BlocBuilder<PostReviewCubit, PostReviewState>(
+                  builder: (context, state) {
+                    final isLoading = state is PostReviewLoading;
+                    final canSubmit =
+                        _selectedRating > 0 &&
+                        _currentReview.trim().isNotEmpty &&
+                        !isLoading;
+
+                    return ElevatedButton(
+                      onPressed: canSubmit
+                          ? () => _handleReviewSubmit(context, widget.productId)
+                          : null,
+                      child: isLoading
+                          ? SizedBox(
+                              width: 14.w,
+                              height: 14.w,
+                              child: const CircularProgressIndicator(
+                                strokeWidth: 2,
+                                color: AppColors.white,
+                              ),
+                            )
+                          : Text(
+                              context.tr.send,
+                              style: CustomTextStyle.kTextStyleF10.copyWith(
+                                color: AppColors.white,
+                              ),
+                            ),
+                    );
+                  },
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

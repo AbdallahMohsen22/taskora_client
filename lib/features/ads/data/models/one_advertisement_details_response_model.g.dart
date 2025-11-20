@@ -22,7 +22,7 @@ Map<String, dynamic> _$OneAdvertisementDetailsResponseModelToJson(
     <String, dynamic>{
       'success': instance.success,
       'message': instance.message,
-      'data': instance.data,
+      'data': instance.data?.toJson(),
     };
 
 AdvertisementDetails _$AdvertisementDetailsFromJson(
@@ -51,6 +51,16 @@ AdvertisementDetails _$AdvertisementDetailsFromJson(
       images: (json['images'] as List<dynamic>?)
           ?.map((e) => AdvertisementImage.fromJson(e as Map<String, dynamic>))
           .toList(),
+      user: json['user'] == null
+          ? null
+          : AdvertisementUser.fromJson(json['user'] as Map<String, dynamic>),
+      reviews: (json['reviews'] as List<dynamic>?)
+          ?.map((e) => AdvertisementReview.fromJson(e as Map<String, dynamic>))
+          .toList(),
+      comments: (json['comments'] as List<dynamic>?)
+          ?.map((e) => AdvertisementComment.fromJson(e as Map<String, dynamic>))
+          .toList(),
+      category: json['category'],
     );
 
 Map<String, dynamic> _$AdvertisementDetailsToJson(
@@ -60,7 +70,7 @@ Map<String, dynamic> _$AdvertisementDetailsToJson(
       'title': instance.title,
       'price': instance.price,
       'SKU': instance.SKU,
-      'location': instance.location,
+      'location': instance.location?.toJson(),
       'video_path': instance.videoPath,
       'status': instance.status,
       'seller_phone': instance.sellerPhone,
@@ -73,7 +83,11 @@ Map<String, dynamic> _$AdvertisementDetailsToJson(
       'created_at': instance.createdAt,
       'updated_at': instance.updatedAt,
       'views_number': instance.viewsNumber,
-      'images': instance.images,
+      'images': instance.images?.map((e) => e.toJson()).toList(),
+      'user': instance.user?.toJson(),
+      'reviews': instance.reviews?.map((e) => e.toJson()).toList(),
+      'comments': instance.comments?.map((e) => e.toJson()).toList(),
+      'category': instance.category,
     };
 
 AdvertisementLocation _$AdvertisementLocationFromJson(
@@ -104,4 +118,67 @@ Map<String, dynamic> _$AdvertisementImageToJson(AdvertisementImage instance) =>
       'path': instance.path,
       'imageable_type': instance.imageableType,
       'imageable_id': instance.imageableId,
+    };
+
+AdvertisementUser _$AdvertisementUserFromJson(Map<String, dynamic> json) =>
+    AdvertisementUser(
+      id: (json['id'] as num?)?.toInt(),
+      firstName: json['first_name'] as String?,
+      lastName: json['last_name'] as String?,
+      phone: json['phone'] as String?,
+    );
+
+Map<String, dynamic> _$AdvertisementUserToJson(AdvertisementUser instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'first_name': instance.firstName,
+      'last_name': instance.lastName,
+      'phone': instance.phone,
+    };
+
+AdvertisementReview _$AdvertisementReviewFromJson(Map<String, dynamic> json) =>
+    AdvertisementReview(
+      id: (json['id'] as num?)?.toInt(),
+      rating: (json['rating'] as num?)?.toInt(),
+      review: json['review'] as String?,
+      userId: (json['user_id'] as num?)?.toInt(),
+      sellerId: (json['seller_id'] as num?)?.toInt(),
+      productId: (json['product_id'] as num?)?.toInt(),
+      createdAt: json['created_at'] as String?,
+      updatedAt: json['updated_at'] as String?,
+    );
+
+Map<String, dynamic> _$AdvertisementReviewToJson(
+        AdvertisementReview instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'rating': instance.rating,
+      'review': instance.review,
+      'user_id': instance.userId,
+      'seller_id': instance.sellerId,
+      'product_id': instance.productId,
+      'created_at': instance.createdAt,
+      'updated_at': instance.updatedAt,
+    };
+
+AdvertisementComment _$AdvertisementCommentFromJson(
+        Map<String, dynamic> json) =>
+    AdvertisementComment(
+      id: (json['id'] as num?)?.toInt(),
+      comment: json['comment'] as String?,
+      productId: (json['product_id'] as num?)?.toInt(),
+      userId: (json['user_id'] as num?)?.toInt(),
+      createdAt: json['created_at'] as String?,
+      updatedAt: json['updated_at'] as String?,
+    );
+
+Map<String, dynamic> _$AdvertisementCommentToJson(
+        AdvertisementComment instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'comment': instance.comment,
+      'product_id': instance.productId,
+      'user_id': instance.userId,
+      'created_at': instance.createdAt,
+      'updated_at': instance.updatedAt,
     };

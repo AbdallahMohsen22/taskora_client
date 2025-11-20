@@ -10,6 +10,8 @@ import 'package:taskora/features/ads/data/models/one_advertisement_details_respo
 import 'package:taskora/features/auctions/data/models/create_auction_response_model.dart';
 import 'package:taskora/features/auctions/data/models/get_all_auctions_response_model.dart';
 import 'package:taskora/features/auctions/data/models/one_auction_details_response_model.dart';
+import 'package:taskora/features/auctions/data/models/place_bid_request_body.dart';
+import 'package:taskora/features/auctions/data/models/place_bid_response_model.dart';
 import 'package:taskora/features/auth/login/data/model/login_request_model.dart';
 import 'package:taskora/features/auth/login/data/model/login_response_model.dart';
 import 'package:taskora/features/auth/profile/data/models/update_profile_request_model.dart';
@@ -246,6 +248,13 @@ abstract class ApiClient {
   Future<OneAuctionDetailsResponseModel> getOneAuction(
     @Path("auctionId") int auctionId,
   );
+
+  @GET(ApiConstants.placeBidEndPoint)
+  Future<PlaceBidResponseModel> placeBid(
+      @Path("auctionId") int auctionId,
+      @Body() PlaceBidRequestBody placeBidRequestBody,
+      );
+
 
   /// Wallet
   @GET(ApiConstants.getMyBalanceEndPoint)

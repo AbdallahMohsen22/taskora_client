@@ -13,6 +13,7 @@ class OneAuctionDetailsResponseModel {
 
   factory OneAuctionDetailsResponseModel.fromJson(Map<String, dynamic> json) =>
       _$OneAuctionDetailsResponseModelFromJson(json);
+
   final bool success;
   final String message;
   final AuctionDetailsData data;
@@ -29,12 +30,30 @@ class AuctionDetailsData {
     required this.price,
     required this.SKU,
     required this.location,
-    required this.status, required this.shortDescription, required this.description, required this.isDistinct, required this.type, required this.categoryId, required this.userId, required this.createdAt, required this.updatedAt, required this.viewsNumber, required this.auction, required this.images, required this.auctionBids, required this.category, required this.user, this.videoPath,
+    required this.status,
+    required this.shortDescription,
+    required this.description,
+    required this.isDistinct,
+    required this.type,
+    required this.categoryId,
+    required this.userId,
+    required this.createdAt,
+    required this.updatedAt,
+    required this.viewsNumber,
+    required this.auction,
+    required this.images,
+    required this.auctionBids,
+    required this.category,
+    required this.user,
+    required this.reviews,
+    required this.comments,
+    this.videoPath,
     this.sellerPhone,
   });
 
   factory AuctionDetailsData.fromJson(Map<String, dynamic> json) =>
       _$AuctionDetailsDataFromJson(json);
+
   final int id;
   final String title;
   final num price;
@@ -75,13 +94,19 @@ class AuctionDetailsData {
   final int viewsNumber;
 
   final AuctionModel auction;
+
   final List<ImageModel> images;
 
   @JsonKey(name: 'auction_bids')
   final List<dynamic> auctionBids;
 
   final CategoryModel category;
+
   final UserModel user;
+
+  final List<AuctionReviewModel> reviews;
+
+  final List<CommentModel> comments;
 
   Map<String, dynamic> toJson() => _$AuctionDetailsDataToJson(this);
 }
@@ -96,7 +121,9 @@ class LocationModel {
 
   factory LocationModel.fromJson(Map<String, dynamic> json) =>
       _$LocationModelFromJson(json);
+
   final String lat;
+
   @JsonKey(name: 'long')
   final String longValue;
 
@@ -109,7 +136,15 @@ class AuctionModel {
   AuctionModel({
     required this.id,
     required this.productId,
-    required this.date, required this.startTime, required this.endTime, required this.currentPrice, required this.minimumIncrease, required this.autoStartAfterEnd, required this.createdAt, required this.updatedAt, this.winnerId,
+    required this.date,
+    required this.startTime,
+    required this.endTime,
+    required this.currentPrice,
+    required this.minimumIncrease,
+    required this.autoStartAfterEnd,
+    required this.createdAt,
+    required this.updatedAt,
+    this.winnerId,
     this.userProductReceived,
     this.merchantProductReceived,
     this.winner,
@@ -117,6 +152,7 @@ class AuctionModel {
 
   factory AuctionModel.fromJson(Map<String, dynamic> json) =>
       _$AuctionModelFromJson(json);
+
   final int id;
 
   @JsonKey(name: 'product_id')
@@ -171,6 +207,7 @@ class ImageModel {
 
   factory ImageModel.fromJson(Map<String, dynamic> json) =>
       _$ImageModelFromJson(json);
+
   final int id;
   final String path;
 
@@ -194,6 +231,7 @@ class CategoryModel {
 
   factory CategoryModel.fromJson(Map<String, dynamic> json) =>
       _$CategoryModelFromJson(json);
+
   final int id;
 
   @JsonKey(name: 'name_ar')
@@ -217,6 +255,7 @@ class UserModel {
 
   factory UserModel.fromJson(Map<String, dynamic> json) =>
       _$UserModelFromJson(json);
+
   final int id;
 
   @JsonKey(name: 'first_name')
@@ -228,4 +267,76 @@ class UserModel {
   final String phone;
 
   Map<String, dynamic> toJson() => _$UserModelToJson(this);
+}
+
+@JsonSerializable()
+class AuctionReviewModel {
+
+  AuctionReviewModel({
+    required this.id,
+    required this.rating,
+    required this.review,
+    required this.userId,
+    required this.sellerId,
+    required this.productId,
+    required this.createdAt,
+    required this.updatedAt,
+  });
+
+  factory AuctionReviewModel.fromJson(Map<String, dynamic> json) =>
+      _$AuctionReviewModelFromJson(json);
+
+  final int id;
+  final int rating;
+  final String review;
+
+  @JsonKey(name: 'user_id')
+  final int userId;
+
+  @JsonKey(name: 'seller_id')
+  final int sellerId;
+
+  @JsonKey(name: 'product_id')
+  final int productId;
+
+  @JsonKey(name: 'created_at')
+  final String createdAt;
+
+  @JsonKey(name: 'updated_at')
+  final String updatedAt;
+
+  Map<String, dynamic> toJson() => _$AuctionReviewModelToJson(this);
+}
+
+@JsonSerializable()
+class CommentModel {
+
+  CommentModel({
+    required this.id,
+    required this.comment,
+    required this.productId,
+    required this.userId,
+    required this.createdAt,
+    required this.updatedAt,
+  });
+
+  factory CommentModel.fromJson(Map<String, dynamic> json) =>
+      _$CommentModelFromJson(json);
+
+  final int id;
+  final String comment;
+
+  @JsonKey(name: 'product_id')
+  final int productId;
+
+  @JsonKey(name: 'user_id')
+  final int userId;
+
+  @JsonKey(name: 'created_at')
+  final String createdAt;
+
+  @JsonKey(name: 'updated_at')
+  final String updatedAt;
+
+  Map<String, dynamic> toJson() => _$CommentModelToJson(this);
 }

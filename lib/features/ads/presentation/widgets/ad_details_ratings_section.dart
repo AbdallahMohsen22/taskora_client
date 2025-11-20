@@ -20,14 +20,17 @@ import 'package:taskora/features/comments/presentation/cubits/post_review_state.
 import 'package:taskora/features/main/home/presentation/widgets/carousel_service_widget.dart';
 import 'package:taskora/generated/assets.dart';
 import 'package:toastification/toastification.dart';
+import 'package:taskora/features/ads/data/models/one_advertisement_details_response_model.dart';
 
 class AdDetailsRatingsSection extends StatefulWidget {
   const AdDetailsRatingsSection({
     this.productId,
+    this.reviews,
     super.key,
   });
 
   final int? productId;
+  final List<AdvertisementReview>? reviews;
 
   @override
   State<AdDetailsRatingsSection> createState() =>
@@ -258,6 +261,30 @@ class _AdDetailsRatingsSectionState extends State<AdDetailsRatingsSection> {
           ),
           hGap25,
           const RatingSummaryItem(),
+          hGap20,
+          if (widget.reviews != null && widget.reviews!.isNotEmpty)
+            ...widget.reviews!.map(
+              (review) => Padding(
+                padding: const EdgeInsets.only(bottom: 15),
+                child: ReviewItem(
+                  review: ReviewModel(
+                    name: 'User ${review.userId ?? '—'}',
+                    imageUrl: Assets.imagesReviewImage,
+                    reviewText: review.review ?? '',
+                    rating: review.rating ?? 0,
+                    daysAgo: _formatDate(review.createdAt),
+                  ),
+                ),
+              ),
+            ),
+          if (widget.reviews == null || widget.reviews!.isEmpty)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 15),
+              child: Text(
+                context.tr.No_results_found,
+                style: CustomTextStyle.kTextStyleF14,
+              ),
+            ),
           hGap15,
           Align(
             alignment: Alignment.centerRight,
