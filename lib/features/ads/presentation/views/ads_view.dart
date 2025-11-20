@@ -105,47 +105,47 @@ class _AdsViewState extends State<AdsView> with SingleTickerProviderStateMixin {
                 ),
               ),
               SliverToBoxAdapter(child: hGap10),
-              SliverToBoxAdapter(
-                child: Padding(
-                  padding: EdgeInsets.symmetric(horizontal: Dimensions.p16.w),
-                  child: Row(
-                    children: [
-                      AdTabButton(
-                        tab: ListingTypeTabs.all,
-                        selectedTab: selectedTab,
-                        text: context.tr.all,
-                        onTap: () {
-                          setState(() {
-                            selectedTab = ListingTypeTabs.all;
-                          });
-                        },
-                      ),
-                      wGap10,
-                      AdTabButton(
-                        tab: ListingTypeTabs.daily,
-                        selectedTab: selectedTab,
-                        text: context.tr.daily,
-                        onTap: () {
-                          setState(() {
-                            selectedTab = ListingTypeTabs.daily;
-                          });
-                        },
-                      ),
-                      wGap10,
-                      AdTabButton(
-                        tab: ListingTypeTabs.weekly,
-                        selectedTab: selectedTab,
-                        text: context.tr.weekly,
-                        onTap: () {
-                          setState(() {
-                            selectedTab = ListingTypeTabs.weekly;
-                          });
-                        },
-                      ),
-                    ],
-                  ),
-                ),
-              ),
+              // SliverToBoxAdapter(
+              //   child: Padding(
+              //     padding: EdgeInsets.symmetric(horizontal: Dimensions.p16.w),
+              //     child: Row(
+              //       children: [
+              //         AdTabButton(
+              //           tab: ListingTypeTabs.all,
+              //           selectedTab: selectedTab,
+              //           text: context.tr.all,
+              //           onTap: () {
+              //             setState(() {
+              //               selectedTab = ListingTypeTabs.all;
+              //             });
+              //           },
+              //         ),
+              //         wGap10,
+              //         AdTabButton(
+              //           tab: ListingTypeTabs.daily,
+              //           selectedTab: selectedTab,
+              //           text: context.tr.daily,
+              //           onTap: () {
+              //             setState(() {
+              //               selectedTab = ListingTypeTabs.daily;
+              //             });
+              //           },
+              //         ),
+              //         wGap10,
+              //         AdTabButton(
+              //           tab: ListingTypeTabs.weekly,
+              //           selectedTab: selectedTab,
+              //           text: context.tr.weekly,
+              //           onTap: () {
+              //             setState(() {
+              //               selectedTab = ListingTypeTabs.weekly;
+              //             });
+              //           },
+              //         ),
+              //       ],
+              //     ),
+              //   ),
+              // ),
               SliverToBoxAdapter(child: hGap8),
               BlocBuilder<AdvertisementsCubit, AdvertisementsState>(
                 builder: (context, state) {

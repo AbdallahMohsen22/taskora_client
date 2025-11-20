@@ -83,4 +83,17 @@ class ApiConstants {
   /// Offers
   static const getAllOffersEndPoint = "v1/offers";
   static const getOneOfferEndPoint = "v1/get-coupon";
+
+  /// Comments
+  static const postCommentEndPoint = "v1/comments";
+  static const allProductCommentsEndPoint = "v1/comments/{productId}";
+  static const deleteProductCommentEndPoint = "v1/comments/{commentId}";
+  static const productAndAuctionReviewEndPoint = "v1/products/{productId}/review";
+
+
+  static const incrementViewsNumberEndPoint = "v1/products/{productId}/increment-views";
+
+  /// Wallet
+  static const chargeWalletEndPoint = "v1/wallets/charge";
+
 }

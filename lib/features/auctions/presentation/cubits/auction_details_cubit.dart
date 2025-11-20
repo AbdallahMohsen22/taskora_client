@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:taskora/core/dependency_injection/injector.dart';
@@ -26,6 +28,8 @@ class AuctionDetailsCubit extends Cubit<AuctionDetailsState> {
           ),
         );
         logI('Loaded auction details successfully');
+
+        unawaited(_incrementViewsNumber(auctionId));
       } else {
         emit(
           AuctionDetailsState.error(
@@ -42,5 +46,14 @@ class AuctionDetailsCubit extends Cubit<AuctionDetailsState> {
 
   void refreshAuctionDetails(int auctionId) {
     loadAuctionDetails(auctionId);
+  }
+
+  Future<void> _incrementViewsNumber(int productId) async {
+    try {
+      await _auctionsRepository.incrementViewsNumber(productId);
+      logI('Incremented auction views for id: $productId');
+    } catch (error) {
+      logW('Failed to increment auction views: $error');
+    }
   }
 }

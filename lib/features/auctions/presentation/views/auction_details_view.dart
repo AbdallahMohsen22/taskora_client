@@ -8,7 +8,6 @@ import 'package:taskora/core/dependency_injection/injector.dart';
 import 'package:taskora/core/extensions/context_extensions.dart';
 import 'package:taskora/core/helpers/location_provider.dart';
 import 'package:taskora/core/shared/enums.dart';
-import 'package:taskora/core/shared/widgets/custom_form_field.dart';
 import 'package:taskora/core/shared/widgets/custom_sliver_app_bar.dart';
 import 'package:taskora/core/shared/widgets/gaps.dart';
 import 'package:taskora/core/theme/app_colors.dart';
@@ -21,6 +20,8 @@ import 'package:taskora/features/auctions/presentation/cubits/auction_details_cu
 import 'package:taskora/features/auctions/presentation/cubits/auction_details_state.dart';
 import 'package:taskora/features/auctions/presentation/widgets/auction_video_section.dart';
 import 'package:taskora/features/auctions/presentation/widgets/auctions_comments_section.dart';
+import 'package:taskora/features/comments/presentation/cubits/comments_cubit.dart';
+import 'package:taskora/features/comments/presentation/cubits/post_comment_cubit.dart';
 import 'package:taskora/features/listings/presentation/widgets/contact_the_advertiser_section.dart';
 import 'package:taskora/features/listings/presentation/widgets/listing_type_advantages_section.dart';
 import 'package:taskora/features/listings/presentation/widgets/listing_type_details_image_section.dart';
@@ -290,54 +291,30 @@ class _AuctionDetailsViewState extends State<AuctionDetailsView> {
                               ),
                             ),
                             hGap15,
-                            ElevatedButton(
-                              style: ElevatedButton.styleFrom(
-                                backgroundColor: AppColors.white,
-                                foregroundColor: AppColors.primaryBlue,
-                                elevation: 0,
-                              ),
-                              onPressed: () {},
-                              child: Text(
-                                context.tr.secure_payment,
-                              ),
-                            ),
-                            hGap15,
-                            const AuctionsCommentsSection(),
-                            hGap10,
-                            ElevatedButton(
-                              style: ElevatedButton.styleFrom(
-                                elevation: 0,
-                                backgroundColor: AppColors.white,
-                                foregroundColor: AppColors.primaryBlue,
-                                side: const BorderSide(
-                                  color: AppColors.primaryBlue,
+                            // ElevatedButton(
+                            //   style: ElevatedButton.styleFrom(
+                            //     backgroundColor: AppColors.white,
+                            //     foregroundColor: AppColors.primaryBlue,
+                            //     elevation: 0,
+                            //   ),
+                            //   onPressed: () {},
+                            //   child: Text(
+                            //     context.tr.secure_payment,
+                            //   ),
+                            // ),
+                             hGap15,
+                            MultiBlocProvider(
+                              providers: [
+                                BlocProvider(
+                                  create: (_) => di<CommentsCubit>()
+                                    ..loadComments(auctionDetails.id),
                                 ),
-                              ),
-                              onPressed: () {},
-                              child: Text(context.tr.show_all),
-                            ),
-                            hGap20,
-                            CustomFormField(
-                              hint: context.tr.comment,
-                              stream: const Stream.empty(),
-                              maxLines: 4,
-                              onChanged: (value) {},
-                              trailingButton: SizedBox(
-                                width: 50.w,
-                                height: 40.h,
-                                child: Align(
-                                  alignment: Alignment.centerRight,
-                                  child: ElevatedButton(
-                                    onPressed: () {},
-                                    child: Text(
-                                      context.tr.review,
-                                      style: CustomTextStyle.kTextStyleF10
-                                          .copyWith(
-                                            color: AppColors.white,
-                                          ),
-                                    ),
-                                  ),
+                                BlocProvider(
+                                  create: (_) => di<PostCommentCubit>(),
                                 ),
+                              ],
+                              child: AuctionsCommentsSection(
+                                productId: auctionDetails.id,
                               ),
                             ),
                             hGap20,

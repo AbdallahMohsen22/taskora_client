@@ -5,6 +5,7 @@ import 'package:retrofit/retrofit.dart';
 import 'package:taskora/core/constants/api_constants.dart';
 import 'package:taskora/features/ads/data/create_advertisement_response_model.dart';
 import 'package:taskora/features/ads/data/models/get_all_advertisement_response_model.dart';
+import 'package:taskora/features/ads/data/models/increment_views_number_response_model.dart';
 import 'package:taskora/features/ads/data/models/one_advertisement_details_response_model.dart';
 import 'package:taskora/features/auctions/data/models/create_auction_response_model.dart';
 import 'package:taskora/features/auctions/data/models/get_all_auctions_response_model.dart';
@@ -21,6 +22,12 @@ import 'package:taskora/features/auth/verify_account/data/models/verify_account_
 import 'package:taskora/features/auth/verify_account/data/models/verify_account_response_model.dart';
 import 'package:taskora/features/booking/data/models/review_order_request_model.dart';
 import 'package:taskora/features/booking/data/models/review_order_response_model.dart';
+import 'package:taskora/features/comments/data/models/delete_comment_response_model.dart';
+import 'package:taskora/features/comments/data/models/get_comments_response_model.dart';
+import 'package:taskora/features/comments/data/models/post_comment_request_body.dart';
+import 'package:taskora/features/comments/data/models/post_comment_response_model.dart';
+import 'package:taskora/features/comments/data/models/review_request_body.dart';
+import 'package:taskora/features/comments/data/models/review_response_model.dart';
 import 'package:taskora/features/gifts/data/models/get_all_gift_cards_response_model.dart';
 import 'package:taskora/features/gifts/data/models/get_received_gifts_response_model.dart';
 import 'package:taskora/features/gifts/data/models/get_sent_gifts_response_model.dart';
@@ -50,6 +57,8 @@ import 'package:taskora/features/service_details/data/models/additional_services
 import 'package:taskora/features/service_details/data/models/services_details_response_model.dart';
 import 'package:taskora/features/services/data/models/get_all_services_response_model.dart';
 import 'package:taskora/features/sliders/data/models/sliders_response_model.dart';
+import 'package:taskora/features/wallet/data/models/charge_wallet_request_body.dart';
+import 'package:taskora/features/wallet/data/models/charge_wallet_response_model.dart';
 import 'package:taskora/features/wallet/data/models/get_balance_response_model.dart';
 
 part 'api_client.g.dart';
@@ -249,5 +258,42 @@ abstract class ApiClient {
   @GET(ApiConstants.getOneOfferEndPoint)
   Future<GetAllOffersResponseModel> getOneOffer(
     @Query("coupon") String coupon,
+      );
+
+
+  /// Comments
+  @POST(ApiConstants.postCommentEndPoint)
+  Future<PostCommentResponseModel> postComment(
+      @Body() PostCommentRequestBody postCommentRequestBody,
+      );
+
+  @GET(ApiConstants.allProductCommentsEndPoint)
+  Future<GetCommentsResponseModel> allProductComments(
+      @Path("productId") int productId,
+      );
+
+  @DELETE(ApiConstants.deleteProductCommentEndPoint)
+  Future<DeleteCommentResponseModel> deleteProductComment(
+      @Path("commentId") int commentId,
+      );
+
+
+  /// Reviews
+  @POST(ApiConstants.productAndAuctionReviewEndPoint)
+  Future<ReviewResponseModel> postReview(
+      @Path("productId") int productId,
+      @Body() ReviewRequestBody reviewRequestBody,
+      );
+
+
+  @GET(ApiConstants.incrementViewsNumberEndPoint)
+  Future<IncrementViewsNumberResponseModel> incrementViewsNumber(
+      @Path("productId") int productId,
+      );
+
+
+  @PATCH(ApiConstants.chargeWalletEndPoint)
+  Future<ChargeWalletResponseModel> chargeWallet(
+      @Body() ChargeWalletRequestBody chargeWalletRequestBody,
       );
 }

@@ -61,6 +61,14 @@ import 'package:taskora/features/auth/verify_account/presentation/cubits/verify_
     as _i287;
 import 'package:taskora/features/booking/presentation/cubits/review_order_cubit.dart'
     as _i139;
+import 'package:taskora/features/comments/data/repositories/comments_repository.dart'
+    as _i44;
+import 'package:taskora/features/comments/presentation/cubits/comments_cubit.dart'
+    as _i901;
+import 'package:taskora/features/comments/presentation/cubits/post_comment_cubit.dart'
+    as _i155;
+import 'package:taskora/features/comments/presentation/cubits/post_review_cubit.dart'
+    as _i300;
 import 'package:taskora/features/gifts/data/repositories/gift_cards_repository.dart'
     as _i392;
 import 'package:taskora/features/gifts/data/repositories/send_gift_repository.dart'
@@ -141,6 +149,8 @@ import 'package:taskora/features/wallet/data/repositories/wallet_repository.dart
     as _i126;
 import 'package:taskora/features/wallet/presentation/cubits/balance_cubit.dart'
     as _i767;
+import 'package:taskora/features/wallet/presentation/cubits/charge_wallet_cubit.dart'
+    as _i507;
 
 extension GetItInjectableX on _i174.GetIt {
 // initializes the registration of main-scope dependencies inside of GetIt
@@ -186,8 +196,12 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i604.AuctionsCubit>(() => appModule.auctionsCubit);
     gh.factory<_i116.CreateAuctionCubit>(() => appModule.createAuctionCubit);
     gh.factory<_i47.AuctionDetailsCubit>(() => appModule.auctionDetailsCubit);
+    gh.factory<_i901.CommentsCubit>(() => appModule.commentsCubit);
+    gh.factory<_i155.PostCommentCubit>(() => appModule.postCommentCubit);
+    gh.factory<_i300.PostReviewCubit>(() => appModule.postReviewCubit);
     gh.factory<_i247.SearchCubit>(() => appModule.searchCubit);
     gh.factory<_i767.BalanceCubit>(() => appModule.balanceCubit);
+    gh.factory<_i507.ChargeWalletCubit>(() => appModule.chargeWalletCubit);
     await gh.factoryAsync<_i361.Dio>(
       () => appModule.dio,
       preResolve: true,
@@ -232,6 +246,8 @@ extension GetItInjectableX on _i174.GetIt {
         () => appModule.getAdvertisementsRepository(gh<_i848.ApiClient>()));
     gh.factory<_i838.AuctionsRepository>(
         () => appModule.getAuctionsRepository(gh<_i848.ApiClient>()));
+    gh.factory<_i44.CommentsRepository>(
+        () => appModule.getCommentsRepository(gh<_i848.ApiClient>()));
     gh.factory<_i644.ServicesRepository>(
         () => appModule.getServicesRepository(gh<_i848.ApiClient>()));
     gh.factory<_i41.LoginRepository>(

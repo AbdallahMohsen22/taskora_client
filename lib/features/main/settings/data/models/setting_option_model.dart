@@ -74,13 +74,15 @@ List<SettingOption> getSettingsOptions(BuildContext context) => [
     title: context.tr.privacyPolicy,
     onTap: () => context.pushNamed(Routes.privacyPolicy),
   ),
-  SettingOption(title: context.tr.terms_of_use, onTap: () {}),
+  SettingOption(title: context.tr.chargeYourBalance, onTap: () {
+    context.pushNamed(Routes.chargeBalanceView);
+  }),
   SettingOption(
     title: context.tr.about_app,
     onTap: () => context.pushNamed(Routes.aboutApp),
   ),
-  SettingOption(title: context.tr.alerts, onTap: () {}),
-  SettingOption(title: context.tr.updates, onTap: () {}),
+  //SettingOption(title: context.tr.alerts, onTap: () {}),
+  //SettingOption(title: context.tr.updates, onTap: () {}),
   SettingOption(
     title: context.tr.change_language,
     onTap: () => context.read<LanguageCubit>().toggleLanguage(),

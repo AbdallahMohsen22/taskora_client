@@ -82,7 +82,7 @@ class _CustomSliverAppBarState extends State<CustomSliverAppBar> {
                   children: [
                     GestureDetector(
                       onTap: () {
-                        context.pushNamed(Routes.cart);
+                        //context.pushNamed(Routes.chargeBalanceView);
                       },
                       child: SvgPicture.asset(Assets.svgsCart),
                     ),

@@ -3,14 +3,20 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:taskora/core/shared/widgets/gaps.dart';
 import 'package:taskora/core/theme/app_colors.dart';
 import 'package:taskora/core/theme/app_text_styles.dart';
-import 'package:taskora/features/auctions/data/models/auction_comment_model.dart';
+import 'package:intl/intl.dart';
+import 'package:taskora/features/comments/data/models/get_comments_response_model.dart';
+import 'package:taskora/generated/assets.dart';
 
 class AuctionCommentItem extends StatelessWidget {
   const AuctionCommentItem({required this.comment, super.key});
-  final AuctionCommentModel comment;
+
+  final CommentItem comment;
 
   @override
   Widget build(BuildContext context) {
+    final userName = _formatUserName(comment.user);
+    final createdAt = _formatDate(comment.createdAt);
+
     return Container(
       margin: EdgeInsets.only(bottom: 20.h),
       padding: EdgeInsets.all(12.r),
@@ -26,11 +32,11 @@ class AuctionCommentItem extends StatelessWidget {
             children: [
               CircleAvatar(
                 radius: 18.sp,
-                backgroundImage: AssetImage(comment.imageUrl),
+                backgroundImage: const AssetImage(Assets.imagesReviewImage),
               ),
               wGap10,
               Text(
-                comment.name,
+                userName,
                 style: CustomTextStyle.kTextStyleF12.copyWith(
                   fontWeight: FontWeight.bold,
                 ),
@@ -41,7 +47,7 @@ class AuctionCommentItem extends StatelessWidget {
           Align(
             alignment: Alignment.centerRight,
             child: Text(
-              comment.commentText,
+              comment.comment ?? '',
               style: CustomTextStyle.kTextStyleF11,
             ),
           ),
@@ -49,7 +55,7 @@ class AuctionCommentItem extends StatelessWidget {
           Align(
             alignment: AlignmentDirectional.centerEnd,
             child: Text(
-              comment.timeAgo,
+              createdAt,
               style: CustomTextStyle.kTextStyleF12.copyWith(
                 color: AppColors.primaryBlue,
               ),
@@ -58,5 +64,19 @@ class AuctionCommentItem extends StatelessWidget {
         ],
       ),
     );
+  }
+
+  String _formatUserName(CommentUser? user) {
+    final first = user?.firstName?.trim() ?? '';
+    final last = user?.lastName?.trim() ?? '';
+    final name = [first, last].where((value) => value.isNotEmpty).join(' ');
+    return name.isEmpty ? '—' : name;
+  }
+
+  String _formatDate(String? value) {
+    if (value == null || value.isEmpty) return '';
+    final parsed = DateTime.tryParse(value);
+    if (parsed == null) return value;
+    return DateFormat('dd MMM yyyy, HH:mm').format(parsed.toLocal());
   }
 }

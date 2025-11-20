@@ -23,20 +23,20 @@ class ReviewItem extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.end,
         children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.end,
-            children: List.generate(
-              5,
-              (index) => Icon(
-                Icons.star,
-                color: index < review.rating
-                    ? AppColors.brightYellow
-                    : AppColors.grey.shade400,
-                size: 20.sp,
-              ),
-            ),
-          ),
-          hGap10,
+          // Row(
+          //   mainAxisAlignment: MainAxisAlignment.end,
+          //   children: List.generate(
+          //     5,
+          //     (index) => Icon(
+          //       Icons.star,
+          //       color: index < review.rating
+          //           ? AppColors.brightYellow
+          //           : AppColors.grey.shade400,
+          //       size: 20.sp,
+          //     ),
+          //   ),
+          // ),
+          // hGap10,
           Row(
             mainAxisAlignment: MainAxisAlignment.end,
             children: [

@@ -37,4 +37,5 @@ class Routes {
   static const String packageSubscription = '/packageSubscriptionView';
   static const String paymentWebView = '/paymentWebView';
   static const String search = '/searchView';
+  static const String chargeBalanceView = '/chargeBalanceView';
 }

@@ -4,7 +4,6 @@ import 'package:taskora/core/constants/api_constants.dart';
 import 'package:taskora/core/dependency_injection/injector.dart';
 import 'package:taskora/core/extensions/context_extensions.dart';
 import 'package:taskora/core/helpers/location_provider.dart';
-import 'package:taskora/core/router/routes.dart';
 import 'package:taskora/core/shared/enums.dart';
 import 'package:taskora/core/shared/widgets/custom_sliver_app_bar.dart';
 import 'package:taskora/core/shared/widgets/gaps.dart';
@@ -13,6 +12,9 @@ import 'package:taskora/core/utils/dimensions.dart';
 import 'package:taskora/features/ads/presentation/cubits/ad_details_cubit.dart';
 import 'package:taskora/features/ads/presentation/cubits/ad_details_state.dart';
 import 'package:taskora/features/ads/presentation/widgets/ad_details_ratings_section.dart';
+import 'package:taskora/features/comments/presentation/cubits/comments_cubit.dart';
+import 'package:taskora/features/comments/presentation/cubits/post_comment_cubit.dart';
+import 'package:taskora/features/comments/presentation/cubits/post_review_cubit.dart';
 import 'package:taskora/features/listings/presentation/widgets/contact_the_advertiser_section.dart';
 import 'package:taskora/features/listings/presentation/widgets/listing_type_advantages_section.dart';
 import 'package:taskora/features/listings/presentation/widgets/listing_type_details_image_section.dart';
@@ -119,6 +121,7 @@ class _AdDetailsViewState extends State<AdDetailsView> {
                               ListingTypeDetailsSection(
                                 listingType: ListingType.advertisement,
                                 price: advertisementDetails.price,
+                                adTitle: advertisementDetails.title,
                               ),
                               hGap25,
                               const ContactTheAdvertiserSection(),
@@ -133,22 +136,43 @@ class _AdDetailsViewState extends State<AdDetailsView> {
                                 location: advertisementDetails.location,
                               ),
                               hGap25,
-                              ElevatedButton(
-                                style: ElevatedButton.styleFrom(
-                                  elevation: 0,
-                                  backgroundColor: AppColors.white,
-                                  foregroundColor: AppColors.primaryBlue,
-                                  side: const BorderSide(
-                                    color: AppColors.primaryBlue,
-                                  ),
-                                ),
-                                onPressed: () {
-                                  context.pushNamed(Routes.firstStepBooking);
-                                },
-                                child: Text(context.tr.secure_payment),
-                              ),
+                              // ElevatedButton(
+                              //   style: ElevatedButton.styleFrom(
+                              //     elevation: 0,
+                              //     backgroundColor: AppColors.white,
+                              //     foregroundColor: AppColors.primaryBlue,
+                              //     side: const BorderSide(
+                              //       color: AppColors.primaryBlue,
+                              //     ),
+                              //   ),
+                              //   onPressed: () {
+                              //     //context.pushNamed(Routes.firstStepBooking);
+                              //   },
+                              //   child: Text(context.tr.secure_payment),
+                              // ),
                               hGap25,
-                              const AdDetailsRatingsSection(),
+                              if (advertisementDetails.id != null)
+                                MultiBlocProvider(
+                                  providers: [
+                                    BlocProvider(
+                                      create: (_) => di<CommentsCubit>()
+                                        ..loadComments(
+                                          advertisementDetails.id!,
+                                        ),
+                                    ),
+                                    BlocProvider(
+                                      create: (_) => di<PostCommentCubit>(),
+                                    ),
+                                    BlocProvider(
+                                      create: (_) => PostReviewCubit(),
+                                    ),
+                                  ],
+                                  child: AdDetailsRatingsSection(
+                                    productId: advertisementDetails.id!,
+                                  ),
+                                )
+                              else
+                                const SizedBox.shrink(),
                               hGap25,
                             ],
                           ),

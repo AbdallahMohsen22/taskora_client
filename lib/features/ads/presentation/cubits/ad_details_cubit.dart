@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:taskora/core/dependency_injection/injector.dart';
@@ -29,6 +31,8 @@ class AdDetailsCubit extends Cubit<AdDetailsState> {
           ),
         );
         logI('Loaded advertisement details successfully');
+
+        unawaited(_incrementViewsNumber(advertisementId));
       } else {
         emit(
           AdDetailsState.error(
@@ -45,5 +49,14 @@ class AdDetailsCubit extends Cubit<AdDetailsState> {
 
   void refreshAdvertisementDetails(int advertisementId) {
     loadAdvertisementDetails(advertisementId);
+  }
+
+  Future<void> _incrementViewsNumber(int productId) async {
+    try {
+      await _advertisementsRepository.incrementViewsNumber(productId);
+      logI('Incremented advertisement views for id: $productId');
+    } catch (error) {
+      logW('Failed to increment advertisement views: $error');
+    }
   }
 }

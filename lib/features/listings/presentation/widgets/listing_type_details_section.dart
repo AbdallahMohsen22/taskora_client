@@ -12,10 +12,12 @@ class ListingTypeDetailsSection extends StatelessWidget {
   const ListingTypeDetailsSection({
     required this.listingType,
     this.price,
+    this.adTitle,
     super.key,
   });
   final ListingType listingType;
   final int? price;
+  final String? adTitle;
 
   @override
   Widget build(BuildContext context) {
@@ -73,11 +75,11 @@ class ListingTypeDetailsSection extends StatelessWidget {
         if (listingType == ListingType.advertisement)
           SizedBox(
             height: 50.h,
-            width: 50.w,
+            //width: 50.w,
             child: ElevatedButton(
               onPressed: () {},
               child: Text(
-                context.tr.purpose_rent,
+                adTitle ?? "",
                 style: CustomTextStyle.kTextStyleF12.copyWith(
                   fontWeight: FontWeight.w600,
                   color: AppColors.white,

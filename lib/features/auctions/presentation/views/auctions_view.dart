@@ -89,90 +89,90 @@ class _AuctionsViewState extends State<AuctionsView> {
                 ),
               ),
               SliverToBoxAdapter(child: hGap20),
-              SliverToBoxAdapter(
-                child: Padding(
-                  padding: EdgeInsets.symmetric(horizontal: Dimensions.p8.w),
-                  child: Row(
-                    children: [
-                      GestureDetector(
-                        onTap: () => setState(() {
-                          selectedListingType = ListingTypeTabs.all;
-                        }),
-                        child: ListingTypeLayoutButton(
-                          text: context.tr.all,
-                          selected: isListingTypeSelected(ListingTypeTabs.all),
-                        ),
-                      ),
-                      wGap5,
-                      GestureDetector(
-                        onTap: () => setState(() {
-                          selectedListingType = ListingTypeTabs.daily;
-                        }),
-                        child: ListingTypeLayoutButton(
-                          text: context.tr.daily,
-                          selected: isListingTypeSelected(
-                            ListingTypeTabs.daily,
-                          ),
-                        ),
-                      ),
-                      wGap5,
-                      GestureDetector(
-                        onTap: () => setState(() {
-                          selectedListingType = ListingTypeTabs.weekly;
-                        }),
-                        child: ListingTypeLayoutButton(
-                          text: context.tr.weekly,
-                          selected: isListingTypeSelected(
-                            ListingTypeTabs.weekly,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
+              // SliverToBoxAdapter(
+              //   child: Padding(
+              //     padding: EdgeInsets.symmetric(horizontal: Dimensions.p8.w),
+              //     child: Row(
+              //       children: [
+              //         GestureDetector(
+              //           onTap: () => setState(() {
+              //             selectedListingType = ListingTypeTabs.all;
+              //           }),
+              //           child: ListingTypeLayoutButton(
+              //             text: context.tr.all,
+              //             selected: isListingTypeSelected(ListingTypeTabs.all),
+              //           ),
+              //         ),
+              //         wGap5,
+              //         GestureDetector(
+              //           onTap: () => setState(() {
+              //             selectedListingType = ListingTypeTabs.daily;
+              //           }),
+              //           child: ListingTypeLayoutButton(
+              //             text: context.tr.daily,
+              //             selected: isListingTypeSelected(
+              //               ListingTypeTabs.daily,
+              //             ),
+              //           ),
+              //         ),
+              //         wGap5,
+              //         GestureDetector(
+              //           onTap: () => setState(() {
+              //             selectedListingType = ListingTypeTabs.weekly;
+              //           }),
+              //           child: ListingTypeLayoutButton(
+              //             text: context.tr.weekly,
+              //             selected: isListingTypeSelected(
+              //               ListingTypeTabs.weekly,
+              //             ),
+              //           ),
+              //         ),
+              //       ],
+              //     ),
+              //   ),
+              // ),
               SliverToBoxAdapter(child: hGap20),
-              SliverToBoxAdapter(
-                child: Padding(
-                  padding: EdgeInsets.symmetric(horizontal: Dimensions.p16.w),
-                  child: Row(
-                    children: [
-                      AuctionTabButton(
-                        tab: AuctionTabs.all,
-                        selectedTab: selectedTab,
-                        text: context.tr.all,
-                        onTap: () {
-                          setState(() {
-                            selectedTab = AuctionTabs.all;
-                          });
-                        },
-                      ),
-                      wGap10,
-                      AuctionTabButton(
-                        tab: AuctionTabs.previousAuctions,
-                        selectedTab: selectedTab,
-                        text: context.tr.previous_auctions,
-                        onTap: () {
-                          setState(() {
-                            selectedTab = AuctionTabs.previousAuctions;
-                          });
-                        },
-                      ),
-                      wGap10,
-                      AuctionTabButton(
-                        tab: AuctionTabs.roamingAuctions,
-                        selectedTab: selectedTab,
-                        text: context.tr.roaming_auctions,
-                        onTap: () {
-                          setState(() {
-                            selectedTab = AuctionTabs.roamingAuctions;
-                          });
-                        },
-                      ),
-                    ],
-                  ),
-                ),
-              ),
+              // SliverToBoxAdapter(
+              //   child: Padding(
+              //     padding: EdgeInsets.symmetric(horizontal: Dimensions.p16.w),
+              //     child: Row(
+              //       children: [
+              //         AuctionTabButton(
+              //           tab: AuctionTabs.all,
+              //           selectedTab: selectedTab,
+              //           text: context.tr.all,
+              //           onTap: () {
+              //             setState(() {
+              //               selectedTab = AuctionTabs.all;
+              //             });
+              //           },
+              //         ),
+              //         wGap10,
+              //         AuctionTabButton(
+              //           tab: AuctionTabs.previousAuctions,
+              //           selectedTab: selectedTab,
+              //           text: context.tr.previous_auctions,
+              //           onTap: () {
+              //             setState(() {
+              //               selectedTab = AuctionTabs.previousAuctions;
+              //             });
+              //           },
+              //         ),
+              //         wGap10,
+              //         AuctionTabButton(
+              //           tab: AuctionTabs.roamingAuctions,
+              //           selectedTab: selectedTab,
+              //           text: context.tr.roaming_auctions,
+              //           onTap: () {
+              //             setState(() {
+              //               selectedTab = AuctionTabs.roamingAuctions;
+              //             });
+              //           },
+              //         ),
+              //       ],
+              //     ),
+              //   ),
+              // ),
               SliverToBoxAdapter(child: hGap8),
               BlocBuilder<AuctionsCubit, AuctionsState>(
                 builder: (context, state) {

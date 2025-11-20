@@ -25,6 +25,10 @@ import 'package:taskora/features/auth/register/presentation/cubits/register_cubi
 import 'package:taskora/features/auth/verify_account/presentation/cubits/resend_otp_cubit.dart';
 import 'package:taskora/features/auth/verify_account/presentation/cubits/verify_account_cubit.dart';
 import 'package:taskora/features/booking/presentation/cubits/review_order_cubit.dart';
+import 'package:taskora/features/comments/data/repositories/comments_repository.dart';
+import 'package:taskora/features/comments/presentation/cubits/comments_cubit.dart';
+import 'package:taskora/features/comments/presentation/cubits/post_comment_cubit.dart';
+import 'package:taskora/features/comments/presentation/cubits/post_review_cubit.dart';
 import 'package:taskora/features/gifts/data/repositories/send_gift_repository.dart';
 import 'package:taskora/features/gifts/presentation/cubits/send_gift_cubit.dart';
 import 'package:taskora/features/location/data/repositories/location_update_repository.dart';
@@ -58,6 +62,7 @@ import 'package:taskora/features/services/data/repositories/services_repository.
 import 'package:taskora/features/sliders/presentation/cubits/sliders_cubit.dart';
 import 'package:taskora/features/wallet/data/repositories/wallet_repository.dart';
 import 'package:taskora/features/wallet/presentation/cubits/balance_cubit.dart';
+import 'package:taskora/features/wallet/presentation/cubits/charge_wallet_cubit.dart';
 
 @module
 abstract class AppModule {
@@ -237,6 +242,20 @@ abstract class AppModule {
   @injectable
   AuctionDetailsCubit get auctionDetailsCubit => AuctionDetailsCubit();
 
+  /// <!------ Comments ------->
+  @factoryMethod
+  CommentsRepository getCommentsRepository(ApiClient apiClient) =>
+      CommentsRepository(apiClient);
+
+  @injectable
+  CommentsCubit get commentsCubit => CommentsCubit();
+
+  @injectable
+  PostCommentCubit get postCommentCubit => PostCommentCubit();
+
+  @injectable
+  PostReviewCubit get postReviewCubit => PostReviewCubit();
+
   /// <!------ Services ------->
   @factoryMethod
   ServicesRepository getServicesRepository(
@@ -253,6 +272,9 @@ abstract class AppModule {
 
   @injectable
   BalanceCubit get balanceCubit => BalanceCubit();
+
+  @injectable
+  ChargeWalletCubit get chargeWalletCubit => ChargeWalletCubit();
 
   // FCM Token Cubit provided via @injectable on the cubit class
 

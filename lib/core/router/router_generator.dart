@@ -55,6 +55,7 @@ import 'package:taskora/features/search/presentation/cubits/search_cubit.dart';
 import 'package:taskora/features/search/presentation/views/search_screen.dart';
 import 'package:taskora/features/service_details/presentation/views/service_details_view.dart';
 import 'package:taskora/features/services/presentation/views/services_page.dart';
+import 'package:taskora/features/wallet/presentation/views/charge_balance_view.dart';
 import 'package:taskora/main_view.dart';
 import 'package:universal_platform/universal_platform.dart';
 
@@ -248,6 +249,8 @@ class AppRouters {
         return _buildRoute(const AuctionDetailsView(), isIOS, settings);
       case Routes.selectLocationView:
         return _buildRoute(const SelectLocationView(), isIOS, settings);
+        case Routes.chargeBalanceView:
+        return _buildRoute(const ChargeBalanceView(), isIOS, settings);
       case Routes.addNewLocation:
         return _buildRoute(
           BlocProvider(
