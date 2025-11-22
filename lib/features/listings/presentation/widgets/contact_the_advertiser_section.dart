@@ -6,12 +6,16 @@ import 'package:taskora/core/shared/widgets/gaps.dart';
 import 'package:taskora/core/theme/app_colors.dart';
 import 'package:taskora/core/theme/app_text_styles.dart';
 import 'package:taskora/core/utils/dimensions.dart';
+import 'package:taskora/core/utils/intent_utils.dart';
 import 'package:taskora/generated/assets.dart';
 
 class ContactTheAdvertiserSection extends StatelessWidget {
   const ContactTheAdvertiserSection({
     super.key,
+    this.phoneNumber,
   });
+
+  final String? phoneNumber;
 
   @override
   Widget build(BuildContext context) {
@@ -56,11 +60,18 @@ class ContactTheAdvertiserSection extends StatelessWidget {
                 ),
               ),
               wGap10,
-              SvgPicture.asset(
-                Assets.svgsCall,
-                colorFilter: const ColorFilter.mode(
-                  AppColors.primaryBlue,
-                  BlendMode.srcIn,
+              GestureDetector(
+                onTap: phoneNumber != null && phoneNumber!.isNotEmpty
+                    ? () => IntentUtils.makePhoneCall(phoneNumber!)
+                    : null,
+                child: SvgPicture.asset(
+                  Assets.svgsCall,
+                  colorFilter: ColorFilter.mode(
+                    phoneNumber != null && phoneNumber!.isNotEmpty
+                        ? AppColors.primaryBlue
+                        : AppColors.grey.shade400,
+                    BlendMode.srcIn,
+                  ),
                 ),
               ),
             ],

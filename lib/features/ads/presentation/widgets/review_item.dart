@@ -23,20 +23,22 @@ class ReviewItem extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.end,
         children: [
-          // Row(
-          //   mainAxisAlignment: MainAxisAlignment.end,
-          //   children: List.generate(
-          //     5,
-          //     (index) => Icon(
-          //       Icons.star,
-          //       color: index < review.rating
-          //           ? AppColors.brightYellow
-          //           : AppColors.grey.shade400,
-          //       size: 20.sp,
-          //     ),
-          //   ),
-          // ),
-          // hGap10,
+          if (review.rating > 0) ...[
+            Row(
+              mainAxisAlignment: MainAxisAlignment.end,
+              children: List.generate(
+                5,
+                (index) => Icon(
+                  Icons.star,
+                  color: index < review.rating
+                      ? AppColors.brightYellow
+                      : AppColors.grey.shade400,
+                  size: 20.sp,
+                ),
+              ),
+            ),
+            hGap10,
+          ],
           Row(
             mainAxisAlignment: MainAxisAlignment.end,
             children: [
@@ -49,7 +51,12 @@ class ReviewItem extends StatelessWidget {
               wGap10,
               CircleAvatar(
                 radius: 18.sp,
-                backgroundImage: AssetImage(review.imageUrl),
+                backgroundColor: AppColors.grey.shade300,
+                child: Icon(
+                  Icons.person,
+                  color: AppColors.grey.shade600,
+                  size: 20.sp,
+                ),
               ),
             ],
           ),

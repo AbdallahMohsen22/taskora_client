@@ -26,20 +26,20 @@ class AuctionDetailsData {
 
   AuctionDetailsData({
     required this.id,
-    required this.title,
-    required this.price,
-    required this.SKU,
-    required this.location,
+    this.title,
+    this.price,
+    this.SKU,
+    this.location,
     required this.status,
-    required this.shortDescription,
-    required this.description,
-    required this.isDistinct,
-    required this.type,
-    required this.categoryId,
-    required this.userId,
-    required this.createdAt,
-    required this.updatedAt,
-    required this.viewsNumber,
+    this.shortDescription,
+    this.description,
+    this.isDistinct,
+    this.type,
+    this.categoryId,
+    this.userId,
+    this.createdAt,
+    this.updatedAt,
+    this.viewsNumber,
     required this.auction,
     required this.images,
     required this.auctionBids,
@@ -55,10 +55,10 @@ class AuctionDetailsData {
       _$AuctionDetailsDataFromJson(json);
 
   final int id;
-  final String title;
-  final num price;
-  final String SKU;
-  final LocationModel location;
+  final String? title;
+  final num? price;
+  final String? SKU;
+  final LocationModel? location;
 
   @JsonKey(name: 'video_path')
   final String? videoPath;
@@ -69,29 +69,29 @@ class AuctionDetailsData {
   final String? sellerPhone;
 
   @JsonKey(name: 'short_description')
-  final String shortDescription;
+  final String? shortDescription;
 
-  final String description;
+  final String? description;
 
   @JsonKey(name: 'is_distinct')
-  final int isDistinct;
+  final int? isDistinct;
 
-  final String type;
+  final String? type;
 
   @JsonKey(name: 'category_id')
-  final int categoryId;
+  final int? categoryId;
 
   @JsonKey(name: 'user_id')
-  final int userId;
+  final int? userId;
 
   @JsonKey(name: 'created_at')
-  final String createdAt;
+  final String? createdAt;
 
   @JsonKey(name: 'updated_at')
-  final String updatedAt;
+  final String? updatedAt;
 
   @JsonKey(name: 'views_number')
-  final int viewsNumber;
+  final int? viewsNumber;
 
   final AuctionModel auction;
 
@@ -135,16 +135,16 @@ class AuctionModel {
 
   AuctionModel({
     required this.id,
-    required this.productId,
+    this.productId,
+    this.winnerId,
     required this.date,
     required this.startTime,
     required this.endTime,
-    required this.currentPrice,
-    required this.minimumIncrease,
-    required this.autoStartAfterEnd,
-    required this.createdAt,
-    required this.updatedAt,
-    this.winnerId,
+    this.currentPrice,
+    this.minimumIncrease,
+    this.autoStartAfterEnd,
+    this.createdAt,
+    this.updatedAt,
     this.userProductReceived,
     this.merchantProductReceived,
     this.winner,
@@ -156,7 +156,7 @@ class AuctionModel {
   final int id;
 
   @JsonKey(name: 'product_id')
-  final int productId;
+  final int? productId;
 
   @JsonKey(name: 'winner_id')
   final int? winnerId;
@@ -170,25 +170,25 @@ class AuctionModel {
   final String endTime;
 
   @JsonKey(name: 'current_price')
-  final String currentPrice;
+  final String? currentPrice;
 
   @JsonKey(name: 'minimum_increase')
-  final int minimumIncrease;
+  final int? minimumIncrease;
 
   @JsonKey(name: 'auto_start_after_end')
-  final int autoStartAfterEnd;
+  final int? autoStartAfterEnd;
 
   @JsonKey(name: 'user_product_received')
-  final bool? userProductReceived;
+  final int? userProductReceived;
 
   @JsonKey(name: 'merchant_product_received')
-  final bool? merchantProductReceived;
+  final int? merchantProductReceived;
 
   @JsonKey(name: 'created_at')
-  final String createdAt;
+  final String? createdAt;
 
   @JsonKey(name: 'updated_at')
-  final String updatedAt;
+  final String? updatedAt;
 
   final dynamic winner;
 

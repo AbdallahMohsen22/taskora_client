@@ -4,13 +4,25 @@ import 'package:taskora/core/extensions/context_extensions.dart';
 import 'package:taskora/core/shared/widgets/gaps.dart';
 import 'package:taskora/core/theme/app_colors.dart';
 import 'package:taskora/core/theme/app_text_styles.dart';
-import 'package:taskora/generated/assets.dart';
 
 class RatingSummaryItem extends StatelessWidget {
-  const RatingSummaryItem({super.key});
+  const RatingSummaryItem({
+    super.key,
+    this.averageRating,
+    this.totalReviews,
+  });
+
+  final double? averageRating;
+  final int? totalReviews;
 
   @override
   Widget build(BuildContext context) {
+    final avgRating = averageRating ?? 0.0;
+    final total = totalReviews ?? 0;
+    final roundedRating = avgRating.toStringAsFixed(1);
+    final fullStars = avgRating.floor();
+    final hasHalfStar = (avgRating - fullStars) >= 0.5;
+
     return Container(
       padding: EdgeInsets.all(16.r),
       decoration: BoxDecoration(
@@ -40,7 +52,7 @@ class RatingSummaryItem extends StatelessWidget {
                   ),
                   wGap10,
                   Text(
-                    "4.9",
+                    roundedRating,
                     style: CustomTextStyle.kTextStyleF18.copyWith(
                       color: AppColors.white,
                       fontWeight: FontWeight.bold,
@@ -50,7 +62,7 @@ class RatingSummaryItem extends StatelessWidget {
               ),
               hGap5,
               Text(
-                "112 ${context.tr.reviews}",
+                "$total ${context.tr.reviews}",
                 style: CustomTextStyle.kTextStyleF9.copyWith(
                   color: AppColors.white,
                 ),
@@ -64,8 +76,12 @@ class RatingSummaryItem extends StatelessWidget {
                 children: List.generate(
                   5,
                   (index) => Icon(
-                    Icons.star,
-                    color: index < 4
+                    index < fullStars
+                        ? Icons.star
+                        : (index == fullStars && hasHalfStar
+                            ? Icons.star_half
+                            : Icons.star_border),
+                    color: index < fullStars || (index == fullStars && hasHalfStar)
                         ? AppColors.goldenYellow
                         : AppColors.grey.shade400,
                     size: 20.sp,
@@ -75,19 +91,34 @@ class RatingSummaryItem extends StatelessWidget {
               hGap10,
               Row(
                 children: [
-                  const CircleAvatar(
-                    radius: 14,
-                    backgroundImage: AssetImage(Assets.imagesReviewImage),
+                  CircleAvatar(
+                    radius: 14.r,
+                    backgroundColor: AppColors.grey.shade300,
+                    child: Icon(
+                      Icons.person,
+                      color: AppColors.grey.shade600,
+                      size: 16.sp,
+                    ),
                   ),
                   wGap0,
-                  const CircleAvatar(
-                    radius: 14,
-                    backgroundImage: AssetImage(Assets.imagesReviewImage),
+                  CircleAvatar(
+                    radius: 14.r,
+                    backgroundColor: AppColors.grey.shade300,
+                    child: Icon(
+                      Icons.person,
+                      color: AppColors.grey.shade600,
+                      size: 16.sp,
+                    ),
                   ),
                   wGap0,
-                  const CircleAvatar(
-                    radius: 14,
-                    backgroundImage: AssetImage(Assets.imagesReviewImage),
+                  CircleAvatar(
+                    radius: 14.r,
+                    backgroundColor: AppColors.grey.shade300,
+                    child: Icon(
+                      Icons.person,
+                      color: AppColors.grey.shade600,
+                      size: 16.sp,
+                    ),
                   ),
                 ],
               ),

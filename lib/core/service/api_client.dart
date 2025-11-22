@@ -12,6 +12,7 @@ import 'package:taskora/features/auctions/data/models/get_all_auctions_response_
 import 'package:taskora/features/auctions/data/models/one_auction_details_response_model.dart';
 import 'package:taskora/features/auctions/data/models/place_bid_request_body.dart';
 import 'package:taskora/features/auctions/data/models/place_bid_response_model.dart';
+import 'package:taskora/features/auctions/data/models/user_receive_auction_response_model.dart';
 import 'package:taskora/features/auth/login/data/model/login_request_model.dart';
 import 'package:taskora/features/auth/login/data/model/login_response_model.dart';
 import 'package:taskora/features/auth/profile/data/models/update_profile_request_model.dart';
@@ -253,6 +254,12 @@ abstract class ApiClient {
   Future<PlaceBidResponseModel> placeBid(
       @Path("auctionId") int auctionId,
       @Body() PlaceBidRequestBody placeBidRequestBody,
+      );
+
+
+  @PATCH(ApiConstants.userReceiveAuctionEndPoint)
+  Future<UserReceiveAuctionResponseModel> userReceiveAuction(
+      @Path("auctionId") int auctionId,
       );
 
 

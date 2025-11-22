@@ -147,7 +147,7 @@ class OffersView extends StatelessWidget {
                                           child: offer.image != null && offer.image!.isNotEmpty
                                               ? CachedNetworkImage(
                                             imageUrl: "${ApiConstants.imageUrl}${offer.image}",
-                                            fit: BoxFit.cover,
+                                            fit: BoxFit.contain,
                                             placeholder: (context, url) => ColoredBox(
                                               color: AppColors.grey.shade200,
                                               child: const Center(

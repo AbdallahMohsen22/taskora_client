@@ -25,21 +25,22 @@ Map<String, dynamic> _$OneAuctionDetailsResponseModelToJson(
 AuctionDetailsData _$AuctionDetailsDataFromJson(Map<String, dynamic> json) =>
     AuctionDetailsData(
       id: (json['id'] as num).toInt(),
-      title: json['title'] as String,
-      price: json['price'] as num,
-      SKU: json['SKU'] as String,
-      location:
-          LocationModel.fromJson(json['location'] as Map<String, dynamic>),
+      title: json['title'] as String?,
+      price: json['price'] as num?,
+      SKU: json['SKU'] as String?,
+      location: json['location'] == null
+          ? null
+          : LocationModel.fromJson(json['location'] as Map<String, dynamic>),
       status: json['status'] as String,
-      shortDescription: json['short_description'] as String,
-      description: json['description'] as String,
-      isDistinct: (json['is_distinct'] as num).toInt(),
-      type: json['type'] as String,
-      categoryId: (json['category_id'] as num).toInt(),
-      userId: (json['user_id'] as num).toInt(),
-      createdAt: json['created_at'] as String,
-      updatedAt: json['updated_at'] as String,
-      viewsNumber: (json['views_number'] as num).toInt(),
+      shortDescription: json['short_description'] as String?,
+      description: json['description'] as String?,
+      isDistinct: (json['is_distinct'] as num?)?.toInt(),
+      type: json['type'] as String?,
+      categoryId: (json['category_id'] as num?)?.toInt(),
+      userId: (json['user_id'] as num?)?.toInt(),
+      createdAt: json['created_at'] as String?,
+      updatedAt: json['updated_at'] as String?,
+      viewsNumber: (json['views_number'] as num?)?.toInt(),
       auction: AuctionModel.fromJson(json['auction'] as Map<String, dynamic>),
       images: (json['images'] as List<dynamic>)
           .map((e) => ImageModel.fromJson(e as Map<String, dynamic>))
@@ -64,7 +65,7 @@ Map<String, dynamic> _$AuctionDetailsDataToJson(AuctionDetailsData instance) =>
       'title': instance.title,
       'price': instance.price,
       'SKU': instance.SKU,
-      'location': instance.location.toJson(),
+      'location': instance.location?.toJson(),
       'video_path': instance.videoPath,
       'status': instance.status,
       'seller_phone': instance.sellerPhone,
@@ -100,18 +101,19 @@ Map<String, dynamic> _$LocationModelToJson(LocationModel instance) =>
 
 AuctionModel _$AuctionModelFromJson(Map<String, dynamic> json) => AuctionModel(
       id: (json['id'] as num).toInt(),
-      productId: (json['product_id'] as num).toInt(),
+      productId: (json['product_id'] as num?)?.toInt(),
+      winnerId: (json['winner_id'] as num?)?.toInt(),
       date: json['date'] as String,
       startTime: json['start_time'] as String,
       endTime: json['end_time'] as String,
-      currentPrice: json['current_price'] as String,
-      minimumIncrease: (json['minimum_increase'] as num).toInt(),
-      autoStartAfterEnd: (json['auto_start_after_end'] as num).toInt(),
-      createdAt: json['created_at'] as String,
-      updatedAt: json['updated_at'] as String,
-      winnerId: (json['winner_id'] as num?)?.toInt(),
-      userProductReceived: json['user_product_received'] as bool?,
-      merchantProductReceived: json['merchant_product_received'] as bool?,
+      currentPrice: json['current_price'] as String?,
+      minimumIncrease: (json['minimum_increase'] as num?)?.toInt(),
+      autoStartAfterEnd: (json['auto_start_after_end'] as num?)?.toInt(),
+      createdAt: json['created_at'] as String?,
+      updatedAt: json['updated_at'] as String?,
+      userProductReceived: (json['user_product_received'] as num?)?.toInt(),
+      merchantProductReceived:
+          (json['merchant_product_received'] as num?)?.toInt(),
       winner: json['winner'],
     );
 

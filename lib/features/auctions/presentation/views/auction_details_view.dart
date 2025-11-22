@@ -229,8 +229,8 @@ class _AuctionDetailsViewState extends State<AuctionDetailsView> {
                             ListingTypeDetailsSection(
                               listingType: ListingType.auction,
                               price:
-                                  int.tryParse(currentPrice) ??
-                                  auctionDetails.price.toInt(),
+                                  int.tryParse(currentPrice ?? "0") ??
+                                  auctionDetails.price?.toInt(),
                             ),
                             hGap15,
                             if (auctionDetails.videoPath != null &&
@@ -239,7 +239,10 @@ class _AuctionDetailsViewState extends State<AuctionDetailsView> {
                                 image: _getImageUrl(auctionDetails.videoPath),
                               ),
                             hGap25,
-                            const ContactTheAdvertiserSection(),
+                            ContactTheAdvertiserSection(
+                              phoneNumber: auctionDetails.sellerPhone ??
+                                  auctionDetails.user.phone,
+                            ),
                             hGap25,
                             ListingTypeAdvantagesSection(
                               description: auctionDetails.description,
@@ -576,7 +579,7 @@ class _AuctionStatusSectionWrapperState
   Widget build(BuildContext context) {
     // Convert API data to the format expected by AuctionStatusSection
     // For now, we'll create a custom widget that works directly with API data
-    final status = widget.auctionDetails.status.toLowerCase();
+    final status = widget.auctionDetails.status?.toLowerCase() ?? '';
     final isEnded =
         status == 'منتهى' || status == 'ended' || status == 'finished';
 
@@ -899,6 +902,108 @@ class _AuctionReviewsSectionState extends State<_AuctionReviewsSection> {
     super.dispose();
   }
 
+  double _calculateAverageRating() {
+    if (widget.reviews.isEmpty) {
+      return 0.0;
+    }
+    final totalRating = widget.reviews
+        .map((r) => r.rating)
+        .fold(0, (sum, rating) => sum + rating);
+    return totalRating / widget.reviews.length;
+  }
+
+  void _showAllReviewsDialog(BuildContext context) {
+    // Get the cubit from the parent context before showing the dialog
+    final cubit = context.read<AuctionDetailsCubit>();
+    
+    showDialog(
+      context: context,
+      builder: (dialogContext) => BlocProvider.value(
+        value: cubit,
+        child: BlocBuilder<AuctionDetailsCubit, AuctionDetailsState>(
+          builder: (context, state) {
+            // Get the latest reviews from the cubit state
+            List<AuctionReviewModel> reviewsToShow = widget.reviews;
+            
+            // Try to get updated reviews from cubit state
+            final stateType = state.runtimeType.toString();
+            if (stateType.contains('Success')) {
+              try {
+                final auctionDetails =
+                    (state as dynamic).auctionDetails as AuctionDetailsData;
+                reviewsToShow = auctionDetails.reviews;
+              } catch (e) {
+                // Fallback to widget.reviews if extraction fails
+              }
+            }
+
+            return Dialog(
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(16.r),
+              ),
+              child: Container(
+                constraints: BoxConstraints(
+                  maxHeight: MediaQuery.of(context).size.height * 0.8,
+                ),
+                padding: EdgeInsets.all(16.w),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(
+                          context.tr.reviews,
+                          style: CustomTextStyle.kTextStyleF18.copyWith(
+                            fontWeight: FontWeight.bold,
+                            color: AppColors.primaryBlue,
+                          ),
+                        ),
+                        IconButton(
+                          icon: const Icon(Icons.close),
+                          onPressed: () => Navigator.of(dialogContext).pop(),
+                        ),
+                      ],
+                    ),
+                    hGap15,
+                    Expanded(
+                      child: reviewsToShow.isEmpty
+                          ? Center(
+                              child: Text(
+                                context.tr.No_results_found,
+                                style: CustomTextStyle.kTextStyleF14,
+                              ),
+                            )
+                          : ListView.builder(
+                              shrinkWrap: true,
+                              itemCount: reviewsToShow.length,
+                              itemBuilder: (context, index) {
+                                final review = reviewsToShow[index];
+                                return Padding(
+                                  padding: EdgeInsets.only(bottom: 15.h),
+                                  child: ReviewItem(
+                                    review: ReviewModel(
+                                      name: 'User ${review.userId}',
+                                      imageUrl: '',
+                                      reviewText: review.review,
+                                      rating: review.rating,
+                                      daysAgo: _formatDate(review.createdAt),
+                                    ),
+                                  ),
+                                );
+                              },
+                            ),
+                    ),
+                  ],
+                ),
+              ),
+            );
+          },
+        ),
+      ),
+    );
+  }
+
   String _formatDate(String? value) {
     if (value == null || value.isEmpty) return '';
     final parsed = DateTime.tryParse(value);
@@ -924,23 +1029,42 @@ class _AuctionReviewsSectionState extends State<_AuctionReviewsSection> {
     return BlocListener<PostReviewCubit, PostReviewState>(
       listener: (context, state) {
         if (state is PostReviewSuccess) {
-          _reviewController.clear();
-          setState(() {
-            _currentReview = '';
-            _selectedRating = 0;
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            if (!mounted) return;
+            _reviewController.clear();
+            setState(() {
+              _currentReview = '';
+              _selectedRating = 0;
+            });
+            FocusScope.of(context).unfocus();
+
+            // Refresh auction details to get updated reviews
+            try {
+              context.read<AuctionDetailsCubit>().refreshAuctionDetails(
+                    widget.productId,
+                  );
+            } catch (e) {
+              // AuctionDetailsCubit might not be available in this context
+              // This is okay, the parent will handle the refresh
+            }
           });
-          FocusScope.of(context).unfocus();
-          context.scaffoldMessenger.showSnackBar(
-            SnackBar(
-              content: Text(
-                state.response.message ?? context.tr.operation_done_successfully,
-              ),
-            ),
+
+          context.defaultSnackBar(
+            title: context.tr.common_success,
+            description:
+            state.response.message ?? context.tr.operation_done_successfully,
+            type: ToastificationType.success,
           );
           context.read<PostReviewCubit>().reset();
+          
         } else if (state is PostReviewError) {
           context.scaffoldMessenger.showSnackBar(
             SnackBar(content: Text(state.message)),
+          );
+          context.defaultSnackBar(
+            title: context.tr.common_error,
+            description: state.message,
+            type: ToastificationType.error,
           );
         }
       },
@@ -955,22 +1079,40 @@ class _AuctionReviewsSectionState extends State<_AuctionReviewsSection> {
             ),
           ),
           hGap25,
-          const RatingSummaryItem(),
+          RatingSummaryItem(
+            averageRating: _calculateAverageRating(),
+            totalReviews: widget.reviews.length,
+          ),
           hGap20,
           if (widget.reviews.isNotEmpty)
-            ...widget.reviews.map(
-              (review) => Padding(
-                padding: const EdgeInsets.only(bottom: 15),
-                child: ReviewItem(
-                  review: ReviewModel(
-                    name: 'User ${review.userId}',
-                    imageUrl: Assets.imagesReviewImage,
-                    reviewText: review.review,
-                    rating: review.rating,
-                    daysAgo: _formatDate(review.createdAt),
+            Column(
+              children: [
+                ...widget.reviews.take(3).map(
+                      (review) => Padding(
+                        padding: const EdgeInsets.only(bottom: 15),
+                        child: ReviewItem(
+                          review: ReviewModel(
+                            name: 'User ${review.userId}',
+                            imageUrl: '',
+                            reviewText: review.review,
+                            rating: review.rating,
+                            daysAgo: _formatDate(review.createdAt),
+                          ),
+                        ),
+                      ),
+                    ),
+                if (widget.reviews.length > 3)
+                  ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                      elevation: 0,
+                      backgroundColor: AppColors.white,
+                      foregroundColor: AppColors.primaryBlue,
+                      side: const BorderSide(color: AppColors.primaryBlue),
+                    ),
+                    onPressed: () => _showAllReviewsDialog(context),
+                    child: Text(context.tr.show_all),
                   ),
-                ),
-              ),
+              ],
             ),
           if (widget.reviews.isEmpty)
             Padding(

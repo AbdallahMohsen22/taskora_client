@@ -21,6 +21,7 @@ import 'package:taskora/features/main/home/presentation/widgets/carousel_service
 import 'package:taskora/generated/assets.dart';
 import 'package:toastification/toastification.dart';
 import 'package:taskora/features/ads/data/models/one_advertisement_details_response_model.dart';
+import 'package:taskora/features/ads/presentation/cubits/ad_details_cubit.dart';
 
 class AdDetailsRatingsSection extends StatefulWidget {
   const AdDetailsRatingsSection({
@@ -99,6 +100,17 @@ class _AdDetailsRatingsSectionState extends State<AdDetailsRatingsSection> {
                   _selectedRating = 0;
                 });
                 FocusScope.of(context).unfocus();
+                // Refresh advertisement details to get updated reviews
+                if (widget.productId != null) {
+                  try {
+                    context.read<AdDetailsCubit>().refreshAdvertisementDetails(
+                          widget.productId!,
+                        );
+                  } catch (e) {
+                    // AdDetailsCubit might not be available in this context
+                    // This is okay, the parent will handle the refresh
+                  }
+                }
               });
               context.defaultSnackBar(
                 title: context.tr.common_success,
@@ -175,32 +187,48 @@ class _AdDetailsRatingsSectionState extends State<AdDetailsRatingsSection> {
               }
 
               if (state is CommentsSuccess) {
-                final reviews = _mapToReviewModels(state.comments);
+                final allComments = state.comments;
+                final displayedComments = allComments.take(3).toList();
+                final hasMoreComments = allComments.length > 3;
 
                 return Column(
-                  children: reviews
-                      .map(
-                        (review) => Padding(
-                          padding: const EdgeInsets.only(bottom: 15),
-                          child: ReviewItem(review: review),
+                  children: [
+                    ...displayedComments
+                        .map(
+                          (comment) => Padding(
+                            padding: const EdgeInsets.only(bottom: 15),
+                            child: ReviewItem(
+                              review: ReviewModel(
+                                name: _formatUserName(comment.user),
+                                imageUrl: '',
+                                reviewText: comment.comment ?? '',
+                                rating: 0,
+                                daysAgo: _formatDate(comment.createdAt),
+                              ),
+                            ),
+                          ),
+                        )
+                        .toList(),
+                    if (hasMoreComments)
+                      ElevatedButton(
+                        style: ElevatedButton.styleFrom(
+                          elevation: 0,
+                          backgroundColor: AppColors.white,
+                          foregroundColor: AppColors.primaryBlue,
+                          side: const BorderSide(color: AppColors.primaryBlue),
                         ),
-                      )
-                      .toList(),
+                        onPressed: () => _showAllCommentsDialog(
+                          context,
+                          allComments,
+                        ),
+                        child: Text(context.tr.show_all),
+                      ),
+                  ],
                 );
               }
 
               return const SizedBox.shrink();
             },
-          ),
-          ElevatedButton(
-            style: ElevatedButton.styleFrom(
-              elevation: 0,
-              backgroundColor: AppColors.white,
-              foregroundColor: AppColors.primaryBlue,
-              side: const BorderSide(color: AppColors.primaryBlue),
-            ),
-            onPressed: () {},
-            child: Text(context.tr.show_all),
           ),
           hGap20,
 
@@ -260,22 +288,43 @@ class _AdDetailsRatingsSectionState extends State<AdDetailsRatingsSection> {
             ),
           ),
           hGap25,
-          const RatingSummaryItem(),
+          RatingSummaryItem(
+            averageRating: _calculateAverageRating(),
+            totalReviews: widget.reviews?.length ?? 0,
+          ),
           hGap20,
           if (widget.reviews != null && widget.reviews!.isNotEmpty)
-            ...widget.reviews!.map(
-              (review) => Padding(
-                padding: const EdgeInsets.only(bottom: 15),
-                child: ReviewItem(
-                  review: ReviewModel(
-                    name: 'User ${review.userId ?? '—'}',
-                    imageUrl: Assets.imagesReviewImage,
-                    reviewText: review.review ?? '',
-                    rating: review.rating ?? 0,
-                    daysAgo: _formatDate(review.createdAt),
+            Column(
+              children: [
+                ...widget.reviews!.take(3).map(
+                      (review) => Padding(
+                        padding: const EdgeInsets.only(bottom: 15),
+                        child: ReviewItem(
+                          review: ReviewModel(
+                            name: 'User ${review.userId ?? '—'}',
+                            imageUrl: '',
+                            reviewText: review.review ?? '',
+                            rating: review.rating ?? 0,
+                            daysAgo: _formatDate(review.createdAt),
+                          ),
+                        ),
+                      ),
+                    ),
+                if (widget.reviews!.length > 3)
+                  ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                      elevation: 0,
+                      backgroundColor: AppColors.white,
+                      foregroundColor: AppColors.primaryBlue,
+                      side: const BorderSide(color: AppColors.primaryBlue),
+                    ),
+                    onPressed: () => _showAllReviewsDialog(
+                      context,
+                      widget.reviews!,
+                    ),
+                    child: Text(context.tr.show_all),
                   ),
-                ),
-              ),
+              ],
             ),
           if (widget.reviews == null || widget.reviews!.isEmpty)
             Padding(
@@ -400,18 +449,136 @@ class _AdDetailsRatingsSectionState extends State<AdDetailsRatingsSection> {
     });
   }
 
-  List<ReviewModel> _mapToReviewModels(List<CommentItem> comments) {
-    return comments
-        .map(
-          (comment) => ReviewModel(
-            name: _formatUserName(comment.user),
-            imageUrl: Assets.imagesReviewImage,
-            reviewText: comment.comment ?? '',
-            rating: 5,
-            daysAgo: _formatDate(comment.createdAt),
+  double _calculateAverageRating() {
+    if (widget.reviews == null || widget.reviews!.isEmpty) {
+      return 0.0;
+    }
+    final totalRating = widget.reviews!
+        .map((r) => r.rating ?? 0)
+        .fold(0, (sum, rating) => sum + rating);
+    return totalRating / widget.reviews!.length;
+  }
+
+  void _showAllCommentsDialog(
+    BuildContext context,
+    List<CommentItem> comments,
+  ) {
+    showDialog(
+      context: context,
+      builder: (context) => Dialog(
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(16.r),
+        ),
+        child: Container(
+          constraints: BoxConstraints(maxHeight: MediaQuery.of(context).size.height * 0.8),
+          padding: EdgeInsets.all(16.w),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    context.tr.comments,
+                    style: CustomTextStyle.kTextStyleF18.copyWith(
+                      fontWeight: FontWeight.bold,
+                      color: AppColors.primaryBlue,
+                    ),
+                  ),
+                  IconButton(
+                    icon: const Icon(Icons.close),
+                    onPressed: () => Navigator.of(context).pop(),
+                  ),
+                ],
+              ),
+              hGap15,
+              Expanded(
+                child: ListView.builder(
+                  shrinkWrap: true,
+                  itemCount: comments.length,
+                  itemBuilder: (context, index) {
+                    final comment = comments[index];
+                    return Padding(
+                      padding: EdgeInsets.only(bottom: 15.h),
+                      child: ReviewItem(
+                        review: ReviewModel(
+                          name: _formatUserName(comment.user),
+                          imageUrl: '',
+                          reviewText: comment.comment ?? '',
+                          rating: 0,
+                          daysAgo: _formatDate(comment.createdAt),
+                        ),
+                      ),
+                    );
+                  },
+                ),
+              ),
+            ],
           ),
-        )
-        .toList();
+        ),
+      ),
+    );
+  }
+
+  void _showAllReviewsDialog(
+    BuildContext context,
+    List<AdvertisementReview> reviews,
+  ) {
+    showDialog(
+      context: context,
+      builder: (context) => Dialog(
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(16.r),
+        ),
+        child: Container(
+          constraints: BoxConstraints(maxHeight: MediaQuery.of(context).size.height * 0.8),
+          padding: EdgeInsets.all(16.w),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    context.tr.reviews,
+                    style: CustomTextStyle.kTextStyleF18.copyWith(
+                      fontWeight: FontWeight.bold,
+                      color: AppColors.primaryBlue,
+                    ),
+                  ),
+                  IconButton(
+                    icon: const Icon(Icons.close),
+                    onPressed: () => Navigator.of(context).pop(),
+                  ),
+                ],
+              ),
+              hGap15,
+              Expanded(
+                child: ListView.builder(
+                  shrinkWrap: true,
+                  itemCount: reviews.length,
+                  itemBuilder: (context, index) {
+                    final review = reviews[index];
+                    return Padding(
+                      padding: EdgeInsets.only(bottom: 15.h),
+                      child: ReviewItem(
+                        review: ReviewModel(
+                          name: 'User ${review.userId ?? '—'}',
+                          imageUrl: '',
+                          reviewText: review.review ?? '',
+                          rating: review.rating ?? 0,
+                          daysAgo: _formatDate(review.createdAt),
+                        ),
+                      ),
+                    );
+                  },
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
   }
 
   String _formatUserName(CommentUser? user) {

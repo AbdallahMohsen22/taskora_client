@@ -1135,6 +1135,34 @@ class _ApiClient implements ApiClient {
   }
 
   @override
+  Future<UserReceiveAuctionResponseModel> userReceiveAuction(
+      int auctionId) async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    final Map<String, dynamic>? _data = null;
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<UserReceiveAuctionResponseModel>(Options(
+      method: 'PATCH',
+      headers: _headers,
+      extra: _extra,
+    )
+            .compose(
+              _dio.options,
+              'v1/auctiones/${auctionId}/received',
+              queryParameters: queryParameters,
+              data: _data,
+            )
+            .copyWith(
+                baseUrl: _combineBaseUrls(
+              _dio.options.baseUrl,
+              baseUrl,
+            ))));
+    final value = UserReceiveAuctionResponseModel.fromJson(_result.data!);
+    return value;
+  }
+
+  @override
   Future<GetBalanceResponseModel> getMyBalance() async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};

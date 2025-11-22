@@ -32,7 +32,12 @@ class AuctionCommentItem extends StatelessWidget {
             children: [
               CircleAvatar(
                 radius: 18.sp,
-                backgroundImage: const AssetImage(Assets.imagesReviewImage),
+                backgroundColor: AppColors.grey.shade300,
+                child: Icon(
+                  Icons.person,
+                  color: AppColors.grey.shade600,
+                  size: 20.sp,
+                ),
               ),
               wGap10,
               Text(

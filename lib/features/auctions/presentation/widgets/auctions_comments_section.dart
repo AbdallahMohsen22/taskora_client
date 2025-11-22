@@ -7,6 +7,7 @@ import 'package:taskora/core/shared/widgets/gaps.dart';
 import 'package:taskora/core/theme/app_colors.dart';
 import 'package:taskora/core/theme/app_text_styles.dart';
 import 'package:taskora/features/auctions/presentation/widgets/auction_comment_item.dart';
+import 'package:taskora/features/comments/data/models/get_comments_response_model.dart';
 import 'package:taskora/features/comments/presentation/cubits/comments_cubit.dart';
 import 'package:taskora/features/comments/presentation/cubits/comments_state.dart';
 import 'package:taskora/features/comments/presentation/cubits/post_comment_cubit.dart';
@@ -116,12 +117,32 @@ class _AuctionsCommentsSectionState extends State<AuctionsCommentsSection> {
               }
 
               if (state is CommentsSuccess) {
+                final allComments = state.comments;
+                final displayedComments = allComments.take(3).toList();
+                final hasMoreComments = allComments.length > 3;
+
                 return Column(
-                  children: state.comments
-                      .map(
-                        (comment) => AuctionCommentItem(comment: comment),
-                      )
-                      .toList(),
+                  children: [
+                    ...displayedComments
+                        .map(
+                          (comment) => AuctionCommentItem(comment: comment),
+                        )
+                        .toList(),
+                    if (hasMoreComments)
+                      ElevatedButton(
+                        style: ElevatedButton.styleFrom(
+                          elevation: 0,
+                          backgroundColor: AppColors.white,
+                          foregroundColor: AppColors.primaryBlue,
+                          side: const BorderSide(color: AppColors.primaryBlue),
+                        ),
+                        onPressed: () => _showAllCommentsDialog(
+                          context,
+                          allComments,
+                        ),
+                        child: Text(context.tr.show_all),
+                      ),
+                  ],
                 );
               }
 
@@ -129,16 +150,6 @@ class _AuctionsCommentsSectionState extends State<AuctionsCommentsSection> {
             },
           ),
           hGap10,
-          ElevatedButton(
-            style: ElevatedButton.styleFrom(
-              elevation: 0,
-              backgroundColor: AppColors.white,
-              foregroundColor: AppColors.primaryBlue,
-              side: const BorderSide(color: AppColors.primaryBlue),
-            ),
-            onPressed: () {},
-            child: Text(context.tr.show_all),
-          ),
           hGap20,
           CustomFormField(
             controller: _commentController,
@@ -175,7 +186,7 @@ class _AuctionsCommentsSectionState extends State<AuctionsCommentsSection> {
                               ),
                             )
                           : Text(
-                              context.tr.review,
+                              context.tr.send,
                               style: CustomTextStyle.kTextStyleF10.copyWith(
                                 color: AppColors.white,
                               ),
@@ -199,5 +210,57 @@ class _AuctionsCommentsSectionState extends State<AuctionsCommentsSection> {
           productId: widget.productId,
           comment: text,
         );
+  }
+
+  void _showAllCommentsDialog(
+    BuildContext context,
+    List<CommentItem> comments,
+  ) {
+    showDialog(
+      context: context,
+      builder: (context) => Dialog(
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(16.r),
+        ),
+        child: Container(
+          constraints: BoxConstraints(
+            maxHeight: MediaQuery.of(context).size.height * 0.8,
+          ),
+          padding: EdgeInsets.all(16.w),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    context.tr.comments,
+                    style: CustomTextStyle.kTextStyleF18.copyWith(
+                      fontWeight: FontWeight.bold,
+                      color: AppColors.primaryBlue,
+                    ),
+                  ),
+                  IconButton(
+                    icon: const Icon(Icons.close),
+                    onPressed: () => Navigator.of(context).pop(),
+                  ),
+                ],
+              ),
+              hGap15,
+              Expanded(
+                child: ListView.builder(
+                  shrinkWrap: true,
+                  itemCount: comments.length,
+                  itemBuilder: (context, index) {
+                    final comment = comments[index];
+                    return AuctionCommentItem(comment: comment);
+                  },
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
   }
 }

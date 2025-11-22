@@ -124,7 +124,10 @@ class _AdDetailsViewState extends State<AdDetailsView> {
                                 adTitle: advertisementDetails.title,
                               ),
                               hGap25,
-                              const ContactTheAdvertiserSection(),
+                              ContactTheAdvertiserSection(
+                                phoneNumber: advertisementDetails.sellerPhone ??
+                                    advertisementDetails.user?.phone,
+                              ),
                               hGap25,
                               ListingTypeAdvantagesSection(
                                 description: advertisementDetails.description,
