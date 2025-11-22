@@ -133,7 +133,7 @@ OrderDetails _$OrderDetailsFromJson(Map<String, dynamic> json) => OrderDetails(
       pricePerService: json['price_per_service'] as String?,
       subTotalPrice: json['sub_total_price'] as String?,
       totalPrice: json['total_price'] as String?,
-      acceptPrice: json['accept_price'] as String?,
+      acceptPrice: (json['accept_price'] as num?)?.toInt(),
       paymentMethod: json['payment_method'] as String?,
       orderId: (json['order_id'] as num?)?.toInt(),
     );

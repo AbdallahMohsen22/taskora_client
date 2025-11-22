@@ -161,6 +161,7 @@ class OrderDetails {
     this.pricePerService,
     this.subTotalPrice,
     this.totalPrice,
+    this.sellerEarning,
     this.acceptPrice,
     this.paymentMethod,
     this.orderId,
@@ -181,8 +182,10 @@ class OrderDetails {
   final String? subTotalPrice;
   @JsonKey(name: 'total_price')
   final String? totalPrice;
+  @JsonKey(name: 'seller_earning')
+  final String? sellerEarning;
   @JsonKey(name: 'accept_price')
-  final String? acceptPrice;
+  final int? acceptPrice;
   @JsonKey(name: 'payment_method')
   final String? paymentMethod;
   @JsonKey(name: 'order_id')
