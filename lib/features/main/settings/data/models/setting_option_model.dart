@@ -36,22 +36,30 @@ List<SettingOption> getSettingsOptions(BuildContext context) => [
     title: context.tr.taskora_gifts,
     onTap: () => context.pushNamed(Routes.gifts),
   ),
+  // SettingOption(
+  //   title: context.tr.advertisements,
+  //   onTap: () {
+  //     context.pushNamed(
+  //       Routes.ads,
+  //     );
+  //   },
+  // ),
+  // SettingOption(
+  //   title: context.tr.auctions,
+  //   onTap: () {
+  //     context.pushNamed(
+  //       Routes.auctions,
+  //     );
+  //   },
+  // ),
+
   SettingOption(
-    title: context.tr.advertisements,
-    onTap: () {
-      context.pushNamed(
-        Routes.ads,
-      );
-    },
+    title: context.tr.tabs_offers,
+    onTap: () => context.pushNamed(
+      Routes.offersView,
+    ),
   ),
-  SettingOption(
-    title: context.tr.auctions,
-    onTap: () {
-      context.pushNamed(
-        Routes.auctions,
-      );
-    },
-  ),
+
   SettingOption(
     title: context.tr.add_ad,
     onTap: () => context.pushNamed(

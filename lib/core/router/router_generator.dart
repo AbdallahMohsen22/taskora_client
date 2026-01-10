@@ -36,6 +36,8 @@ import 'package:taskora/features/location/presentation/views/select_location_vie
 import 'package:taskora/features/location/presentation/views/view_location_on_map_view.dart';
 import 'package:taskora/features/main/home/presentation/cubits/categories_cubit.dart';
 import 'package:taskora/features/main/home/presentation/views/services_by_category_view.dart';
+import 'package:taskora/features/main/offers/presentation/cubits/offers_cubit.dart';
+import 'package:taskora/features/main/offers/presentation/views/offers_view.dart';
 import 'package:taskora/features/main/orders/presentation/cubits/create_order_cubit.dart';
 import 'package:taskora/features/main/settings/presentation/views/about_app_view.dart';
 import 'package:taskora/features/main/settings/presentation/views/privacy_policy_view.dart';
@@ -133,6 +135,12 @@ class AppRouters {
 
       case Routes.orderDetails:
         return _buildRoute(const CartView(), isIOS, settings);
+
+        case Routes.offersView:
+        return _buildRoute(
+            BlocProvider(
+                create: (context) => di<OffersCubit>()..loadOffers(),
+            child: const OffersView()), isIOS, settings);
 
       case Routes.cart:
         return _buildRoute(const CartView(), isIOS, settings);
