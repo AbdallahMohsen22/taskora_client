@@ -60,20 +60,20 @@ List<SettingOption> getSettingsOptions(BuildContext context) => [
     ),
   ),
 
-  SettingOption(
-    title: context.tr.add_ad,
-    onTap: () => context.pushNamed(
-      Routes.addListing,
-      arguments: ListingType.advertisement,
-    ),
-  ),
-  SettingOption(
-    title: context.tr.add_auction,
-    onTap: () => context.pushNamed(
-      Routes.addListing,
-      arguments: ListingType.auction,
-    ),
-  ),
+  // SettingOption(
+  //   title: context.tr.add_ad,
+  //   onTap: () => context.pushNamed(
+  //     Routes.addListing,
+  //     arguments: ListingType.advertisement,
+  //   ),
+  // ),
+  // SettingOption(
+  //   title: context.tr.add_auction,
+  //   onTap: () => context.pushNamed(
+  //     Routes.addListing,
+  //     arguments: ListingType.auction,
+  //   ),
+  // ),
   SettingOption(
     title: context.tr.technical_support,
     onTap: () => context.pushNamed(Routes.technicalSupport),

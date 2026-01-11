@@ -43,7 +43,7 @@ class AuctionDetailsData {
     required this.auction,
     required this.images,
     required this.auctionBids,
-    required this.category,
+    this.category,
     required this.user,
     required this.reviews,
     required this.comments,
@@ -100,7 +100,7 @@ class AuctionDetailsData {
   @JsonKey(name: 'auction_bids')
   final List<dynamic> auctionBids;
 
-  final CategoryModel category;
+  final CategoryModel? category;
 
   final UserModel user;
 

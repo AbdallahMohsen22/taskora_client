@@ -46,8 +46,9 @@ AuctionDetailsData _$AuctionDetailsDataFromJson(Map<String, dynamic> json) =>
           .map((e) => ImageModel.fromJson(e as Map<String, dynamic>))
           .toList(),
       auctionBids: json['auction_bids'] as List<dynamic>,
-      category:
-          CategoryModel.fromJson(json['category'] as Map<String, dynamic>),
+      category: json['category'] == null
+          ? null
+          : CategoryModel.fromJson(json['category'] as Map<String, dynamic>),
       user: UserModel.fromJson(json['user'] as Map<String, dynamic>),
       reviews: (json['reviews'] as List<dynamic>)
           .map((e) => AuctionReviewModel.fromJson(e as Map<String, dynamic>))
@@ -81,7 +82,7 @@ Map<String, dynamic> _$AuctionDetailsDataToJson(AuctionDetailsData instance) =>
       'auction': instance.auction.toJson(),
       'images': instance.images.map((e) => e.toJson()).toList(),
       'auction_bids': instance.auctionBids,
-      'category': instance.category.toJson(),
+      'category': instance.category?.toJson(),
       'user': instance.user.toJson(),
       'reviews': instance.reviews.map((e) => e.toJson()).toList(),
       'comments': instance.comments.map((e) => e.toJson()).toList(),

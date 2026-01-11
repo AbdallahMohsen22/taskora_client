@@ -5,6 +5,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:taskora/core/dependency_injection/injector.dart';
 import 'package:taskora/core/extensions/context_extensions.dart';
 import 'package:taskora/core/helpers/location_provider.dart';
+import 'package:taskora/core/router/routes.dart';
 import 'package:taskora/core/shared/enums.dart';
 import 'package:taskora/core/shared/widgets/custom_sliver_app_bar.dart';
 import 'package:taskora/core/shared/widgets/gaps.dart';
@@ -225,12 +226,22 @@ class _AuctionsViewState extends State<AuctionsView> {
                   );
                 },
               ),
-              const SliverToBoxAdapter(
-                child: CarouselServiceWidget(),
-              ),
+              // const SliverToBoxAdapter(
+              //   child: CarouselServiceWidget(),
+              // ),
               SliverToBoxAdapter(child: hGap20),
             ],
           ),
+        ),
+        floatingActionButton: FloatingActionButton(
+          heroTag: 'auctions',
+          child: const Icon(Icons.add),
+          onPressed: () {
+            context.pushNamed(
+              Routes.addListing,
+              arguments: ListingType.auction,
+            );
+          }
         ),
       ),
     );

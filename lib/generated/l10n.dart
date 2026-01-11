@@ -18,10 +18,8 @@ class S {
   static S? _current;
 
   static S get current {
-    assert(
-      _current != null,
-      'No instance of S was loaded. Try to initialize the S delegate before accessing S.current.',
-    );
+    assert(_current != null,
+        'No instance of S was loaded. Try to initialize the S delegate before accessing S.current.');
     return _current!;
   }
 
@@ -43,10 +41,8 @@ class S {
 
   static S of(BuildContext context) {
     final instance = S.maybeOf(context);
-    assert(
-      instance != null,
-      'No instance of S present in the widget tree. Did you add S.delegate in localizationsDelegates?',
-    );
+    assert(instance != null,
+        'No instance of S present in the widget tree. Did you add S.delegate in localizationsDelegates?');
     return instance!;
   }
 
@@ -1103,10 +1099,10 @@ class S {
     );
   }
 
-  /// `Home`
+  /// `Services`
   String get home {
     return Intl.message(
-      'Home',
+      'Services',
       name: 'home',
       desc: '',
       args: [],
@@ -4355,7 +4351,7 @@ class S {
 
   /// `Your request has been confirmed and we are searching for the best technician in your area.`
   String
-  get Your_request_has_been_confirmed_and_we_are_searching_for_the_best_technician_in_your_area {
+      get Your_request_has_been_confirmed_and_we_are_searching_for_the_best_technician_in_your_area {
     return Intl.message(
       'Your request has been confirmed and we are searching for the best technician in your area.',
       name:
@@ -4367,7 +4363,7 @@ class S {
 
   /// `The final price for services will be confirmed after the visit and completion of the inspection.`
   String
-  get The_final_price_for_services_will_be_confirmed_after_the_visit_and_completion_of_the_inspection {
+      get The_final_price_for_services_will_be_confirmed_after_the_visit_and_completion_of_the_inspection {
     return Intl.message(
       'The final price for services will be confirmed after the visit and completion of the inspection.',
       name:
@@ -5679,7 +5675,7 @@ class S {
 
   /// `Here are placed the advantages of the pre-selected product towards the customer.`
   String
-  get here_are_placed_the_advantages_of_the_pre_selected_product_towards_the_customer {
+      get here_are_placed_the_advantages_of_the_pre_selected_product_towards_the_customer {
     return Intl.message(
       'Here are placed the advantages of the pre-selected product towards the customer.',
       name:
@@ -5819,10 +5815,10 @@ class S {
     );
   }
 
-  /// `Descending auction fairness:`
+  /// `New Auction:`
   String get descending_auction_fairness {
     return Intl.message(
-      'Descending auction fairness:',
+      'New Auction:',
       name: 'descending_auction_fairness',
       desc: '',
       args: [],
@@ -6144,6 +6140,16 @@ class S {
     return Intl.message(
       'Update',
       name: 'update',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `New Ad`
+  String get newAd {
+    return Intl.message(
+      'New Ad',
+      name: 'newAd',
       desc: '',
       args: [],
     );

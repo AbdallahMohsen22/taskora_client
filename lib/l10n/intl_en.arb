@@ -130,7 +130,7 @@
   },
   "wholesalePrice": "Wholesale price",
   "retailPrice": "Retail price",
-  "home": "Home",
+  "home": "Services",
   "cart": "Cart",
   "account": "Account",
   "step2": "Step 2",
@@ -638,7 +638,7 @@
   "previous_auctions": "Previous Auctions",
   "roaming_auctions": "Roaming Auctions",
   "follow_the_auction": "Follow the Auction",
-  "descending_auction_fairness": "Descending auction fairness:",
+  "descending_auction_fairness": "New Auction:",
   "currently": "Currently",
   "lowest_bid_for_the_advertiser": "Lowest bid for the advertiser",
   "auto_increment": "Auto Increment",
@@ -671,5 +671,6 @@
   "back_to_home": "Back to Home",
   "complete_order": "Complete Order",
   "update": "Update",
+  "newAd": "New Ad",
   "please_select_location_and_enter_address": "Please select location and enter address"
 }

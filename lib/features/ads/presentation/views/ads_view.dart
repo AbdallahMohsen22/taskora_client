@@ -3,8 +3,10 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:taskora/core/dependency_injection/injector.dart';
+import 'package:taskora/core/extensions/context_extensions.dart';
 import 'package:taskora/core/extensions/localization_extension.dart';
 import 'package:taskora/core/helpers/location_provider.dart';
+import 'package:taskora/core/router/routes.dart';
 import 'package:taskora/core/shared/enums.dart';
 import 'package:taskora/core/shared/widgets/custom_sliver_app_bar.dart';
 import 'package:taskora/core/shared/widgets/gaps.dart';
@@ -17,6 +19,7 @@ import 'package:taskora/features/ads/presentation/widgets/ads_grid_view.dart';
 import 'package:taskora/features/ads/presentation/widgets/ads_list_view.dart';
 import 'package:taskora/features/listings/presentation/widgets/listing_type_layout_button.dart';
 import 'package:taskora/generated/assets.dart';
+import 'package:taskora/generated/l10n.dart';
 
 class AdsView extends StatefulWidget {
   const AdsView({super.key});
@@ -69,7 +72,7 @@ class _AdsViewState extends State<AdsView> with SingleTickerProviderStateMixin {
                         });
                       },
                       child: ListingTypeLayoutButton(
-                        text: context.tr.list,
+                        text: S.of(context).list,
                         selected: isLayoutSelected(StoreTabs.list),
                       ),
                     ),
@@ -81,7 +84,7 @@ class _AdsViewState extends State<AdsView> with SingleTickerProviderStateMixin {
                         });
                       },
                       child: ListingTypeLayoutButton(
-                        text: context.tr.grid,
+                        text: S.of(context).grid,
                         selected: isLayoutSelected(StoreTabs.grid),
                       ),
                     ),
@@ -204,6 +207,16 @@ class _AdsViewState extends State<AdsView> with SingleTickerProviderStateMixin {
               SliverToBoxAdapter(child: hGap20),
             ],
           ),
+        ),
+        floatingActionButton: FloatingActionButton(
+          heroTag: 'ads',
+            child: const Icon(Icons.add),
+            onPressed: () {
+              context.pushNamed(
+                Routes.addListing,
+                arguments: ListingType.advertisement,
+              );
+            }
         ),
       ),
     );

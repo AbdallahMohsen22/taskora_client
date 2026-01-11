@@ -228,7 +228,7 @@ class _AdGridItemState extends State<AdGridItem> {
                   minimumSize: Size(double.infinity, 31.h),
                 ),
                 child: Text(
-                  context.tr.buy,
+                  context.tr.newAd,
                   style: CustomTextStyle.kTextStyleF10.copyWith(
                     fontWeight: FontWeight.w600,
                     color: AppColors.white,

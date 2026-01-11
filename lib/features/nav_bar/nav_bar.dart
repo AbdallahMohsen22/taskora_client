@@ -7,6 +7,7 @@ import 'package:taskora/core/extensions/context_extensions.dart';
 import 'package:taskora/core/shared/cubits/user_cubit/user_cubit.dart';
 import 'package:taskora/core/shared/widgets/default_dialog.dart';
 import 'package:taskora/features/ads/presentation/views/ads_view.dart';
+import 'package:taskora/features/auctions/presentation/views/auctions_view.dart';
 import 'package:taskora/features/main/home/presentation/views/home_view.dart';
 import 'package:taskora/features/main/offers/presentation/cubits/offers_cubit.dart';
 import 'package:taskora/features/main/offers/presentation/views/offers_view.dart';
@@ -68,7 +69,7 @@ class _NavBarState extends State<NavBar> {
       child: MultiBlocProvider(
         providers: [
           BlocProvider.value(value: di<OrdersCubit>()..loadOrders()),
-          BlocProvider.value(value: di<OffersCubit>()..loadOffers()),
+          //BlocProvider.value(value: di<OffersCubit>()..loadOffers()),
           BlocProvider.value(value: di<UserCubit>()),
         ],
         child: Scaffold(
@@ -78,7 +79,7 @@ class _NavBarState extends State<NavBar> {
               children: const [
                 HomeView(),
                 OrdersView(),
-                OffersView(),
+                AuctionsView(),
                 AdsView(),  //StoreView()
                 SettingsView(),
               ],
@@ -99,7 +100,7 @@ class _NavBarState extends State<NavBar> {
               BottomNavigationBarItem(
                 icon: SvgPicture.asset(Assets.svgsInactiveOffers),
                 activeIcon: SvgPicture.asset(Assets.svgsActiveOffers),
-                label: context.tr.offers,
+                label: context.tr.auctions,
               ),
               BottomNavigationBarItem(
                 icon: SvgPicture.asset(Assets.svgsInactiveStore),
