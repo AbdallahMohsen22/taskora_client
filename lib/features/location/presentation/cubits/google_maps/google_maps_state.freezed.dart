@@ -21,6 +21,7 @@ mixin _$GoogleMapsState {
   bool get isMapReady => throw _privateConstructorUsedError;
   bool get isLoadingCurrentLocation => throw _privateConstructorUsedError;
   String? get address => throw _privateConstructorUsedError;
+  String? get errorMessage => throw _privateConstructorUsedError;
 
   @JsonKey(ignore: true)
   $GoogleMapsStateCopyWith<GoogleMapsState> get copyWith =>
@@ -38,7 +39,8 @@ abstract class $GoogleMapsStateCopyWith<$Res> {
       Set<Marker> markers,
       bool isMapReady,
       bool isLoadingCurrentLocation,
-      String? address});
+      String? address,
+      String? errorMessage});
 }
 
 /// @nodoc
@@ -59,6 +61,7 @@ class _$GoogleMapsStateCopyWithImpl<$Res, $Val extends GoogleMapsState>
     Object? isMapReady = null,
     Object? isLoadingCurrentLocation = null,
     Object? address = freezed,
+    Object? errorMessage = freezed,
   }) {
     return _then(_value.copyWith(
       selectedLocation: freezed == selectedLocation
@@ -81,6 +84,10 @@ class _$GoogleMapsStateCopyWithImpl<$Res, $Val extends GoogleMapsState>
           ? _value.address
           : address // ignore: cast_nullable_to_non_nullable
               as String?,
+      errorMessage: freezed == errorMessage
+          ? _value.errorMessage
+          : errorMessage // ignore: cast_nullable_to_non_nullable
+              as String?,
     ) as $Val);
   }
 }
@@ -98,7 +105,8 @@ abstract class _$$GoogleMapsStateImplCopyWith<$Res>
       Set<Marker> markers,
       bool isMapReady,
       bool isLoadingCurrentLocation,
-      String? address});
+      String? address,
+      String? errorMessage});
 }
 
 /// @nodoc
@@ -117,6 +125,7 @@ class __$$GoogleMapsStateImplCopyWithImpl<$Res>
     Object? isMapReady = null,
     Object? isLoadingCurrentLocation = null,
     Object? address = freezed,
+    Object? errorMessage = freezed,
   }) {
     return _then(_$GoogleMapsStateImpl(
       selectedLocation: freezed == selectedLocation
@@ -139,6 +148,10 @@ class __$$GoogleMapsStateImplCopyWithImpl<$Res>
           ? _value.address
           : address // ignore: cast_nullable_to_non_nullable
               as String?,
+      errorMessage: freezed == errorMessage
+          ? _value.errorMessage
+          : errorMessage // ignore: cast_nullable_to_non_nullable
+              as String?,
     ));
   }
 }
@@ -151,7 +164,8 @@ class _$GoogleMapsStateImpl implements _GoogleMapsState {
       final Set<Marker> markers = const {},
       this.isMapReady = false,
       this.isLoadingCurrentLocation = false,
-      this.address})
+      this.address,
+      this.errorMessage})
       : _markers = markers;
 
   @override
@@ -173,10 +187,12 @@ class _$GoogleMapsStateImpl implements _GoogleMapsState {
   final bool isLoadingCurrentLocation;
   @override
   final String? address;
+  @override
+  final String? errorMessage;
 
   @override
   String toString() {
-    return 'GoogleMapsState(selectedLocation: $selectedLocation, markers: $markers, isMapReady: $isMapReady, isLoadingCurrentLocation: $isLoadingCurrentLocation, address: $address)';
+    return 'GoogleMapsState(selectedLocation: $selectedLocation, markers: $markers, isMapReady: $isMapReady, isLoadingCurrentLocation: $isLoadingCurrentLocation, address: $address, errorMessage: $errorMessage)';
   }
 
   @override
@@ -192,7 +208,9 @@ class _$GoogleMapsStateImpl implements _GoogleMapsState {
             (identical(
                     other.isLoadingCurrentLocation, isLoadingCurrentLocation) ||
                 other.isLoadingCurrentLocation == isLoadingCurrentLocation) &&
-            (identical(other.address, address) || other.address == address));
+            (identical(other.address, address) || other.address == address) &&
+            (identical(other.errorMessage, errorMessage) ||
+                other.errorMessage == errorMessage));
   }
 
   @override
@@ -202,7 +220,8 @@ class _$GoogleMapsStateImpl implements _GoogleMapsState {
       const DeepCollectionEquality().hash(_markers),
       isMapReady,
       isLoadingCurrentLocation,
-      address);
+      address,
+      errorMessage);
 
   @JsonKey(ignore: true)
   @override
@@ -218,7 +237,8 @@ abstract class _GoogleMapsState implements GoogleMapsState {
       final Set<Marker> markers,
       final bool isMapReady,
       final bool isLoadingCurrentLocation,
-      final String? address}) = _$GoogleMapsStateImpl;
+      final String? address,
+      final String? errorMessage}) = _$GoogleMapsStateImpl;
 
   @override
   LatLng? get selectedLocation;
@@ -230,6 +250,8 @@ abstract class _GoogleMapsState implements GoogleMapsState {
   bool get isLoadingCurrentLocation;
   @override
   String? get address;
+  @override
+  String? get errorMessage;
   @override
   @JsonKey(ignore: true)
   _$$GoogleMapsStateImplCopyWith<_$GoogleMapsStateImpl> get copyWith =>

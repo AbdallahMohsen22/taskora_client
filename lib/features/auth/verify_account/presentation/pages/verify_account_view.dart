@@ -17,7 +17,7 @@ import 'package:taskora/features/auth/verify_account/presentation/widget/otp_for
 import 'package:taskora/generated/l10n.dart';
 import 'package:toastification/toastification.dart';
 
-class VerifyAccountView extends StatelessWidget {
+class VerifyAccountView extends StatefulWidget {
   const VerifyAccountView({
     required this.phoneNumber,
     super.key,
@@ -26,8 +26,14 @@ class VerifyAccountView extends StatelessWidget {
   final String phoneNumber;
 
   @override
+  State<VerifyAccountView> createState() => _VerifyAccountViewState();
+}
+
+class _VerifyAccountViewState extends State<VerifyAccountView> {
+  String _otp = "";
+
+  @override
   Widget build(BuildContext context) {
-    var otp = "";
     return BlocConsumer<ResendOtpCubit, ResendOtpState>(
       listener: (context, state) {
         state.when(
@@ -85,14 +91,18 @@ class VerifyAccountView extends StatelessWidget {
                 ),
                 child: Column(
                   children: [
-                    OtpForm(onCodeChanged: (code) => otp = code),
+                    OtpForm(onCodeChanged: (code) {
+                      setState(() {
+                        _otp = code;
+                      });
+                    }),
                     hGap10,
                     TextButton(
                       onPressed: state.maybeWhen(
                         loading: () => null,
                         orElse: () => () {
                           context.read<ResendOtpCubit>().resendOtp(
-                            phoneNumber: phoneNumber,
+                            phoneNumber: widget.phoneNumber,
                           );
                         },
                       ),
@@ -143,10 +153,9 @@ class VerifyAccountView extends StatelessWidget {
                               ),
                             );
 
-                        final testOtp = (otp.isNotEmpty ? otp : '123456');
                         final canVerify =
-                            testOtp.length == 6 &&
-                            phoneNumber.isNotEmpty &&
+                            _otp.length == 6 &&
+                            widget.phoneNumber.isNotEmpty &&
                             !isLoading;
 
                         return CustomBtn(
@@ -157,8 +166,8 @@ class VerifyAccountView extends StatelessWidget {
                           onPressed: () {
                             if (!canVerify) return;
                             context.read<VerifyAccountCubit>().verifyAccount(
-                              phone: phoneNumber,
-                              otp: testOtp,
+                              phone: widget.phoneNumber,
+                              otp: _otp,
                             );
                           },
                         );

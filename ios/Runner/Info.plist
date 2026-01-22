@@ -47,6 +47,18 @@
 		<true/>
 		<key>UIStatusBarHidden</key>
 		<false/>
+		<key>NSLocationWhenInUseUsageDescription</key>
+		<string>This app needs access to location when open to show your current location on the map.</string>
+		<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+		<string>This app needs access to location to provide location-based services even when the app is in the background.</string>
+		<key>NSCameraUsageDescription</key>
+		<string>This app needs camera access to take photos for your profile and tasks.</string>
+		<key>NSPhotoLibraryUsageDescription</key>
+		<string>This app needs photos access to allow you to upload images for your tasks.</string>
+		<key>NSMicrophoneUsageDescription</key>
+		<string>This app needs microphone access for voice messages and video recording.</string>
+		<key>NSPhotoLibraryAddUsageDescription</key>
+		<string>This app needs permission to save photos to your library.</string>
 		<key>NSAppTransportSecurity</key>
 		<dict>
 			<key>NSAllowsArbitraryLoads</key>

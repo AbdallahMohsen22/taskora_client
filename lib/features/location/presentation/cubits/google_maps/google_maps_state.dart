@@ -11,5 +11,6 @@ class GoogleMapsState with _$GoogleMapsState {
     @Default(false) bool isMapReady,
     @Default(false) bool isLoadingCurrentLocation,
     String? address,
+    String? errorMessage,
   }) = _GoogleMapsState;
 }

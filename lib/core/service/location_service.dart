@@ -21,7 +21,8 @@ class LocationService {
     }
     if (permissionStatus == PermissionStatus.denied) {
       permissionStatus = await location.requestPermission();
-      if (permissionStatus != PermissionStatus.granted) {
+      if (permissionStatus != PermissionStatus.granted &&
+          permissionStatus != PermissionStatus.grantedLimited) {
         throw LocationPermissionException();
       }
     }

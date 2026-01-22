@@ -38,7 +38,9 @@ class _SelectLocationViewState extends State<SelectLocationView> {
                 children: [
                   GoogleMapsWidget(
                     onLocationSelected: (latLng) {
-                      _selectedLatLng = latLng;
+                      setState(() {
+                        _selectedLatLng = latLng;
+                      });
                     },
                   ),
                   hGap40,

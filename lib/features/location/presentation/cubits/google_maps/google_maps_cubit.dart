@@ -60,7 +60,7 @@ class GoogleMapsCubit extends Cubit<GoogleMapsState> {
   }
 
   Future<void> selectCurrentLocation() async {
-    emit(state.copyWith(isLoadingCurrentLocation: true));
+    emit(state.copyWith(isLoadingCurrentLocation: true, errorMessage: null));
 
     try {
       final locationData = await _locationService.getLocation();
@@ -81,8 +81,17 @@ class GoogleMapsCubit extends Cubit<GoogleMapsState> {
 
         selectLocation(userLatLng);
       }
+    } on LocationServiceException {
+      emit(state.copyWith(
+        errorMessage: 'Location services are disabled. Please enable them.',
+      ));
+    } on LocationPermissionException {
+      emit(state.copyWith(
+        errorMessage:
+            'Location permission denied. Please allow it in settings.',
+      ));
     } catch (e) {
-      // Handle error if needed
+      emit(state.copyWith(errorMessage: 'Failed to get current location.'));
     } finally {
       emit(state.copyWith(isLoadingCurrentLocation: false));
     }

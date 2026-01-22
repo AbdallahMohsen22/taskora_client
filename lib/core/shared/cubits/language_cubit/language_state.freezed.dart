@@ -12,8 +12,7 @@ part of 'language_state.dart';
 T _$identity<T>(T value) => value;
 
 final _privateConstructorUsedError = UnsupportedError(
-  'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
-);
+    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
 
 /// @nodoc
 mixin _$LanguageState {
@@ -27,9 +26,8 @@ mixin _$LanguageState {
 /// @nodoc
 abstract class $LanguageStateCopyWith<$Res> {
   factory $LanguageStateCopyWith(
-    LanguageState value,
-    $Res Function(LanguageState) then,
-  ) = _$LanguageStateCopyWithImpl<$Res, LanguageState>;
+          LanguageState value, $Res Function(LanguageState) then) =
+      _$LanguageStateCopyWithImpl<$Res, LanguageState>;
   @useResult
   $Res call({Locale locale});
 }
@@ -49,15 +47,12 @@ class _$LanguageStateCopyWithImpl<$Res, $Val extends LanguageState>
   $Res call({
     Object? locale = null,
   }) {
-    return _then(
-      _value.copyWith(
-            locale: null == locale
-                ? _value.locale
-                : locale // ignore: cast_nullable_to_non_nullable
-                      as Locale,
-          )
-          as $Val,
-    );
+    return _then(_value.copyWith(
+      locale: null == locale
+          ? _value.locale
+          : locale // ignore: cast_nullable_to_non_nullable
+              as Locale,
+    ) as $Val);
   }
 }
 
@@ -65,9 +60,8 @@ class _$LanguageStateCopyWithImpl<$Res, $Val extends LanguageState>
 abstract class _$$LanguageStateImplCopyWith<$Res>
     implements $LanguageStateCopyWith<$Res> {
   factory _$$LanguageStateImplCopyWith(
-    _$LanguageStateImpl value,
-    $Res Function(_$LanguageStateImpl) then,
-  ) = __$$LanguageStateImplCopyWithImpl<$Res>;
+          _$LanguageStateImpl value, $Res Function(_$LanguageStateImpl) then) =
+      __$$LanguageStateImplCopyWithImpl<$Res>;
   @override
   @useResult
   $Res call({Locale locale});
@@ -78,23 +72,20 @@ class __$$LanguageStateImplCopyWithImpl<$Res>
     extends _$LanguageStateCopyWithImpl<$Res, _$LanguageStateImpl>
     implements _$$LanguageStateImplCopyWith<$Res> {
   __$$LanguageStateImplCopyWithImpl(
-    _$LanguageStateImpl _value,
-    $Res Function(_$LanguageStateImpl) _then,
-  ) : super(_value, _then);
+      _$LanguageStateImpl _value, $Res Function(_$LanguageStateImpl) _then)
+      : super(_value, _then);
 
   @pragma('vm:prefer-inline')
   @override
   $Res call({
     Object? locale = null,
   }) {
-    return _then(
-      _$LanguageStateImpl(
-        locale: null == locale
-            ? _value.locale
-            : locale // ignore: cast_nullable_to_non_nullable
-                  as Locale,
-      ),
-    );
+    return _then(_$LanguageStateImpl(
+      locale: null == locale
+          ? _value.locale
+          : locale // ignore: cast_nullable_to_non_nullable
+              as Locale,
+    ));
   }
 }
 

@@ -12,8 +12,7 @@ part of 'location_model.dart';
 T _$identity<T>(T value) => value;
 
 final _privateConstructorUsedError = UnsupportedError(
-  'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
-);
+    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
 
 LocationModel _$LocationModelFromJson(Map<String, dynamic> json) {
   return _LocationModel.fromJson(json);
@@ -34,9 +33,8 @@ mixin _$LocationModel {
 /// @nodoc
 abstract class $LocationModelCopyWith<$Res> {
   factory $LocationModelCopyWith(
-    LocationModel value,
-    $Res Function(LocationModel) then,
-  ) = _$LocationModelCopyWithImpl<$Res, LocationModel>;
+          LocationModel value, $Res Function(LocationModel) then) =
+      _$LocationModelCopyWithImpl<$Res, LocationModel>;
   @useResult
   $Res call({double lat, double lng, String address});
 }
@@ -58,23 +56,20 @@ class _$LocationModelCopyWithImpl<$Res, $Val extends LocationModel>
     Object? lng = null,
     Object? address = null,
   }) {
-    return _then(
-      _value.copyWith(
-            lat: null == lat
-                ? _value.lat
-                : lat // ignore: cast_nullable_to_non_nullable
-                      as double,
-            lng: null == lng
-                ? _value.lng
-                : lng // ignore: cast_nullable_to_non_nullable
-                      as double,
-            address: null == address
-                ? _value.address
-                : address // ignore: cast_nullable_to_non_nullable
-                      as String,
-          )
-          as $Val,
-    );
+    return _then(_value.copyWith(
+      lat: null == lat
+          ? _value.lat
+          : lat // ignore: cast_nullable_to_non_nullable
+              as double,
+      lng: null == lng
+          ? _value.lng
+          : lng // ignore: cast_nullable_to_non_nullable
+              as double,
+      address: null == address
+          ? _value.address
+          : address // ignore: cast_nullable_to_non_nullable
+              as String,
+    ) as $Val);
   }
 }
 
@@ -82,9 +77,8 @@ class _$LocationModelCopyWithImpl<$Res, $Val extends LocationModel>
 abstract class _$$LocationModelImplCopyWith<$Res>
     implements $LocationModelCopyWith<$Res> {
   factory _$$LocationModelImplCopyWith(
-    _$LocationModelImpl value,
-    $Res Function(_$LocationModelImpl) then,
-  ) = __$$LocationModelImplCopyWithImpl<$Res>;
+          _$LocationModelImpl value, $Res Function(_$LocationModelImpl) then) =
+      __$$LocationModelImplCopyWithImpl<$Res>;
   @override
   @useResult
   $Res call({double lat, double lng, String address});
@@ -95,9 +89,8 @@ class __$$LocationModelImplCopyWithImpl<$Res>
     extends _$LocationModelCopyWithImpl<$Res, _$LocationModelImpl>
     implements _$$LocationModelImplCopyWith<$Res> {
   __$$LocationModelImplCopyWithImpl(
-    _$LocationModelImpl _value,
-    $Res Function(_$LocationModelImpl) _then,
-  ) : super(_value, _then);
+      _$LocationModelImpl _value, $Res Function(_$LocationModelImpl) _then)
+      : super(_value, _then);
 
   @pragma('vm:prefer-inline')
   @override
@@ -106,33 +99,28 @@ class __$$LocationModelImplCopyWithImpl<$Res>
     Object? lng = null,
     Object? address = null,
   }) {
-    return _then(
-      _$LocationModelImpl(
-        lat: null == lat
-            ? _value.lat
-            : lat // ignore: cast_nullable_to_non_nullable
-                  as double,
-        lng: null == lng
-            ? _value.lng
-            : lng // ignore: cast_nullable_to_non_nullable
-                  as double,
-        address: null == address
-            ? _value.address
-            : address // ignore: cast_nullable_to_non_nullable
-                  as String,
-      ),
-    );
+    return _then(_$LocationModelImpl(
+      lat: null == lat
+          ? _value.lat
+          : lat // ignore: cast_nullable_to_non_nullable
+              as double,
+      lng: null == lng
+          ? _value.lng
+          : lng // ignore: cast_nullable_to_non_nullable
+              as double,
+      address: null == address
+          ? _value.address
+          : address // ignore: cast_nullable_to_non_nullable
+              as String,
+    ));
   }
 }
 
 /// @nodoc
 @JsonSerializable()
 class _$LocationModelImpl implements _LocationModel {
-  const _$LocationModelImpl({
-    required this.lat,
-    required this.lng,
-    required this.address,
-  });
+  const _$LocationModelImpl(
+      {required this.lat, required this.lng, required this.address});
 
   factory _$LocationModelImpl.fromJson(Map<String, dynamic> json) =>
       _$$LocationModelImplFromJson(json);
@@ -178,11 +166,10 @@ class _$LocationModelImpl implements _LocationModel {
 }
 
 abstract class _LocationModel implements LocationModel {
-  const factory _LocationModel({
-    required final double lat,
-    required final double lng,
-    required final String address,
-  }) = _$LocationModelImpl;
+  const factory _LocationModel(
+      {required final double lat,
+      required final double lng,
+      required final String address}) = _$LocationModelImpl;
 
   factory _LocationModel.fromJson(Map<String, dynamic> json) =
       _$LocationModelImpl.fromJson;

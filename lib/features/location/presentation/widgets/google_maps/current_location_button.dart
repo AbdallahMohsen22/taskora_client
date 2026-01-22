@@ -17,7 +17,13 @@ class CurrentLocationButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocConsumer<GoogleMapsCubit, GoogleMapsState>(
       listener: (context, state) {
-        // Handle errors from location service here if needed
+        if (state.errorMessage != null) {
+          context.defaultSnackBar(
+            title: context.tr.error,
+            description: state.errorMessage!,
+            type: ToastificationType.error,
+          );
+        }
       },
       builder: (context, state) {
         return FloatingActionButton.extended(
@@ -49,16 +55,6 @@ class CurrentLocationButton extends StatelessWidget {
               ? null
               : () async {
                   await context.read<GoogleMapsCubit>().selectCurrentLocation();
-                  final currentState = context.read<GoogleMapsCubit>().state;
-                  if (!currentState.isLoadingCurrentLocation &&
-                      currentState.selectedLocation == null &&
-                      context.mounted) {
-                    context.defaultSnackBar(
-                      title: context.tr.error,
-                      description: context.tr.failed_to_select_location,
-                      type: ToastificationType.error,
-                    );
-                  }
                 },
           backgroundColor: AppColors.primaryBlue,
         );

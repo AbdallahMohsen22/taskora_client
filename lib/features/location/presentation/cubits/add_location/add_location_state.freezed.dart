@@ -12,8 +12,7 @@ part of 'add_location_state.dart';
 T _$identity<T>(T value) => value;
 
 final _privateConstructorUsedError = UnsupportedError(
-  'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
-);
+    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
 
 /// @nodoc
 mixin _$AddLocationState {
@@ -31,17 +30,15 @@ mixin _$AddLocationState {
 /// @nodoc
 abstract class $AddLocationStateCopyWith<$Res> {
   factory $AddLocationStateCopyWith(
-    AddLocationState value,
-    $Res Function(AddLocationState) then,
-  ) = _$AddLocationStateCopyWithImpl<$Res, AddLocationState>;
+          AddLocationState value, $Res Function(AddLocationState) then) =
+      _$AddLocationStateCopyWithImpl<$Res, AddLocationState>;
   @useResult
-  $Res call({
-    LatLng? selectedLocation,
-    String address,
-    bool isLoading,
-    bool isSaving,
-    String? errorMessage,
-  });
+  $Res call(
+      {LatLng? selectedLocation,
+      String address,
+      bool isLoading,
+      bool isSaving,
+      String? errorMessage});
 }
 
 /// @nodoc
@@ -63,60 +60,54 @@ class _$AddLocationStateCopyWithImpl<$Res, $Val extends AddLocationState>
     Object? isSaving = null,
     Object? errorMessage = freezed,
   }) {
-    return _then(
-      _value.copyWith(
-            selectedLocation: freezed == selectedLocation
-                ? _value.selectedLocation
-                : selectedLocation // ignore: cast_nullable_to_non_nullable
-                      as LatLng?,
-            address: null == address
-                ? _value.address
-                : address // ignore: cast_nullable_to_non_nullable
-                      as String,
-            isLoading: null == isLoading
-                ? _value.isLoading
-                : isLoading // ignore: cast_nullable_to_non_nullable
-                      as bool,
-            isSaving: null == isSaving
-                ? _value.isSaving
-                : isSaving // ignore: cast_nullable_to_non_nullable
-                      as bool,
-            errorMessage: freezed == errorMessage
-                ? _value.errorMessage
-                : errorMessage // ignore: cast_nullable_to_non_nullable
-                      as String?,
-          )
-          as $Val,
-    );
+    return _then(_value.copyWith(
+      selectedLocation: freezed == selectedLocation
+          ? _value.selectedLocation
+          : selectedLocation // ignore: cast_nullable_to_non_nullable
+              as LatLng?,
+      address: null == address
+          ? _value.address
+          : address // ignore: cast_nullable_to_non_nullable
+              as String,
+      isLoading: null == isLoading
+          ? _value.isLoading
+          : isLoading // ignore: cast_nullable_to_non_nullable
+              as bool,
+      isSaving: null == isSaving
+          ? _value.isSaving
+          : isSaving // ignore: cast_nullable_to_non_nullable
+              as bool,
+      errorMessage: freezed == errorMessage
+          ? _value.errorMessage
+          : errorMessage // ignore: cast_nullable_to_non_nullable
+              as String?,
+    ) as $Val);
   }
 }
 
 /// @nodoc
 abstract class _$$AddLocationStateImplCopyWith<$Res>
     implements $AddLocationStateCopyWith<$Res> {
-  factory _$$AddLocationStateImplCopyWith(
-    _$AddLocationStateImpl value,
-    $Res Function(_$AddLocationStateImpl) then,
-  ) = __$$AddLocationStateImplCopyWithImpl<$Res>;
+  factory _$$AddLocationStateImplCopyWith(_$AddLocationStateImpl value,
+          $Res Function(_$AddLocationStateImpl) then) =
+      __$$AddLocationStateImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({
-    LatLng? selectedLocation,
-    String address,
-    bool isLoading,
-    bool isSaving,
-    String? errorMessage,
-  });
+  $Res call(
+      {LatLng? selectedLocation,
+      String address,
+      bool isLoading,
+      bool isSaving,
+      String? errorMessage});
 }
 
 /// @nodoc
 class __$$AddLocationStateImplCopyWithImpl<$Res>
     extends _$AddLocationStateCopyWithImpl<$Res, _$AddLocationStateImpl>
     implements _$$AddLocationStateImplCopyWith<$Res> {
-  __$$AddLocationStateImplCopyWithImpl(
-    _$AddLocationStateImpl _value,
-    $Res Function(_$AddLocationStateImpl) _then,
-  ) : super(_value, _then);
+  __$$AddLocationStateImplCopyWithImpl(_$AddLocationStateImpl _value,
+      $Res Function(_$AddLocationStateImpl) _then)
+      : super(_value, _then);
 
   @pragma('vm:prefer-inline')
   @override
@@ -127,43 +118,40 @@ class __$$AddLocationStateImplCopyWithImpl<$Res>
     Object? isSaving = null,
     Object? errorMessage = freezed,
   }) {
-    return _then(
-      _$AddLocationStateImpl(
-        selectedLocation: freezed == selectedLocation
-            ? _value.selectedLocation
-            : selectedLocation // ignore: cast_nullable_to_non_nullable
-                  as LatLng?,
-        address: null == address
-            ? _value.address
-            : address // ignore: cast_nullable_to_non_nullable
-                  as String,
-        isLoading: null == isLoading
-            ? _value.isLoading
-            : isLoading // ignore: cast_nullable_to_non_nullable
-                  as bool,
-        isSaving: null == isSaving
-            ? _value.isSaving
-            : isSaving // ignore: cast_nullable_to_non_nullable
-                  as bool,
-        errorMessage: freezed == errorMessage
-            ? _value.errorMessage
-            : errorMessage // ignore: cast_nullable_to_non_nullable
-                  as String?,
-      ),
-    );
+    return _then(_$AddLocationStateImpl(
+      selectedLocation: freezed == selectedLocation
+          ? _value.selectedLocation
+          : selectedLocation // ignore: cast_nullable_to_non_nullable
+              as LatLng?,
+      address: null == address
+          ? _value.address
+          : address // ignore: cast_nullable_to_non_nullable
+              as String,
+      isLoading: null == isLoading
+          ? _value.isLoading
+          : isLoading // ignore: cast_nullable_to_non_nullable
+              as bool,
+      isSaving: null == isSaving
+          ? _value.isSaving
+          : isSaving // ignore: cast_nullable_to_non_nullable
+              as bool,
+      errorMessage: freezed == errorMessage
+          ? _value.errorMessage
+          : errorMessage // ignore: cast_nullable_to_non_nullable
+              as String?,
+    ));
   }
 }
 
 /// @nodoc
 
 class _$AddLocationStateImpl implements _AddLocationState {
-  const _$AddLocationStateImpl({
-    this.selectedLocation,
-    this.address = '',
-    this.isLoading = false,
-    this.isSaving = false,
-    this.errorMessage,
-  });
+  const _$AddLocationStateImpl(
+      {this.selectedLocation,
+      this.address = '',
+      this.isLoading = false,
+      this.isSaving = false,
+      this.errorMessage});
 
   @override
   final LatLng? selectedLocation;
@@ -201,33 +189,24 @@ class _$AddLocationStateImpl implements _AddLocationState {
   }
 
   @override
-  int get hashCode => Object.hash(
-    runtimeType,
-    selectedLocation,
-    address,
-    isLoading,
-    isSaving,
-    errorMessage,
-  );
+  int get hashCode => Object.hash(runtimeType, selectedLocation, address,
+      isLoading, isSaving, errorMessage);
 
   @JsonKey(ignore: true)
   @override
   @pragma('vm:prefer-inline')
   _$$AddLocationStateImplCopyWith<_$AddLocationStateImpl> get copyWith =>
       __$$AddLocationStateImplCopyWithImpl<_$AddLocationStateImpl>(
-        this,
-        _$identity,
-      );
+          this, _$identity);
 }
 
 abstract class _AddLocationState implements AddLocationState {
-  const factory _AddLocationState({
-    final LatLng? selectedLocation,
-    final String address,
-    final bool isLoading,
-    final bool isSaving,
-    final String? errorMessage,
-  }) = _$AddLocationStateImpl;
+  const factory _AddLocationState(
+      {final LatLng? selectedLocation,
+      final String address,
+      final bool isLoading,
+      final bool isSaving,
+      final String? errorMessage}) = _$AddLocationStateImpl;
 
   @override
   LatLng? get selectedLocation;

@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -67,13 +68,13 @@ class VerifyAccountCubit extends Cubit<VerifyAccountState> {
         }
         await UserCacheService.saveUser(user);
 
-        // Update location after successful verification
-        try {
-          await _locationUpdateService.updateUserLocation();
-        } catch (e) {
-          // Log error but don't fail the verification process
-          logE('Failed to update location after verification: $e');
-        }
+        // Update location after successful verification (non-blocking)
+        unawaited(
+          _locationUpdateService.updateUserLocation().catchError((e) {
+            logE('Failed to update location after verification: $e');
+            return false;
+          }),
+        );
 
         emit(VerifyAccountState.success(message: response.message ?? ''));
       } else {
