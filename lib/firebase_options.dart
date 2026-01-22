@@ -51,11 +51,11 @@ class DefaultFirebaseOptions {
   );
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyDWltkae20wngZVC0bQl1DuyOST4GjGtgg',
-    appId: '1:1082222861713:android:5c8502d2a58c6b2d08ce30',
-    messagingSenderId: '1082222861713',
-    projectId: 'taskora-d1af6',
-    storageBucket: 'taskora-d1af6.firebasestorage.app',
+    apiKey: 'AIzaSyC1KqONX7oy-OjCmrkf6ncdJkyxUD-zSYs',
+    appId: '1:1062716376824:android:cb914ac0fcb6055646dd0d',
+    messagingSenderId: '1062716376824',
+    projectId: 'raghwa-70287',
+    storageBucket: 'raghwa-70287.firebasestorage.app',
   );
 
   static const FirebaseOptions ios = FirebaseOptions(

@@ -10,7 +10,7 @@ plugins {
 }
 
 android {
-    namespace = "com.coddiv.taskora"
+    namespace = "com.coddiv.raghwaWash"
     compileSdk = 36
     ndkVersion = "27.0.12077973"
 
@@ -34,7 +34,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.coddiv.taskora"
+        applicationId = "com.coddiv.raghwaWash"
         minSdk = flutter.minSdkVersion
         targetSdk = 36
         versionCode = flutter.versionCode
