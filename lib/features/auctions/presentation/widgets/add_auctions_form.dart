@@ -165,7 +165,7 @@ class _AddAuctionsFormState extends State<AddAuctionsForm> {
 
           /// Short Description
           CustomFormField(
-            hint: 'Short Description',
+            hint: context.tr.shortDescription,
             controller: _shortDescriptionController,
             stream: const Stream.empty(),
             maxLines: 2,

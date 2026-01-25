@@ -58,227 +58,225 @@ class OffersView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
-      child: Scaffold(
-        body: CustomScrollView(
-          slivers: [
-            CustomSliverAppBar(
-              locationFuture: LocationProvider.getLocation(),
-              currentTab: Tabs.offers,
-            ),
-            SliverToBoxAdapter(child: SizedBox(height: Dimensions.p34.h)),
-            BlocBuilder<OffersCubit, OffersState>(
-              builder: (context, state) {
-                return state.when(
-                  initial: () => const SliverToBoxAdapter(
-                    child: SizedBox.shrink(),
+    return Scaffold(
+      body: CustomScrollView(
+        slivers: [
+          CustomSliverAppBar(
+            locationFuture: LocationProvider.getLocation(),
+            currentTab: Tabs.offers,
+          ),
+          SliverToBoxAdapter(child: SizedBox(height: Dimensions.p34.h)),
+          BlocBuilder<OffersCubit, OffersState>(
+            builder: (context, state) {
+              return state.when(
+                initial: () => const SliverToBoxAdapter(
+                  child: SizedBox.shrink(),
+                ),
+                loading: () => const SliverToBoxAdapter(
+                  child: Center(
+                    child: CircularProgressIndicator(),
                   ),
-                  loading: () => const SliverToBoxAdapter(
-                    child: Center(
-                      child: CircularProgressIndicator(),
-                    ),
-                  ),
-                  success: (offersData) {
-                    if (offersData.isEmpty) {
-                      return const SliverToBoxAdapter(
-                        child: Center(
-                          child: Text('No advertisements found'),
-                        ),
-                      );
-                    }
-                    return SliverPadding(
-                      padding: EdgeInsets.symmetric(horizontal: Dimensions.p16.w),
-                      sliver: SliverList(
-                        delegate: SliverChildBuilderDelegate(
-                              (context, index) {
-                            final offer = offersData[index];
-                            //final isAvailable = _isOfferAvailable(offer);
-                            final statusText = _getOfferStatusText(offer, context);
-                            final statusColor = _getOfferStatusColor(offer);
+                ),
+                success: (offersData) {
+                  if (offersData.isEmpty) {
+                    return const SliverToBoxAdapter(
+                      child: Center(
+                        child: Text('No advertisements found'),
+                      ),
+                    );
+                  }
+                  return SliverPadding(
+                    padding: EdgeInsets.symmetric(horizontal: Dimensions.p16.w),
+                    sliver: SliverList(
+                      delegate: SliverChildBuilderDelegate(
+                            (context, index) {
+                          final offer = offersData[index];
+                          //final isAvailable = _isOfferAvailable(offer);
+                          final statusText = _getOfferStatusText(offer, context);
+                          final statusColor = _getOfferStatusColor(offer);
 
-                            return Container(
-                              margin: EdgeInsets.only(bottom: Dimensions.p16.h),
-                              decoration: BoxDecoration(
-                                color: Colors.white,
-                                borderRadius: BorderRadius.circular(12.r),
-                                boxShadow: [
-                                  BoxShadow(
-                                    color: Colors.black.withValues(alpha: 0.08),
-                                    blurRadius: 10,
-                                    offset: const Offset(0, 4),
+                          return Container(
+                            margin: EdgeInsets.only(bottom: Dimensions.p16.h),
+                            decoration: BoxDecoration(
+                              color: Colors.white,
+                              borderRadius: BorderRadius.circular(12.r),
+                              boxShadow: [
+                                BoxShadow(
+                                  color: Colors.black.withValues(alpha: 0.08),
+                                  blurRadius: 10,
+                                  offset: const Offset(0, 4),
+                                ),
+                              ],
+                            ),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                // Optional: Add expired overlay
+                                // if (_isOfferExpired(offer))
+                                //   Positioned(
+                                //     top: 8,
+                                //     right: 8,
+                                //     child: Container(
+                                //       padding: EdgeInsets.symmetric(
+                                //         horizontal: 8.w,
+                                //         vertical: 4.h,
+                                //       ),
+                                //       decoration: BoxDecoration(
+                                //         color: AppColors.error.withOpacity(0.9),
+                                //         borderRadius: BorderRadius.circular(4.r),
+                                //       ),
+                                //       child: Text(
+                                //         context.tr.unavailable,
+                                //         style: CustomTextStyle.kTextStyleF10.copyWith(
+                                //           color: Colors.white,
+                                //           fontWeight: FontWeight.bold,
+                                //         ),
+                                //       ),
+                                //     ),
+                                //   ),
+                                ClipRRect(
+                                  borderRadius: BorderRadius.only(
+                                    topLeft: Radius.circular(12.r),
+                                    topRight: Radius.circular(12.r),
                                   ),
-                                ],
-                              ),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  // Optional: Add expired overlay
-                                  // if (_isOfferExpired(offer))
-                                  //   Positioned(
-                                  //     top: 8,
-                                  //     right: 8,
-                                  //     child: Container(
-                                  //       padding: EdgeInsets.symmetric(
-                                  //         horizontal: 8.w,
-                                  //         vertical: 4.h,
-                                  //       ),
-                                  //       decoration: BoxDecoration(
-                                  //         color: AppColors.error.withOpacity(0.9),
-                                  //         borderRadius: BorderRadius.circular(4.r),
-                                  //       ),
-                                  //       child: Text(
-                                  //         context.tr.unavailable,
-                                  //         style: CustomTextStyle.kTextStyleF10.copyWith(
-                                  //           color: Colors.white,
-                                  //           fontWeight: FontWeight.bold,
-                                  //         ),
-                                  //       ),
-                                  //     ),
-                                  //   ),
-                                  ClipRRect(
-                                    borderRadius: BorderRadius.only(
-                                      topLeft: Radius.circular(12.r),
-                                      topRight: Radius.circular(12.r),
-                                    ),
-                                    child: Stack(
-                                      children: [
-                                        AspectRatio(
-                                          aspectRatio: 343 / 105,
-                                          child: offer.image != null && offer.image!.isNotEmpty
-                                              ? CachedNetworkImage(
-                                            imageUrl: "${ApiConstants.imageUrl}${offer.image}",
-                                            fit: BoxFit.contain,
-                                            placeholder: (context, url) => ColoredBox(
-                                              color: AppColors.grey.shade200,
-                                              child: const Center(
-                                                child: CircularProgressIndicator(),
-                                              ),
-                                            ),
-                                            errorWidget: (context, url, error) => ColoredBox(
-                                              color: AppColors.grey.shade200,
-                                              child: const Icon(Icons.error),
-                                            ),
-                                          )
-                                              : ColoredBox(
+                                  child: Stack(
+                                    children: [
+                                      AspectRatio(
+                                        aspectRatio: 343 / 105,
+                                        child: offer.image != null && offer.image!.isNotEmpty
+                                            ? CachedNetworkImage(
+                                          imageUrl: "${ApiConstants.imageUrl}${offer.image}",
+                                          fit: BoxFit.contain,
+                                          placeholder: (context, url) => ColoredBox(
                                             color: AppColors.grey.shade200,
-                                            child: const Icon(Icons.image),
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                  Padding(
-                                    padding: EdgeInsets.all(Dimensions.p16.r),
-                                    child: Column(
-                                      crossAxisAlignment: CrossAxisAlignment.start,
-                                      children: [
-                                        Row(
-                                          children: [
-                                            Expanded(
-                                              child: Text(
-                                                offer.titleAr ?? "",
-                                                style: CustomTextStyle.kTextStyleF12.copyWith(
-                                                  fontWeight: FontWeight.bold,
-                                                ),
-                                                maxLines: 1,
-                                                overflow: TextOverflow.ellipsis,
-                                              ),
+                                            child: const Center(
+                                              child: CircularProgressIndicator(),
                                             ),
-                                            Text(
-                                              statusText,
-                                              style: CustomTextStyle.kTextStyleF11.copyWith(
+                                          ),
+                                          errorWidget: (context, url, error) => ColoredBox(
+                                            color: AppColors.grey.shade200,
+                                            child: const Icon(Icons.error),
+                                          ),
+                                        )
+                                            : ColoredBox(
+                                          color: AppColors.grey.shade200,
+                                          child: const Icon(Icons.image),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                                Padding(
+                                  padding: EdgeInsets.all(Dimensions.p16.r),
+                                  child: Column(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      Row(
+                                        children: [
+                                          Expanded(
+                                            child: Text(
+                                              offer.titleAr ?? "",
+                                              style: CustomTextStyle.kTextStyleF12.copyWith(
                                                 fontWeight: FontWeight.bold,
-                                                color: statusColor,
                                               ),
                                               maxLines: 1,
                                               overflow: TextOverflow.ellipsis,
                                             ),
-                                          ],
-                                        ),
-                                        SizedBox(height: 8.h),
-                                        Text(
-                                          Intl.getCurrentLocale() == "en"
-                                              ? offer.descriptionEn ?? ""
-                                              : offer.descriptionAr ?? "الوصف ",
-                                          style: CustomTextStyle.kTextStyleF11.copyWith(
-                                            fontWeight: FontWeight.w400,
                                           ),
-                                          maxLines: 3,
-                                          overflow: TextOverflow.ellipsis,
+                                          Text(
+                                            statusText,
+                                            style: CustomTextStyle.kTextStyleF11.copyWith(
+                                              fontWeight: FontWeight.bold,
+                                              color: statusColor,
+                                            ),
+                                            maxLines: 1,
+                                            overflow: TextOverflow.ellipsis,
+                                          ),
+                                        ],
+                                      ),
+                                      SizedBox(height: 8.h),
+                                      Text(
+                                        Intl.getCurrentLocale() == "en"
+                                            ? offer.descriptionEn ?? ""
+                                            : offer.descriptionAr ?? "الوصف ",
+                                        style: CustomTextStyle.kTextStyleF11.copyWith(
+                                          fontWeight: FontWeight.w400,
                                         ),
-                                        // Show expire date if available
-                                        if (offer.expireDate != null && offer.expireDate!.isNotEmpty)
-                                          Padding(
-                                            padding: EdgeInsets.only(top: 8.h),
-                                            child: Row(
-                                              children: [
-                                                Icon(
-                                                  Icons.calendar_today,
-                                                  size: 12.r,
+                                        maxLines: 3,
+                                        overflow: TextOverflow.ellipsis,
+                                      ),
+                                      // Show expire date if available
+                                      if (offer.expireDate != null && offer.expireDate!.isNotEmpty)
+                                        Padding(
+                                          padding: EdgeInsets.only(top: 8.h),
+                                          child: Row(
+                                            children: [
+                                              Icon(
+                                                Icons.calendar_today,
+                                                size: 12.r,
+                                                color: _isOfferExpired(offer)
+                                                    ? AppColors.error
+                                                    : AppColors.grey.shade600,
+                                              ),
+                                              SizedBox(width: 4.w),
+                                              Text(
+                                                '${context.tr.unavailable}: ${_formatExpireDate(offer.expireDate)}',
+                                                style: CustomTextStyle.kTextStyleF10.copyWith(
                                                   color: _isOfferExpired(offer)
                                                       ? AppColors.error
                                                       : AppColors.grey.shade600,
+                                                  fontWeight: FontWeight.w500,
                                                 ),
-                                                SizedBox(width: 4.w),
-                                                Text(
-                                                  '${context.tr.unavailable}: ${_formatExpireDate(offer.expireDate)}',
-                                                  style: CustomTextStyle.kTextStyleF10.copyWith(
-                                                    color: _isOfferExpired(offer)
-                                                        ? AppColors.error
-                                                        : AppColors.grey.shade600,
-                                                    fontWeight: FontWeight.w500,
-                                                  ),
-                                                ),
-                                              ],
-                                            ),
+                                              ),
+                                            ],
                                           ),
-                                      ],
-                                    ),
+                                        ),
+                                    ],
                                   ),
-                                ],
-                              ),
-                            );
-                          },
-                          childCount: offersData.length,
-                        ),
-                      ),
-                    );
-                  },
-                  empty: () => const SliverToBoxAdapter(
-                    child: Center(
-                      child: Text('No offers found'),
-                    ),
-                  ),
-                  error: (message) => SliverToBoxAdapter(
-                    child: Center(
-                      child: Column(
-                        children: [
-                          Text(message),
-                          ElevatedButton(
-                            onPressed: () {
-                              context.read<OffersCubit>().loadOffers();
-                            },
-                            child: const Text('Retry'),
-                          ),
-                        ],
+                                ),
+                              ],
+                            ),
+                          );
+                        },
+                        childCount: offersData.length,
                       ),
                     ),
+                  );
+                },
+                empty: () => const SliverToBoxAdapter(
+                  child: Center(
+                    child: Text('No offers found'),
                   ),
-                );
-              },
-            ),
-            SliverToBoxAdapter(
-              child: Padding(
-                padding: EdgeInsets.symmetric(horizontal: Dimensions.p16.w),
-                child: SizedBox(
-                  height: 200.h,
-                  child: const CarouselServiceWidget(),
                 ),
-              ),
-            ),
-            SliverToBoxAdapter(child: SizedBox(height: Dimensions.p16.h)),
-          ],
-        ),
+                error: (message) => SliverToBoxAdapter(
+                  child: Center(
+                    child: Column(
+                      children: [
+                        Text(message),
+                        ElevatedButton(
+                          onPressed: () {
+                            context.read<OffersCubit>().loadOffers();
+                          },
+                          child: const Text('Retry'),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              );
+            },
+          ),
+          // SliverToBoxAdapter(
+          //   child: Padding(
+          //     padding: EdgeInsets.symmetric(horizontal: Dimensions.p16.w),
+          //     child: SizedBox(
+          //       height: 200.h,
+          //       child: const CarouselServiceWidget(),
+          //     ),
+          //   ),
+          // ),
+          SliverToBoxAdapter(child: SizedBox(height: Dimensions.p16.h)),
+        ],
       ),
     );
   }

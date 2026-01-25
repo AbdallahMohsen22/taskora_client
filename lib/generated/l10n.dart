@@ -3109,11 +3109,11 @@ class S {
     );
   }
 
-  /// `Technical services`
-  String get services_title {
+  /// `Taskora services`
+  String get services_taskora {
     return Intl.message(
-      'Technical services',
-      name: 'services_title',
+      'Taskora services',
+      name: 'services_taskora',
       desc: '',
       args: [],
     );
@@ -6150,6 +6150,16 @@ class S {
     return Intl.message(
       'New Ad',
       name: 'newAd',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Short Description`
+  String get shortDescription {
+    return Intl.message(
+      'Short Description',
+      name: 'shortDescription',
       desc: '',
       args: [],
     );

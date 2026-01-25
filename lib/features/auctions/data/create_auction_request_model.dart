@@ -1,6 +1,7 @@
 import 'dart:io';
 
-class CreateAuctionRequestModel { // required
+class CreateAuctionRequestModel {
+  // required
 
   CreateAuctionRequestModel({
     required this.categoryId,
@@ -12,8 +13,11 @@ class CreateAuctionRequestModel { // required
     required this.locationLong,
     required this.date,
     required this.startTime,
+    required this.endDate,
+    required this.endTime,
     required this.minimumIncrease,
-    required this.images, this.videoPath,
+    required this.images,
+    this.videoPath,
   });
   final int categoryId;
   final String title;
@@ -24,6 +28,8 @@ class CreateAuctionRequestModel { // required
   final double locationLong;
   final String date; // Format: YYYY-MM-DD
   final String startTime; // Format: HH:mm
+  final String endDate; // Format: YYYY-MM-DD
+  final String endTime; // Format: HH:mm
   final String minimumIncrease;
   final File? videoPath; // optional
   final List<File> images;
@@ -41,6 +47,8 @@ class CreateAuctionRequestModel { // required
       'location[long]': locationLong.toString(),
       'date': date,
       'start_time': startTime,
+      'end_date': endDate,
+      'end_time': endTime,
       'minimum_increase': minimumIncrease,
     };
 

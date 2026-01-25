@@ -112,7 +112,7 @@ class HomeView extends StatelessWidget {
                                 children: [
                                   hGap40,
                                   Text(
-                                    context.tr.services_title,
+                                    context.tr.services_taskora,
                                     style: CustomTextStyle.kTextStyleF16
                                         .copyWith(
                                           fontWeight: FontWeight.w700,

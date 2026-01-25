@@ -368,8 +368,8 @@
   "otp_sent_to": "تم إرسال رمز OTP إلى",
   "resend": "اعد الارسال؟",
   "confirm": "أكيد",
-  "services_title": "خدمات فني",
-  "services_subtitle": "جمعنا لك كل الخدمات التي يمتاجها بيتك",
+  "services_taskora": "خدمات تاسكورا",
+  "services_subtitle": "جمعنا لك كل الخدمات التي يحتاجها بيتك",
   "categories_plumbing": "سباكة",
   "categories_swimming_pool": "سباحة",
   "categories_carpentry": "نجارة",
@@ -672,5 +672,6 @@
   "complete_order": "اكمال الطلب",
   "update": "تحديث",
   "newAd": "اعلان جديد",
+  "shortDescription": "وصف قصير",
   "please_select_location_and_enter_address": "الرجاء اختيار الموقع وادخال العنوان"
 }

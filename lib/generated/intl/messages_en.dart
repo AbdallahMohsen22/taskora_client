@@ -814,11 +814,13 @@ class MessageLookup extends MessageLookupByLibrary {
             "Services need technician inspection"),
         "services_subtitle": MessageLookupByLibrary.simpleMessage(
             "We\'ve gathered all the services your home needs"),
-        "services_title":
-            MessageLookupByLibrary.simpleMessage("Technical services"),
+        "services_taskora":
+            MessageLookupByLibrary.simpleMessage("Taskora services"),
         "setANewPassword":
             MessageLookupByLibrary.simpleMessage("Set a new password"),
         "settings": MessageLookupByLibrary.simpleMessage("Settings"),
+        "shortDescription":
+            MessageLookupByLibrary.simpleMessage("Short Description"),
         "showYourInvoice":
             MessageLookupByLibrary.simpleMessage("Show your invoice"),
         "show_all": MessageLookupByLibrary.simpleMessage("Show All"),

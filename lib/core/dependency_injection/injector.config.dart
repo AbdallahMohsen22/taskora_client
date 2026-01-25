@@ -250,22 +250,22 @@ extension GetItInjectableX on _i174.GetIt {
         () => appModule.getCommentsRepository(gh<_i848.ApiClient>()));
     gh.factory<_i644.ServicesRepository>(
         () => appModule.getServicesRepository(gh<_i848.ApiClient>()));
-    gh.factory<_i224.VerifyAccountRepository>(
-        () => _i224.VerifyAccountRepository(gh<_i848.ApiClient>()));
-    gh.factory<_i549.ResendOtpRepository>(
-        () => _i549.ResendOtpRepository(gh<_i848.ApiClient>()));
-    gh.factory<_i938.RegisterRepository>(
-        () => _i938.RegisterRepository(gh<_i848.ApiClient>()));
     gh.factory<_i41.LoginRepository>(
         () => _i41.LoginRepository(gh<_i848.ApiClient>()));
+    gh.factory<_i938.RegisterRepository>(
+        () => _i938.RegisterRepository(gh<_i848.ApiClient>()));
+    gh.factory<_i549.ResendOtpRepository>(
+        () => _i549.ResendOtpRepository(gh<_i848.ApiClient>()));
+    gh.factory<_i224.VerifyAccountRepository>(
+        () => _i224.VerifyAccountRepository(gh<_i848.ApiClient>()));
     gh.factory<_i392.GiftCardsRepository>(
         () => _i392.GiftCardsRepository(gh<_i848.ApiClient>()));
     gh.factory<_i991.CategoriesRepository>(
         () => _i991.CategoriesRepository(gh<_i848.ApiClient>()));
-    gh.factory<_i104.SlidersRepository>(
-        () => _i104.SlidersRepository(gh<_i848.ApiClient>()));
     gh.factory<_i613.FcmTokenRepository>(
         () => _i613.FcmTokenRepository(gh<_i848.ApiClient>()));
+    gh.factory<_i104.SlidersRepository>(
+        () => _i104.SlidersRepository(gh<_i848.ApiClient>()));
     gh.factory<_i188.GiftCardsService>(
         () => _i188.GiftCardsService(gh<_i392.GiftCardsRepository>()));
     gh.factory<_i780.FcmTokenCubit>(

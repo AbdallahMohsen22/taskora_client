@@ -237,6 +237,8 @@ abstract class ApiClient {
     @Part(name: 'location[long]') String locationLong,
     @Part() String date,
     @Part(name: 'start_time') String startTime,
+    @Part(name: 'end_date') String endDate,
+    @Part(name: 'end_time') String endTime,
     @Part(name: 'minimum_increase') String minimumIncrease,
     @Part(name: 'images[]') List<File> images,
     //@Part(name: 'video_path') File? videoPath,
@@ -252,16 +254,14 @@ abstract class ApiClient {
 
   @GET(ApiConstants.placeBidEndPoint)
   Future<PlaceBidResponseModel> placeBid(
-      @Path("auctionId") int auctionId,
-      @Body() PlaceBidRequestBody placeBidRequestBody,
-      );
-
+    @Path("auctionId") int auctionId,
+    @Body() PlaceBidRequestBody placeBidRequestBody,
+  );
 
   @PATCH(ApiConstants.userReceiveAuctionEndPoint)
   Future<UserReceiveAuctionResponseModel> userReceiveAuction(
-      @Path("auctionId") int auctionId,
-      );
-
+    @Path("auctionId") int auctionId,
+  );
 
   /// Wallet
   @GET(ApiConstants.getMyBalanceEndPoint)
@@ -274,42 +274,38 @@ abstract class ApiClient {
   @GET(ApiConstants.getOneOfferEndPoint)
   Future<GetAllOffersResponseModel> getOneOffer(
     @Query("coupon") String coupon,
-      );
-
+  );
 
   /// Comments
   @POST(ApiConstants.postCommentEndPoint)
   Future<PostCommentResponseModel> postComment(
-      @Body() PostCommentRequestBody postCommentRequestBody,
-      );
+    @Body() PostCommentRequestBody postCommentRequestBody,
+  );
 
   @GET(ApiConstants.allProductCommentsEndPoint)
   Future<GetCommentsResponseModel> allProductComments(
-      @Path("productId") int productId,
-      );
+    @Path("productId") int productId,
+  );
 
   @DELETE(ApiConstants.deleteProductCommentEndPoint)
   Future<DeleteCommentResponseModel> deleteProductComment(
-      @Path("commentId") int commentId,
-      );
-
+    @Path("commentId") int commentId,
+  );
 
   /// Reviews
   @POST(ApiConstants.productAndAuctionReviewEndPoint)
   Future<ReviewResponseModel> postReview(
-      @Path("productId") int productId,
-      @Body() ReviewRequestBody reviewRequestBody,
-      );
-
+    @Path("productId") int productId,
+    @Body() ReviewRequestBody reviewRequestBody,
+  );
 
   @GET(ApiConstants.incrementViewsNumberEndPoint)
   Future<IncrementViewsNumberResponseModel> incrementViewsNumber(
-      @Path("productId") int productId,
-      );
-
+    @Path("productId") int productId,
+  );
 
   @PATCH(ApiConstants.chargeWalletEndPoint)
   Future<ChargeWalletResponseModel> chargeWallet(
-      @Body() ChargeWalletRequestBody chargeWalletRequestBody,
-      );
+    @Body() ChargeWalletRequestBody chargeWalletRequestBody,
+  );
 }

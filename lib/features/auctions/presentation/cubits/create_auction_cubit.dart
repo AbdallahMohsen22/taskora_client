@@ -90,10 +90,19 @@ class CreateAuctionCubit extends Cubit<CreateAuctionState> {
       final description = _ensureValidUtf8(request.description);
       final locationLat = _ensureValidUtf8(request.locationLat.toString());
       final locationLong = _ensureValidUtf8(request.locationLong.toString());
-      final date = _ensureValidUtf8(request.date);
+      // Convert Arabic-Indic numerals to ASCII for date format (e.g., ٢٠٢٤-٠١-٠١ -> 2024-01-01)
+      final date = _ensureValidUtf8(
+        _convertArabicIndicToAscii(request.date),
+      );
       // Convert Arabic-Indic numerals to ASCII for time format (e.g., ٠٨:٠٠ -> 08:00)
       final startTime = _ensureValidUtf8(
         _convertArabicIndicToAscii(request.startTime),
+      );
+      final endDate = _ensureValidUtf8(
+        _convertArabicIndicToAscii(request.endDate),
+      );
+      final endTime = _ensureValidUtf8(
+        _convertArabicIndicToAscii(request.endTime),
       );
       final minimumIncrease = _ensureValidUtf8(request.minimumIncrease);
 
@@ -110,6 +119,8 @@ class CreateAuctionCubit extends Cubit<CreateAuctionState> {
       logI('locationLong: $locationLong');
       logI('date: $date');
       logI('startTime: $startTime');
+      logI('endDate: $endDate');
+      logI('endTime: $endTime');
       logI('minimumIncrease: $minimumIncrease');
       logI('images count: ${request.images.length}');
       for (var i = 0; i < request.images.length; i++) {
@@ -127,6 +138,8 @@ class CreateAuctionCubit extends Cubit<CreateAuctionState> {
         locationLong,
         date,
         startTime,
+        endDate,
+        endTime,
         minimumIncrease,
         request.images,
       );

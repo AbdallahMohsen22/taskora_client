@@ -368,7 +368,7 @@
   "otp_sent_to": "OTP code sent to",
   "resend": "Resend?",
   "confirm": "Confirm",
-  "services_title": "Technical services",
+  "services_taskora": "Taskora services",
   "services_subtitle": "We've gathered all the services your home needs",
   "categories_plumbing": "Plumbing",
   "categories_swimming_pool": "Swimming Pool",
@@ -672,5 +672,6 @@
   "complete_order": "Complete Order",
   "update": "Update",
   "newAd": "New Ad",
+  "shortDescription": "Short Description",
   "please_select_location_and_enter_address": "Please select location and enter address"
 }

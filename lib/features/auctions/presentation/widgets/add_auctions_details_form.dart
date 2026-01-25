@@ -68,13 +68,24 @@ class _AddAuctionsDetailsFormState extends State<AddAuctionsDetailsForm> {
   }
 
   void _initializeDateAndTime() {
-    _dateController.text = DateFormat('yyyy-MM-dd').format(_selectedDate);
+    _dateController.text = DateFormat(
+      'yyyy-MM-dd',
+      'en_US',
+    ).format(_selectedDate);
     _timeController.text = formatTimeOfDay(_selectedTime, use24Hour: true);
     // Update form data with initial values
     final formDataCubit = AuctionFormDataCubit.get(context);
+
+    // Default end date is same as start date
+    // Default end time is 2 hours after start time or end of day
+    final defaultEndDate = _dateController.text;
+    final defaultEndTime = '23:59';
+
     formDataCubit.updateStep2Data(
       date: _dateController.text,
       startTime: _timeController.text,
+      endDate: defaultEndDate,
+      endTime: defaultEndTime,
     );
   }
 
@@ -306,6 +317,11 @@ class _AddAuctionsDetailsFormState extends State<AddAuctionsDetailsForm> {
     // Ensure start_time is in HH:mm format (e.g., "08:00")
     final formattedStartTime = _formatTimeToHHmm(_timeController.text);
 
+    // For now, defaulting end_date to same as date and end_time to 23:59
+    // In a real app, these should probably be selected by the user
+    final endDate = _dateController.text;
+    final endTime = '23:59';
+
     // Update Step 2 data
     formDataCubit.updateStep2Data(
       price: _priceController.text.trim(),
@@ -313,6 +329,8 @@ class _AddAuctionsDetailsFormState extends State<AddAuctionsDetailsForm> {
       locationLong: _locationLong,
       date: _dateController.text,
       startTime: formattedStartTime,
+      endDate: endDate,
+      endTime: endTime,
       minimumIncrease: _minimumIncreaseController.text.trim(),
       images: _selectedImages,
       video: _selectedVideo,
@@ -330,6 +348,8 @@ class _AddAuctionsDetailsFormState extends State<AddAuctionsDetailsForm> {
       locationLong: _locationLong!,
       date: _dateController.text,
       startTime: formattedStartTime,
+      endDate: endDate,
+      endTime: endTime,
       minimumIncrease: _minimumIncreaseController.text.trim(),
       videoPath: _selectedVideo,
       images: _selectedImages,

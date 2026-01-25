@@ -774,11 +774,13 @@ class MessageLookup extends MessageLookupByLibrary {
         "services_need_inspection": MessageLookupByLibrary.simpleMessage(
             "خدمات تحتاج الى معاينة الفني"),
         "services_subtitle": MessageLookupByLibrary.simpleMessage(
-            "جمعنا لك كل الخدمات التي يمتاجها بيتك"),
-        "services_title": MessageLookupByLibrary.simpleMessage("خدمات فني"),
+            "جمعنا لك كل الخدمات التي يحتاجها بيتك"),
+        "services_taskora":
+            MessageLookupByLibrary.simpleMessage("خدمات تاسكورا"),
         "setANewPassword":
             MessageLookupByLibrary.simpleMessage("تعيين كلمة مرور جديدة"),
         "settings": MessageLookupByLibrary.simpleMessage("الاعدادات"),
+        "shortDescription": MessageLookupByLibrary.simpleMessage("وصف قصير"),
         "showYourInvoice": MessageLookupByLibrary.simpleMessage("اعرض فاتورتك"),
         "show_all": MessageLookupByLibrary.simpleMessage("عرض الكل"),
         "signIn": MessageLookupByLibrary.simpleMessage("تسجيل الدخول"),

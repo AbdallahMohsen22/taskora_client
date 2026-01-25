@@ -974,6 +974,8 @@ class _ApiClient implements ApiClient {
     String locationLong,
     String date,
     String startTime,
+    String endDate,
+    String endTime,
     String minimumIncrease,
     List<File> images,
   ) async {
@@ -1016,6 +1018,14 @@ class _ApiClient implements ApiClient {
     _data.fields.add(MapEntry(
       'start_time',
       startTime,
+    ));
+    _data.fields.add(MapEntry(
+      'end_date',
+      endDate,
+    ));
+    _data.fields.add(MapEntry(
+      'end_time',
+      endTime,
     ));
     _data.fields.add(MapEntry(
       'minimum_increase',

@@ -35,6 +35,8 @@ class AuctionFormDataCubit extends Cubit<AuctionFormData> {
     double? locationLong,
     String? date,
     String? startTime,
+    String? endDate,
+    String? endTime,
     String? minimumIncrease,
     List<File>? images,
     File? video,
@@ -48,6 +50,8 @@ class AuctionFormDataCubit extends Cubit<AuctionFormData> {
         locationLong: locationLong ?? current.locationLong,
         date: date ?? current.date,
         startTime: startTime ?? current.startTime,
+        endDate: endDate ?? current.endDate,
+        endTime: endTime ?? current.endTime,
         minimumIncrease: minimumIncrease ?? current.minimumIncrease,
         images: images ?? current.images,
         video: video ?? current.video,
@@ -62,7 +66,6 @@ class AuctionFormDataCubit extends Cubit<AuctionFormData> {
 }
 
 class AuctionFormData {
-
   AuctionFormData({
     this.categoryId,
     this.title,
@@ -74,6 +77,8 @@ class AuctionFormData {
     this.locationLong,
     this.date,
     this.startTime,
+    this.endDate,
+    this.endTime,
     this.minimumIncrease,
     this.images = const [],
     this.video,
@@ -92,6 +97,8 @@ class AuctionFormData {
   final double? locationLong;
   final String? date; // Format: YYYY-MM-DD
   final String? startTime; // Format: HH:mm
+  final String? endDate; // Format: YYYY-MM-DD
+  final String? endTime; // Format: HH:mm
   final String? minimumIncrease;
   final List<File> images;
   final File? video;
@@ -108,6 +115,8 @@ class AuctionFormData {
     double? locationLong,
     String? date,
     String? startTime,
+    String? endDate,
+    String? endTime,
     String? minimumIncrease,
     List<File>? images,
     File? video,
@@ -124,6 +133,8 @@ class AuctionFormData {
       locationLong: locationLong ?? this.locationLong,
       date: date ?? this.date,
       startTime: startTime ?? this.startTime,
+      endDate: endDate ?? this.endDate,
+      endTime: endTime ?? this.endTime,
       minimumIncrease: minimumIncrease ?? this.minimumIncrease,
       images: images ?? this.images,
       video: video ?? this.video,
