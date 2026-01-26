@@ -6,6 +6,7 @@ import 'package:taskora/core/dependency_injection/injector.dart';
 import 'package:taskora/core/extensions/context_extensions.dart';
 import 'package:taskora/core/shared/cubits/user_cubit/user_cubit.dart';
 import 'package:taskora/core/shared/widgets/default_dialog.dart';
+import 'package:taskora/core/theme/app_colors.dart';
 import 'package:taskora/features/ads/presentation/views/ads_view.dart';
 import 'package:taskora/features/auctions/presentation/views/auctions_view.dart';
 import 'package:taskora/features/main/home/presentation/views/home_view.dart';
@@ -96,13 +97,13 @@ class _NavBarState extends State<NavBar> {
                 label: context.tr.requests,
               ),
               BottomNavigationBarItem(
-                icon: SvgPicture.asset(Assets.svgsAuctionIcon),
-                activeIcon: SvgPicture.asset(Assets.svgsAuctionIcon),
+                icon: SvgPicture.asset(Assets.svgsAuctionIcon,color: Colors.grey),
+                activeIcon: SvgPicture.asset(Assets.svgsAuctionIcon,color: AppColors.primary),
                 label: context.tr.auctions,
               ),
               BottomNavigationBarItem(
-                icon: SvgPicture.asset(Assets.svgsAdIcon),
-                activeIcon: SvgPicture.asset(Assets.svgsAdIcon),
+                icon: SvgPicture.asset(Assets.svgsAdIcon,color: Colors.grey),
+                activeIcon: SvgPicture.asset(Assets.svgsAdIcon,color: AppColors.primary),
                 label: context.tr.advertisements,
               ),
               BottomNavigationBarItem(
