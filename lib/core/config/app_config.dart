@@ -12,11 +12,9 @@ import 'package:taskora/core/dependency_injection/injector.dart';
 import 'package:taskora/core/exceptions/exception_observer.dart';
 import 'package:taskora/core/resources/firebase/firebase_resources.dart';
 import 'package:taskora/core/service/fcm_service.dart';
-import 'package:taskora/core/theme/app_text_styles.dart';
 import 'package:taskora/core/utils/cubit_observer.dart';
 import 'package:taskora/core/utils/logger.dart';
 import 'package:taskora/firebase_options.dart';
-import 'package:taskora/generated/l10n.dart';
 import 'package:universal_platform/universal_platform.dart';
 
 class AppConfig extends ApplicationConfig {
@@ -55,22 +53,17 @@ class AppConfig extends ApplicationConfig {
 
       // Set error widget builder
       ErrorWidget.builder = (FlutterErrorDetails errorDetails) {
-        FirebaseCrashlytics.instance.recordError(
-          errorDetails.exception,
-          errorDetails.stack,
-          reason: 'UI build error',
-        );
-
-        return MaterialApp(
-          debugShowCheckedModeBanner: false,
-          home: Scaffold(
-            body: Center(
-              child: Text(
-                S.current.common_somethingWentWrong,
-                textAlign: TextAlign.center,
-                style: CustomTextStyle.kTextStyleF18,
-              ),
+        return Container(
+          alignment: Alignment.center,
+          color: Colors.white,
+          child: Text(
+            'Something went wrong!',
+            style: TextStyle(
+              color: Colors.red,
+              fontSize: 14.sp,
+              decoration: TextDecoration.none,
             ),
+            textAlign: TextAlign.center,
           ),
         );
       };

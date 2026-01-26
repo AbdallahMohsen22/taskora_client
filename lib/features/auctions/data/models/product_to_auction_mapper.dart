@@ -138,6 +138,7 @@ extension ProductToAuctionMapper on Product {
       priceAfterDiscount: priceAfterDiscount,
       priceBeforeDiscount: priceBeforeDiscount,
       date: auctionDate,
+      originalProduct: this,
     );
   }
 }

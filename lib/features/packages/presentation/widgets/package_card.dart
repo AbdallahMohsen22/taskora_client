@@ -61,7 +61,7 @@ class PackageCard extends StatelessWidget {
           hGap15,
           if (package.services != null && package.services!.isNotEmpty) ...[
             Text(
-              '${package.services!.length} Services Included',
+              '${context.tr.servicesIncluded}: ${package.services!.length}',
               textAlign: TextAlign.center,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,

@@ -11,6 +11,7 @@ import 'package:taskora/features/ads/presentation/cubits/advertisement_form_data
 import 'package:taskora/features/listings/presentation/widgets/listing_status_field.dart';
 import 'package:taskora/features/main/home/presentation/cubits/categories_cubit.dart';
 import 'package:taskora/features/main/home/presentation/cubits/categories_state.dart';
+import 'package:taskora/generated/l10n.dart';
 
 class AddAdvertisementForm extends StatefulWidget {
   const AddAdvertisementForm({super.key});
@@ -167,7 +168,7 @@ class _AddAdvertisementFormState extends State<AddAdvertisementForm> {
 
           /// Short Description
           CustomFormField(
-            hint: 'Short Description',
+            hint: S.of(context).shortDescription,
             controller: _shortDescriptionController,
             stream: const Stream.empty(),
             maxLines: 2,

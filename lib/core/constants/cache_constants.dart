@@ -13,4 +13,5 @@ class CacheConstants {
   static const String isWashingCarsService = "isWashingCarsService";
   static const String selectedLocation = "selectedLocation";
   static const String savedLocations = "savedLocations";
+  static const String favoritesBoxName = "favoritesBox";
 }

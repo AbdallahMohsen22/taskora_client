@@ -61,6 +61,8 @@ class Assets {
   static const String svgsCurrency = 'assets/svgs/currency.svg';
   static const String svgsExplanationMark = 'assets/svgs/explanation_mark.svg';
   static const String svgsFilter = 'assets/svgs/filter.svg';
+  static const String svgsAdIcon = 'assets/svgs/ad_icon.svg';
+  static const String svgsAuctionIcon = 'assets/svgs/auction_icon.svg';
   static const String svgsInactiveHeart = 'assets/svgs/inactive_heart.svg';
   static const String svgsInactiveHome = 'assets/svgs/inactive_home.svg';
   static const String svgsInactiveOffers = 'assets/svgs/inactive_offers.svg';

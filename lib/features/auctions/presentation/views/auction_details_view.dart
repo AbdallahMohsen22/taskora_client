@@ -3,16 +3,21 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:intl/intl.dart';
 import 'package:taskora/core/constants/api_constants.dart';
 import 'package:taskora/core/dependency_injection/injector.dart';
 import 'package:taskora/core/extensions/context_extensions.dart';
 import 'package:taskora/core/helpers/location_provider.dart';
 import 'package:taskora/core/shared/enums.dart';
+import 'package:taskora/core/shared/models/review_model.dart';
+import 'package:taskora/core/shared/widgets/custom_form_field.dart';
 import 'package:taskora/core/shared/widgets/custom_sliver_app_bar.dart';
 import 'package:taskora/core/shared/widgets/gaps.dart';
 import 'package:taskora/core/theme/app_colors.dart';
 import 'package:taskora/core/theme/app_text_styles.dart';
 import 'package:taskora/core/utils/dimensions.dart';
+import 'package:taskora/features/ads/presentation/widgets/rating_summary_item.dart';
+import 'package:taskora/features/ads/presentation/widgets/review_item.dart';
 import 'package:taskora/features/auctions/data/models/auction_model.dart'
     as old_model;
 import 'package:taskora/features/auctions/data/models/one_auction_details_response_model.dart';
@@ -22,22 +27,15 @@ import 'package:taskora/features/auctions/presentation/widgets/auction_video_sec
 import 'package:taskora/features/auctions/presentation/widgets/auctions_comments_section.dart';
 import 'package:taskora/features/comments/presentation/cubits/comments_cubit.dart';
 import 'package:taskora/features/comments/presentation/cubits/post_comment_cubit.dart';
+import 'package:taskora/features/comments/presentation/cubits/post_review_cubit.dart';
+import 'package:taskora/features/comments/presentation/cubits/post_review_state.dart';
 import 'package:taskora/features/listings/presentation/widgets/contact_the_advertiser_section.dart';
 import 'package:taskora/features/listings/presentation/widgets/listing_type_advantages_section.dart';
 import 'package:taskora/features/listings/presentation/widgets/listing_type_details_image_section.dart';
-import 'package:taskora/features/listings/presentation/widgets/listing_type_details_images_list.dart';
 import 'package:taskora/features/listings/presentation/widgets/listing_type_details_section.dart';
 import 'package:taskora/features/listings/presentation/widgets/listing_type_number_section.dart';
 import 'package:taskora/features/listings/presentation/widgets/location_and_public_facilities_section.dart';
 import 'package:taskora/features/main/home/presentation/widgets/carousel_service_widget.dart';
-import 'package:taskora/features/ads/presentation/widgets/review_item.dart';
-import 'package:taskora/core/shared/models/review_model.dart';
-import 'package:taskora/features/ads/presentation/widgets/rating_summary_item.dart';
-import 'package:taskora/core/shared/widgets/custom_form_field.dart';
-import 'package:taskora/features/comments/presentation/cubits/post_review_cubit.dart';
-import 'package:taskora/features/comments/presentation/cubits/post_review_state.dart';
-import 'package:taskora/generated/assets.dart';
-import 'package:intl/intl.dart';
 import 'package:toastification/toastification.dart';
 
 class AuctionDetailsView extends StatefulWidget {
@@ -186,9 +184,6 @@ class _AuctionDetailsViewState extends State<AuctionDetailsView> {
                   try {
                     final auctionDetails =
                         (state as dynamic).auctionDetails as AuctionDetailsData;
-                    final firstImage = auctionDetails.images.isNotEmpty
-                        ? _getImageUrl(auctionDetails.images.first.path)
-                        : '';
                     final allImages = auctionDetails.images
                         .map((img) => _getImageUrl(img.path))
                         .toList();
@@ -208,16 +203,10 @@ class _AuctionDetailsViewState extends State<AuctionDetailsView> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             hGap20,
-                            if (firstImage.isNotEmpty)
+                            if (allImages.isNotEmpty)
                               ListingTypeDetailsImageSection(
                                 listingType: ListingType.auction,
-                                image: firstImage,
-                              ),
-                            hGap25,
-                            if (allImages.isNotEmpty)
-                              ListingTypeDetailsImagesList(
-                                listingType: ListingType.auction,
-                                image: allImages.first,
+                                images: allImages,
                               ),
                             hGap15,
                             ListingTypeNumberSection(
@@ -240,7 +229,8 @@ class _AuctionDetailsViewState extends State<AuctionDetailsView> {
                               ),
                             hGap25,
                             ContactTheAdvertiserSection(
-                              phoneNumber: auctionDetails.sellerPhone ??
+                              phoneNumber:
+                                  auctionDetails.sellerPhone ??
                                   auctionDetails.user.phone,
                             ),
                             hGap25,
@@ -314,12 +304,13 @@ class _AuctionDetailsViewState extends State<AuctionDetailsView> {
                             //     context.tr.secure_payment,
                             //   ),
                             // ),
-                             hGap15,
+                            hGap15,
                             MultiBlocProvider(
                               providers: [
                                 BlocProvider(
-                                  create: (_) => di<CommentsCubit>()
-                                    ..loadComments(auctionDetails.id),
+                                  create: (_) =>
+                                      di<CommentsCubit>()
+                                        ..loadComments(auctionDetails.id),
                                 ),
                                 BlocProvider(
                                   create: (_) => di<PostCommentCubit>(),
@@ -364,11 +355,6 @@ class _AuctionDetailsViewState extends State<AuctionDetailsView> {
                       ),
                     );
                   }
-
-                  // Default case - should not reach here
-                  return const SliverToBoxAdapter(
-                    child: SizedBox.shrink(),
-                  );
                 },
               ),
             ],
@@ -579,7 +565,7 @@ class _AuctionStatusSectionWrapperState
   Widget build(BuildContext context) {
     // Convert API data to the format expected by AuctionStatusSection
     // For now, we'll create a custom widget that works directly with API data
-    final status = widget.auctionDetails.status?.toLowerCase() ?? '';
+    final status = widget.auctionDetails.status.toLowerCase() ?? '';
     final isEnded =
         status == 'منتهى' || status == 'ended' || status == 'finished';
 
@@ -881,8 +867,7 @@ class _AuctionReviewsSection extends StatefulWidget {
   final int productId;
 
   @override
-  State<_AuctionReviewsSection> createState() =>
-      _AuctionReviewsSectionState();
+  State<_AuctionReviewsSection> createState() => _AuctionReviewsSectionState();
 }
 
 class _AuctionReviewsSectionState extends State<_AuctionReviewsSection> {
@@ -915,7 +900,7 @@ class _AuctionReviewsSectionState extends State<_AuctionReviewsSection> {
   void _showAllReviewsDialog(BuildContext context) {
     // Get the cubit from the parent context before showing the dialog
     final cubit = context.read<AuctionDetailsCubit>();
-    
+
     showDialog(
       context: context,
       builder: (dialogContext) => BlocProvider.value(
@@ -924,7 +909,7 @@ class _AuctionReviewsSectionState extends State<_AuctionReviewsSection> {
           builder: (context, state) {
             // Get the latest reviews from the cubit state
             List<AuctionReviewModel> reviewsToShow = widget.reviews;
-            
+
             // Try to get updated reviews from cubit state
             final stateType = state.runtimeType.toString();
             if (stateType.contains('Success')) {
@@ -1017,10 +1002,10 @@ class _AuctionReviewsSectionState extends State<_AuctionReviewsSection> {
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
       context.read<PostReviewCubit>().submit(
-            productId: productId,
-            rating: _selectedRating,
-            review: text,
-          );
+        productId: productId,
+        rating: _selectedRating,
+        review: text,
+      );
     });
   }
 
@@ -1041,8 +1026,8 @@ class _AuctionReviewsSectionState extends State<_AuctionReviewsSection> {
             // Refresh auction details to get updated reviews
             try {
               context.read<AuctionDetailsCubit>().refreshAuctionDetails(
-                    widget.productId,
-                  );
+                widget.productId,
+              );
             } catch (e) {
               // AuctionDetailsCubit might not be available in this context
               // This is okay, the parent will handle the refresh
@@ -1052,11 +1037,11 @@ class _AuctionReviewsSectionState extends State<_AuctionReviewsSection> {
           context.defaultSnackBar(
             title: context.tr.common_success,
             description:
-            state.response.message ?? context.tr.operation_done_successfully,
+                state.response.message ??
+                context.tr.operation_done_successfully,
             type: ToastificationType.success,
           );
           context.read<PostReviewCubit>().reset();
-          
         } else if (state is PostReviewError) {
           context.scaffoldMessenger.showSnackBar(
             SnackBar(content: Text(state.message)),
@@ -1087,7 +1072,9 @@ class _AuctionReviewsSectionState extends State<_AuctionReviewsSection> {
           if (widget.reviews.isNotEmpty)
             Column(
               children: [
-                ...widget.reviews.take(3).map(
+                ...widget.reviews
+                    .take(3)
+                    .map(
                       (review) => Padding(
                         padding: const EdgeInsets.only(bottom: 15),
                         child: ReviewItem(

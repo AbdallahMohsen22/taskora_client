@@ -156,6 +156,8 @@ class MessageLookup extends MessageLookupByLibrary {
             "Are you sure you want to exit?"),
         "aromaticScent": MessageLookupByLibrary.simpleMessage("Aromatic scent"),
         "auction": MessageLookupByLibrary.simpleMessage("Auction"),
+        "auction_description":
+            MessageLookupByLibrary.simpleMessage("Auction description"),
         "auction_details":
             MessageLookupByLibrary.simpleMessage("Auction Details"),
         "auction_duration":
@@ -174,6 +176,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Auction Start Date"),
         "auction_start_time":
             MessageLookupByLibrary.simpleMessage("Auction Start Time"),
+        "auction_title": MessageLookupByLibrary.simpleMessage("Auction title"),
         "auction_winner":
             MessageLookupByLibrary.simpleMessage("Auction Winner"),
         "auctions": MessageLookupByLibrary.simpleMessage("Auctions"),
@@ -241,6 +244,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "checkout": MessageLookupByLibrary.simpleMessage("Checkout"),
         "choose_ad_category":
             MessageLookupByLibrary.simpleMessage("Select Ad Category"),
+        "choose_auction_category":
+            MessageLookupByLibrary.simpleMessage("Choose auction category"),
         "choose_category":
             MessageLookupByLibrary.simpleMessage("Choose Category"),
         "choose_package_discount": MessageLookupByLibrary.simpleMessage(
@@ -441,6 +446,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "finished": MessageLookupByLibrary.simpleMessage("Finished"),
         "firstName": MessageLookupByLibrary.simpleMessage("First Name"),
         "first_step": MessageLookupByLibrary.simpleMessage("First Step"),
+        "fixed": MessageLookupByLibrary.simpleMessage("Fixed"),
         "fixed_price_services":
             MessageLookupByLibrary.simpleMessage("Fixed Price Services"),
         "folded": MessageLookupByLibrary.simpleMessage("Folded"),
@@ -491,6 +497,9 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Household tools"),
         "howDoesItWork":
             MessageLookupByLibrary.simpleMessage("How does it work?"),
+        "howManyTimesDoYouWantThisService":
+            MessageLookupByLibrary.simpleMessage(
+                "How many times do you want this service?"),
         "howWasYourExperienceWithUs": MessageLookupByLibrary.simpleMessage(
             "How was your experience with us?"),
         "how_to_benefit_from_offers": MessageLookupByLibrary.simpleMessage(
@@ -564,8 +573,10 @@ class MessageLookup extends MessageLookupByLibrary {
         "more": MessageLookupByLibrary.simpleMessage("More"),
         "most_prominent_comments":
             MessageLookupByLibrary.simpleMessage("Most prominent comments"),
+        "my_favorites": MessageLookupByLibrary.simpleMessage("My Favorites"),
         "name": MessageLookupByLibrary.simpleMessage("Name"),
         "nearbyWashers": MessageLookupByLibrary.simpleMessage("Nearby Washers"),
+        "negotiable": MessageLookupByLibrary.simpleMessage("Negotiable"),
         "newAd": MessageLookupByLibrary.simpleMessage("New Ad"),
         "newItem": MessageLookupByLibrary.simpleMessage("New"),
         "next": MessageLookupByLibrary.simpleMessage("Next"),
@@ -633,6 +644,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "payment": MessageLookupByLibrary.simpleMessage("Payment"),
         "paymentDetails":
             MessageLookupByLibrary.simpleMessage("Payment Details"),
+        "paymentMethod": MessageLookupByLibrary.simpleMessage("Payment Method"),
         "paymentMethods":
             MessageLookupByLibrary.simpleMessage("Payment Methods"),
         "payment_details":
@@ -778,6 +790,12 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Select a delivery time"),
         "selectAPickupTime":
             MessageLookupByLibrary.simpleMessage("Select a pickup time"),
+        "selectDate": MessageLookupByLibrary.simpleMessage("Select Date"),
+        "selectDatesAndTimes":
+            MessageLookupByLibrary.simpleMessage("Select dates and times:"),
+        "selectServiceDates":
+            MessageLookupByLibrary.simpleMessage("Select the service date"),
+        "selectTime": MessageLookupByLibrary.simpleMessage("Select Time"),
         "select_location":
             MessageLookupByLibrary.simpleMessage("Select Location"),
         "select_price_type":
@@ -810,6 +828,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "service_review":
             MessageLookupByLibrary.simpleMessage("Service Review"),
         "services": MessageLookupByLibrary.simpleMessage("Services"),
+        "servicesIncluded":
+            MessageLookupByLibrary.simpleMessage("Number of Services"),
         "services_need_inspection": MessageLookupByLibrary.simpleMessage(
             "Services need technician inspection"),
         "services_subtitle": MessageLookupByLibrary.simpleMessage(
@@ -833,6 +853,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "speaks_automatically":
             MessageLookupByLibrary.simpleMessage("Speaks Automatically"),
         "squared": MessageLookupByLibrary.simpleMessage("Squared"),
+        "sr": MessageLookupByLibrary.simpleMessage("SR"),
         "starchLevel": MessageLookupByLibrary.simpleMessage("Starch level"),
         "start_date": MessageLookupByLibrary.simpleMessage("Start Date"),
         "start_price": MessageLookupByLibrary.simpleMessage("Start Price"),
@@ -855,6 +876,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "subject": MessageLookupByLibrary.simpleMessage("Subject"),
         "submit": MessageLookupByLibrary.simpleMessage("Submit"),
         "subscribe": MessageLookupByLibrary.simpleMessage("Subscribe"),
+        "subscribeToPackage":
+            MessageLookupByLibrary.simpleMessage("Subscribe to Package"),
         "subtotal": MessageLookupByLibrary.simpleMessage("Sub Total"),
         "success": MessageLookupByLibrary.simpleMessage("Success"),
         "surName": MessageLookupByLibrary.simpleMessage("Sur Name"),
@@ -957,6 +980,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "typeOfIroning": MessageLookupByLibrary.simpleMessage(
             "Type of ironing Ghutra/Shamagh"),
         "unavailable": MessageLookupByLibrary.simpleMessage("Unavailable"),
+        "under_revision":
+            MessageLookupByLibrary.simpleMessage("Under revision"),
         "unknown": MessageLookupByLibrary.simpleMessage("Unknown"),
         "up_for_auction":
             MessageLookupByLibrary.simpleMessage("Up for Auction"),
@@ -976,6 +1001,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "vat15": MessageLookupByLibrary.simpleMessage("VAT(15%)"),
         "verifyAccount": MessageLookupByLibrary.simpleMessage("Verify Account"),
         "veryGood": MessageLookupByLibrary.simpleMessage("Very Good"),
+        "viewAd": MessageLookupByLibrary.simpleMessage("View Ad"),
         "viewYourReceipt":
             MessageLookupByLibrary.simpleMessage("View your receipt"),
         "view_all": MessageLookupByLibrary.simpleMessage("View All"),

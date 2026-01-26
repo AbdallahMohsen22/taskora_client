@@ -2,12 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:taskora/core/constants/api_constants.dart';
 import 'package:taskora/core/dependency_injection/injector.dart';
-import 'package:taskora/core/extensions/context_extensions.dart';
 import 'package:taskora/core/helpers/location_provider.dart';
 import 'package:taskora/core/shared/enums.dart';
 import 'package:taskora/core/shared/widgets/custom_sliver_app_bar.dart';
 import 'package:taskora/core/shared/widgets/gaps.dart';
-import 'package:taskora/core/theme/app_colors.dart';
 import 'package:taskora/core/utils/dimensions.dart';
 import 'package:taskora/features/ads/presentation/cubits/ad_details_cubit.dart';
 import 'package:taskora/features/ads/presentation/cubits/ad_details_state.dart';
@@ -89,22 +87,21 @@ class _AdDetailsViewState extends State<AdDetailsView> {
                         ),
                       ),
                       success: (advertisementDetails) {
-                        final firstImage =
-                            advertisementDetails.images != null &&
-                                advertisementDetails.images!.isNotEmpty
-                            ? _getImageUrl(
-                                advertisementDetails.images!.first.path,
-                              )
-                            : '';
+                        final allImages = advertisementDetails.images != null
+                            ? advertisementDetails.images!
+                                  .map((img) => _getImageUrl(img.path))
+                                  .toList()
+                            : <String>[];
 
                         return SliverList(
                           delegate: SliverChildListDelegate.fixed(
                             [
                               hGap25,
-                              if (firstImage.isNotEmpty)
+                              if (allImages.isNotEmpty)
                                 ListingTypeDetailsImageSection(
                                   listingType: ListingType.advertisement,
-                                  image: firstImage,
+                                  images: allImages,
+                                  ad: advertisementDetails.toAdvertisement(),
                                 ),
                               // hGap25,
                               // ListingTypeDetailsImagesList(
@@ -125,7 +122,8 @@ class _AdDetailsViewState extends State<AdDetailsView> {
                               ),
                               hGap25,
                               ContactTheAdvertiserSection(
-                                phoneNumber: advertisementDetails.sellerPhone ??
+                                phoneNumber:
+                                    advertisementDetails.sellerPhone ??
                                     advertisementDetails.user?.phone,
                               ),
                               hGap25,
@@ -158,10 +156,10 @@ class _AdDetailsViewState extends State<AdDetailsView> {
                                 MultiBlocProvider(
                                   providers: [
                                     BlocProvider(
-                                      create: (_) => di<CommentsCubit>()
-                                        ..loadComments(
-                                          advertisementDetails.id!,
-                                        ),
+                                      create: (_) =>
+                                          di<CommentsCubit>()..loadComments(
+                                            advertisementDetails.id!,
+                                          ),
                                     ),
                                     BlocProvider(
                                       create: (_) => di<PostCommentCubit>(),

@@ -59,7 +59,7 @@ class _AdsViewState extends State<AdsView> with SingleTickerProviderStateMixin {
             slivers: [
               CustomSliverAppBar(
                 locationFuture: LocationProvider.getLocation(),
-                currentTab: Tabs.offers,
+                currentTab: Tabs.ads,
               ),
               SliverToBoxAdapter(child: hGap20),
               SliverToBoxAdapter(
@@ -185,6 +185,7 @@ class _AdsViewState extends State<AdsView> with SingleTickerProviderStateMixin {
                       error: (message) => SliverToBoxAdapter(
                         child: Center(
                           child: Column(
+                            mainAxisSize: MainAxisSize.min,
                             children: [
                               Text(message),
                               ElevatedButton(
@@ -210,13 +211,13 @@ class _AdsViewState extends State<AdsView> with SingleTickerProviderStateMixin {
         ),
         floatingActionButton: FloatingActionButton(
           heroTag: 'ads',
-            child: const Icon(Icons.add),
-            onPressed: () {
-              context.pushNamed(
-                Routes.addListing,
-                arguments: ListingType.advertisement,
-              );
-            }
+          child: const Icon(Icons.add),
+          onPressed: () {
+            context.pushNamed(
+              Routes.addListing,
+              arguments: ListingType.advertisement,
+            );
+          },
         ),
       ),
     );

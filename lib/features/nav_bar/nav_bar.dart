@@ -9,8 +9,6 @@ import 'package:taskora/core/shared/widgets/default_dialog.dart';
 import 'package:taskora/features/ads/presentation/views/ads_view.dart';
 import 'package:taskora/features/auctions/presentation/views/auctions_view.dart';
 import 'package:taskora/features/main/home/presentation/views/home_view.dart';
-import 'package:taskora/features/main/offers/presentation/cubits/offers_cubit.dart';
-import 'package:taskora/features/main/offers/presentation/views/offers_view.dart';
 import 'package:taskora/features/main/orders/presentation/cubits/orders_cubit.dart';
 import 'package:taskora/features/main/orders/presentation/views/orders_view.dart';
 import 'package:taskora/features/main/settings/presentation/views/settings_view.dart';
@@ -80,7 +78,7 @@ class _NavBarState extends State<NavBar> {
                 HomeView(),
                 OrdersView(),
                 AuctionsView(),
-                AdsView(),  //StoreView()
+                AdsView(),
                 SettingsView(),
               ],
             ),
@@ -98,13 +96,13 @@ class _NavBarState extends State<NavBar> {
                 label: context.tr.requests,
               ),
               BottomNavigationBarItem(
-                icon: SvgPicture.asset(Assets.svgsInactiveOffers),
-                activeIcon: SvgPicture.asset(Assets.svgsActiveOffers),
+                icon: SvgPicture.asset(Assets.svgsAuctionIcon),
+                activeIcon: SvgPicture.asset(Assets.svgsAuctionIcon),
                 label: context.tr.auctions,
               ),
               BottomNavigationBarItem(
-                icon: SvgPicture.asset(Assets.svgsInactiveStore),
-                activeIcon: SvgPicture.asset(Assets.svgsActiveStore),
+                icon: SvgPicture.asset(Assets.svgsAdIcon),
+                activeIcon: SvgPicture.asset(Assets.svgsAdIcon),
                 label: context.tr.advertisements,
               ),
               BottomNavigationBarItem(

@@ -130,7 +130,7 @@ class _AddAuctionsFormState extends State<AddAuctionsForm> {
                 height: 60.h,
                 child: CustomDropDownMenu(
                   dropdownMenuEntries: entries,
-                  hintText: context.tr.choose_ad_category,
+                  hintText: context.tr.choose_auction_category,
                   onSelected: (value) {
                     if (value != null) {
                       setState(() {
@@ -150,7 +150,7 @@ class _AddAuctionsFormState extends State<AddAuctionsForm> {
 
           /// Title
           CustomFormField(
-            hint: context.tr.ad_title,
+            hint: context.tr.auction_title,
             controller: _titleController,
             stream: const Stream.empty(),
             onChanged: (value) {},
@@ -181,7 +181,7 @@ class _AddAuctionsFormState extends State<AddAuctionsForm> {
 
           /// Long Description
           CustomFormField(
-            hint: context.tr.ad_description,
+            hint: context.tr.auction_description,
             controller: _descriptionController,
             stream: const Stream.empty(),
             maxLines: 4,

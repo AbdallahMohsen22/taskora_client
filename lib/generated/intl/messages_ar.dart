@@ -149,6 +149,8 @@ class MessageLookup extends MessageLookupByLibrary {
             "هل انت متأكد انك تريد الخروج؟"),
         "aromaticScent": MessageLookupByLibrary.simpleMessage("رائحة عطرية"),
         "auction": MessageLookupByLibrary.simpleMessage("مزاد"),
+        "auction_description":
+            MessageLookupByLibrary.simpleMessage("وصف المزاد"),
         "auction_details":
             MessageLookupByLibrary.simpleMessage("تفاصيل المزاد"),
         "auction_duration": MessageLookupByLibrary.simpleMessage("مدة المزاد"),
@@ -163,6 +165,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("تاريخ بدء المزاد"),
         "auction_start_time":
             MessageLookupByLibrary.simpleMessage("وقت بدء المزاد"),
+        "auction_title": MessageLookupByLibrary.simpleMessage("عنوان المزاد"),
         "auction_winner": MessageLookupByLibrary.simpleMessage("الفائز"),
         "auctions": MessageLookupByLibrary.simpleMessage("المزادات"),
         "auto_bid_increment":
@@ -228,6 +231,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "checkout": MessageLookupByLibrary.simpleMessage("الدفع"),
         "choose_ad_category":
             MessageLookupByLibrary.simpleMessage("اختر فئة الاعلان"),
+        "choose_auction_category":
+            MessageLookupByLibrary.simpleMessage("اختر فئة المزاد"),
         "choose_category": MessageLookupByLibrary.simpleMessage("اختر الفئة"),
         "choose_package_discount": MessageLookupByLibrary.simpleMessage(
             "اختر الباقة التي تناسبك واحصل على خصم يصل إلى 18% على جميع الخدمات"),
@@ -419,6 +424,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "finished": MessageLookupByLibrary.simpleMessage("انتهى"),
         "firstName": MessageLookupByLibrary.simpleMessage("الاسم الأول"),
         "first_step": MessageLookupByLibrary.simpleMessage("خطوه 1"),
+        "fixed": MessageLookupByLibrary.simpleMessage("ثابت"),
         "fixed_price_services":
             MessageLookupByLibrary.simpleMessage("خدمات محددة السعر"),
         "folded": MessageLookupByLibrary.simpleMessage("مطبقة"),
@@ -468,6 +474,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "household_tools": MessageLookupByLibrary.simpleMessage("ادوات منزلية"),
         "howDoesItWork":
             MessageLookupByLibrary.simpleMessage("ما هي طريقة العمل؟"),
+        "howManyTimesDoYouWantThisService":
+            MessageLookupByLibrary.simpleMessage("كم مرة تريد هذه الخدمة؟"),
         "howWasYourExperienceWithUs":
             MessageLookupByLibrary.simpleMessage("كيف كانت تجربتك معنا؟"),
         "how_to_benefit_from_offers": MessageLookupByLibrary.simpleMessage(
@@ -538,9 +546,11 @@ class MessageLookup extends MessageLookupByLibrary {
         "more": MessageLookupByLibrary.simpleMessage("المزيد"),
         "most_prominent_comments":
             MessageLookupByLibrary.simpleMessage("ابرز التعليقات"),
+        "my_favorites": MessageLookupByLibrary.simpleMessage("أعجبني"),
         "name": MessageLookupByLibrary.simpleMessage("الاسم"),
         "nearbyWashers":
             MessageLookupByLibrary.simpleMessage("المغسلات الاقرب"),
+        "negotiable": MessageLookupByLibrary.simpleMessage("قابل للتفاوض"),
         "newAd": MessageLookupByLibrary.simpleMessage("اعلان جديد"),
         "newItem": MessageLookupByLibrary.simpleMessage("جديد"),
         "next": MessageLookupByLibrary.simpleMessage("التالي"),
@@ -608,6 +618,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "payedInvoice": MessageLookupByLibrary.simpleMessage("فاتورة مدفوعة"),
         "payment": MessageLookupByLibrary.simpleMessage("الدفع"),
         "paymentDetails": MessageLookupByLibrary.simpleMessage("تفاصيل الدفع"),
+        "paymentMethod": MessageLookupByLibrary.simpleMessage("طريقة الدفع"),
         "paymentMethods": MessageLookupByLibrary.simpleMessage("طرق الدفع"),
         "payment_details": MessageLookupByLibrary.simpleMessage("تفاصيل الدفع"),
         "payment_method": MessageLookupByLibrary.simpleMessage("طريقة الدفع"),
@@ -744,6 +755,12 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("حدد وقت التسليم"),
         "selectAPickupTime":
             MessageLookupByLibrary.simpleMessage("حدد وقت الاستلام"),
+        "selectDate": MessageLookupByLibrary.simpleMessage("اختر التاريخ"),
+        "selectDatesAndTimes":
+            MessageLookupByLibrary.simpleMessage("اختر التاريخ والوقت:"),
+        "selectServiceDates":
+            MessageLookupByLibrary.simpleMessage("حدد تاريخ الخدمة"),
+        "selectTime": MessageLookupByLibrary.simpleMessage("اختر الوقت"),
         "select_location": MessageLookupByLibrary.simpleMessage("تحديد الموقع"),
         "select_price_type":
             MessageLookupByLibrary.simpleMessage("اختر نوع السعر"),
@@ -771,6 +788,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "service_quality": MessageLookupByLibrary.simpleMessage("جودة الخدمة"),
         "service_review": MessageLookupByLibrary.simpleMessage("تقييم الخدمة"),
         "services": MessageLookupByLibrary.simpleMessage("خدمات"),
+        "servicesIncluded": MessageLookupByLibrary.simpleMessage("عدد الخدمات"),
         "services_need_inspection": MessageLookupByLibrary.simpleMessage(
             "خدمات تحتاج الى معاينة الفني"),
         "services_subtitle": MessageLookupByLibrary.simpleMessage(
@@ -792,6 +810,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "speaks_automatically":
             MessageLookupByLibrary.simpleMessage("يتحدث تلقائيًا"),
         "squared": MessageLookupByLibrary.simpleMessage("مربع"),
+        "sr": MessageLookupByLibrary.simpleMessage("ر.س"),
         "starchLevel": MessageLookupByLibrary.simpleMessage("مستوى النشا"),
         "start_date": MessageLookupByLibrary.simpleMessage("بدايه التاريخ"),
         "start_price": MessageLookupByLibrary.simpleMessage("سعر البدء"),
@@ -813,6 +832,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "subject": MessageLookupByLibrary.simpleMessage("الموضوع"),
         "submit": MessageLookupByLibrary.simpleMessage("إرسال"),
         "subscribe": MessageLookupByLibrary.simpleMessage("اشتراك"),
+        "subscribeToPackage":
+            MessageLookupByLibrary.simpleMessage("الاشتراك في الباقة"),
         "subtotal": MessageLookupByLibrary.simpleMessage("المجموع الفرعي"),
         "success": MessageLookupByLibrary.simpleMessage("نجاح"),
         "surName": MessageLookupByLibrary.simpleMessage("اسم العائلة"),
@@ -913,6 +934,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "typeOfIroning":
             MessageLookupByLibrary.simpleMessage("نوع الكوي الغترة/الشماغ"),
         "unavailable": MessageLookupByLibrary.simpleMessage("منتهى"),
+        "under_revision": MessageLookupByLibrary.simpleMessage("قيد المراجعة"),
         "unknown": MessageLookupByLibrary.simpleMessage("غير محدد"),
         "up_for_auction": MessageLookupByLibrary.simpleMessage("قيد المزاد"),
         "update": MessageLookupByLibrary.simpleMessage("تحديث"),
@@ -930,6 +952,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "vat15": MessageLookupByLibrary.simpleMessage("القيمة المضافة (15%)"),
         "verifyAccount": MessageLookupByLibrary.simpleMessage("تحقق من الحساب"),
         "veryGood": MessageLookupByLibrary.simpleMessage("جيدة جدًا"),
+        "viewAd": MessageLookupByLibrary.simpleMessage("مشاهدة الاعلان"),
         "viewYourReceipt": MessageLookupByLibrary.simpleMessage("عرض الإيصال"),
         "view_all": MessageLookupByLibrary.simpleMessage("عرض الكل"),
         "view_on_map": MessageLookupByLibrary.simpleMessage("عرض على الخريطة"),

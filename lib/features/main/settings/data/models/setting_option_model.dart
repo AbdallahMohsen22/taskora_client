@@ -6,7 +6,6 @@ import 'package:taskora/core/helpers/cache_helper.dart';
 import 'package:taskora/core/router/routes.dart';
 import 'package:taskora/core/shared/cubits/language_cubit/language_cubit.dart';
 import 'package:taskora/core/shared/cubits/user_cubit/user_cubit.dart';
-import 'package:taskora/core/shared/enums.dart';
 
 class SettingOption {
   const SettingOption({required this.title, required this.onTap});
@@ -29,6 +28,10 @@ List<SettingOption> getSettingsOptions(BuildContext context) => [
   ),
   //SettingOption(title: context.tr.personal_details, onTap: () {}),
   SettingOption(
+    title: context.tr.my_favorites,
+    onTap: () => context.pushNamed(Routes.favorites),
+  ),
+  SettingOption(
     title: context.tr.packages,
     onTap: () => context.pushNamed(Routes.packages),
   ),
@@ -36,6 +39,7 @@ List<SettingOption> getSettingsOptions(BuildContext context) => [
     title: context.tr.taskora_gifts,
     onTap: () => context.pushNamed(Routes.gifts),
   ),
+
   // SettingOption(
   //   title: context.tr.advertisements,
   //   onTap: () {
@@ -52,7 +56,6 @@ List<SettingOption> getSettingsOptions(BuildContext context) => [
   //     );
   //   },
   // ),
-
   SettingOption(
     title: context.tr.tabs_offers,
     onTap: () => context.pushNamed(
@@ -82,9 +85,12 @@ List<SettingOption> getSettingsOptions(BuildContext context) => [
     title: context.tr.privacyPolicy,
     onTap: () => context.pushNamed(Routes.privacyPolicy),
   ),
-  SettingOption(title: context.tr.chargeYourBalance, onTap: () {
-    context.pushNamed(Routes.chargeBalanceView);
-  }),
+  SettingOption(
+    title: context.tr.chargeYourBalance,
+    onTap: () {
+      context.pushNamed(Routes.chargeBalanceView);
+    },
+  ),
   SettingOption(
     title: context.tr.about_app,
     onTap: () => context.pushNamed(Routes.aboutApp),

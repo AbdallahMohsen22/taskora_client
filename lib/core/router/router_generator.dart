@@ -42,6 +42,7 @@ import 'package:taskora/features/main/orders/presentation/cubits/create_order_cu
 import 'package:taskora/features/main/settings/presentation/views/about_app_view.dart';
 import 'package:taskora/features/main/settings/presentation/views/privacy_policy_view.dart';
 import 'package:taskora/features/main/settings/presentation/views/technical_support_view.dart';
+import 'package:taskora/features/favorites/presentation/views/favorites_view.dart';
 import 'package:taskora/features/nav_bar/nav_bar.dart';
 import 'package:taskora/features/packages/presentation/cubits/subscription_cubit.dart';
 import 'package:taskora/features/packages/presentation/views/package_subscription_arguments.dart';
@@ -136,11 +137,15 @@ class AppRouters {
       case Routes.orderDetails:
         return _buildRoute(const CartView(), isIOS, settings);
 
-        case Routes.offersView:
+      case Routes.offersView:
         return _buildRoute(
-            BlocProvider(
-                create: (context) => di<OffersCubit>()..loadOffers(),
-            child: const OffersView()), isIOS, settings);
+          BlocProvider(
+            create: (context) => di<OffersCubit>()..loadOffers(),
+            child: const OffersView(),
+          ),
+          isIOS,
+          settings,
+        );
 
       case Routes.cart:
         return _buildRoute(const CartView(), isIOS, settings);
@@ -257,8 +262,10 @@ class AppRouters {
         return _buildRoute(const AuctionDetailsView(), isIOS, settings);
       case Routes.selectLocationView:
         return _buildRoute(const SelectLocationView(), isIOS, settings);
-        case Routes.chargeBalanceView:
+      case Routes.chargeBalanceView:
         return _buildRoute(const ChargeBalanceView(), isIOS, settings);
+      case Routes.favorites:
+        return _buildRoute(const FavoritesView(), isIOS, settings);
       case Routes.addNewLocation:
         return _buildRoute(
           BlocProvider(

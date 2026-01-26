@@ -1,4 +1,5 @@
 import 'package:taskora/core/shared/enums.dart';
+import 'package:taskora/features/auctions/data/models/get_all_auctions_response_model.dart';
 import 'package:taskora/generated/assets.dart';
 
 class AuctionModel {
@@ -14,6 +15,7 @@ class AuctionModel {
     required this.priceAfterDiscount,
     required this.priceBeforeDiscount,
     required this.date,
+    this.originalProduct,
     this.isFollowed = false,
     this.isFavourite = false,
   });
@@ -27,6 +29,7 @@ class AuctionModel {
   final String priceAfterDiscount;
   final String priceBeforeDiscount;
   final DateTime date;
+  final Product? originalProduct;
   bool isFollowed;
   bool isFavourite;
   final AuctionTabs type;

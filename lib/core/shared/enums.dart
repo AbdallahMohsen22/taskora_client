@@ -11,14 +11,15 @@ enum OrderStatus {
   cancelled,
 }
 
-enum Tabs { home, requests, offers, store, settings }
+enum Tabs { home, requests, ads, store, settings, auctions }
 
 bool showSearchTextField(Tabs tab) {
   switch (tab) {
     case Tabs.home:
     case Tabs.requests:
-    case Tabs.offers:
+    case Tabs.ads:
     case Tabs.store:
+    case Tabs.auctions:
       return true;
     case Tabs.settings:
       return false;

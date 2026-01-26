@@ -12,6 +12,8 @@ import 'package:taskora/core/shared/cubits/language_cubit/language_state.dart';
 import 'package:taskora/core/theme/app_theme.dart';
 import 'package:taskora/core/theme/cubit/theme_cubit.dart';
 import 'package:taskora/core/utils/dimensions.dart';
+import 'package:taskora/core/dependency_injection/injector.dart';
+import 'package:taskora/features/favorites/presentation/cubits/favorites_cubit.dart';
 import 'package:taskora/generated/l10n.dart';
 import 'package:taskora/main_view.dart';
 
@@ -27,6 +29,9 @@ class _MyAppState extends State<MyApp> {
   Widget build(BuildContext context) {
     return MultiBlocProvider(
       providers: [
+        BlocProvider(
+          create: (context) => di<FavoritesCubit>()..loadFavorites(),
+        ),
         BlocProvider(create: (context) => ThemeCubit()),
         BlocProvider(create: (context) => LanguageCubit()),
       ],

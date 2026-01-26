@@ -1,4 +1,6 @@
 import 'package:json_annotation/json_annotation.dart';
+import 'package:taskora/features/ads/data/models/get_all_advertisement_response_model.dart'
+    as list_ad;
 
 part 'one_advertisement_details_response_model.g.dart';
 
@@ -15,9 +17,8 @@ class OneAdvertisementDetailsResponseModel {
   });
 
   factory OneAdvertisementDetailsResponseModel.fromJson(
-      Map<String, dynamic> json,
-      ) =>
-      _$OneAdvertisementDetailsResponseModelFromJson(json);
+    Map<String, dynamic> json,
+  ) => _$OneAdvertisementDetailsResponseModelFromJson(json);
 
   Map<String, dynamic> toJson() =>
       _$OneAdvertisementDetailsResponseModelToJson(this);
@@ -102,8 +103,34 @@ class AdvertisementDetails {
   factory AdvertisementDetails.fromJson(Map<String, dynamic> json) =>
       _$AdvertisementDetailsFromJson(json);
 
-  Map<String, dynamic> toJson() =>
-      _$AdvertisementDetailsToJson(this);
+  Map<String, dynamic> toJson() => _$AdvertisementDetailsToJson(this);
+
+  list_ad.Advertisement toAdvertisement() {
+    return list_ad.Advertisement(
+      id: id,
+      title: title,
+      price: price,
+      SKU: SKU,
+      location: location != null
+          ? list_ad.AdvertisementLocation.fromJson(location!.toJson())
+          : null,
+      videoPath: videoPath,
+      status: status,
+      sellerPhone: sellerPhone,
+      shortDescription: shortDescription,
+      description: description,
+      isDistinct: isDistinct,
+      type: type,
+      categoryId: categoryId,
+      userId: userId,
+      createdAt: createdAt,
+      updatedAt: updatedAt,
+      viewsNumber: viewsNumber,
+      images: images
+          ?.map((img) => list_ad.AdvertisementImage.fromJson(img.toJson()))
+          .toList(),
+    );
+  }
 }
 
 @JsonSerializable()
@@ -235,6 +262,5 @@ class AdvertisementComment {
   factory AdvertisementComment.fromJson(Map<String, dynamic> json) =>
       _$AdvertisementCommentFromJson(json);
 
-  Map<String, dynamic> toJson() =>
-      _$AdvertisementCommentToJson(this);
+  Map<String, dynamic> toJson() => _$AdvertisementCommentToJson(this);
 }

@@ -268,11 +268,11 @@ class _AdDetailsFormState extends State<AdDetailsForm> {
                 SizedBox(
                   height: 60.h,
                   child: CustomDropDownMenu(
-                    dropdownMenuEntries: const [
-                      DropdownMenuEntry(value: 'fixed', label: 'Fixed'),
+                    dropdownMenuEntries:  [
+                      DropdownMenuEntry(value: 'fixed', label: context.tr.fixed),
                       DropdownMenuEntry(
                         value: 'negotiable',
-                        label: 'Negotiable',
+                        label: context.tr.negotiable,
                       ),
                     ],
                     hintText: context.tr.select_price_type,

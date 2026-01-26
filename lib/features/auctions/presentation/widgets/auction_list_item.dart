@@ -8,6 +8,9 @@ import 'package:taskora/core/theme/app_colors.dart';
 import 'package:taskora/core/theme/app_text_styles.dart';
 import 'package:taskora/features/auctions/data/models/auction_model.dart';
 import 'package:taskora/generated/assets.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:taskora/features/favorites/presentation/cubits/favorites_cubit.dart';
+import 'package:taskora/features/favorites/presentation/cubits/favorites_state.dart';
 
 class AuctionListItem extends StatefulWidget {
   const AuctionListItem({required this.auction, super.key});
@@ -18,28 +21,7 @@ class AuctionListItem extends StatefulWidget {
   State<AuctionListItem> createState() => _AuctionListItemState();
 }
 
-class _AuctionListItemState extends State<AuctionListItem>
-    with TickerProviderStateMixin {
-  late AnimationController _controller;
-  late Animation<double> _animation;
-
-  @override
-  void initState() {
-    super.initState();
-    _controller = AnimationController(
-      duration: const Duration(seconds: 1),
-      vsync: this,
-    );
-    _animation = Tween<double>(begin: 0, end: 1).animate(_controller);
-    _controller.repeat(reverse: true);
-  }
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
-  }
-
+class _AuctionListItemState extends State<AuctionListItem> {
   String _formatCountdown(Duration countdown) {
     if (countdown.isNegative || countdown.inSeconds <= 0) {
       return "00:00:00";
@@ -53,68 +35,74 @@ class _AuctionListItemState extends State<AuctionListItem>
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: () {
-        context.pushNamed(
-          Routes.auctionDetails,
-          arguments: widget.auction,
+    return BlocBuilder<FavoritesCubit, FavoritesState>(
+      builder: (context, state) {
+        final isLiked = context.read<FavoritesCubit>().isAuctionFavorite(
+          int.tryParse(widget.auction.id),
         );
-      },
-      child: Container(
-        margin: EdgeInsets.only(bottom: 16.h),
-        decoration: BoxDecoration(
-          color: AppColors.primaryBlue.withValues(alpha: 0.05),
-          borderRadius: BorderRadius.circular(12.r),
-          boxShadow: [
-            BoxShadow(
-              color: AppColors.black.withValues(alpha: 0.05),
-              blurRadius: 4,
-              offset: const Offset(0, 2),
-            ),
-          ],
-        ),
-        child: IntrinsicHeight(
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              SizedBox(
-                width: 150.w,
-                child: Stack(
-                  children: [
-                    Positioned.fill(
-                      child: ClipRRect(
-                        borderRadius: BorderRadius.only(
-                          topLeft: Radius.circular(12.r),
-                          bottomLeft: Radius.circular(12.r),
-                        ),
-                        child: widget.auction.imageUrl.startsWith('http')
-                            ? CachedNetworkImage(
-                                imageUrl: widget.auction.imageUrl,
-                                fit: BoxFit.cover,
-                                placeholder: (context, url) => ColoredBox(
-                                  color: AppColors.grey.shade200,
-                                  child: const Center(
-                                    child: CircularProgressIndicator(),
+        return Padding(
+          padding: EdgeInsets.only(bottom: 16.h),
+          child: GestureDetector(
+            onTap: () {
+              context.pushNamed(
+                Routes.auctionDetails,
+                arguments: widget.auction,
+              );
+            },
+            child: Container(
+              height: 220.h,
+              decoration: BoxDecoration(
+                color: AppColors.primaryBlue.withValues(alpha: 0.05),
+                borderRadius: BorderRadius.circular(12.r),
+                boxShadow: [
+                  BoxShadow(
+                    color: AppColors.black.withValues(alpha: 0.05),
+                    blurRadius: 4,
+                    offset: const Offset(0, 2),
+                  ),
+                ],
+              ),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  SizedBox(
+                    width: 150.w,
+                    height: 220.h,
+                    child: Stack(
+                      children: [
+                        Positioned.fill(
+                          child: ClipRRect(
+                            borderRadius: BorderRadius.only(
+                              topLeft: Radius.circular(12.r),
+                              bottomLeft: Radius.circular(12.r),
+                            ),
+                            child: widget.auction.imageUrl.startsWith('http')
+                                ? CachedNetworkImage(
+                                    imageUrl: widget.auction.imageUrl,
+                                    fit: BoxFit.cover,
+                                    fadeInDuration: Duration.zero,
+                                    placeholder: (context, url) => Container(
+                                      color: AppColors.grey.shade200,
+                                      child: const Center(
+                                        child: CircularProgressIndicator(),
+                                      ),
+                                    ),
+                                    errorWidget: (context, url, error) =>
+                                        Container(
+                                          color: AppColors.grey.shade200,
+                                          child: const Icon(Icons.error),
+                                        ),
+                                  )
+                                : Image.asset(
+                                    widget.auction.imageUrl,
+                                    fit: BoxFit.cover,
                                   ),
-                                ),
-                                errorWidget: (context, url, error) => ColoredBox(
-                                  color: AppColors.grey.shade200,
-                                  child: const Icon(Icons.error),
-                                ),
-                              )
-                            : Image.asset(
-                                widget.auction.imageUrl,
-                                fit: BoxFit.cover,
-                              ),
-                      ),
-                    ),
-                    Positioned(
-                      top: 8.h,
-                      right: 8.w,
-                      child: AnimatedBuilder(
-                        animation: _animation,
-                        builder: (context, child) {
-                          return Container(
+                          ),
+                        ),
+                        Positioned(
+                          top: 8.h,
+                          right: 8.w,
+                          child: Container(
                             padding: EdgeInsets.symmetric(
                               horizontal: 8.w,
                               vertical: 4.h,
@@ -137,148 +125,160 @@ class _AuctionListItemState extends State<AuctionListItem>
                                 fontWeight: FontWeight.bold,
                               ),
                             ),
-                          );
-                        },
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              Expanded(
-                child: Padding(
-                  padding: EdgeInsets.all(8.r),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        children: [
-                          Expanded(
-                            child: Text(
-                              widget.auction.title,
-                              style: CustomTextStyle.kTextStyleF14.copyWith(
-                                fontWeight: FontWeight.w700,
-                                color: AppColors.black,
-                              ),
-                            ),
                           ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  Expanded(
+                    child: Padding(
+                      padding: EdgeInsets.all(8.r),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            children: [
+                              Expanded(
+                                child: Text(
+                                  widget.auction.title,
+                                  style: CustomTextStyle.kTextStyleF14.copyWith(
+                                    fontWeight: FontWeight.w700,
+                                    color: AppColors.black,
+                                  ),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                              ),
+                              GestureDetector(
+                                onTap: () {
+                                  if (widget.auction.originalProduct != null) {
+                                    context
+                                        .read<FavoritesCubit>()
+                                        .toggleAuctionFavorite(
+                                          widget.auction.originalProduct!,
+                                        );
+                                  }
+                                },
+                                child: SvgPicture.asset(
+                                  isLiked
+                                      ? Assets.svgsActiveHeart
+                                      : Assets.svgsInactiveHeart,
+                                  width: 20.w,
+                                  height: 20.h,
+                                ),
+                              ),
+                            ],
+                          ),
+                          SizedBox(height: 4.h),
+                          Text(
+                            widget.auction.description,
+                            style: CustomTextStyle.kTextStyleF12.copyWith(
+                              color: AppColors.grey.shade600,
+                            ),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                          const Spacer(),
+                          Row(
+                            children: [
+                              Text(
+                                widget.auction.priceBeforeDiscount,
+                                style: CustomTextStyle.kTextStyleF9.copyWith(
+                                  color: AppColors.grey,
+                                  decoration: TextDecoration.lineThrough,
+                                ),
+                              ),
+                              SizedBox(width: 6.w),
+                              Text(
+                                widget.auction.priceAfterDiscount,
+                                style: CustomTextStyle.kTextStyleF12.copyWith(
+                                  fontWeight: FontWeight.bold,
+                                  color: AppColors.primaryBlue,
+                                ),
+                              ),
+                            ],
+                          ),
+                          SizedBox(height: 4.h),
+                          Row(
+                            children: [
+                              Text(
+                                context.tr.highest_bidder,
+                                style: CustomTextStyle.kTextStyleF10.copyWith(
+                                  color: AppColors.grey,
+                                ),
+                              ),
+                              SizedBox(width: 4.w),
+                              Expanded(
+                                child: Text(
+                                  widget.auction.highestBidName,
+                                  style: CustomTextStyle.kTextStyleF10.copyWith(
+                                    fontWeight: FontWeight.bold,
+                                    color: AppColors.primaryBlue,
+                                  ),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                              ),
+                            ],
+                          ),
+                          SizedBox(height: 4.h),
+                          Row(
+                            children: [
+                              Flexible(
+                                child: Text(
+                                  context.tr.descending_auction_fairness,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: CustomTextStyle.kTextStyleF9.copyWith(
+                                    color: AppColors.grey,
+                                  ),
+                                ),
+                              ),
+                              SizedBox(width: 4.w),
+                              Text(
+                                _formatCountdown(widget.auction.countdown),
+                                style: CustomTextStyle.kTextStyleF10.copyWith(
+                                  color: AppColors.error,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                            ],
+                          ),
+                          SizedBox(height: 10.h),
                           GestureDetector(
                             onTap: () {
-                              widget.auction.isFavourite =
-                                  !widget.auction.isFavourite;
-                              setState(() {});
+                              context.pushNamed(
+                                Routes.auctionDetails,
+                                arguments: widget.auction,
+                              );
                             },
-                            child: SvgPicture.asset(
-                              widget.auction.isFavourite
-                                  ? Assets.svgsActiveHeart
-                                  : Assets.svgsInactiveHeart,
-                              width: 20.w,
-                              height: 20.h,
-                            ),
-                          ),
-                        ],
-                      ),
-                      SizedBox(height: 4.h),
-                      Text(
-                        widget.auction.description,
-                        style: CustomTextStyle.kTextStyleF12.copyWith(
-                          color: AppColors.grey.shade600,
-                        ),
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                      SizedBox(height: 8.h),
-                      Row(
-                        children: [
-                          Text(
-                            widget.auction.priceBeforeDiscount,
-                            style: CustomTextStyle.kTextStyleF9.copyWith(
-                              color: AppColors.grey,
-                              decoration: TextDecoration.lineThrough,
-                            ),
-                          ),
-                          SizedBox(width: 6.w),
-                          Text(
-                            widget.auction.priceAfterDiscount,
-                            style: CustomTextStyle.kTextStyleF12.copyWith(
-                              fontWeight: FontWeight.bold,
-                              color: AppColors.primaryBlue,
-                            ),
-                          ),
-                        ],
-                      ),
-                      SizedBox(height: 8.h),
-                      Row(
-                        children: [
-                          Text(
-                            context.tr.highest_bidder,
-                            style: CustomTextStyle.kTextStyleF10.copyWith(
-                              color: AppColors.grey,
-                            ),
-                          ),
-                          SizedBox(width: 4.w),
-                          Text(
-                            widget.auction.highestBidName,
-                            style: CustomTextStyle.kTextStyleF10.copyWith(
-                              fontWeight: FontWeight.bold,
-                              color: AppColors.primaryBlue,
-                            ),
-                          ),
-                        ],
-                      ),
-                      SizedBox(height: 6.h),
-                      Row(
-                        children: [
-                          Flexible(
-                            child: Text(
-                              context.tr.descending_auction_fairness,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: CustomTextStyle.kTextStyleF9.copyWith(
-                                color: AppColors.grey,
+                            child: Container(
+                              height: 31.h,
+                              width: double.infinity,
+                              alignment: Alignment.center,
+                              decoration: BoxDecoration(
+                                color: AppColors.primaryBlue,
+                                borderRadius: BorderRadius.circular(5.r),
+                              ),
+                              child: Text(
+                                context.tr.follow_the_auction,
+                                style: CustomTextStyle.kTextStyleF10.copyWith(
+                                  fontWeight: FontWeight.w600,
+                                  color: AppColors.white,
+                                ),
                               ),
                             ),
                           ),
-                          SizedBox(width: 4.w),
-                          Text(
-                            _formatCountdown(widget.auction.countdown),
-                            style: CustomTextStyle.kTextStyleF10.copyWith(
-                              color: AppColors.error,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
                         ],
                       ),
-                      SizedBox(height: 10.h),
-                      ElevatedButton(
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: AppColors.primaryBlue,
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(5.r),
-                          ),
-                          minimumSize: Size(double.infinity, 31.h),
-                        ),
-                        child: Text(
-                          context.tr.follow_the_auction,
-                          style: CustomTextStyle.kTextStyleF10.copyWith(
-                            fontWeight: FontWeight.w600,
-                            color: AppColors.white,
-                          ),
-                        ),
-                        onPressed: () {
-                          context.pushNamed(
-                            Routes.auctionDetails,
-                            arguments: widget.auction,
-                          );
-                        },
-                      ),
-                    ],
+                    ),
                   ),
-                ),
+                ],
               ),
-            ],
+            ),
           ),
-        ),
-      ),
+        );
+      },
     );
   }
 }

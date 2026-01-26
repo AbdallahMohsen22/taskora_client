@@ -6155,6 +6155,16 @@ class S {
     );
   }
 
+  /// `View Ad`
+  String get viewAd {
+    return Intl.message(
+      'View Ad',
+      name: 'viewAd',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Short Description`
   String get shortDescription {
     return Intl.message(
@@ -6165,11 +6175,171 @@ class S {
     );
   }
 
+  /// `Number of Services`
+  String get servicesIncluded {
+    return Intl.message(
+      'Number of Services',
+      name: 'servicesIncluded',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Select dates and times:`
+  String get selectDatesAndTimes {
+    return Intl.message(
+      'Select dates and times:',
+      name: 'selectDatesAndTimes',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Payment Method`
+  String get paymentMethod {
+    return Intl.message(
+      'Payment Method',
+      name: 'paymentMethod',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Select the service date`
+  String get selectServiceDates {
+    return Intl.message(
+      'Select the service date',
+      name: 'selectServiceDates',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Subscribe to Package`
+  String get subscribeToPackage {
+    return Intl.message(
+      'Subscribe to Package',
+      name: 'subscribeToPackage',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Select Time`
+  String get selectTime {
+    return Intl.message(
+      'Select Time',
+      name: 'selectTime',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Select Date`
+  String get selectDate {
+    return Intl.message(
+      'Select Date',
+      name: 'selectDate',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `How many times do you want this service?`
+  String get howManyTimesDoYouWantThisService {
+    return Intl.message(
+      'How many times do you want this service?',
+      name: 'howManyTimesDoYouWantThisService',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Choose auction category`
+  String get choose_auction_category {
+    return Intl.message(
+      'Choose auction category',
+      name: 'choose_auction_category',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Auction title`
+  String get auction_title {
+    return Intl.message(
+      'Auction title',
+      name: 'auction_title',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Auction description`
+  String get auction_description {
+    return Intl.message(
+      'Auction description',
+      name: 'auction_description',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Fixed`
+  String get fixed {
+    return Intl.message(
+      'Fixed',
+      name: 'fixed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Negotiable`
+  String get negotiable {
+    return Intl.message(
+      'Negotiable',
+      name: 'negotiable',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `SR`
+  String get sr {
+    return Intl.message(
+      'SR',
+      name: 'sr',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Under revision`
+  String get under_revision {
+    return Intl.message(
+      'Under revision',
+      name: 'under_revision',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Please select location and enter address`
   String get please_select_location_and_enter_address {
     return Intl.message(
       'Please select location and enter address',
       name: 'please_select_location_and_enter_address',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `My Favorites`
+  String get my_favorites {
+    return Intl.message(
+      'My Favorites',
+      name: 'my_favorites',
       desc: '',
       args: [],
     );

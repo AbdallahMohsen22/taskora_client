@@ -68,7 +68,7 @@ class _PackageSubscriptionViewState extends State<PackageSubscriptionView> {
           onPressed: () => Navigator.of(context).pop(),
         ),
         title: Text(
-          'Subscribe to Package',
+          S.of(context).subscribeToPackage,
           style: CustomTextStyle.kTextStyleF16.copyWith(
             fontWeight: FontWeight.bold,
             color: AppColors.primaryBlue,
@@ -193,7 +193,7 @@ class _PackageSubscriptionViewState extends State<PackageSubscriptionView> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Select Service Dates',
+          S.of(context).selectServiceDates,
           style: CustomTextStyle.kTextStyleF16.copyWith(
             fontWeight: FontWeight.bold,
             color: AppColors.primaryBlue,
@@ -246,7 +246,7 @@ class _PackageSubscriptionViewState extends State<PackageSubscriptionView> {
               Container(
                 padding: EdgeInsets.symmetric(horizontal: 8.r, vertical: 4.r),
                 decoration: BoxDecoration(
-                  color: AppColors.primaryBlue.withOpacity(0.1),
+                  color: AppColors.primaryBlue.withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(8.r),
                 ),
                 child: Text(
@@ -263,7 +263,7 @@ class _PackageSubscriptionViewState extends State<PackageSubscriptionView> {
 
           // Service Count Selector
           Text(
-            'How many times do you want this service?',
+            S.of(context).howManyTimesDoYouWantThisService,
             style: CustomTextStyle.kTextStyleF14.copyWith(
               fontWeight: FontWeight.w600,
               color: AppColors.grey.shade700,
@@ -309,7 +309,7 @@ class _PackageSubscriptionViewState extends State<PackageSubscriptionView> {
 
           // Date/Time Selection for Selected Count
           Text(
-            'Select dates and times:',
+            S.of(context).selectDatesAndTimes,
             style: CustomTextStyle.kTextStyleF14.copyWith(
               fontWeight: FontWeight.w600,
               color: AppColors.grey.shade700,
@@ -330,7 +330,7 @@ class _PackageSubscriptionViewState extends State<PackageSubscriptionView> {
                 child: Column(
                   children: [
                     Text(
-                      'Service ${index + 1}',
+                      '${S.of(context).servicesIncluded} ${index + 1}',
                       style: CustomTextStyle.kTextStyleF12.copyWith(
                         fontWeight: FontWeight.w600,
                         color: AppColors.primaryBlue,
@@ -369,7 +369,7 @@ class _PackageSubscriptionViewState extends State<PackageSubscriptionView> {
                                                   .date
                                                   .isNotEmpty
                                           ? serviceDates[executionKey]!.date
-                                          : 'Select Date',
+                                          : S.of(context).selectDate,
                                       style: CustomTextStyle.kTextStyleF12
                                           .copyWith(
                                             color:
@@ -420,7 +420,7 @@ class _PackageSubscriptionViewState extends State<PackageSubscriptionView> {
                                                   .time
                                                   .isNotEmpty
                                           ? serviceDates[executionKey]!.time
-                                          : 'Select Time',
+                                          : S.of(context).selectTime,
                                       style: CustomTextStyle.kTextStyleF12
                                           .copyWith(
                                             color:
@@ -504,7 +504,7 @@ class _PackageSubscriptionViewState extends State<PackageSubscriptionView> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Payment Method',
+          S.of(context).payment_method,
           style: CustomTextStyle.kTextStyleF16.copyWith(
             fontWeight: FontWeight.bold,
             color: AppColors.primaryBlue,
