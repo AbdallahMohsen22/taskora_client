@@ -69,10 +69,15 @@ class _NavBarState extends State<NavBar> {
       },
       child: MultiBlocProvider(
         providers: [
-          BlocProvider.value(value: di<OrdersCubit>()..loadOrders()),
-          BlocProvider.value(value: di<AdvertisementsCubit>()..loadAdvertisements()),
-          BlocProvider.value(value: di<AuctionsCubit>()..loadAuctions()),
-          BlocProvider.value(value: di<UserCubit>()),
+          BlocProvider(create: (context) => di<OrdersCubit>()..loadOrders()),
+          BlocProvider(
+            create: (context) =>
+                di<AdvertisementsCubit>()..loadAdvertisements(),
+          ),
+          BlocProvider(
+            create: (context) => di<AuctionsCubit>()..loadAuctions(),
+          ),
+          BlocProvider(create: (context) => di<UserCubit>()),
         ],
         child: Scaffold(
           body: Center(
@@ -100,13 +105,22 @@ class _NavBarState extends State<NavBar> {
                 label: context.tr.requests,
               ),
               BottomNavigationBarItem(
-                icon: SvgPicture.asset(Assets.svgsAuctionIcon,color: Colors.grey),
-                activeIcon: SvgPicture.asset(Assets.svgsAuctionIcon,color: AppColors.primary),
+                icon: SvgPicture.asset(
+                  Assets.svgsAuctionIcon,
+                  color: Colors.grey,
+                ),
+                activeIcon: SvgPicture.asset(
+                  Assets.svgsAuctionIcon,
+                  color: AppColors.primary,
+                ),
                 label: context.tr.auctions,
               ),
               BottomNavigationBarItem(
-                icon: SvgPicture.asset(Assets.svgsAdIcon,color: Colors.grey),
-                activeIcon: SvgPicture.asset(Assets.svgsAdIcon,color: AppColors.primary),
+                icon: SvgPicture.asset(Assets.svgsAdIcon, color: Colors.grey),
+                activeIcon: SvgPicture.asset(
+                  Assets.svgsAdIcon,
+                  color: AppColors.primary,
+                ),
                 label: context.tr.advertisements,
               ),
               BottomNavigationBarItem(

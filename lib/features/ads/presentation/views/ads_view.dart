@@ -54,8 +54,9 @@ class _AdsViewState extends State<AdsView> with SingleTickerProviderStateMixin {
       builder: (bottomSheetContext) => MultiBlocProvider(
         providers: [
           BlocProvider.value(value: context.read<AdvertisementsCubit>()),
-          BlocProvider.value(
-            value: di<ProductCategoriesCubit>()..getProductCategories(),
+          BlocProvider(
+            create: (context) =>
+                di<ProductCategoriesCubit>()..getProductCategories(),
           ),
         ],
         child: ListingFilterBottomSheet(
@@ -81,10 +82,16 @@ class _AdsViewState extends State<AdsView> with SingleTickerProviderStateMixin {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider.value(
-      value: di<AdvertisementsCubit>()..loadAdvertisements(),
-      child: Scaffold(
-        body: SafeArea(
+    return Scaffold(
+      body: SafeArea(
+        child: RefreshIndicator(
+          onRefresh: () async {
+            await context.read<AdvertisementsCubit>().loadAdvertisements(
+              minPrice: minPrice,
+              maxPrice: maxPrice,
+              categoryId: categoryId,
+            );
+          },
           child: CustomScrollView(
             slivers: [
               CustomSliverAppBar(
@@ -243,16 +250,16 @@ class _AdsViewState extends State<AdsView> with SingleTickerProviderStateMixin {
             ],
           ),
         ),
-        floatingActionButton: FloatingActionButton(
-          heroTag: 'ads',
-          child: const Icon(Icons.add),
-          onPressed: () {
-            context.pushNamed(
-              Routes.addListing,
-              arguments: ListingType.advertisement,
-            );
-          },
-        ),
+      ),
+      floatingActionButton: FloatingActionButton(
+        heroTag: 'ads',
+        child: const Icon(Icons.add),
+        onPressed: () {
+          context.pushNamed(
+            Routes.addListing,
+            arguments: ListingType.advertisement,
+          );
+        },
       ),
     );
   }

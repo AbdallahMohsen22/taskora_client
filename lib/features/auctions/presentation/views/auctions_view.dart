@@ -51,8 +51,9 @@ class _AuctionsViewState extends State<AuctionsView> {
       builder: (bottomSheetContext) => MultiBlocProvider(
         providers: [
           BlocProvider.value(value: context.read<AuctionsCubit>()),
-          BlocProvider.value(
-            value: di<ProductCategoriesCubit>()..getProductCategories(),
+          BlocProvider(
+            create: (context) =>
+                di<ProductCategoriesCubit>()..getProductCategories(),
           ),
         ],
         child: ListingFilterBottomSheet(
@@ -78,10 +79,16 @@ class _AuctionsViewState extends State<AuctionsView> {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider.value(
-      value: di<AuctionsCubit>()..loadAuctions(),
-      child: Scaffold(
-        body: SafeArea(
+    return Scaffold(
+      body: SafeArea(
+        child: RefreshIndicator(
+          onRefresh: () async {
+            await context.read<AuctionsCubit>().loadAuctions(
+              minPrice: minPrice,
+              maxPrice: maxPrice,
+              categoryId: categoryId,
+            );
+          },
           child: CustomScrollView(
             slivers: [
               CustomSliverAppBar(
@@ -277,16 +284,16 @@ class _AuctionsViewState extends State<AuctionsView> {
             ],
           ),
         ),
-        floatingActionButton: FloatingActionButton(
-          heroTag: 'auctions',
-          child: const Icon(Icons.add),
-          onPressed: () {
-            context.pushNamed(
-              Routes.addListing,
-              arguments: ListingType.auction,
-            );
-          },
-        ),
+      ),
+      floatingActionButton: FloatingActionButton(
+        heroTag: 'auctions',
+        child: const Icon(Icons.add),
+        onPressed: () {
+          context.pushNamed(
+            Routes.addListing,
+            arguments: ListingType.auction,
+          );
+        },
       ),
     );
   }
