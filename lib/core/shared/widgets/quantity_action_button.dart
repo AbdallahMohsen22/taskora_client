@@ -5,6 +5,8 @@ import 'package:taskora/core/theme/app_colors.dart';
 Widget buildQuantityButton({
   required IconData icon,
   required VoidCallback onTap,
+  Color? color,
+  Color? iconColor,
 }) {
   return GestureDetector(
     onTap: onTap,
@@ -12,10 +14,10 @@ Widget buildQuantityButton({
       width: 30.w,
       height: 28.w,
       decoration: BoxDecoration(
-        color: AppColors.primaryBlue,
+        color: color ?? AppColors.primaryBlue,
         borderRadius: BorderRadius.circular(6.r),
       ),
-      child: Icon(icon, size: 18.sp, color: AppColors.white),
+      child: Icon(icon, size: 18.sp, color: iconColor ?? AppColors.white),
     ),
   );
 }

@@ -63,6 +63,8 @@ import 'package:taskora/features/auth/verify_account/presentation/cubits/verify_
     as _i287;
 import 'package:taskora/features/booking/presentation/cubits/review_order_cubit.dart'
     as _i139;
+import 'package:taskora/features/cart/presentation/cubits/cart_cubit.dart'
+    as _i732;
 import 'package:taskora/features/comments/data/repositories/comments_repository.dart'
     as _i44;
 import 'package:taskora/features/comments/presentation/cubits/comments_cubit.dart'
@@ -240,6 +242,7 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i225.AuctionFormDataCubit>(
         () => appModule.auctionFormDataCubit);
     gh.lazySingleton<_i126.WalletRepository>(() => appModule.walletRepository);
+    gh.lazySingleton<_i732.CartCubit>(() => appModule.cartCubit);
     gh.lazySingleton<_i37.LocationService>(
         () => appModule.getLocationService());
     gh.lazySingleton<_i428.FavoritesCubit>(() => _i428.FavoritesCubit());

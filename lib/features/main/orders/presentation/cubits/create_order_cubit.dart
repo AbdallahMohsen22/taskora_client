@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:taskora/core/dependency_injection/injector.dart';
 import 'package:taskora/core/utils/logger.dart';
+import 'package:taskora/features/booking/data/models/booking_data.dart';
 import 'package:taskora/features/main/orders/data/models/create_order_request_model.dart';
 import 'package:taskora/features/main/orders/data/repositories/orders_repository.dart';
 import 'package:taskora/features/main/orders/presentation/cubits/create_order_state.dart';
@@ -27,6 +28,7 @@ class CreateOrderCubit extends Cubit<CreateOrderState> {
   double? _discountValue;
   String? _type;
   int? _nearestBranchId;
+  List<BookingItem>? _items;
 
   // Setters for form data
   void setItemNumber(String value) => _itemNumber = value;
@@ -40,6 +42,7 @@ class CreateOrderCubit extends Cubit<CreateOrderState> {
   void setDiscountValue(double? value) => _discountValue = value;
   void setType(String value) => _type = value;
   void setNearestBranchId(int value) => _nearestBranchId = value;
+  void setItems(List<BookingItem>? value) => _items = value;
 
   // Getters for form data
   String? get itemNumber => _itemNumber; // This represents the quantity
@@ -136,41 +139,87 @@ class CreateOrderCubit extends Cubit<CreateOrderState> {
     emit(const CreateOrderState.loading());
 
     try {
-      final requestModel = CreateOrderRequestModel(
-        itemNumber: _itemNumber!,
-        serviceId: _serviceId!,
-        paymentMethod: _paymentMethod!,
-        isScheduled: _isScheduled!,
-        // Only include start_date and start_time if scheduled
-        startDate: _isScheduled == 1 ? _startDate : null,
-        startTime: _isScheduled == 1 ? _startTime : null,
-        orderDetails: _orderDetails,
-        // Only send quantity if additional services are selected
-        // For pre-priced orders, omit quantity entirely if no additional services
-        quantity: _quantity?.isNotEmpty ?? false ? _quantity : null,
-        discountValue: _discountValue,
-        type: _type!,
-        nearestBranchId: _nearestBranchId!,
-      );
+      if (_items != null && _items!.isNotEmpty) {
+        logI('Creating multiple orders for ${_items!.length} items');
+        String? lastMessage;
+        String? lastPaymentUrl;
+        int? lastOrderId;
 
-      final response = await _ordersRepository.createOrder(requestModel);
+        for (final item in _items!) {
+          final requestModel = CreateOrderRequestModel(
+            itemNumber: item.itemNumber,
+            serviceId: item.serviceId,
+            paymentMethod: _paymentMethod!,
+            isScheduled: _isScheduled!,
+            startDate: _isScheduled == 1 ? _startDate : null,
+            startTime: _isScheduled == 1 ? _startTime : null,
+            orderDetails: _orderDetails,
+            quantity: item.quantity,
+            discountValue: _discountValue,
+            type: item.type,
+            nearestBranchId: _nearestBranchId!,
+          );
 
-      if (response.success ?? false) {
+          final response = await _ordersRepository.createOrder(requestModel);
+          if (response.success ?? false) {
+            lastMessage = response.message;
+            lastPaymentUrl = response.data?.paymentUrl;
+            lastOrderId = response.data?.orderId;
+            logI(
+              'Order created for service ${item.serviceId}, ID: $lastOrderId',
+            );
+          } else {
+            emit(
+              CreateOrderState.error(
+                message:
+                    response.message ?? 'Failed to create one of the orders',
+              ),
+            );
+            return;
+          }
+        }
+
         emit(
           CreateOrderState.success(
-            paymentUrl: response.data?.paymentUrl,
-            orderId: response.data?.orderId,
-            message: response.message ?? 'Order created successfully',
+            paymentUrl: lastPaymentUrl,
+            orderId: lastOrderId,
+            message: lastMessage ?? 'All orders created successfully',
           ),
         );
-        logI('Order created successfully');
       } else {
-        emit(
-          CreateOrderState.error(
-            message: response.message ?? 'Failed to create order',
-          ),
+        final requestModel = CreateOrderRequestModel(
+          itemNumber: _itemNumber!,
+          serviceId: _serviceId!,
+          paymentMethod: _paymentMethod!,
+          isScheduled: _isScheduled!,
+          startDate: _isScheduled == 1 ? _startDate : null,
+          startTime: _isScheduled == 1 ? _startTime : null,
+          orderDetails: _orderDetails,
+          quantity: _quantity?.isNotEmpty ?? false ? _quantity : null,
+          discountValue: _discountValue,
+          type: _type!,
+          nearestBranchId: _nearestBranchId!,
         );
-        logE('Failed to create order: ${response.message}');
+
+        final response = await _ordersRepository.createOrder(requestModel);
+
+        if (response.success ?? false) {
+          emit(
+            CreateOrderState.success(
+              paymentUrl: response.data?.paymentUrl,
+              orderId: response.data?.orderId,
+              message: response.message ?? 'Order created successfully',
+            ),
+          );
+          logI('Order created successfully');
+        } else {
+          emit(
+            CreateOrderState.error(
+              message: response.message ?? 'Failed to create order',
+            ),
+          );
+          logE('Failed to create order: ${response.message}');
+        }
       }
     } on DioException catch (e) {
       final response = e.response;
@@ -211,6 +260,7 @@ class CreateOrderCubit extends Cubit<CreateOrderState> {
     _discountValue = null;
     _type = null;
     _nearestBranchId = null;
+    _items = null;
     emit(const CreateOrderState.initial());
   }
 }

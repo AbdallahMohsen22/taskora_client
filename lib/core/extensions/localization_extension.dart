@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:taskora/generated/l10n.dart';
 
-extension LocalizationExtension on BuildContext {
-  S get tr => S.of(this);
-}
+extension LocalizationExtension on BuildContext {}
 
 extension LocalizationHelper on S {
   String byKey(String key) {

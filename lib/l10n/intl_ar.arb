@@ -694,5 +694,6 @@
   "filter": "فلترة",
   "price_range": "نطاق السعر",
   "categories": "الأقسام",
-  "apply": "تطبيق"
+  "apply": "تطبيق",
+  "show_cart": "عرض السلة"
 }

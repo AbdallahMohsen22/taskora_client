@@ -64,6 +64,7 @@ import 'package:taskora/features/sliders/presentation/cubits/sliders_cubit.dart'
 import 'package:taskora/features/wallet/data/repositories/wallet_repository.dart';
 import 'package:taskora/features/wallet/presentation/cubits/balance_cubit.dart';
 import 'package:taskora/features/wallet/presentation/cubits/charge_wallet_cubit.dart';
+import 'package:taskora/features/cart/presentation/cubits/cart_cubit.dart';
 
 @module
 abstract class AppModule {
@@ -279,6 +280,9 @@ abstract class AppModule {
 
   @injectable
   ChargeWalletCubit get chargeWalletCubit => ChargeWalletCubit();
+
+  @lazySingleton
+  CartCubit get cartCubit => CartCubit();
 
   // FCM Token Cubit provided via @injectable on the cubit class
 

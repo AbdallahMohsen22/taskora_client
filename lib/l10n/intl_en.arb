@@ -694,5 +694,6 @@
   "filter": "Filter",
   "price_range": "Price Range",
   "categories": "Categories",
-  "apply": "Apply"
+  "apply": "Apply",
+  "show_cart": "View Cart"
 }

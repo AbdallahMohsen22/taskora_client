@@ -8,13 +8,16 @@ import 'package:taskora/core/shared/widgets/custom_sliver_app_bar.dart';
 import 'package:taskora/core/shared/widgets/gaps.dart';
 import 'package:taskora/core/theme/app_colors.dart';
 import 'package:taskora/core/theme/app_text_styles.dart';
-import 'package:taskora/core/utils/dimensions.dart';
+
 import 'package:taskora/features/main/home/data/models/categories_response_model.dart';
 import 'package:taskora/features/main/home/data/models/technical_service_model.dart';
 import 'package:taskora/features/main/home/presentation/cubits/categories_cubit.dart';
 import 'package:taskora/features/main/home/presentation/cubits/categories_state.dart';
 import 'package:taskora/features/main/home/presentation/widgets/carousel_service_widget.dart';
 import 'package:taskora/features/services/presentation/widgets/service_list_item.dart';
+import 'package:taskora/features/cart/presentation/cubits/cart_cubit.dart';
+import 'package:taskora/core/router/routes.dart';
+import 'package:taskora/core/extensions/context_extensions.dart';
 
 class ServicesPage extends StatefulWidget {
   const ServicesPage({this.category, this.technicalService, super.key});
@@ -74,79 +77,197 @@ class _ServicesPageState extends State<ServicesPage>
   Widget build(BuildContext context) {
     return Scaffold(
       body: SafeArea(
-        child: NestedScrollView(
-          headerSliverBuilder: (context, innerBoxIsScrolled) => [
-            CustomSliverAppBar(
-              locationFuture: LocationProvider.getLocation(),
-            ),
-            SliverToBoxAdapter(child: hGap20),
+        child: Stack(
+          children: [
+            NestedScrollView(
+              headerSliverBuilder: (context, innerBoxIsScrolled) => [
+                CustomSliverAppBar(
+                  locationFuture: LocationProvider.getLocation(),
+                ),
+                SliverToBoxAdapter(child: hGap20),
 
-            SliverToBoxAdapter(
-              child: Center(
-                child: Text(
-                  context.tr.choose_service,
-                  style: CustomTextStyle.kTextStyleF14.copyWith(
-                    fontWeight: FontWeight.w400,
+                SliverToBoxAdapter(
+                  child: Center(
+                    child: Text(
+                      context.tr.choose_service,
+                      style: CustomTextStyle.kTextStyleF14.copyWith(
+                        fontWeight: FontWeight.w400,
+                      ),
+                    ),
                   ),
                 ),
-              ),
-            ),
 
-            SliverToBoxAdapter(child: hGap20),
+                SliverToBoxAdapter(child: hGap20),
 
-            // Only show tabs for technical services, not for category services
-            if (widget.technicalService != null)
-              SliverToBoxAdapter(
-                child: TabBar(
-                  labelPadding: EdgeInsetsDirectional.only(
-                    start: 10.w,
-                    end: 5.w,
+                // Categories Row
+                if (widget.technicalService != null || widget.category != null)
+                  SliverToBoxAdapter(
+                    child: _buildCategoriesList(),
                   ),
-                  controller: _tabController,
-                  isScrollable: true,
-                  tabAlignment: TabAlignment.start,
-                  overlayColor: WidgetStateColor.transparent,
-                  dividerColor: Colors.transparent,
-                  indicatorColor: Colors.transparent,
-                  onTap: (_) => setState(() {}),
-                  tabs: List.generate(tabsKeys.length, (index) {
-                    final isSelected = _tabController!.index == index;
-                    final key = tabsKeys[index];
-                    return Container(
-                      margin: EdgeInsets.only(right: 8.w),
-                      decoration: BoxDecoration(
-                        color: isSelected
-                            ? AppColors.primaryBlue
-                            : AppColors.white,
-                        borderRadius: BorderRadius.circular(12.r),
-                        border: Border.all(
-                          color: isSelected
-                              ? Colors.transparent
-                              : AppColors.grey.shade400,
-                        ),
-                      ),
-                      padding: EdgeInsets.symmetric(
-                        horizontal: Dimensions.p12.w,
-                        vertical: Dimensions.p8.h,
-                      ),
-                      child: Text(
-                        translateServiceKey(context, key),
-                        style: CustomTextStyle.kTextStyleF12.copyWith(
-                          fontWeight: FontWeight.w600,
-                          color: isSelected ? AppColors.white : AppColors.grey,
-                        ),
-                      ),
-                    );
-                  }),
-                ),
-              ),
-            SliverToBoxAdapter(child: hGap20),
+                SliverToBoxAdapter(child: hGap20),
+              ],
+              body: widget.category != null
+                  ? _buildCategoryServicesBody()
+                  : _buildTechnicalServicesBody(),
+            ),
+            _buildViewCartButton(),
           ],
-          body: widget.category != null
-              ? _buildCategoryServicesBody()
-              : _buildTechnicalServicesBody(),
         ),
       ),
+    );
+  }
+
+  Widget _buildCategoriesList() {
+    return SizedBox(
+      height: 45.h,
+      child: ListView(
+        scrollDirection: Axis.horizontal,
+        padding: EdgeInsets.symmetric(horizontal: 16.w),
+        children: [
+          // Search Icon
+          _buildSearchIcon(),
+          wGap10,
+          if (widget.technicalService != null)
+            ...List.generate(tabsKeys.length, (index) {
+              final isSelected = _tabController!.index == index;
+              final key = tabsKeys[index];
+              return _buildCategoryChip(
+                label: translateServiceKey(context, key),
+                isSelected: isSelected,
+                onTap: () {
+                  _tabController!.index = index;
+                  setState(() {});
+                },
+              );
+            }),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildSearchIcon() {
+    return Container(
+      width: 45.w,
+      height: 45.h,
+      decoration: BoxDecoration(
+        color: AppColors.white,
+        borderRadius: BorderRadius.circular(12.r),
+        border: Border.all(color: AppColors.grey.shade300),
+      ),
+      child: IconButton(
+        icon: const Icon(Icons.search, color: AppColors.black),
+        onPressed: () {
+          context.pushNamed(Routes.search);
+        },
+      ),
+    );
+  }
+
+  Widget _buildCategoryChip({
+    required String label,
+    required bool isSelected,
+    required VoidCallback onTap,
+  }) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        margin: EdgeInsets.only(right: 8.w),
+        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
+        decoration: BoxDecoration(
+          color: isSelected ? AppColors.primaryBlue : AppColors.white,
+          borderRadius: BorderRadius.circular(12.r),
+          border: Border.all(
+            color: isSelected ? Colors.transparent : AppColors.grey.shade300,
+          ),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            // Example icon - could be improved with dynamic icons
+            if (isSelected)
+              Icon(Icons.ac_unit, size: 16.sp, color: AppColors.white),
+            if (isSelected) wGap8,
+            Text(
+              label,
+              style: CustomTextStyle.kTextStyleF12.copyWith(
+                fontWeight: isSelected ? FontWeight.w600 : FontWeight.w400,
+                color: isSelected ? AppColors.white : AppColors.grey,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildViewCartButton() {
+    return BlocBuilder<CartCubit, CartState>(
+      builder: (context, state) {
+        if (state.totalItems == 0) return const SizedBox.shrink();
+
+        return Positioned(
+          bottom: 20.h,
+          left: 16.w,
+          right: 16.w,
+          child: GestureDetector(
+            onTap: () {
+              context.pushNamed(Routes.cart);
+            },
+            child: Container(
+              height: 54.h,
+              padding: EdgeInsets.symmetric(horizontal: 20.w),
+              decoration: BoxDecoration(
+                color: AppColors.primaryBlue,
+                borderRadius: BorderRadius.circular(25.r),
+                boxShadow: [
+                  BoxShadow(
+                    color: AppColors.primaryBlue.withValues(alpha: 0.3),
+                    blurRadius: 10,
+                    offset: const Offset(0, 5),
+                  ),
+                ],
+              ),
+              child: Row(
+                children: [
+                  Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        "${state.totalItems} ${context.tr.services}",
+                        style: CustomTextStyle.kTextStyleF12.copyWith(
+                          color: AppColors.white.withValues(alpha: 0.8),
+                        ),
+                      ),
+                      Text(
+                        "${state.totalPrice.toStringAsFixed(2)} ﷼",
+                        style: CustomTextStyle.kTextStyleF16.copyWith(
+                          color: AppColors.white,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ],
+                  ),
+                  const Spacer(),
+                  Text(
+                    "عرض السلة",
+                    style: CustomTextStyle.kTextStyleF16.copyWith(
+                      color: AppColors.white,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+
+                  wGap8,
+                  const Icon(
+                    Icons.shopping_cart_outlined,
+                    color: AppColors.white,
+                  ),
+                ],
+              ),
+            ),
+          ),
+        );
+      },
     );
   }
 

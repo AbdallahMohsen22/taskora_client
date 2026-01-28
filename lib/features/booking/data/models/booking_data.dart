@@ -1,6 +1,21 @@
 import 'package:taskora/features/service_details/data/models/additional_services_response_model.dart';
 import 'package:taskora/features/service_details/data/models/services_details_response_model.dart';
 
+/// Represents a single service item for order creation
+class BookingItem {
+  final int serviceId;
+  final String itemNumber;
+  final String type;
+  final Map<String, int>? quantity; // Additional services for THIS item
+
+  const BookingItem({
+    required this.serviceId,
+    required this.itemNumber,
+    required this.type,
+    this.quantity,
+  });
+}
+
 /// Data class to pass all required information from ServiceDetailsView to booking flow
 class BookingData {
   // Additional services available
@@ -19,6 +34,7 @@ class BookingData {
     this.discountValue,
     this.servicesDetailsData,
     this.additionalServices = const [],
+    this.items,
   });
 
   /// Create BookingData from ServiceDetailsView with sensible defaults
@@ -77,6 +93,7 @@ class BookingData {
   final ServicesDetailsData?
   servicesDetailsData; // Full service details for reference
   final List<AdditionalService> additionalServices;
+  final List<BookingItem>? items; // For multi-order creation from cart
 
   /// Copy with method for updating specific fields
   BookingData copyWith({
@@ -93,6 +110,7 @@ class BookingData {
     double? discountValue,
     ServicesDetailsData? servicesDetailsData,
     List<AdditionalService>? additionalServices,
+    List<BookingItem>? items,
   }) {
     return BookingData(
       serviceId: serviceId ?? this.serviceId,
@@ -108,6 +126,7 @@ class BookingData {
       discountValue: discountValue ?? this.discountValue,
       servicesDetailsData: servicesDetailsData ?? this.servicesDetailsData,
       additionalServices: additionalServices ?? this.additionalServices,
+      items: items ?? this.items,
     );
   }
 

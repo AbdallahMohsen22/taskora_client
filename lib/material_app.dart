@@ -14,7 +14,9 @@ import 'package:taskora/core/theme/cubit/theme_cubit.dart';
 import 'package:taskora/core/utils/dimensions.dart';
 import 'package:taskora/core/dependency_injection/injector.dart';
 import 'package:taskora/features/favorites/presentation/cubits/favorites_cubit.dart';
+import 'package:taskora/features/cart/presentation/cubits/cart_cubit.dart';
 import 'package:taskora/generated/l10n.dart';
+
 import 'package:taskora/main_view.dart';
 
 class MyApp extends StatefulWidget {
@@ -32,6 +34,7 @@ class _MyAppState extends State<MyApp> {
         BlocProvider(
           create: (context) => di<FavoritesCubit>()..loadFavorites(),
         ),
+        BlocProvider(create: (context) => di<CartCubit>()),
         BlocProvider(create: (context) => ThemeCubit()),
         BlocProvider(create: (context) => LanguageCubit()),
       ],
