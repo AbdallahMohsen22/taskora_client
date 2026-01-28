@@ -833,6 +833,33 @@ class _ApiClient implements ApiClient {
   }
 
   @override
+  Future<ProductCategoryResponseModel> getProductCategories() async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    final Map<String, dynamic>? _data = null;
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<ProductCategoryResponseModel>(Options(
+      method: 'GET',
+      headers: _headers,
+      extra: _extra,
+    )
+            .compose(
+              _dio.options,
+              'v1/product-categories',
+              queryParameters: queryParameters,
+              data: _data,
+            )
+            .copyWith(
+                baseUrl: _combineBaseUrls(
+              _dio.options.baseUrl,
+              baseUrl,
+            ))));
+    final value = ProductCategoryResponseModel.fromJson(_result.data!);
+    return value;
+  }
+
+  @override
   Future<CreateAdvertisementResponseModel> createAdvertisements(
     int categoryId,
     String title,
@@ -909,9 +936,18 @@ class _ApiClient implements ApiClient {
   }
 
   @override
-  Future<GetAllAdvertisementResponseModel> getAllAdvertisements() async {
+  Future<GetAllAdvertisementResponseModel> getAllAdvertisements({
+    int? minPrice,
+    int? maxPrice,
+    int? categoryId,
+  }) async {
     const _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{
+      r'min_price': minPrice,
+      r'max_price': maxPrice,
+      r'category_id': categoryId,
+    };
+    queryParameters.removeWhere((k, v) => v == null);
     final _headers = <String, dynamic>{};
     final Map<String, dynamic>? _data = null;
     final _result = await _dio.fetch<Map<String, dynamic>>(
@@ -922,7 +958,7 @@ class _ApiClient implements ApiClient {
     )
             .compose(
               _dio.options,
-              'v1/advertisements',
+              'v1/advertisementes/all',
               queryParameters: queryParameters,
               data: _data,
             )
@@ -1060,9 +1096,18 @@ class _ApiClient implements ApiClient {
   }
 
   @override
-  Future<GetAllAuctionsResponseModel> getAllAuctions() async {
+  Future<GetAllAuctionsResponseModel> getAllAuctions({
+    int? minPrice,
+    int? maxPrice,
+    int? categoryId,
+  }) async {
     const _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{
+      r'min_price': minPrice,
+      r'max_price': maxPrice,
+      r'category_id': categoryId,
+    };
+    queryParameters.removeWhere((k, v) => v == null);
     final _headers = <String, dynamic>{};
     final Map<String, dynamic>? _data = null;
     final _result = await _dio.fetch<Map<String, dynamic>>(

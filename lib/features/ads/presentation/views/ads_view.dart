@@ -14,9 +14,11 @@ import 'package:taskora/core/theme/app_colors.dart';
 import 'package:taskora/core/utils/dimensions.dart';
 import 'package:taskora/features/ads/presentation/cubits/advertisements_cubit.dart';
 import 'package:taskora/features/ads/presentation/cubits/advertisements_state.dart';
+import 'package:taskora/features/ads/presentation/cubits/product_categories_cubit.dart';
 import 'package:taskora/features/ads/presentation/widgets/ad_tab_button.dart';
 import 'package:taskora/features/ads/presentation/widgets/ads_grid_view.dart';
 import 'package:taskora/features/ads/presentation/widgets/ads_list_view.dart';
+import 'package:taskora/features/listings/presentation/widgets/listing_filter_bottom_sheet.dart';
 import 'package:taskora/features/listings/presentation/widgets/listing_type_layout_button.dart';
 import 'package:taskora/generated/assets.dart';
 import 'package:taskora/generated/l10n.dart';
@@ -32,6 +34,10 @@ class _AdsViewState extends State<AdsView> with SingleTickerProviderStateMixin {
   StoreTabs selectedLayout = StoreTabs.list;
   ListingTypeTabs selectedTab = ListingTypeTabs.all;
 
+  int? minPrice;
+  int? maxPrice;
+  int? categoryId;
+
   bool isLayoutSelected(StoreTabs tab) {
     return selectedLayout == tab;
   }
@@ -40,14 +46,38 @@ class _AdsViewState extends State<AdsView> with SingleTickerProviderStateMixin {
     return selectedTab == tab;
   }
 
-  // @override
-  // void initState() {
-  //   super.initState();
-  //   // Load advertisements when view is initialized
-  //   WidgetsBinding.instance.addPostFrameCallback((_) {
-  //     context.read<AdvertisementsCubit>().loadAdvertisements();
-  //   });
-  // }
+  void _showFilterBottomSheet() {
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (bottomSheetContext) => MultiBlocProvider(
+        providers: [
+          BlocProvider.value(value: context.read<AdvertisementsCubit>()),
+          BlocProvider.value(
+            value: di<ProductCategoriesCubit>()..getProductCategories(),
+          ),
+        ],
+        child: ListingFilterBottomSheet(
+          initialMinPrice: minPrice,
+          initialMaxPrice: maxPrice,
+          initialCategoryId: categoryId,
+          onApply: (min, max, catId) {
+            setState(() {
+              minPrice = min;
+              maxPrice = max;
+              categoryId = catId;
+            });
+            context.read<AdvertisementsCubit>().loadAdvertisements(
+              minPrice: minPrice,
+              maxPrice: maxPrice,
+              categoryId: categoryId,
+            );
+          },
+        ),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -92,7 +122,7 @@ class _AdsViewState extends State<AdsView> with SingleTickerProviderStateMixin {
                     Padding(
                       padding: EdgeInsets.all(8.r),
                       child: GestureDetector(
-                        onTap: () {},
+                        onTap: _showFilterBottomSheet,
                         child: Container(
                           padding: EdgeInsets.all(8.r),
                           decoration: BoxDecoration(
@@ -192,7 +222,11 @@ class _AdsViewState extends State<AdsView> with SingleTickerProviderStateMixin {
                                 onPressed: () {
                                   context
                                       .read<AdvertisementsCubit>()
-                                      .loadAdvertisements();
+                                      .loadAdvertisements(
+                                        minPrice: minPrice,
+                                        maxPrice: maxPrice,
+                                        categoryId: categoryId,
+                                      );
                                 },
                                 child: const Text('Retry'),
                               ),

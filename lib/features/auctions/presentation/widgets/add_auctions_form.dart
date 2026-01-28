@@ -9,8 +9,8 @@ import 'package:taskora/core/shared/widgets/custom_form_field.dart';
 import 'package:taskora/core/shared/widgets/gaps.dart';
 import 'package:taskora/features/auctions/presentation/cubits/auction_form_data_cubit.dart';
 import 'package:taskora/features/listings/presentation/widgets/listing_status_field.dart';
-import 'package:taskora/features/main/home/presentation/cubits/categories_cubit.dart';
-import 'package:taskora/features/main/home/presentation/cubits/categories_state.dart';
+import 'package:taskora/features/ads/presentation/cubits/product_categories_cubit.dart';
+import 'package:taskora/features/ads/presentation/cubits/product_categories_state.dart';
 
 class AddAuctionsForm extends StatefulWidget {
   const AddAuctionsForm({super.key});
@@ -64,9 +64,9 @@ class _AddAuctionsFormState extends State<AddAuctionsForm> {
   }
 
   Future<void> _loadCategories() async {
-    final cubit = CategoriesCubit.get(context);
-    if (cubit.state is! CategoriesLoaded) {
-      await cubit.getCategories();
+    final cubit = ProductCategoriesCubit.get(context);
+    if (cubit.state is! ProductCategoriesLoaded) {
+      await cubit.getProductCategories();
     }
   }
 
@@ -109,10 +109,10 @@ class _AddAuctionsFormState extends State<AddAuctionsForm> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           // Category Dropdown
-          BlocBuilder<CategoriesCubit, CategoriesState>(
+          BlocBuilder<ProductCategoriesCubit, ProductCategoriesState>(
             builder: (context, state) {
               var entries = <DropdownMenuEntry<String>>[];
-              if (state is CategoriesLoaded) {
+              if (state is ProductCategoriesLoaded) {
                 entries = state.categories.map((category) {
                   final isArabic =
                       Localizations.localeOf(context).languageCode == 'ar';

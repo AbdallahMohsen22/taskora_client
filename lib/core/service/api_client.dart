@@ -7,6 +7,7 @@ import 'package:taskora/features/ads/data/create_advertisement_response_model.da
 import 'package:taskora/features/ads/data/models/get_all_advertisement_response_model.dart';
 import 'package:taskora/features/ads/data/models/increment_views_number_response_model.dart';
 import 'package:taskora/features/ads/data/models/one_advertisement_details_response_model.dart';
+import 'package:taskora/features/ads/data/models/product_category_response_model.dart';
 import 'package:taskora/features/auctions/data/models/create_auction_response_model.dart';
 import 'package:taskora/features/auctions/data/models/get_all_auctions_response_model.dart';
 import 'package:taskora/features/auctions/data/models/one_auction_details_response_model.dart';
@@ -201,6 +202,9 @@ abstract class ApiClient {
   );
 
   /// Advertisements
+  @GET(ApiConstants.getProductCategoriesEndPoint)
+  Future<ProductCategoryResponseModel> getProductCategories();
+
   @MultiPart()
   @POST(ApiConstants.createAdvertisementsEndPoint)
   Future<CreateAdvertisementResponseModel> createAdvertisements(
@@ -217,7 +221,11 @@ abstract class ApiClient {
   );
 
   @GET(ApiConstants.getAllAdvertisementsEndPoint)
-  Future<GetAllAdvertisementResponseModel> getAllAdvertisements();
+  Future<GetAllAdvertisementResponseModel> getAllAdvertisements({
+    @Query('min_price') int? minPrice,
+    @Query('max_price') int? maxPrice,
+    @Query('category_id') int? categoryId,
+  });
 
   @GET(ApiConstants.getOneAdvertisementEndPoint)
   Future<OneAdvertisementDetailsResponseModel> getOneAdvertisement(
@@ -245,7 +253,11 @@ abstract class ApiClient {
   );
 
   @GET(ApiConstants.getAllAuctionsEndPoint)
-  Future<GetAllAuctionsResponseModel> getAllAuctions();
+  Future<GetAllAuctionsResponseModel> getAllAuctions({
+    @Query('min_price') int? minPrice,
+    @Query('max_price') int? maxPrice,
+    @Query('category_id') int? categoryId,
+  });
 
   @GET(ApiConstants.getOneAuctionEndPoint)
   Future<OneAuctionDetailsResponseModel> getOneAuction(

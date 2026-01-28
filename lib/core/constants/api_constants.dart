@@ -64,8 +64,9 @@ class ApiConstants {
   static const getReceivedGiftEndPoint = "v1/gifts/received";
 
   /// Advertisements
+  static const getProductCategoriesEndPoint = "v1/product-categories";
   static const createAdvertisementsEndPoint = "v1/advertisements";
-  static const getAllAdvertisementsEndPoint = "v1/advertisements";
+  static const getAllAdvertisementsEndPoint = "v1/advertisementes/all";
   static const getOneAdvertisementEndPoint =
       "v1/advertisements/{advertisementId}";
   static const updateAdvertisementEndPoint =
@@ -90,12 +91,12 @@ class ApiConstants {
   static const postCommentEndPoint = "v1/comments";
   static const allProductCommentsEndPoint = "v1/comments/{productId}";
   static const deleteProductCommentEndPoint = "v1/comments/{commentId}";
-  static const productAndAuctionReviewEndPoint = "v1/products/{productId}/review";
+  static const productAndAuctionReviewEndPoint =
+      "v1/products/{productId}/review";
 
-
-  static const incrementViewsNumberEndPoint = "v1/products/{productId}/increment-views";
+  static const incrementViewsNumberEndPoint =
+      "v1/products/{productId}/increment-views";
 
   /// Wallet
   static const chargeWalletEndPoint = "v1/wallets/charge";
-
 }

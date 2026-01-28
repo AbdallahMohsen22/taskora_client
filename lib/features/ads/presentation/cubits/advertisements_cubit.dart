@@ -14,13 +14,21 @@ class AdvertisementsCubit extends Cubit<AdvertisementsState> {
   final AdvertisementsRepository _advertisementsRepository =
       di<AdvertisementsRepository>();
 
-  Future<void> loadAdvertisements() async {
+  Future<void> loadAdvertisements({
+    int? minPrice,
+    int? maxPrice,
+    int? categoryId,
+  }) async {
     emit(const AdvertisementsState.loading());
 
     try {
-      final response = await _advertisementsRepository.getAllAdvertisements();
+      final response = await _advertisementsRepository.getAllAdvertisements(
+        minPrice: minPrice,
+        maxPrice: maxPrice,
+        categoryId: categoryId,
+      );
 
-      if (response.success ?? false && response.data != null) {
+      if ((response.success ?? false) && response.data != null) {
         final advertisementsData = response.data!;
 
         if (advertisementsData.data != null &&

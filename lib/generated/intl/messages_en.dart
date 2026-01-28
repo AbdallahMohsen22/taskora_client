@@ -143,6 +143,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "app_experience":
             MessageLookupByLibrary.simpleMessage("Overall App Experience"),
         "app_name": MessageLookupByLibrary.simpleMessage("Taskora - Ragwa"),
+        "apply": MessageLookupByLibrary.simpleMessage("Apply"),
         "areYouSureYouWantToCloseTheApp": MessageLookupByLibrary.simpleMessage(
             "Are you sure you want to close the app?"),
         "areYouSureYouWantToContinueOrdering":
@@ -222,6 +223,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "cart": MessageLookupByLibrary.simpleMessage("Cart"),
         "cashOnDelivery":
             MessageLookupByLibrary.simpleMessage("Cash on Delivery"),
+        "categories": MessageLookupByLibrary.simpleMessage("Categories"),
         "categories_carpentry":
             MessageLookupByLibrary.simpleMessage("Carpentry"),
         "categories_cleaning": MessageLookupByLibrary.simpleMessage("Cleaning"),
@@ -441,6 +443,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Featured ads remaining:1"),
         "feedback": MessageLookupByLibrary.simpleMessage("Feedback"),
         "female": MessageLookupByLibrary.simpleMessage("Female"),
+        "filter": MessageLookupByLibrary.simpleMessage("Filter"),
         "finalizePayment":
             MessageLookupByLibrary.simpleMessage("Finalize Payment"),
         "finished": MessageLookupByLibrary.simpleMessage("Finished"),
@@ -708,6 +711,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Price after inspection"),
         "price_quality_ratio":
             MessageLookupByLibrary.simpleMessage("Price-Quality Ratio"),
+        "price_range": MessageLookupByLibrary.simpleMessage("Price Range"),
         "price_vs_quality":
             MessageLookupByLibrary.simpleMessage("Price vs Quality"),
         "privacyPolicy": MessageLookupByLibrary.simpleMessage("Privacy Policy"),

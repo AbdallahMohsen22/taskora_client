@@ -4,6 +4,7 @@ import 'package:taskora/features/ads/data/create_advertisement_response_model.da
 import 'package:taskora/features/ads/data/models/get_all_advertisement_response_model.dart';
 import 'package:taskora/features/ads/data/models/increment_views_number_response_model.dart';
 import 'package:taskora/features/ads/data/models/one_advertisement_details_response_model.dart';
+import 'package:taskora/features/ads/data/models/product_category_response_model.dart';
 
 class AdvertisementsRepository {
   const AdvertisementsRepository(this._apiClient);
@@ -28,8 +29,16 @@ class AdvertisementsRepository {
     );
   }
 
-  Future<GetAllAdvertisementResponseModel> getAllAdvertisements() async {
-    return _apiClient.getAllAdvertisements();
+  Future<GetAllAdvertisementResponseModel> getAllAdvertisements({
+    int? minPrice,
+    int? maxPrice,
+    int? categoryId,
+  }) async {
+    return _apiClient.getAllAdvertisements(
+      minPrice: minPrice,
+      maxPrice: maxPrice,
+      categoryId: categoryId,
+    );
   }
 
   Future<OneAdvertisementDetailsResponseModel> getOneAdvertisement(
@@ -42,5 +51,9 @@ class AdvertisementsRepository {
     int productId,
   ) {
     return _apiClient.incrementViewsNumber(productId);
+  }
+
+  Future<ProductCategoryResponseModel> getProductCategories() async {
+    return _apiClient.getProductCategories();
   }
 }

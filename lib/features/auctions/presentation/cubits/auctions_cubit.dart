@@ -13,11 +13,19 @@ class AuctionsCubit extends Cubit<AuctionsState> {
 
   final AuctionsRepository _auctionsRepository = di<AuctionsRepository>();
 
-  Future<void> loadAuctions() async {
+  Future<void> loadAuctions({
+    int? minPrice,
+    int? maxPrice,
+    int? categoryId,
+  }) async {
     emit(const AuctionsState.loading());
 
     try {
-      final response = await _auctionsRepository.getAllAuctions();
+      final response = await _auctionsRepository.getAllAuctions(
+        minPrice: minPrice,
+        maxPrice: maxPrice,
+        categoryId: categoryId,
+      );
 
       if (response.success ?? false) {
         final auctionsData = response.data;

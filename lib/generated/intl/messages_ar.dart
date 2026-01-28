@@ -137,6 +137,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "app_experience":
             MessageLookupByLibrary.simpleMessage("التجربة العامة للتطبيق"),
         "app_name": MessageLookupByLibrary.simpleMessage("تاسكورا - رغوة"),
+        "apply": MessageLookupByLibrary.simpleMessage("تطبيق"),
         "areYouSureYouWantToCloseTheApp": MessageLookupByLibrary.simpleMessage(
             "هل انت متاكد انك تريد اغلاق التطبيق؟"),
         "areYouSureYouWantToContinueOrdering":
@@ -211,6 +212,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "cart": MessageLookupByLibrary.simpleMessage("السلة"),
         "cashOnDelivery":
             MessageLookupByLibrary.simpleMessage("الدفع عند الاستلام"),
+        "categories": MessageLookupByLibrary.simpleMessage("الأقسام"),
         "categories_carpentry": MessageLookupByLibrary.simpleMessage("نجارة"),
         "categories_cleaning": MessageLookupByLibrary.simpleMessage("تنظيف"),
         "categories_home_appliances":
@@ -420,6 +422,7 @@ class MessageLookup extends MessageLookupByLibrary {
             "الإعلانات المميزة المتبقية:1"),
         "feedback": MessageLookupByLibrary.simpleMessage("تعليق"),
         "female": MessageLookupByLibrary.simpleMessage("انثى"),
+        "filter": MessageLookupByLibrary.simpleMessage("فلترة"),
         "finalizePayment": MessageLookupByLibrary.simpleMessage("إتمام الدفع"),
         "finished": MessageLookupByLibrary.simpleMessage("انتهى"),
         "firstName": MessageLookupByLibrary.simpleMessage("الاسم الأول"),
@@ -678,6 +681,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("السعر الخدمة بعد المعاينة"),
         "price_quality_ratio":
             MessageLookupByLibrary.simpleMessage("السعر مقابل الجودة"),
+        "price_range": MessageLookupByLibrary.simpleMessage("نطاق السعر"),
         "price_vs_quality":
             MessageLookupByLibrary.simpleMessage("السعر مقابل الجودة"),
         "privacyPolicy": MessageLookupByLibrary.simpleMessage("سياسة الخصوصية"),

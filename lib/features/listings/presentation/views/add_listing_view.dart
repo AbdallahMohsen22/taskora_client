@@ -10,12 +10,12 @@ import 'package:taskora/core/shared/widgets/gaps.dart';
 import 'package:taskora/core/utils/dimensions.dart';
 import 'package:taskora/features/ads/presentation/cubits/advertisement_form_data_cubit.dart';
 import 'package:taskora/features/ads/presentation/cubits/create_advertisement_cubit.dart';
+import 'package:taskora/features/ads/presentation/cubits/product_categories_cubit.dart';
 import 'package:taskora/features/ads/presentation/widgets/add_advertisement_form.dart';
 import 'package:taskora/features/auctions/presentation/cubits/auction_form_data_cubit.dart';
 import 'package:taskora/features/auctions/presentation/widgets/add_auctions_form.dart';
 import 'package:taskora/features/listings/presentation/widgets/add_listing_header.dart';
 import 'package:taskora/features/listings/presentation/widgets/listing_type_button.dart';
-import 'package:taskora/features/main/home/presentation/cubits/categories_cubit.dart';
 
 class AddListingView extends StatefulWidget {
   const AddListingView({super.key});
@@ -44,11 +44,11 @@ class _AddListingViewState extends State<AddListingView> {
   Widget build(BuildContext context) {
     return MultiBlocProvider(
       providers: [
-        BlocProvider<CategoriesCubit>(
-          create: (context) => di<CategoriesCubit>(),
-        ),
         BlocProvider<CreateAdvertisementCubit>(
           create: (context) => di<CreateAdvertisementCubit>(),
+        ),
+        BlocProvider<ProductCategoriesCubit>(
+          create: (context) => di<ProductCategoriesCubit>(),
         ),
         BlocProvider<AdvertisementFormDataCubit>.value(
           value: di<AdvertisementFormDataCubit>(),

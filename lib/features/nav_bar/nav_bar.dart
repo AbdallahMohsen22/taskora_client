@@ -7,7 +7,9 @@ import 'package:taskora/core/extensions/context_extensions.dart';
 import 'package:taskora/core/shared/cubits/user_cubit/user_cubit.dart';
 import 'package:taskora/core/shared/widgets/default_dialog.dart';
 import 'package:taskora/core/theme/app_colors.dart';
+import 'package:taskora/features/ads/presentation/cubits/advertisements_cubit.dart';
 import 'package:taskora/features/ads/presentation/views/ads_view.dart';
+import 'package:taskora/features/auctions/presentation/cubits/auctions_cubit.dart';
 import 'package:taskora/features/auctions/presentation/views/auctions_view.dart';
 import 'package:taskora/features/main/home/presentation/views/home_view.dart';
 import 'package:taskora/features/main/orders/presentation/cubits/orders_cubit.dart';
@@ -68,7 +70,8 @@ class _NavBarState extends State<NavBar> {
       child: MultiBlocProvider(
         providers: [
           BlocProvider.value(value: di<OrdersCubit>()..loadOrders()),
-          //BlocProvider.value(value: di<OffersCubit>()..loadOffers()),
+          BlocProvider.value(value: di<AdvertisementsCubit>()..loadAdvertisements()),
+          BlocProvider.value(value: di<AuctionsCubit>()..loadAuctions()),
           BlocProvider.value(value: di<UserCubit>()),
         ],
         child: Scaffold(

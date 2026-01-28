@@ -87,6 +87,9 @@ Advertisement _$AdvertisementFromJson(Map<String, dynamic> json) =>
       images: (json['images'] as List<dynamic>?)
           ?.map((e) => AdvertisementImage.fromJson(e as Map<String, dynamic>))
           .toList(),
+      category: json['category'] == null
+          ? null
+          : CategoryItem.fromJson(json['category'] as Map<String, dynamic>),
     );
 
 Map<String, dynamic> _$AdvertisementToJson(Advertisement instance) =>
@@ -109,6 +112,7 @@ Map<String, dynamic> _$AdvertisementToJson(Advertisement instance) =>
       'updated_at': instance.updatedAt,
       'views_number': instance.viewsNumber,
       'images': instance.images,
+      'category': instance.category,
     };
 
 AdvertisementLocation _$AdvertisementLocationFromJson(

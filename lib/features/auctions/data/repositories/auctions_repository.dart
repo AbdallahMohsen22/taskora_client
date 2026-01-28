@@ -8,8 +8,16 @@ class AuctionsRepository {
 
   final ApiClient _apiClient;
 
-  Future<GetAllAuctionsResponseModel> getAllAuctions() async {
-    return _apiClient.getAllAuctions();
+  Future<GetAllAuctionsResponseModel> getAllAuctions({
+    int? minPrice,
+    int? maxPrice,
+    int? categoryId,
+  }) async {
+    return _apiClient.getAllAuctions(
+      minPrice: minPrice,
+      maxPrice: maxPrice,
+      categoryId: categoryId,
+    );
   }
 
   Future<OneAuctionDetailsResponseModel> getOneAuction(

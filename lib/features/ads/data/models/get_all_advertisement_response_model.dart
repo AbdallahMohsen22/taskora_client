@@ -1,10 +1,10 @@
 import 'package:json_annotation/json_annotation.dart';
+import 'package:taskora/features/main/home/data/models/categories_response_model.dart';
 
 part 'get_all_advertisement_response_model.g.dart';
 
 @JsonSerializable()
 class GetAllAdvertisementResponseModel {
-
   GetAllAdvertisementResponseModel({
     this.success,
     this.message,
@@ -24,7 +24,6 @@ class GetAllAdvertisementResponseModel {
 
 @JsonSerializable()
 class AdvertisementData {
-
   AdvertisementData({
     this.currentPage,
     this.data,
@@ -69,7 +68,6 @@ class AdvertisementData {
 
 @JsonSerializable()
 class Advertisement {
-
   Advertisement({
     this.id,
     this.title,
@@ -89,6 +87,7 @@ class Advertisement {
     this.updatedAt,
     this.viewsNumber,
     this.images,
+    this.category,
   });
 
   factory Advertisement.fromJson(Map<String, dynamic> json) =>
@@ -120,13 +119,13 @@ class Advertisement {
   @JsonKey(name: 'views_number')
   final int? viewsNumber;
   final List<AdvertisementImage>? images;
+  final CategoryItem? category;
 
   Map<String, dynamic> toJson() => _$AdvertisementToJson(this);
 }
 
 @JsonSerializable()
 class AdvertisementLocation {
-
   AdvertisementLocation({
     this.lat,
     this.long,
@@ -142,7 +141,6 @@ class AdvertisementLocation {
 
 @JsonSerializable()
 class AdvertisementImage {
-
   AdvertisementImage({
     this.id,
     this.path,
@@ -164,7 +162,6 @@ class AdvertisementImage {
 
 @JsonSerializable()
 class PageLink {
-
   PageLink({
     this.url,
     this.label,

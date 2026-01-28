@@ -11,10 +11,13 @@ import 'package:taskora/core/shared/widgets/custom_sliver_app_bar.dart';
 import 'package:taskora/core/shared/widgets/gaps.dart';
 import 'package:taskora/core/theme/app_colors.dart';
 import 'package:taskora/core/utils/dimensions.dart';
+import 'package:taskora/core/utils/dimensions.dart';
+import 'package:taskora/features/ads/presentation/cubits/product_categories_cubit.dart';
 import 'package:taskora/features/auctions/presentation/cubits/auctions_cubit.dart';
 import 'package:taskora/features/auctions/presentation/cubits/auctions_state.dart';
 import 'package:taskora/features/auctions/presentation/widgets/auctions_grid_view.dart';
 import 'package:taskora/features/auctions/presentation/widgets/auctions_list_view.dart';
+import 'package:taskora/features/listings/presentation/widgets/listing_filter_bottom_sheet.dart';
 import 'package:taskora/features/listings/presentation/widgets/listing_type_layout_button.dart';
 import 'package:taskora/generated/assets.dart';
 
@@ -30,11 +33,48 @@ class _AuctionsViewState extends State<AuctionsView> {
   AuctionTabs selectedTab = AuctionTabs.all;
   ListingTypeTabs selectedListingType = ListingTypeTabs.all;
 
+  int? minPrice;
+  int? maxPrice;
+  int? categoryId;
+
   bool isLayoutSelected(StoreTabs tab) => selectedLayout == tab;
 
   bool isFilterSelected(AuctionTabs tab) => selectedTab == tab;
 
   bool isListingTypeSelected(ListingTypeTabs tab) => selectedListingType == tab;
+
+  void _showFilterBottomSheet() {
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (bottomSheetContext) => MultiBlocProvider(
+        providers: [
+          BlocProvider.value(value: context.read<AuctionsCubit>()),
+          BlocProvider.value(
+            value: di<ProductCategoriesCubit>()..getProductCategories(),
+          ),
+        ],
+        child: ListingFilterBottomSheet(
+          initialMinPrice: minPrice,
+          initialMaxPrice: maxPrice,
+          initialCategoryId: categoryId,
+          onApply: (min, max, catId) {
+            setState(() {
+              minPrice = min;
+              maxPrice = max;
+              categoryId = catId;
+            });
+            context.read<AuctionsCubit>().loadAuctions(
+              minPrice: minPrice,
+              maxPrice: maxPrice,
+              categoryId: categoryId,
+            );
+          },
+        ),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -73,7 +113,7 @@ class _AuctionsViewState extends State<AuctionsView> {
                       ),
                       const Spacer(),
                       GestureDetector(
-                        onTap: () {},
+                        onTap: _showFilterBottomSheet,
                         child: Container(
                           padding: EdgeInsets.all(8.r),
                           decoration: BoxDecoration(
@@ -214,7 +254,11 @@ class _AuctionsViewState extends State<AuctionsView> {
                               Text(message),
                               ElevatedButton(
                                 onPressed: () {
-                                  context.read<AuctionsCubit>().loadAuctions();
+                                  context.read<AuctionsCubit>().loadAuctions(
+                                    minPrice: minPrice,
+                                    maxPrice: maxPrice,
+                                    categoryId: categoryId,
+                                  );
                                 },
                                 child: const Text('Retry'),
                               ),

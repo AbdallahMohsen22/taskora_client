@@ -690,5 +690,9 @@
     "sr": "SR",
     "under_revision": "Under revision",
   "please_select_location_and_enter_address": "Please select location and enter address",
-  "my_favorites": "My Favorites"
+  "my_favorites": "My Favorites",
+  "filter": "Filter",
+  "price_range": "Price Range",
+  "categories": "Categories",
+  "apply": "Apply"
 }
