@@ -102,6 +102,45 @@ List<SettingOption> getSettingsOptions(BuildContext context) => [
     onTap: () => context.read<LanguageCubit>().toggleLanguage(),
   ),
   SettingOption(
+    title: context.tr.delete_account,
+    onTap: () async {
+      final confirm = await showDialog<bool>(
+        context: context,
+        builder: (context) => AlertDialog(
+          title: Text(context.tr.delete_account),
+          content: Text(context.tr.delete_account_confirmation),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context, false),
+              child: Text(context.tr.common_cancel),
+            ),
+            TextButton(
+              onPressed: () => Navigator.pop(context, true),
+              child: Text(
+                context.tr.common_delete,
+                style: const TextStyle(color: Colors.red),
+              ),
+            ),
+          ],
+        ),
+      );
+
+      if (confirm == true && context.mounted) {
+        final navigator = Navigator.of(context);
+        // Clear secure storage (tokens), shared prefs and cached user data
+        await CacheHelper.clearAllSecuredData();
+        await CacheHelper.clearData();
+        await UserCacheService.clearAll();
+
+        if (!navigator.mounted) return;
+        await navigator.pushNamedAndRemoveUntil(
+          Routes.login,
+          (route) => false,
+        );
+      }
+    },
+  ),
+  SettingOption(
     title: context.tr.logout,
     onTap: () async {
       final navigator = Navigator.of(context);

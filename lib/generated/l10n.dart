@@ -6384,6 +6384,36 @@ class S {
       args: [],
     );
   }
+
+  /// `View Cart`
+  String get show_cart {
+    return Intl.message(
+      'View Cart',
+      name: 'show_cart',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Delete Account`
+  String get delete_account {
+    return Intl.message(
+      'Delete Account',
+      name: 'delete_account',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Are you sure you want to delete your account? This action is permanent and cannot be undone.`
+  String get delete_account_confirmation {
+    return Intl.message(
+      'Are you sure you want to delete your account? This action is permanent and cannot be undone.',
+      name: 'delete_account_confirmation',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

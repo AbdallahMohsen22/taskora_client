@@ -289,6 +289,9 @@ class MessageLookup extends MessageLookupByLibrary {
         "cvv": MessageLookupByLibrary.simpleMessage("CVV"),
         "daily": MessageLookupByLibrary.simpleMessage("يومي"),
         "date": MessageLookupByLibrary.simpleMessage("التاريخ"),
+        "delete_account": MessageLookupByLibrary.simpleMessage("حذف الحساب"),
+        "delete_account_confirmation": MessageLookupByLibrary.simpleMessage(
+            "هل أنت متأكد من رغبتك في حذف حسابك؟ هذا الإجراء نهائي ولا يمكن التراجع عنه."),
         "delete_location": MessageLookupByLibrary.simpleMessage("حذف الموقع"),
         "deliveryDate": MessageLookupByLibrary.simpleMessage("تاريخ التسليم"),
         "deliveryFee": MessageLookupByLibrary.simpleMessage("رسوم التوصيل"),
@@ -805,6 +808,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "shortDescription": MessageLookupByLibrary.simpleMessage("وصف قصير"),
         "showYourInvoice": MessageLookupByLibrary.simpleMessage("اعرض فاتورتك"),
         "show_all": MessageLookupByLibrary.simpleMessage("عرض الكل"),
+        "show_cart": MessageLookupByLibrary.simpleMessage("عرض السلة"),
         "signIn": MessageLookupByLibrary.simpleMessage("تسجيل الدخول"),
         "sixAMToEightAM":
             MessageLookupByLibrary.simpleMessage("6 صباحا - 08 صباحا"),

@@ -8,12 +8,22 @@ import 'package:taskora/core/theme/app_text_styles.dart';
 import 'package:taskora/core/utils/dimensions.dart';
 
 class OtpForm extends StatelessWidget {
-  const OtpForm({required this.onCodeChanged, super.key});
+  const OtpForm({
+    required this.onCodeChanged,
+    this.onCompleted,
+    super.key,
+  });
 
   final ValueChanged<String> onCodeChanged;
+  final ValueChanged<String>? onCompleted;
 
   @override
   Widget build(BuildContext context) {
+    // Calculate a reasonable size for the OTP boxes based on screen width
+    // On a 375 design width, we want about 45-50 width per box for 6 boxes
+    final double boxWidth = 48.w;
+    final double boxHeight = 55.h;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -25,38 +35,34 @@ class OtpForm extends StatelessWidget {
           ),
         ),
         hGap25,
-        Padding(
-          padding: const EdgeInsetsDirectional.symmetric(
-            horizontal: Dimensions.p16,
-          ),
-          child: Pinput(
-            length: 6,
-            onChanged: onCodeChanged,
-            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-            crossAxisAlignment: CrossAxisAlignment.center,
-            defaultPinTheme: PinTheme(
-              height: 55.h,
-              width: 80.w,
-              textStyle: CustomTextStyle.kPinTextStyle.copyWith(
+        Pinput(
+          length: 6,
+          onChanged: onCodeChanged,
+          onCompleted: onCompleted,
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          defaultPinTheme: PinTheme(
+            height: boxHeight,
+            width: boxWidth,
+            textStyle: CustomTextStyle.kPinTextStyle.copyWith(
+              color: context.customColors.secondaryBlack.shade300,
+            ),
+            decoration: BoxDecoration(
+              color: context.customColors.secondaryBlack.shade50,
+              borderRadius: BorderRadius.all(Radius.circular(Dimensions.r12)),
+              border: Border.all(
                 color: context.customColors.secondaryBlack.shade300,
               ),
-              decoration: BoxDecoration(
-                color: context.customColors.secondaryBlack.shade50,
-                borderRadius: BorderRadius.all(Radius.circular(Dimensions.r12)),
-                border: Border.all(
-                  color: context.customColors.secondaryBlack.shade300,
-                ),
-              ),
             ),
-            focusedPinTheme: PinTheme(
-              height: 55.h,
-              width: 80.w,
-              textStyle: CustomTextStyle.kPinTextStyle,
-              decoration: BoxDecoration(
-                color: context.customColors.secondaryBlack.shade50,
-                borderRadius: BorderRadius.all(Radius.circular(Dimensions.r12)),
-                border: Border.all(color: context.customColors.primaryBlue),
-              ),
+          ),
+          focusedPinTheme: PinTheme(
+            height: boxHeight,
+            width: boxWidth,
+            textStyle: CustomTextStyle.kPinTextStyle,
+            decoration: BoxDecoration(
+              color: context.customColors.secondaryBlack.shade50,
+              borderRadius: BorderRadius.all(Radius.circular(Dimensions.r12)),
+              border: Border.all(color: context.customColors.primaryBlue),
             ),
           ),
         ),

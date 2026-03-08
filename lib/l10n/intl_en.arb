@@ -695,5 +695,7 @@
   "price_range": "Price Range",
   "categories": "Categories",
   "apply": "Apply",
-  "show_cart": "View Cart"
+  "show_cart": "View Cart",
+  "delete_account": "Delete Account",
+  "delete_account_confirmation": "Are you sure you want to delete your account? This action is permanent and cannot be undone."
 }
