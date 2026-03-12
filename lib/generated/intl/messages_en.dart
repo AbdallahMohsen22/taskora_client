@@ -203,6 +203,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "booking_details":
             MessageLookupByLibrary.simpleMessage("Booking Details"),
         "brand": MessageLookupByLibrary.simpleMessage("Brand"),
+        "browseAsGuest":
+            MessageLookupByLibrary.simpleMessage("Browse as Guest"),
         "buy": MessageLookupByLibrary.simpleMessage("Buy"),
         "buy_now": MessageLookupByLibrary.simpleMessage("Buy Now"),
         "buyerInformation":
@@ -483,6 +485,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "good": MessageLookupByLibrary.simpleMessage("Good"),
         "grandTotal": MessageLookupByLibrary.simpleMessage("Grand Total"),
         "grid": MessageLookupByLibrary.simpleMessage("Grid"),
+        "guestUser": MessageLookupByLibrary.simpleMessage("Guest User"),
         "hangItOnTheDoorWeTakeItPrepareIt": MessageLookupByLibrary.simpleMessage(
             "Hang it on the door, we take it, prepare it, wash it and send you the bill."),
         "hangItUpAndDontMeetTheRepresentativeYouDont":
@@ -561,6 +564,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "location_selected":
             MessageLookupByLibrary.simpleMessage("Location Selected"),
         "login": MessageLookupByLibrary.simpleMessage("Login"),
+        "loginNow": MessageLookupByLibrary.simpleMessage("Login Now"),
         "logout": MessageLookupByLibrary.simpleMessage("Logout"),
         "lowest_bid_for_the_advertiser": MessageLookupByLibrary.simpleMessage(
             "Lowest bid for the advertiser"),
@@ -692,6 +696,12 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Please enter your password"),
         "pleaseEnterYourPhoneNumber": MessageLookupByLibrary.simpleMessage(
             "Please enter your phone number"),
+        "pleaseLoginToContinue":
+            MessageLookupByLibrary.simpleMessage("Please login to continue"),
+        "pleaseLoginToViewFavorites": MessageLookupByLibrary.simpleMessage(
+            "Please login to view your favorites"),
+        "pleaseLoginToViewOrders": MessageLookupByLibrary.simpleMessage(
+            "Please login to view your orders"),
         "pleaseSelectTheWashType":
             MessageLookupByLibrary.simpleMessage("Please select the wash type"),
         "please_select_a_location_first": MessageLookupByLibrary.simpleMessage(

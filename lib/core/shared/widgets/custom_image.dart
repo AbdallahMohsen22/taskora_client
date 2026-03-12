@@ -32,9 +32,14 @@ class CustomImage extends StatelessWidget {
       return CachedNetworkImage(
         imageUrl: path,
         fit: fit,
-        height: height!.h,
-        width: width!.w,
+        height: height?.h,
+        width: width?.w,
         color: color,
+        placeholder: (context, url) => const Center(child: CircularProgressIndicator()),
+        errorWidget: (context, url, error) => Image.asset(
+          'assets/images/logo.png',
+          fit: BoxFit.contain,
+        ),
       );
     } else if (path.startsWith("json")) {
       return CachedNetworkImage(

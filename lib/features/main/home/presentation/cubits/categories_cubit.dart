@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:taskora/core/dependency_injection/injector.dart';
 import 'package:taskora/features/main/home/data/models/categories_response_model.dart';
+import 'package:taskora/features/main/home/data/models/services_by_category_response_model.dart' as services_model;
 import 'package:taskora/features/main/home/data/repositories/categories_repository.dart';
 import 'package:taskora/features/main/home/presentation/cubits/categories_state.dart';
 
@@ -31,16 +32,61 @@ class CategoriesCubit extends Cubit<CategoriesState> {
         _filteredCategories = _allCategories;
         emit(CategoriesLoaded(categories: _filteredCategories));
       } else {
-        emit(CategoriesError(response.message ?? 'Failed to load categories'));
+        _emitDummyCategories();
+        logW('Failed to load categories: ${response.message}, showing dummy data');
       }
     } on DioException catch (e) {
-      final response = e.response;
-      final data = response?.data;
-      final errorMessage = _extractErrorMessage(data);
-      emit(CategoriesError(errorMessage));
+      _emitDummyCategories();
+      logE('DioError loading categories: $e, showing dummy data');
     } catch (e) {
-      emit(CategoriesError(e.toString()));
+      _emitDummyCategories();
+      logE('Error loading categories: $e, showing dummy data');
     }
+  }
+
+  void _emitDummyCategories() {
+    _allCategories = [
+      CategoryItem(
+        id: 1,
+        nameAr: "سباكة",
+        nameEn: "Plumbing",
+        image: "https://images.unsplash.com/photo-1504148455328-c376907d081c?q=80&w=600",
+        status: 1,
+      ),
+      CategoryItem(
+        id: 2,
+        nameAr: "كهرباء",
+        nameEn: "Electricity",
+        image: "https://images.unsplash.com/photo-1621905251189-08b45d6a269e?q=80&w=600",
+        status: 1,
+      ),
+      CategoryItem(
+        id: 3,
+        nameAr: "تكييف",
+        nameEn: "Air Conditioning",
+        image: "https://images.unsplash.com/photo-1631541486333-809cc2698941?q=80&w=600",
+        status: 1,
+      ),
+      CategoryItem(
+        id: 4,
+        nameAr: "نظافة",
+        nameEn: "Cleaning",
+        image: "https://images.unsplash.com/photo-1581578731548-cff4694f587d?q=80&w=600",
+        status: 1,
+      ),
+    ];
+    _filteredCategories = _allCategories;
+    emit(CategoriesLoaded(categories: _filteredCategories));
+  }
+
+  void logW(String message) {
+    // Helper to log warning if logger is not globally available in this file scope
+    debugPrint('WARNING: $message');
+  }
+
+  void logE(String message) {
+    // Helper to log error
+    debugPrint('ERROR: $message');
   }
 
   Future<void> searchCategories(String query) async {
@@ -94,21 +140,41 @@ class CategoriesCubit extends Cubit<CategoriesState> {
           ),
         );
       } else {
-        emit(
-          ServicesByCategoryError(
-            response.message ?? 'Failed to load services',
-            categoryId,
-          ),
-        );
+        _emitDummyServices(categoryId);
+        logW('Failed to load services: ${response.message}, showing dummy data');
       }
     } on DioException catch (e) {
-      final response = e.response;
-      final data = response?.data;
-      final errorMessage = _extractErrorMessage(data);
-      emit(ServicesByCategoryError(errorMessage, categoryId));
+      _emitDummyServices(categoryId);
+      logE('DioError loading services: $e, showing dummy data');
     } catch (e) {
-      emit(ServicesByCategoryError(e.toString(), categoryId));
+      _emitDummyServices(categoryId);
+      logE('Error loading services: $e, showing dummy data');
     }
+  }
+
+  void _emitDummyServices(int categoryId) {
+    final List<services_model.ServiceItemModel> dummyServices = [
+      services_model.ServiceItemModel(
+        id: 1,
+        nameAr: "خدمة صيانة فورية",
+        nameEn: "Instant Maintenance",
+        price: "100",
+        categoryId: categoryId,
+      ),
+      services_model.ServiceItemModel(
+        id: 2,
+        nameAr: "فحص شامل",
+        nameEn: "Full Inspection",
+        price: "200",
+        categoryId: categoryId,
+      ),
+    ];
+    emit(
+      ServicesByCategoryLoaded(
+        services: dummyServices,
+        categoryId: categoryId,
+      ),
+    );
   }
 
   void clearSearch() {

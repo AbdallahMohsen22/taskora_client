@@ -128,6 +128,24 @@ class _LoginViewState extends State<LoginView> {
                     ),
                     hGap15,
 
+                    TextButton(
+                      onPressed:
+                          () => context.pushNamedAndRemoveUntil(
+                            Routes.navBar,
+                            predicate: (route) => false,
+                          ),
+                      child: Text(
+                        context.tr.browseAsGuest,
+                        style: CustomTextStyle.kTextStyleF13.copyWith(
+                          color: AppColors.primaryBlue,
+                          fontWeight: Dimensions.w700Bold,
+                          decoration: TextDecoration.underline,
+                        ),
+                      ),
+                    ),
+
+                    hGap15,
+
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [

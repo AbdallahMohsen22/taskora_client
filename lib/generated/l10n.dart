@@ -619,6 +619,66 @@ class S {
     );
   }
 
+  /// `Browse as Guest`
+  String get browseAsGuest {
+    return Intl.message(
+      'Browse as Guest',
+      name: 'browseAsGuest',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please login to view your orders`
+  String get pleaseLoginToViewOrders {
+    return Intl.message(
+      'Please login to view your orders',
+      name: 'pleaseLoginToViewOrders',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please login to view your favorites`
+  String get pleaseLoginToViewFavorites {
+    return Intl.message(
+      'Please login to view your favorites',
+      name: 'pleaseLoginToViewFavorites',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please login to continue`
+  String get pleaseLoginToContinue {
+    return Intl.message(
+      'Please login to continue',
+      name: 'pleaseLoginToContinue',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Guest User`
+  String get guestUser {
+    return Intl.message(
+      'Guest User',
+      name: 'guestUser',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Login Now`
+  String get loginNow {
+    return Intl.message(
+      'Login Now',
+      name: 'loginNow',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Browse your favorite products easily and quickly from your mobile!`
   String get onboardingTitle1 {
     return Intl.message(

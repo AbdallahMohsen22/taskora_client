@@ -77,7 +77,6 @@ class _NavBarState extends State<NavBar> {
           BlocProvider(
             create: (context) => di<AuctionsCubit>()..loadAuctions(),
           ),
-          BlocProvider(create: (context) => di<UserCubit>()),
         ],
         child: Scaffold(
           body: Center(

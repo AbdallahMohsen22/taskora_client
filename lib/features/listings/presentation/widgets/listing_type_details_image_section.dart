@@ -11,7 +11,7 @@ import 'package:taskora/generated/assets.dart';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:taskora/features/ads/data/models/get_all_advertisement_response_model.dart';
-import 'package:taskora/features/auctions/data/models/get_all_auctions_response_model.dart';
+import 'package:taskora/features/auctions/data/models/get_all_auctions_response_model.dart' hide Image;
 import 'package:taskora/features/favorites/presentation/cubits/favorites_cubit.dart';
 import 'package:taskora/features/favorites/presentation/cubits/favorites_state.dart';
 
@@ -96,7 +96,14 @@ class _ListingTypeDetailsImageSectionState
                             height: 300.h,
                             width: double.infinity,
                             color: AppColors.grey.withValues(alpha: 0.1),
-                            child: const Icon(Icons.image_not_supported),
+                            child: Center(
+                              child: Image.asset(
+                                'assets/images/logo.png',
+                                height: 80.h,
+                                width: 80.w,
+                                fit: BoxFit.contain,
+                              ),
+                            ),
                           );
                         },
                       ),

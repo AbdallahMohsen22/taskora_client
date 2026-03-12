@@ -9,6 +9,7 @@ import 'package:taskora/core/router/route_logger.dart';
 import 'package:taskora/core/router/router_generator.dart';
 import 'package:taskora/core/shared/cubits/language_cubit/language_cubit.dart';
 import 'package:taskora/core/shared/cubits/language_cubit/language_state.dart';
+import 'package:taskora/core/shared/cubits/user_cubit/user_cubit.dart';
 import 'package:taskora/core/theme/app_theme.dart';
 import 'package:taskora/core/theme/cubit/theme_cubit.dart';
 import 'package:taskora/core/utils/dimensions.dart';
@@ -31,6 +32,7 @@ class _MyAppState extends State<MyApp> {
   Widget build(BuildContext context) {
     return MultiBlocProvider(
       providers: [
+        BlocProvider(create: (context) => di<UserCubit>()..loadUser()),
         BlocProvider(
           create: (context) => di<FavoritesCubit>()..loadFavorites(),
         ),

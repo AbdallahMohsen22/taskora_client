@@ -24,7 +24,7 @@ extension ContextExtensions on BuildContext {
     ).pushNamedAndRemoveUntil(routeName, predicate, arguments: arguments);
   }
 
-  void pop<T>(T? result) => Navigator.of(this).pop(result);
+  void pop<T>([T? result]) => Navigator.of(this).pop(result);
 
   ScaffoldMessengerState get scaffoldMessenger => ScaffoldMessenger.of(this);
 

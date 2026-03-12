@@ -1,4 +1,4 @@
-import 'package:cached_network_image/cached_network_image.dart';
+import 'package:taskora/core/shared/widgets/cached_network_image_wrapper.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
@@ -87,20 +87,9 @@ class _AuctionGridItemState extends State<AuctionGridItem> {
                               topRight: Radius.circular(12.r),
                             ),
                             child: widget.auction.imageUrl.startsWith('http')
-                                ? CachedNetworkImage(
+                                ? CachedNetworkImageWrapper(
                                     imageUrl: widget.auction.imageUrl,
                                     fit: BoxFit.cover,
-                                    placeholder: (context, url) => ColoredBox(
-                                      color: AppColors.grey.shade200,
-                                      child: const Center(
-                                        child: CircularProgressIndicator(),
-                                      ),
-                                    ),
-                                    errorWidget: (context, url, error) =>
-                                        ColoredBox(
-                                          color: AppColors.grey.shade200,
-                                          child: const Icon(Icons.error),
-                                        ),
                                   )
                                 : Image.asset(
                                     widget.auction.imageUrl,

@@ -132,7 +132,10 @@ class _CarouselServiceWidgetState extends State<CarouselServiceWidget> {
           ),
           itemBuilder: (context, index, realIndex) {
             final slider = sliders[index];
-            final imageUrl = "${ApiConstants.imageUrl}${slider.sliderImage}";
+            final imageUrl = slider.sliderImage != null &&
+                    slider.sliderImage!.startsWith('http')
+                ? slider.sliderImage!
+                : "${ApiConstants.imageUrl}${slider.sliderImage}";
 
             return Padding(
               padding: EdgeInsets.symmetric(horizontal: 4.w),

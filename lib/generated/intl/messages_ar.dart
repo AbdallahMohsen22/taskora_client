@@ -191,6 +191,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "book_service": MessageLookupByLibrary.simpleMessage("حجز الخدمة"),
         "booking_details": MessageLookupByLibrary.simpleMessage("تفاصيل الحجز"),
         "brand": MessageLookupByLibrary.simpleMessage("العلامة التجارية"),
+        "browseAsGuest": MessageLookupByLibrary.simpleMessage("تصفح كضيف"),
         "buy": MessageLookupByLibrary.simpleMessage("شراء"),
         "buy_now": MessageLookupByLibrary.simpleMessage("اشتر الان"),
         "buyerInformation":
@@ -459,6 +460,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "good": MessageLookupByLibrary.simpleMessage("جيدة"),
         "grandTotal": MessageLookupByLibrary.simpleMessage("المجموع الكلي"),
         "grid": MessageLookupByLibrary.simpleMessage("شبكة"),
+        "guestUser": MessageLookupByLibrary.simpleMessage("زائر"),
         "hangItOnTheDoorWeTakeItPrepareIt":
             MessageLookupByLibrary.simpleMessage(
                 "علقها على الباب، نأخذها ونعدها، ونغسلها ونرسلك الفاتورة"),
@@ -534,6 +536,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "location_selected":
             MessageLookupByLibrary.simpleMessage("تم اختيار الموقع"),
         "login": MessageLookupByLibrary.simpleMessage("سجل الدخول"),
+        "loginNow": MessageLookupByLibrary.simpleMessage("سجل الدخول الآن"),
         "logout": MessageLookupByLibrary.simpleMessage("تسجيل الخروج"),
         "lowest_bid_for_the_advertiser":
             MessageLookupByLibrary.simpleMessage("الحد الادنى للمعلن"),
@@ -661,6 +664,12 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("الرجاء إدخال كلمة المرور"),
         "pleaseEnterYourPhoneNumber":
             MessageLookupByLibrary.simpleMessage("الرجاء إدخال رقم الهاتف"),
+        "pleaseLoginToContinue":
+            MessageLookupByLibrary.simpleMessage("الشراء يتطلب تسجيل الدخول"),
+        "pleaseLoginToViewFavorites": MessageLookupByLibrary.simpleMessage(
+            "يرجى تسجيل الدخول لعرض مفضلاتك"),
+        "pleaseLoginToViewOrders": MessageLookupByLibrary.simpleMessage(
+            "يرجى تسجيل الدخول لعرض طلباتك"),
         "pleaseSelectTheWashType":
             MessageLookupByLibrary.simpleMessage("الرجاء اختيار نوع الغسل"),
         "please_select_a_location_first":

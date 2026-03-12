@@ -49,4 +49,9 @@ class UserCubit extends Cubit<UserState> {
       logE('Error clearing user: $e');
     }
   }
+
+  bool get isGuest => state.maybeWhen(
+        loaded: (_) => false,
+        orElse: () => true,
+      );
 }

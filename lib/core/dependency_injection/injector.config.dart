@@ -181,7 +181,7 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i102.FaqCubit>(() => appModule.faqCubit);
     gh.factory<_i521.ContactUsCubit>(() => appModule.contactUsCubit);
     gh.factory<_i270.SendMessageCubit>(() => appModule.sendMessageCubit);
-    gh.factory<_i917.UserCubit>(() => appModule.userCubit);
+    gh.lazySingleton<_i917.UserCubit>(() => appModule.userCubit);
     gh.factory<_i906.UpdateProfileCubit>(() => appModule.updateProfileCubit);
     gh.factory<_i103.LanguageCubit>(() => appModule.languageCubit);
     gh.factory<_i670.LoginCubit>(() => appModule.loginCubit);

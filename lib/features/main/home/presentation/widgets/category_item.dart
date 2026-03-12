@@ -54,7 +54,9 @@ class CategoryItemWidget extends StatelessWidget {
                   borderRadius: BorderRadius.circular(8.r),
                   child: category.image != null && category.image!.isNotEmpty
                       ? CachedNetworkImage(
-                          imageUrl: "${ApiConstants.imageUrl}${category.image}",
+                          imageUrl: category.image!.startsWith('http')
+                              ? category.image!
+                              : "${ApiConstants.imageUrl}${category.image}",
                           height: 160.h,
                           width: double.infinity,
                           fit: BoxFit.contain,

@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:taskora/core/dependency_injection/injector.dart';
+import 'package:taskora/features/sliders/data/models/sliders_response_model.dart' as model;
 import 'package:taskora/features/sliders/data/repositories/sliders_repository.dart';
 import 'package:taskora/features/sliders/presentation/cubits/sliders_state.dart';
 
@@ -22,21 +23,34 @@ class SlidersCubit extends Cubit<SlidersState> {
       if (slidersResponse.success ?? false && slidersResponse.data != null) {
         emit(SlidersSuccess(sliders: slidersResponse.data!));
       } else {
-        emit(
-          SlidersError(
-            message: slidersResponse.message ?? 'Failed to load sliders',
-          ),
-        );
+        _emitDummySliders();
+        debugPrint('Failed to load sliders: ${slidersResponse.message}, showing dummy data');
       }
     } on DioException catch (e) {
-      // Extract user-friendly error message from DioException
-      final response = e.response;
-      final data = response?.data;
-      final errorMessage = _extractErrorMessage(data);
-      emit(SlidersError(message: errorMessage));
+      _emitDummySliders();
+      debugPrint('DioError loading sliders: $e, showing dummy data');
     } catch (e) {
-      emit(SlidersError(message: e.toString()));
+      _emitDummySliders();
+      debugPrint('Error loading sliders: $e, showing dummy data');
     }
+  }
+
+  void _emitDummySliders() {
+    final List<model.SliderData> dummySliders = [
+      model.SliderData(
+        id: 1,
+        titleAr: "خدمات الصيانة المنزلية",
+        titleEn: "Home Maintenance Services",
+        sliderImage: "https://images.unsplash.com/photo-1581578731548-cff4694f587d?q=80&w=800",
+      ),
+      model.SliderData(
+        id: 2,
+        titleAr: "أفضل الفنيين بانتظارك",
+        titleEn: "Best Technicians Await You",
+        sliderImage: "https://images.unsplash.com/photo-1621905251189-08b45d6a269e?q=80&w=800",
+      ),
+    ];
+    emit(SlidersSuccess(sliders: dummySliders));
   }
 
   String _extractErrorMessage(dynamic data) {

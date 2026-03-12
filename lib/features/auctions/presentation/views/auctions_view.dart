@@ -11,15 +11,17 @@ import 'package:taskora/core/shared/widgets/custom_sliver_app_bar.dart';
 import 'package:taskora/core/shared/widgets/gaps.dart';
 import 'package:taskora/core/theme/app_colors.dart';
 import 'package:taskora/core/utils/dimensions.dart';
-import 'package:taskora/core/utils/dimensions.dart';
 import 'package:taskora/features/ads/presentation/cubits/product_categories_cubit.dart';
 import 'package:taskora/features/auctions/presentation/cubits/auctions_cubit.dart';
 import 'package:taskora/features/auctions/presentation/cubits/auctions_state.dart';
+import 'package:taskora/core/shared/cubits/user_cubit/user_cubit.dart';
+import 'package:taskora/core/shared/cubits/user_cubit/user_state.dart';
 import 'package:taskora/features/auctions/presentation/widgets/auctions_grid_view.dart';
 import 'package:taskora/features/auctions/presentation/widgets/auctions_list_view.dart';
 import 'package:taskora/features/listings/presentation/widgets/listing_filter_bottom_sheet.dart';
 import 'package:taskora/features/listings/presentation/widgets/listing_type_layout_button.dart';
 import 'package:taskora/generated/assets.dart';
+import 'package:taskora/generated/l10n.dart';
 
 class AuctionsView extends StatefulWidget {
   const AuctionsView({super.key});
@@ -285,15 +287,50 @@ class _AuctionsViewState extends State<AuctionsView> {
           ),
         ),
       ),
-      floatingActionButton: FloatingActionButton(
-        heroTag: 'auctions',
-        child: const Icon(Icons.add),
-        onPressed: () {
-          context.pushNamed(
-            Routes.addListing,
-            arguments: ListingType.auction,
+      floatingActionButton: BlocBuilder<UserCubit, UserState>(
+        builder: (context, state) {
+          final isGuest = context.read<UserCubit>().isGuest;
+          return FloatingActionButton(
+            heroTag: 'auctions',
+            child: const Icon(Icons.add),
+            onPressed: () {
+              if (isGuest) {
+                _showLoginRequiredDialog(context);
+              } else {
+                context.pushNamed(
+                  Routes.addListing,
+                  arguments: ListingType.auction,
+                );
+              }
+            },
           );
         },
+      ),
+    );
+  }
+
+  void _showLoginRequiredDialog(BuildContext context) {
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(context.tr.loginNow),
+        content: Text(context.tr.pleaseLoginToContinue),
+        actions: [
+          TextButton(
+            onPressed: () => context.pop(null),
+            child: Text(context.tr.common_no),
+          ),
+          TextButton(
+            onPressed: () {
+              context.pop(null);
+              context.pushNamedAndRemoveUntil(
+                Routes.login,
+                predicate: (route) => false,
+              );
+            },
+            child: Text(context.tr.common_yes),
+          ),
+        ],
       ),
     );
   }

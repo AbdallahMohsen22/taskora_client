@@ -91,32 +91,12 @@ class AppRouters {
         );
       case Routes.profilePage:
         return _buildRoute(
-          Builder(
-            builder: (context) {
-              // Get UserCubit from parent context if available
-              UserCubit? userCubit;
-              try {
-                userCubit = UserCubit.get(context);
-              } catch (_) {
-                // UserCubit not in context, will create new one
-              }
-
-              return MultiBlocProvider(
-                providers: [
-                  if (userCubit != null)
-                    BlocProvider.value(value: userCubit)
-                  else
-                    BlocProvider(create: (context) => di<UserCubit>()),
-                  BlocProvider(
-                    create: (context) => UpdateProfileCubit(
-                      di<ProfileRepository>(),
-                      userCubit ?? context.read<UserCubit>(),
-                    ),
-                  ),
-                ],
-                child: const ProfileView(),
-              );
-            },
+          BlocProvider(
+            create: (context) => UpdateProfileCubit(
+              di<ProfileRepository>(),
+              context.read<UserCubit>(),
+            ),
+            child: const ProfileView(),
           ),
           isIOS,
           settings,

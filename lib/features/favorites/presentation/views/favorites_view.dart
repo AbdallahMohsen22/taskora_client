@@ -12,11 +12,35 @@ import 'package:taskora/features/auctions/data/models/product_to_auction_mapper.
 import 'package:taskora/features/favorites/presentation/cubits/favorites_cubit.dart';
 import 'package:taskora/features/favorites/presentation/cubits/favorites_state.dart';
 
+import 'package:taskora/core/shared/widgets/guest_placeholder.dart';
+import 'package:taskora/core/shared/cubits/user_cubit/user_cubit.dart';
+import 'package:taskora/core/shared/cubits/user_cubit/user_state.dart';
+import 'package:taskora/generated/l10n.dart';
+
 class FavoritesView extends StatelessWidget {
   const FavoritesView({super.key});
 
   @override
   Widget build(BuildContext context) {
+    return BlocBuilder<UserCubit, UserState>(
+      builder: (context, userState) {
+        return userState.maybeWhen(
+          loaded: (user) => _buildFavoritesContent(context),
+          orElse: () => Scaffold(
+            appBar: AppBar(
+              title: Text(context.tr.my_favorites),
+              centerTitle: true,
+            ),
+            body: GuestPlaceholder(
+              message: context.tr.pleaseLoginToViewFavorites,
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  Widget _buildFavoritesContent(BuildContext context) {
     return BlocProvider.value(
       value: di<FavoritesCubit>()..loadFavorites(),
       child: DefaultTabController(

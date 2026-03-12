@@ -15,6 +15,9 @@ import 'package:taskora/core/theme/app_text_styles.dart';
 import 'package:taskora/core/utils/dimensions.dart';
 import 'package:taskora/features/main/settings/data/models/setting_option_model.dart';
 import 'package:taskora/features/main/settings/presentation/widgets/settings_item.dart';
+import 'package:taskora/core/extensions/context_extensions.dart';
+import 'package:taskora/core/router/routes.dart';
+import 'package:taskora/generated/l10n.dart';
 
 class SettingsView extends StatefulWidget {
   const SettingsView({super.key});
@@ -109,29 +112,54 @@ class _SettingsViewState extends State<SettingsView>
       initial: () => const SizedBox.shrink(),
       loading: () => const Center(child: CircularProgressIndicator()),
       loaded: (user) => _buildUserInfo(user, context),
-      error: (message) => Column(
-        children: [
-          Icon(
-            Icons.error_outline,
-            size: 48.w,
+      error: (message) {
+        return _buildGuestInfo(context);
+      },
+    );
+  }
+
+  Widget _buildGuestInfo(BuildContext context) {
+    return Column(
+      children: [
+        Container(
+          width: 80.w,
+          height: 80.w,
+          decoration: BoxDecoration(
+            color: AppColors.grey.shade200,
+            shape: BoxShape.circle,
+          ),
+          child: Icon(
+            Icons.person_outline,
+            size: 40.w,
             color: AppColors.grey.shade400,
           ),
-          hGap10,
-          Text(
-            message,
-            style: CustomTextStyle.kTextStyleF16.copyWith(
-              color: AppColors.grey.shade600,
-            ),
+        ),
+        hGap15,
+        Text(
+          context.tr.guestUser,
+          style: CustomTextStyle.kTextStyleF20.copyWith(
+            fontWeight: FontWeight.bold,
+            color: AppColors.primaryBlue,
           ),
-          hGap10,
-          ElevatedButton(
+        ),
+        hGap20,
+        SizedBox(
+          width: 200.w,
+          child: ElevatedButton(
             onPressed: () {
-              context.read<UserCubit>().loadUser();
+              context.pushNamedAndRemoveUntil(
+                Routes.login,
+                predicate: (route) => false,
+              );
             },
-            child: const Text('Retry'),
+            style: ElevatedButton.styleFrom(
+              backgroundColor: AppColors.primaryBlue,
+              foregroundColor: Colors.white,
+            ),
+            child: Text(context.tr.loginNow),
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 
@@ -220,11 +248,11 @@ class _SettingsViewState extends State<SettingsView>
   @override
   Widget build(BuildContext context) {
     super.build(context); // Required for AutomaticKeepAliveClientMixin
-    final options = getSettingsOptions(context);
     return SafeArea(
       child: Scaffold(
         body: BlocBuilder<UserCubit, UserState>(
           builder: (context, state) {
+            final options = getSettingsOptions(context);
             return CustomScrollView(
               slivers: [
                 CustomSliverAppBar(

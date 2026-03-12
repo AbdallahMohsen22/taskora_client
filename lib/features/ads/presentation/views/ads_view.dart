@@ -15,6 +15,8 @@ import 'package:taskora/core/utils/dimensions.dart';
 import 'package:taskora/features/ads/presentation/cubits/advertisements_cubit.dart';
 import 'package:taskora/features/ads/presentation/cubits/advertisements_state.dart';
 import 'package:taskora/features/ads/presentation/cubits/product_categories_cubit.dart';
+import 'package:taskora/core/shared/cubits/user_cubit/user_cubit.dart';
+import 'package:taskora/core/shared/cubits/user_cubit/user_state.dart';
 import 'package:taskora/features/ads/presentation/widgets/ad_tab_button.dart';
 import 'package:taskora/features/ads/presentation/widgets/ads_grid_view.dart';
 import 'package:taskora/features/ads/presentation/widgets/ads_list_view.dart';
@@ -251,15 +253,50 @@ class _AdsViewState extends State<AdsView> with SingleTickerProviderStateMixin {
           ),
         ),
       ),
-      floatingActionButton: FloatingActionButton(
-        heroTag: 'ads',
-        child: const Icon(Icons.add),
-        onPressed: () {
-          context.pushNamed(
-            Routes.addListing,
-            arguments: ListingType.advertisement,
+      floatingActionButton: BlocBuilder<UserCubit, UserState>(
+        builder: (context, state) {
+          final isGuest = context.read<UserCubit>().isGuest;
+          return FloatingActionButton(
+            heroTag: 'ads',
+            child: const Icon(Icons.add),
+            onPressed: () {
+              if (isGuest) {
+                _showLoginRequiredDialog(context);
+              } else {
+                context.pushNamed(
+                  Routes.addListing,
+                  arguments: ListingType.advertisement,
+                );
+              }
+            },
           );
         },
+      ),
+    );
+  }
+
+  void _showLoginRequiredDialog(BuildContext context) {
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(context.tr.loginNow),
+        content: Text(context.tr.pleaseLoginToContinue),
+        actions: [
+          TextButton(
+            onPressed: () => context.pop(null),
+            child: Text(context.tr.common_no),
+          ),
+          TextButton(
+            onPressed: () {
+              context.pop(null);
+              context.pushNamedAndRemoveUntil(
+                Routes.login,
+                predicate: (route) => false,
+              );
+            },
+            child: Text(context.tr.common_yes),
+          ),
+        ],
       ),
     );
   }

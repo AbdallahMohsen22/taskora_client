@@ -21,10 +21,12 @@ class BuildFallbackImage extends StatelessWidget {
         borderRadius: BorderRadius.circular(8.r),
         color: AppColors.grey.withValues(alpha: 0.1),
       ),
-      child: const Center(
-        child: Icon(
-          Icons.image_outlined,
-          color: AppColors.grey,
+      child: Center(
+        child: Image.asset(
+          'assets/images/logo.png',
+          height: 40.h,
+          width: 40.w,
+          fit: BoxFit.contain,
         ),
       ),
     );

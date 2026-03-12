@@ -27,10 +27,11 @@ class CachedNetworkImageWrapper extends StatelessWidget {
       fit: fit,
       progressIndicatorBuilder: (_, __, downloadProgress) =>
           NetworkImageProgress(downloadProgress: downloadProgress),
-      errorWidget: (_, __, ___) => SvgPicture.asset(
-        Assets.svgsRat,
+      errorWidget: (_, __, ___) => Image.asset(
+        Assets.imagesLogo,
         height: height,
         width: width ?? double.infinity,
+        fit: BoxFit.contain,
       ),
     );
   }

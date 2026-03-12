@@ -13,6 +13,9 @@ import 'package:taskora/features/cart/presentation/widgets/card_item_widget.dart
 import 'package:taskora/features/main/home/presentation/widgets/carousel_service_widget.dart';
 import 'package:taskora/core/router/routes.dart';
 import 'package:taskora/features/booking/data/models/booking_data.dart';
+import 'package:taskora/core/shared/cubits/user_cubit/user_cubit.dart';
+import 'package:taskora/core/shared/cubits/user_cubit/user_state.dart';
+import 'package:taskora/generated/l10n.dart';
 
 class CartView extends StatelessWidget {
   const CartView({super.key});
@@ -112,23 +115,28 @@ class CartView extends StatelessWidget {
                         onPressed: () {
                           if (itemKeys.isEmpty) return;
 
+                          final isGuest = context.read<UserCubit>().isGuest;
+                          if (isGuest) {
+                            _showLoginRequiredDialog(context);
+                            return;
+                          }
+
                           // Map all items to BookingItems
                           final List<BookingItem> bookingItems = [];
                           for (final key in itemKeys) {
                             final item = state.items[key]!;
-                            if (item.id != null) {
-                              final itemType =
-                                  (item.price == '0' || item.price.isEmpty)
-                                  ? 'technician-pricing'
-                                  : 'pre-priced';
-                              bookingItems.add(
-                                BookingItem(
-                                  serviceId: item.id!,
-                                  itemNumber: state.quantities[key]!.toString(),
-                                  type: itemType,
-                                ),
-                              );
-                            }
+                            final serviceId = item.id ?? 1; // Fallback to 1 if ID is null
+                            final itemType =
+                                (item.price == '0' || item.price.isEmpty)
+                                    ? 'technician-pricing'
+                                    : 'pre-priced';
+                            bookingItems.add(
+                              BookingItem(
+                                serviceId: serviceId,
+                                itemNumber: state.quantities[key]!.toString(),
+                                type: itemType,
+                              ),
+                            );
                           }
 
                           if (bookingItems.isEmpty) return;
@@ -189,6 +197,32 @@ class CartView extends StatelessWidget {
           ),
         ),
       ],
+    );
+  }
+
+  void _showLoginRequiredDialog(BuildContext context) {
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(context.tr.loginNow),
+        content: Text(context.tr.pleaseLoginToContinue),
+        actions: [
+          TextButton(
+            onPressed: () => context.pop(null),
+            child: Text(context.tr.common_no),
+          ),
+          TextButton(
+            onPressed: () {
+              context.pop(null);
+              context.pushNamedAndRemoveUntil(
+                Routes.login,
+                predicate: (route) => false,
+              );
+            },
+            child: Text(context.tr.common_yes),
+          ),
+        ],
+      ),
     );
   }
 }

@@ -411,8 +411,10 @@ class _ServicesPageState extends State<ServicesPage>
           itemBuilder: (context, index) {
             if (index < items.length) {
               final item = items[index];
+              final id = int.tryParse(item["id"] ?? "");
               return ServiceListItem(
                 item: item,
+                serviceId: id,
               );
             } else {
               return Padding(

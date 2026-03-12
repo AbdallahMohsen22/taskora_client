@@ -1,4 +1,4 @@
-import 'package:cached_network_image/cached_network_image.dart';
+import 'package:taskora/core/shared/widgets/cached_network_image_wrapper.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
@@ -99,21 +99,9 @@ class _AdListItemState extends State<AdListItem> {
                               bottomLeft: Radius.circular(12.r),
                             ),
                             child: imageUrl.isNotEmpty
-                                ? CachedNetworkImage(
+                                ? CachedNetworkImageWrapper(
                                     imageUrl: imageUrl,
                                     fit: BoxFit.cover,
-                                    fadeInDuration: Duration.zero,
-                                    placeholder: (context, url) => Container(
-                                      color: AppColors.grey.shade200,
-                                      child: const Center(
-                                        child: CircularProgressIndicator(),
-                                      ),
-                                    ),
-                                    errorWidget: (context, url, error) =>
-                                        Container(
-                                          color: AppColors.grey.shade200,
-                                          child: const Icon(Icons.error),
-                                        ),
                                   )
                                 : Container(
                                     color: AppColors.grey.shade200,

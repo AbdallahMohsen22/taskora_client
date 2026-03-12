@@ -139,7 +139,7 @@ abstract class AppModule {
   SendMessageCubit get sendMessageCubit => SendMessageCubit();
 
   /// <!------ User Cubit ------->
-  @injectable
+  @lazySingleton
   UserCubit get userCubit => UserCubit();
 
   /// <!------ Profile ------->
