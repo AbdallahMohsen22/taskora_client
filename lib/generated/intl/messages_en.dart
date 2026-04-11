@@ -306,6 +306,10 @@ class MessageLookup extends MessageLookupByLibrary {
         "cvv": MessageLookupByLibrary.simpleMessage("CVV"),
         "daily": MessageLookupByLibrary.simpleMessage("Daily"),
         "date": MessageLookupByLibrary.simpleMessage("Date"),
+        "delete_account":
+            MessageLookupByLibrary.simpleMessage("Delete Account"),
+        "delete_account_confirmation": MessageLookupByLibrary.simpleMessage(
+            "Are you sure you want to delete your account? This action is permanent and cannot be undone."),
         "delete_location":
             MessageLookupByLibrary.simpleMessage("Delete Location"),
         "deliveryDate": MessageLookupByLibrary.simpleMessage("Delivery date"),
@@ -848,6 +852,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "showYourInvoice":
             MessageLookupByLibrary.simpleMessage("Show your invoice"),
         "show_all": MessageLookupByLibrary.simpleMessage("Show All"),
+        "show_cart": MessageLookupByLibrary.simpleMessage("View Cart"),
         "signIn": MessageLookupByLibrary.simpleMessage("Login"),
         "sixAMToEightAM":
             MessageLookupByLibrary.simpleMessage("06:00 AM - 08:00 AM"),

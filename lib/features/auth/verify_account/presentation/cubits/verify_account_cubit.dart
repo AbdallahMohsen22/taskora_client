@@ -8,6 +8,7 @@ import 'package:taskora/core/database/user_cache_service.dart';
 import 'package:taskora/core/dependency_injection/injector.dart';
 import 'package:taskora/core/helpers/cache_helper.dart';
 import 'package:taskora/core/utils/logger.dart';
+import 'package:taskora/core/helpers/error_helper.dart';
 import 'package:taskora/features/auth/verify_account/data/models/verify_account_request_model.dart';
 import 'package:taskora/features/auth/verify_account/data/repositories/verify_account_repository.dart';
 import 'package:taskora/features/auth/verify_account/presentation/cubits/verify_account_state.dart';
@@ -85,30 +86,10 @@ class VerifyAccountCubit extends Cubit<VerifyAccountState> {
         );
       }
     } on DioException catch (e) {
-      final response = e.response;
-      final data = response?.data;
-      final errorMessage = _extractErrorMessage(data);
+      final errorMessage = ErrorHelper.extractErrorMessage(e);
       emit(VerifyAccountState.error(message: errorMessage));
     } catch (e) {
       emit(VerifyAccountState.error(message: e.toString()));
     }
-  }
-
-  String _extractErrorMessage(dynamic data) {
-    if (data is Map<String, dynamic>) {
-      if (data['errors'] is Map<String, dynamic>) {
-        final errorsMap = data['errors'] as Map<String, dynamic>;
-        final allErrors = errorsMap.values
-            .expand((v) => v is List ? v : [v])
-            .map((e) => e.toString())
-            .toList();
-        if (allErrors.isNotEmpty) return allErrors.join('\n');
-      }
-      if (data['message'] != null) {
-        return data['message'].toString();
-      }
-    }
-    if (data is String) return data;
-    return 'An error occurred. Please try again.';
   }
 }

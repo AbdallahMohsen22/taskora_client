@@ -695,5 +695,7 @@
   "price_range": "نطاق السعر",
   "categories": "الأقسام",
   "apply": "تطبيق",
-  "show_cart": "عرض السلة"
+  "show_cart": "عرض السلة",
+  "delete_account": "حذف الحساب",
+  "delete_account_confirmation": "هل أنت متأكد من رغبتك في حذف حسابك؟ هذا الإجراء نهائي ولا يمكن التراجع عنه."
 }

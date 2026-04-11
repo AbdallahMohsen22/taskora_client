@@ -91,11 +91,19 @@ class _VerifyAccountViewState extends State<VerifyAccountView> {
                 ),
                 child: Column(
                   children: [
-                    OtpForm(onCodeChanged: (code) {
-                      setState(() {
-                        _otp = code;
-                      });
-                    }),
+                    OtpForm(
+                      onCodeChanged: (code) {
+                        setState(() {
+                          _otp = code;
+                        });
+                      },
+                      onCompleted: (code) {
+                        context.read<VerifyAccountCubit>().verifyAccount(
+                          phone: widget.phoneNumber,
+                          otp: code,
+                        );
+                      },
+                    ),
                     hGap10,
                     TextButton(
                       onPressed: state.maybeWhen(
@@ -155,16 +163,14 @@ class _VerifyAccountViewState extends State<VerifyAccountView> {
 
                         final canVerify =
                             _otp.length == 6 &&
-                            widget.phoneNumber.isNotEmpty &&
-                            !isLoading;
+                            widget.phoneNumber.isNotEmpty;
 
                         return CustomBtn(
-                          stream: Stream.value(canVerify),
                           condition: canVerify,
+                          isLoading: isLoading,
                           label: context.tr.common_next,
                           isUpperCase: true,
                           onPressed: () {
-                            if (!canVerify) return;
                             context.read<VerifyAccountCubit>().verifyAccount(
                               phone: widget.phoneNumber,
                               otp: _otp,
