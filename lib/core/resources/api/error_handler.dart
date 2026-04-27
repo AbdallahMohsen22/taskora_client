@@ -103,6 +103,9 @@ String extractErrorMessage(dynamic data) {
     if (data["message"] != null) {
       return data["message"].toString();
     }
+    if (data["status"] != null) {
+      return data["status"].toString();
+    }
   }
   if (data is String) return data;
   return S.current.errorHandler_unknownError;

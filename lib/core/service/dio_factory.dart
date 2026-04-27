@@ -12,6 +12,7 @@ import 'package:taskora/core/constants/api_constants.dart';
 import 'package:taskora/core/constants/cache_constants.dart';
 import 'package:taskora/core/helpers/cache_helper.dart';
 import 'package:taskora/core/resources/api/error_handler.dart';
+import 'package:taskora/core/helpers/logout_helper.dart';
 
 // Define a singleton class for DioFactory to manage Dio instances
 class DioFactory {
@@ -39,7 +40,8 @@ class DioFactory {
         headers: {
           "Content-Type": ApiConstants.applicationJson,
           "Accept": ApiConstants.applicationJson,
-          "Accept-Language": await CacheHelper.getData(CacheConstants.appLang),
+          "Accept-Language":
+              await CacheHelper.getData(CacheConstants.appLang) ?? 'en',
           if (token != null && token.isNotEmpty)
             'Authorization': 'Bearer $token',
         },
@@ -93,6 +95,11 @@ class DioFactory {
           }
 
           final failure = ErrorHandler.handle(error).failure;
+
+          if (error.response?.statusCode == 401) {
+            LogoutHelper.logout();
+          }
+
           handler.reject(
             DioException(
               requestOptions: error.requestOptions,
