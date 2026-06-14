@@ -70,9 +70,9 @@ class PackagesView extends StatelessWidget {
             SliverToBoxAdapter(
               child: hGap35,
             ),
-            const SliverToBoxAdapter(
+            /*const SliverToBoxAdapter(
               child: CarouselServiceWidget(),
-            ),
+            ),*/
             SliverToBoxAdapter(
               child: hGap35,
             ),

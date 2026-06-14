@@ -26,7 +26,8 @@ extension ProductToAuctionMapper on Product {
               final hour = int.parse(timeParts[0]);
               final minute = int.parse(timeParts[1]);
 
-              auctionEndDateTime = DateTime(year, month, day, hour, minute);
+              // Parse as UTC first, then convert to local to avoid timezone mismatch
+              auctionEndDateTime = DateTime.utc(year, month, day, hour, minute).toLocal();
               final now = DateTime.now();
 
               if (auctionEndDateTime.isAfter(now)) {
@@ -138,6 +139,7 @@ extension ProductToAuctionMapper on Product {
       priceAfterDiscount: priceAfterDiscount,
       priceBeforeDiscount: priceBeforeDiscount,
       date: auctionDate,
+      endDateTime: auctionEndDateTime,
       originalProduct: this,
     );
   }

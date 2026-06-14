@@ -72,6 +72,7 @@ import 'package:taskora/features/chat/data/models/get_messages_response_model.da
 import 'package:taskora/features/chat/data/models/send_message_response_model.dart';
 import 'package:taskora/features/chat/data/models/send_message_request_body.dart';
 import 'package:taskora/features/chat/data/models/get_my_chats_response_model.dart';
+import 'package:taskora/features/auctions/data/models/get_bids_response_model.dart';
 
 part 'api_client.g.dart';
 
@@ -277,10 +278,20 @@ abstract class ApiClient {
     @Path("auctionId") int auctionId,
   );
 
-  @GET(ApiConstants.placeBidEndPoint)
+  @POST(ApiConstants.placeBidEndPoint)
   Future<PlaceBidResponseModel> placeBid(
     @Path("auctionId") int auctionId,
     @Body() PlaceBidRequestBody placeBidRequestBody,
+  );
+
+  @POST(ApiConstants.auctionBuyNowEndPoint)
+  Future<PlaceBidResponseModel> buyNow(
+    @Path("auctionId") int auctionId,
+  );
+
+  @GET(ApiConstants.auctionAcceptBidEndPoint)
+  Future<GetBidsResponseModel> getAuctionBids(
+    @Path("auctionId") int auctionId,
   );
 
   @PATCH(ApiConstants.userReceiveAuctionEndPoint)

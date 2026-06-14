@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart';
 import 'package:taskora/core/constants/api_constants.dart';
+import 'package:taskora/core/extensions/context_extensions.dart';
 import 'package:taskora/core/router/routes.dart';
 import 'package:taskora/core/shared/cubits/user_cubit/user_cubit.dart';
 import 'package:taskora/core/theme/app_colors.dart';
@@ -97,7 +98,7 @@ class _MyChatsViewState extends State<MyChatsView> {
         mainAxisSize: MainAxisSize.min,
         children: [
           Text(
-            'My Conversations',
+            context.tr.myConversations,
             style: CustomTextStyle.kTextStyleF18.copyWith(
               fontWeight: FontWeight.bold,
               color: AppColors.primaryBlue,
@@ -182,9 +183,9 @@ class _MyChatsViewState extends State<MyChatsView> {
     final hasUnread = unreadCount > 0;
 
     final currentUserId = context.watch<UserCubit>().state.maybeWhen(
-          loaded: (user) => user.id,
-          orElse: () => null,
-        );
+      loaded: (user) => user.id,
+      orElse: () => null,
+    );
 
     final isLastMessageMine = lastMessage?.senderId == currentUserId;
 

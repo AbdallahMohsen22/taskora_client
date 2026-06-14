@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
+import 'package:taskora/core/router/routes.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart';
@@ -264,53 +265,62 @@ class _AuctionDetailsViewState extends State<AuctionDetailsView> {
                             _AuctionStatusSectionWrapper(
                               auctionDetails: auctionDetails,
                               highestBidderName: highestBidderName,
+                              currentUserId: currentUserId,
                             ),
-                            hGap15,
-                            Row(
-                              children: [
-                                Expanded(
-                                  child: ElevatedButton(
-                                    onPressed: () {},
-                                    child: Text(
-                                      context.tr.auto_increment,
+                            if (auctionDetails.userId != currentUserId) ...[
+                              hGap15,
+                              Row(
+                                children: [
+                                  Expanded(
+                                    child: ElevatedButton(
+                                      onPressed: () => _showAutoIncrementDialog(context, auctionDetails),
+                                      child: Text(
+                                        context.tr.auto_increment,
+                                      ),
                                     ),
                                   ),
-                                ),
-                                SizedBox(width: 12.w),
-                                Expanded(
-                                  child: ElevatedButton(
-                                    onPressed: () {},
-                                    style: ElevatedButton.styleFrom(
-                                      backgroundColor: AppColors.white,
-                                      foregroundColor: AppColors.primaryBlue,
-                                      shape: RoundedRectangleBorder(
-                                        side: const BorderSide(
-                                          color: AppColors.primaryBlue,
+                                  SizedBox(width: 12.w),
+                                  Expanded(
+                                    child: ElevatedButton(
+                                      onPressed: () {
+                                        Navigator.pushNamed(
+                                          context,
+                                          Routes.auctionBids,
+                                          arguments: auctionDetails.id,
+                                        );
+                                      },
+                                      style: ElevatedButton.styleFrom(
+                                        backgroundColor: AppColors.white,
+                                        foregroundColor: AppColors.primaryBlue,
+                                        shape: RoundedRectangleBorder(
+                                          side: const BorderSide(
+                                            color: AppColors.primaryBlue,
+                                          ),
+                                          borderRadius: BorderRadius.circular(
+                                            8.r,
+                                          ),
                                         ),
-                                        borderRadius: BorderRadius.circular(
-                                          8.r,
+                                        padding: EdgeInsets.symmetric(
+                                          vertical: 12.h,
                                         ),
+                                        elevation: 0,
                                       ),
-                                      padding: EdgeInsets.symmetric(
-                                        vertical: 12.h,
+                                      child: Text(
+                                        context.tr.bidding,
                                       ),
-                                      elevation: 0,
-                                    ),
-                                    child: Text(
-                                      context.tr.bidding,
                                     ),
                                   ),
-                                ),
-                              ],
-                            ),
-                            hGap15,
-                            Center(
-                              child: Text(
-                                "${context.tr.bidding_is_at_a_value_of}: \t$minimumIncrease ر.س",
-                                style: CustomTextStyle.kTextStyleF12,
+                                ],
                               ),
-                            ),
-                            hGap15,
+                              hGap15,
+                              Center(
+                                child: Text(
+                                  "${context.tr.bidding_is_at_a_value_of}: \t$minimumIncrease ر.س",
+                                  style: CustomTextStyle.kTextStyleF12,
+                                ),
+                              ),
+                              hGap15,
+                            ],
                             // ElevatedButton(
                             //   style: ElevatedButton.styleFrom(
                             //     backgroundColor: AppColors.white,
@@ -381,6 +391,71 @@ class _AuctionDetailsViewState extends State<AuctionDetailsView> {
       ),
     );
   }
+
+  void _showAutoIncrementDialog(BuildContext context, AuctionDetailsData auctionDetails) {
+    final cubit = context.read<AuctionDetailsCubit>();
+    final currentPrice = int.tryParse(auctionDetails.auction.currentPrice ?? '0') ?? 0;
+    final minimumIncrease = auctionDetails.auction.minimumIncrease ?? 0;
+    final requiredAmount = currentPrice + minimumIncrease;
+
+    showDialog(
+      context: context,
+      builder: (dialogContext) {
+        return AlertDialog(
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16.r),
+          ),
+          title: Text(
+            context.tr.auto_increment,
+            style: CustomTextStyle.kTextStyleF18.copyWith(
+              fontWeight: FontWeight.bold,
+              color: AppColors.primaryBlue,
+            ),
+          ),
+          content: Text(
+            "هل أنت متأكد من المزايدة بمبلغ $requiredAmount ريال؟",
+            style: CustomTextStyle.kTextStyleF14,
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(dialogContext).pop(),
+              child: Text(
+                context.tr.common_cancel,
+                style: const TextStyle(color: AppColors.grey),
+              ),
+            ),
+            ElevatedButton(
+              onPressed: () async {
+                Navigator.of(dialogContext).pop();
+                final response = await cubit.placeBid(
+                  auctionDetails.id,
+                  requiredAmount,
+                );
+                if (context.mounted) {
+                  if (response.success) {
+                    context.defaultSnackBar(
+                      title: context.tr.success,
+                      description: response.message,
+                      type: ToastificationType.success,
+                    );
+                  } else {
+                    context.defaultSnackBar(
+                      title: context.tr.error,
+                      description: response.errors != null
+                          ? '${response.message}\n${response.errors}'
+                          : response.message,
+                      type: ToastificationType.error,
+                    );
+                  }
+                }
+              },
+              child: Text(context.tr.common_ok),
+            ),
+          ],
+        );
+      },
+    );
+  }
 }
 
 // Wrapper widget to handle auction status section with API data
@@ -388,10 +463,12 @@ class _AuctionStatusSectionWrapper extends StatefulWidget {
   const _AuctionStatusSectionWrapper({
     required this.auctionDetails,
     required this.highestBidderName,
+    this.currentUserId,
   });
 
   final AuctionDetailsData auctionDetails;
   final String highestBidderName;
+  final int? currentUserId;
 
   @override
   State<_AuctionStatusSectionWrapper> createState() =>
@@ -467,7 +544,7 @@ class _AuctionStatusSectionWrapperState
                 : 0;
 
             if (hour != null && minute != null) {
-              targetDateTime = DateTime(year, month, day, hour, minute, second);
+              targetDateTime = DateTime.utc(year, month, day, hour, minute, second).toLocal();
               debugPrint('  Calculated endDateTime: $targetDateTime');
             } else {
               debugPrint(
@@ -516,14 +593,14 @@ class _AuctionStatusSectionWrapperState
                 : 0;
 
             if (hour != null && minute != null) {
-              targetDateTime = DateTime(
+              targetDateTime = DateTime.utc(
                 parsedDate.year,
                 parsedDate.month,
                 parsedDate.day,
                 hour,
                 minute,
                 second,
-              );
+              ).toLocal();
               debugPrint(
                 '  Calculated endDateTime from ISO date + endTime: $targetDateTime',
               );
@@ -531,7 +608,7 @@ class _AuctionStatusSectionWrapperState
           }
         } else {
           // If date already includes time, use it directly
-          targetDateTime = parsedDate;
+          targetDateTime = parsedDate.toLocal();
           debugPrint(
             '  Using parsed ISO date as targetDateTime: $targetDateTime',
           );
@@ -591,12 +668,14 @@ class _AuctionStatusSectionWrapperState
       return _AuctionEndedSectionFromApi(
         auctionDetails: widget.auctionDetails,
         highestBidderName: widget.highestBidderName,
+        currentUserId: widget.currentUserId,
       );
     } else {
       return _AuctionActiveSectionFromApi(
         auctionDetails: widget.auctionDetails,
         highestBidderName: widget.highestBidderName,
         countdown: _countdown,
+        currentUserId: widget.currentUserId,
       );
     }
   }
@@ -608,11 +687,13 @@ class _AuctionActiveSectionFromApi extends StatelessWidget {
     required this.auctionDetails,
     required this.highestBidderName,
     required this.countdown,
+    this.currentUserId,
   });
 
   final AuctionDetailsData auctionDetails;
   final String highestBidderName;
   final Duration countdown;
+  final int? currentUserId;
 
   String _formatCountdown(Duration duration) {
     if (duration.isNegative || duration.inSeconds <= 0) {
@@ -671,7 +752,7 @@ class _AuctionActiveSectionFromApi extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Expanded(
-              flex: 2,
+              flex: auctionDetails.userId == currentUserId ? 1 : 2,
               child: Container(
                 padding: EdgeInsets.symmetric(vertical: 12.h, horizontal: 20.w),
                 decoration: BoxDecoration(
@@ -700,13 +781,35 @@ class _AuctionActiveSectionFromApi extends StatelessWidget {
                 ),
               ),
             ),
-            wGap10,
-            Expanded(
-              child: ElevatedButton(
-                onPressed: () {},
-                child: Text(context.tr.buy_now),
+            if (auctionDetails.userId != currentUserId) ...[
+              wGap10,
+              Expanded(
+                child: ElevatedButton(
+                  onPressed: () async {
+                    final cubit = context.read<AuctionDetailsCubit>();
+                    final response = await cubit.buyNow(auctionDetails.id);
+                    if (context.mounted) {
+                      if (response.success) {
+                        context.defaultSnackBar(
+                          title: context.tr.success,
+                          description: response.message,
+                          type: ToastificationType.success,
+                        );
+                      } else {
+                        context.defaultSnackBar(
+                          title: context.tr.error,
+                          description: response.errors != null
+                              ? '${response.message}\n${response.errors}'
+                              : response.message,
+                          type: ToastificationType.error,
+                        );
+                      }
+                    }
+                  },
+                  child: Text(context.tr.buy_now),
+                ),
               ),
-            ),
+            ],
           ],
         ),
         hGap15,
@@ -749,10 +852,12 @@ class _AuctionEndedSectionFromApi extends StatelessWidget {
   const _AuctionEndedSectionFromApi({
     required this.auctionDetails,
     required this.highestBidderName,
+    this.currentUserId,
   });
 
   final AuctionDetailsData auctionDetails;
   final String highestBidderName;
+  final int? currentUserId;
 
   @override
   Widget build(BuildContext context) {
@@ -800,6 +905,7 @@ class _AuctionEndedSectionFromApi extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Expanded(
+              flex: auctionDetails.userId == currentUserId ? 1 : 1,
               child: Container(
                 padding: EdgeInsets.symmetric(vertical: 12.h, horizontal: 20.w),
                 decoration: BoxDecoration(
@@ -829,13 +935,35 @@ class _AuctionEndedSectionFromApi extends StatelessWidget {
                 ),
               ),
             ),
-            wGap15,
-            Expanded(
-              child: ElevatedButton(
-                onPressed: () {},
-                child: Text(context.tr.buy_now),
+            if (auctionDetails.userId != currentUserId) ...[
+              wGap15,
+              Expanded(
+                child: ElevatedButton(
+                  onPressed: () async {
+                    final cubit = context.read<AuctionDetailsCubit>();
+                    final response = await cubit.buyNow(auctionDetails.id);
+                    if (context.mounted) {
+                      if (response.success) {
+                        context.defaultSnackBar(
+                          title: context.tr.success,
+                          description: response.message,
+                          type: ToastificationType.success,
+                        );
+                      } else {
+                        context.defaultSnackBar(
+                          title: context.tr.error,
+                          description: response.errors != null
+                              ? '${response.message}\n${response.errors}'
+                              : response.message,
+                          type: ToastificationType.error,
+                        );
+                      }
+                    }
+                  },
+                  child: Text(context.tr.buy_now),
+                ),
               ),
-            ),
+            ],
           ],
         ),
         hGap15,
@@ -914,6 +1042,7 @@ class _AuctionReviewsSectionState extends State<_AuctionReviewsSection> {
         .fold(0, (sum, rating) => sum + rating);
     return totalRating / widget.reviews.length;
   }
+
 
   void _showAllReviewsDialog(BuildContext context) {
     // Get the cubit from the parent context before showing the dialog

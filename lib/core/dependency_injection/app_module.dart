@@ -18,6 +18,8 @@ import 'package:taskora/features/auctions/data/repositories/auctions_repository.
 import 'package:taskora/features/auctions/presentation/cubits/auction_details_cubit.dart';
 import 'package:taskora/features/auctions/presentation/cubits/auction_form_data_cubit.dart';
 import 'package:taskora/features/auctions/presentation/cubits/auctions_cubit.dart';
+import 'package:taskora/features/auctions/presentation/cubits/auction_details_cubit.dart';
+import 'package:taskora/features/auctions/presentation/cubits/auction_bids_cubit.dart';
 import 'package:taskora/features/auctions/presentation/cubits/create_auction_cubit.dart';
 import 'package:taskora/features/auth/login/presentation/cubits/login_cubit.dart';
 import 'package:taskora/features/auth/profile/data/repositories/profile_repository.dart';
@@ -250,6 +252,9 @@ abstract class AppModule {
 
   @injectable
   AuctionDetailsCubit get auctionDetailsCubit => AuctionDetailsCubit();
+
+  @injectable
+  AuctionBidsCubit get auctionBidsCubit => AuctionBidsCubit();
 
   /// <!------ Comments ------->
   @factoryMethod

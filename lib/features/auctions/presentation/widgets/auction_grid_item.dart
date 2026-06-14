@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -23,6 +24,54 @@ class AuctionGridItem extends StatefulWidget {
 }
 
 class _AuctionGridItemState extends State<AuctionGridItem> {
+  Timer? _timer;
+  late Duration _remainingTime;
+
+  @override
+  void initState() {
+    super.initState();
+    _remainingTime = _calculateRemainingTime();
+    _startTimer();
+  }
+
+  Duration _calculateRemainingTime() {
+    if (widget.auction.endDateTime != null) {
+      final diff = widget.auction.endDateTime!.difference(DateTime.now());
+      return diff.isNegative ? Duration.zero : diff;
+    }
+    return widget.auction.countdown;
+  }
+
+  void _startTimer() {
+    _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
+      if (mounted) {
+        setState(() {
+          _remainingTime = _calculateRemainingTime();
+          if (_remainingTime == Duration.zero) {
+            _timer?.cancel();
+          }
+        });
+      }
+    });
+  }
+
+  @override
+  void didUpdateWidget(covariant AuctionGridItem oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.auction.endDateTime != widget.auction.endDateTime ||
+        oldWidget.auction.countdown != widget.auction.countdown) {
+      _timer?.cancel();
+      _remainingTime = _calculateRemainingTime();
+      _startTimer();
+    }
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
+  }
+
   String _formatCountdown(Duration countdown) {
     if (countdown.isNegative || countdown.inSeconds <= 0) {
       return "00:00:00";
@@ -259,7 +308,7 @@ class _AuctionGridItemState extends State<AuctionGridItem> {
                               ),
                               SizedBox(width: 4.w),
                               Text(
-                                _formatCountdown(widget.auction.countdown),
+                                _formatCountdown(_remainingTime),
                                 style: CustomTextStyle.kTextStyleF10.copyWith(
                                   color: AppColors.error,
                                   fontWeight: FontWeight.bold,

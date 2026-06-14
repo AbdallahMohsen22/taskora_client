@@ -569,6 +569,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "more": MessageLookupByLibrary.simpleMessage("المزيد"),
         "most_prominent_comments":
             MessageLookupByLibrary.simpleMessage("ابرز التعليقات"),
+        "myConversations": MessageLookupByLibrary.simpleMessage("محادثاتي"),
         "my_favorites": MessageLookupByLibrary.simpleMessage("أعجبني"),
         "name": MessageLookupByLibrary.simpleMessage("الاسم"),
         "nearbyWashers":

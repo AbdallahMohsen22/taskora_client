@@ -15,6 +15,7 @@ class AuctionModel {
     required this.priceAfterDiscount,
     required this.priceBeforeDiscount,
     required this.date,
+    this.endDateTime,
     this.originalProduct,
     this.isFollowed = false,
     this.isFavourite = false,
@@ -29,6 +30,7 @@ class AuctionModel {
   final String priceAfterDiscount;
   final String priceBeforeDiscount;
   final DateTime date;
+  final DateTime? endDateTime;
   final Product? originalProduct;
   bool isFollowed;
   bool isFavourite;
@@ -36,6 +38,7 @@ class AuctionModel {
 }
 
 List<AuctionModel> dummyAuctions() {
+  final now = DateTime.now();
   return [
     AuctionModel(
       id: "1",
@@ -49,6 +52,7 @@ List<AuctionModel> dummyAuctions() {
       priceAfterDiscount: 'رس 200',
       priceBeforeDiscount: 'رس 400',
       date: DateTime(2025, 7, 20),
+      endDateTime: now.add(const Duration(hours: 2, minutes: 30)),
     ),
     AuctionModel(
       id: "2",
@@ -62,6 +66,7 @@ List<AuctionModel> dummyAuctions() {
       priceAfterDiscount: 'رس 180',
       priceBeforeDiscount: 'رس 350',
       date: DateTime(2025, 7, 15),
+      endDateTime: now.subtract(const Duration(hours: 1)),
     ),
     AuctionModel(
       id: "3",
@@ -79,6 +84,7 @@ List<AuctionModel> dummyAuctions() {
       priceAfterDiscount: 'رس 220',
       priceBeforeDiscount: 'رس 450',
       date: DateTime(2025, 7, 25),
+      endDateTime: now.add(const Duration(days: 2, hours: 5, minutes: 30)),
     ),
     AuctionModel(
       id: "4",
@@ -92,6 +98,7 @@ List<AuctionModel> dummyAuctions() {
       priceAfterDiscount: 'رس 190',
       priceBeforeDiscount: 'رس 380',
       date: DateTime(2025, 7, 10),
+      endDateTime: now.subtract(const Duration(hours: 2)),
     ),
     AuctionModel(
       id: "5",
@@ -105,6 +112,7 @@ List<AuctionModel> dummyAuctions() {
       priceAfterDiscount: 'رس 210',
       priceBeforeDiscount: 'رس 420',
       date: DateTime(2025, 7, 22),
+      endDateTime: now.add(const Duration(days: 1, hours: 8, minutes: 15)),
     ),
     AuctionModel(
       id: "6",
@@ -118,6 +126,7 @@ List<AuctionModel> dummyAuctions() {
       priceAfterDiscount: 'رس 195',
       priceBeforeDiscount: 'رس 390',
       date: DateTime(2025, 7, 20),
+      endDateTime: now.add(const Duration(hours: 3, minutes: 45)),
     ),
     AuctionModel(
       id: "7",
@@ -131,6 +140,7 @@ List<AuctionModel> dummyAuctions() {
       priceAfterDiscount: 'رس 200',
       priceBeforeDiscount: 'رس 400',
       date: DateTime(2025, 7, 20),
+      endDateTime: now.subtract(const Duration(hours: 3)),
     ),
   ];
 }

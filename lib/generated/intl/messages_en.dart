@@ -597,6 +597,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "more": MessageLookupByLibrary.simpleMessage("More"),
         "most_prominent_comments":
             MessageLookupByLibrary.simpleMessage("Most prominent comments"),
+        "myConversations":
+            MessageLookupByLibrary.simpleMessage("My Conversations"),
         "my_favorites": MessageLookupByLibrary.simpleMessage("My Favorites"),
         "name": MessageLookupByLibrary.simpleMessage("Name"),
         "nearbyWashers": MessageLookupByLibrary.simpleMessage("Nearby Washers"),

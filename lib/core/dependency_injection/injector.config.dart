@@ -33,6 +33,8 @@ import 'package:taskora/features/ads/presentation/cubits/product_categories_cubi
     as _i948;
 import 'package:taskora/features/auctions/data/repositories/auctions_repository.dart'
     as _i838;
+import 'package:taskora/features/auctions/presentation/cubits/auction_bids_cubit.dart'
+    as _i539;
 import 'package:taskora/features/auctions/presentation/cubits/auction_details_cubit.dart'
     as _i47;
 import 'package:taskora/features/auctions/presentation/cubits/auction_form_data_cubit.dart'
@@ -213,6 +215,7 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i604.AuctionsCubit>(() => appModule.auctionsCubit);
     gh.factory<_i116.CreateAuctionCubit>(() => appModule.createAuctionCubit);
     gh.factory<_i47.AuctionDetailsCubit>(() => appModule.auctionDetailsCubit);
+    gh.factory<_i539.AuctionBidsCubit>(() => appModule.auctionBidsCubit);
     gh.factory<_i901.CommentsCubit>(() => appModule.commentsCubit);
     gh.factory<_i155.PostCommentCubit>(() => appModule.postCommentCubit);
     gh.factory<_i300.PostReviewCubit>(() => appModule.postReviewCubit);

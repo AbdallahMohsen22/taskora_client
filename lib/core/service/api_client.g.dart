@@ -1197,7 +1197,7 @@ class _ApiClient implements ApiClient {
     _data.addAll(placeBidRequestBody.toJson());
     final _result = await _dio.fetch<Map<String, dynamic>>(
         _setStreamType<PlaceBidResponseModel>(Options(
-      method: 'GET',
+      method: 'POST',
       headers: _headers,
       extra: _extra,
     )
@@ -1213,6 +1213,60 @@ class _ApiClient implements ApiClient {
               baseUrl,
             ))));
     final value = PlaceBidResponseModel.fromJson(_result.data!);
+    return value;
+  }
+
+  @override
+  Future<PlaceBidResponseModel> buyNow(int auctionId) async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    final Map<String, dynamic>? _data = null;
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<PlaceBidResponseModel>(Options(
+      method: 'POST',
+      headers: _headers,
+      extra: _extra,
+    )
+            .compose(
+              _dio.options,
+              'v1/auctiones/${auctionId}/buy-now',
+              queryParameters: queryParameters,
+              data: _data,
+            )
+            .copyWith(
+                baseUrl: _combineBaseUrls(
+              _dio.options.baseUrl,
+              baseUrl,
+            ))));
+    final value = PlaceBidResponseModel.fromJson(_result.data!);
+    return value;
+  }
+
+  @override
+  Future<GetBidsResponseModel> getAuctionBids(int auctionId) async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    final Map<String, dynamic>? _data = null;
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<GetBidsResponseModel>(Options(
+      method: 'GET',
+      headers: _headers,
+      extra: _extra,
+    )
+            .compose(
+              _dio.options,
+              'v1/auctiones/${auctionId}/bids',
+              queryParameters: queryParameters,
+              data: _data,
+            )
+            .copyWith(
+                baseUrl: _combineBaseUrls(
+              _dio.options.baseUrl,
+              baseUrl,
+            ))));
+    final value = GetBidsResponseModel.fromJson(_result.data!);
     return value;
   }
 

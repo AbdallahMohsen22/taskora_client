@@ -6685,6 +6685,16 @@ class S {
     );
   }
 
+  /// `My Conversations`
+  String get myConversations {
+    return Intl.message(
+      'My Conversations',
+      name: 'myConversations',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Online`
   String get online {
     return Intl.message(

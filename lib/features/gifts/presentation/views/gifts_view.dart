@@ -51,7 +51,7 @@ class GiftsView extends StatelessWidget {
                       ),
                     ),
                     hGap100,
-                    const CarouselServiceWidget(),
+                    //const CarouselServiceWidget(),
                     hGap35,
                   ],
                 ),

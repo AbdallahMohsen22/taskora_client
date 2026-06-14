@@ -1,9 +1,12 @@
 import 'dart:async';
 
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:taskora/core/dependency_injection/injector.dart';
 import 'package:taskora/core/utils/logger.dart';
+import 'package:taskora/features/auctions/data/models/place_bid_request_body.dart';
+import 'package:taskora/features/auctions/data/models/place_bid_response_model.dart';
 import 'package:taskora/features/auctions/data/repositories/auctions_repository.dart';
 import 'package:taskora/features/auctions/presentation/cubits/auction_details_state.dart';
 
@@ -46,6 +49,55 @@ class AuctionDetailsCubit extends Cubit<AuctionDetailsState> {
 
   void refreshAuctionDetails(int auctionId) {
     loadAuctionDetails(auctionId);
+  }
+
+  Future<PlaceBidResponseModel> placeBid(int auctionId, int amount) async {
+    try {
+      final response = await _auctionsRepository.placeBid(
+        auctionId,
+        PlaceBidRequestBody(amount: amount),
+      );
+      if (response.success) {
+        refreshAuctionDetails(auctionId);
+      }
+      return response;
+    } catch (e) {
+      if (e is DioException && e.response?.data != null) {
+        try {
+          final data = e.response!.data;
+          if (data is Map<String, dynamic>) {
+            return PlaceBidResponseModel.fromJson(data);
+          }
+        } catch (_) {}
+      }
+      return PlaceBidResponseModel(
+        success: false,
+        message: e.toString(),
+      );
+    }
+  }
+
+  Future<PlaceBidResponseModel> buyNow(int auctionId) async {
+    try {
+      final response = await _auctionsRepository.buyNow(auctionId);
+      if (response.success) {
+        refreshAuctionDetails(auctionId);
+      }
+      return response;
+    } catch (e) {
+      if (e is DioException && e.response?.data != null) {
+        try {
+          final data = e.response!.data;
+          if (data is Map<String, dynamic>) {
+            return PlaceBidResponseModel.fromJson(data);
+          }
+        } catch (_) {}
+      }
+      return PlaceBidResponseModel(
+        success: false,
+        message: e.toString(),
+      );
+    }
   }
 
   Future<void> _incrementViewsNumber(int productId) async {

@@ -79,8 +79,11 @@ class ApiConstants {
   static const getAllAuctionsEndPoint = "v1/auctions";
   static const getOneAuctionEndPoint = "v1/auctions/{auctionId}";
   static const updateAuctionEndPoint = "v1/auctions/{auctionId}";
-  static const placeBidEndPoint = "v1/auctiones/{auctionId}/place-bid";
-  static const auctionBuyNowEndPoint = "v1/auctiones/{auctionId}/buy-now";
+  static const auctionBuyNowEndPoint =
+      "v1/auctiones/{auctionId}/buy-now"; //post
+  static const placeBidEndPoint = "v1/auctiones/{auctionId}/place-bid"; //post
+  static const auctionAcceptBidEndPoint =
+      "v1/auctiones/{auctionId}/bids"; //get all bids for the auction
   static const userReceiveAuctionEndPoint = "v1/auctiones/{auctionId}/received";
 
   /// Wallet
