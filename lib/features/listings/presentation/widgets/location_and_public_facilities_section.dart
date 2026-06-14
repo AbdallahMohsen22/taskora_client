@@ -106,25 +106,12 @@ class LocationAndPublicFacilitiesSection extends StatelessWidget {
                   ),
                   wGap10,
                   Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          _formatLocation(),
-                          style: CustomTextStyle.kTextStyleF14.copyWith(
-                            fontWeight: FontWeight.w600,
-                            color: AppColors.primaryBlue,
-                          ),
-                        ),
-                        SizedBox(height: 2.h),
-                        Text(
-                          context.tr.view_on_map,
-                          style: CustomTextStyle.kTextStyleF12.copyWith(
-                            fontWeight: FontWeight.w400,
-                            color: AppColors.grey.shade600,
-                          ),
-                        ),
-                      ],
+                    child: Text(
+                      context.tr.view_on_map,
+                      style: CustomTextStyle.kTextStyleF12.copyWith(
+                        fontWeight: FontWeight.w400,
+                        color: AppColors.grey.shade600,
+                      ),
                     ),
                   ),
                   Icon(

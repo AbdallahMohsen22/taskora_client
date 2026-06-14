@@ -2,22 +2,25 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:taskora/core/config/service_tabs_configs.dart';
+import 'package:taskora/core/dependency_injection/injector.dart';
+import 'package:taskora/core/extensions/context_extensions.dart';
 import 'package:taskora/core/extensions/localization_extension.dart';
 import 'package:taskora/core/helpers/location_provider.dart';
 import 'package:taskora/core/shared/widgets/custom_sliver_app_bar.dart';
 import 'package:taskora/core/shared/widgets/gaps.dart';
 import 'package:taskora/core/theme/app_colors.dart';
 import 'package:taskora/core/theme/app_text_styles.dart';
-
+import 'package:taskora/features/cart/presentation/cubits/cart_cubit.dart';
+import 'package:taskora/core/router/routes.dart';
 import 'package:taskora/features/main/home/data/models/categories_response_model.dart';
 import 'package:taskora/features/main/home/data/models/technical_service_model.dart';
+import 'package:taskora/features/main/home/data/repositories/categories_repository.dart';
 import 'package:taskora/features/main/home/presentation/cubits/categories_cubit.dart';
 import 'package:taskora/features/main/home/presentation/cubits/categories_state.dart';
 import 'package:taskora/features/main/home/presentation/widgets/carousel_service_widget.dart';
+import 'package:taskora/features/services/data/models/get_service_types_response_model.dart';
+import 'package:taskora/features/services/presentation/cubits/service_types_cubit.dart';
 import 'package:taskora/features/services/presentation/widgets/service_list_item.dart';
-import 'package:taskora/features/cart/presentation/cubits/cart_cubit.dart';
-import 'package:taskora/core/router/routes.dart';
-import 'package:taskora/core/extensions/context_extensions.dart';
 
 class ServicesPage extends StatefulWidget {
   const ServicesPage({this.category, this.technicalService, super.key});
@@ -32,6 +35,10 @@ class _ServicesPageState extends State<ServicesPage>
     with SingleTickerProviderStateMixin {
   TabController? _tabController;
   late List<String> tabsKeys;
+
+  // Service type filtering
+  late final ServiceTypesCubit _serviceTypesCubit;
+  int? _selectedServiceTypeId; // null = "All"
 
   @override
   void didChangeDependencies() {
@@ -58,11 +65,15 @@ class _ServicesPageState extends State<ServicesPage>
   @override
   void initState() {
     super.initState();
+    _serviceTypesCubit = ServiceTypesCubit(di<CategoriesRepository>());
+
     if (widget.category != null && widget.category!.id != null) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         context.read<CategoriesCubit>().getServicesByCategoryId(
           widget.category!.id!,
         );
+        // Load service types for this category
+        _serviceTypesCubit.getServiceTypes(widget.category!.id!);
       });
     }
   }
@@ -70,48 +81,53 @@ class _ServicesPageState extends State<ServicesPage>
   @override
   void dispose() {
     _tabController?.dispose();
+    _serviceTypesCubit.close();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: SafeArea(
-        child: Stack(
-          children: [
-            NestedScrollView(
-              headerSliverBuilder: (context, innerBoxIsScrolled) => [
-                CustomSliverAppBar(
-                  locationFuture: LocationProvider.getLocation(),
-                ),
-                SliverToBoxAdapter(child: hGap20),
+    return BlocProvider.value(
+      value: _serviceTypesCubit,
+      child: Scaffold(
+        body: SafeArea(
+          child: Stack(
+            children: [
+              NestedScrollView(
+                headerSliverBuilder: (context, innerBoxIsScrolled) => [
+                  CustomSliverAppBar(
+                    locationFuture: LocationProvider.getLocation(),
+                  ),
+                  SliverToBoxAdapter(child: hGap20),
 
-                SliverToBoxAdapter(
-                  child: Center(
-                    child: Text(
-                      context.tr.choose_service,
-                      style: CustomTextStyle.kTextStyleF14.copyWith(
-                        fontWeight: FontWeight.w400,
+                  SliverToBoxAdapter(
+                    child: Center(
+                      child: Text(
+                        context.tr.choose_service,
+                        style: CustomTextStyle.kTextStyleF14.copyWith(
+                          fontWeight: FontWeight.w400,
+                        ),
                       ),
                     ),
                   ),
-                ),
 
-                SliverToBoxAdapter(child: hGap20),
+                  SliverToBoxAdapter(child: hGap20),
 
-                // Categories Row
-                if (widget.technicalService != null || widget.category != null)
-                  SliverToBoxAdapter(
-                    child: _buildCategoriesList(),
-                  ),
-                SliverToBoxAdapter(child: hGap20),
-              ],
-              body: widget.category != null
-                  ? _buildCategoryServicesBody()
-                  : _buildTechnicalServicesBody(),
-            ),
-            _buildViewCartButton(),
-          ],
+                  // Categories/ServiceTypes Row
+                  if (widget.technicalService != null ||
+                      widget.category != null)
+                    SliverToBoxAdapter(
+                      child: _buildCategoriesList(),
+                    ),
+                  SliverToBoxAdapter(child: hGap20),
+                ],
+                body: widget.category != null
+                    ? _buildCategoryServicesBody()
+                    : _buildTechnicalServicesBody(),
+              ),
+              _buildViewCartButton(),
+            ],
+          ),
         ),
       ),
     );
@@ -120,29 +136,67 @@ class _ServicesPageState extends State<ServicesPage>
   Widget _buildCategoriesList() {
     return SizedBox(
       height: 45.h,
-      child: ListView(
-        scrollDirection: Axis.horizontal,
-        padding: EdgeInsets.symmetric(horizontal: 16.w),
-        children: [
-          // Search Icon
-          _buildSearchIcon(),
-          wGap10,
-          if (widget.technicalService != null)
-            ...List.generate(tabsKeys.length, (index) {
-              final isSelected = _tabController!.index == index;
-              final key = tabsKeys[index];
-              return _buildCategoryChip(
-                label: translateServiceKey(context, key),
-                isSelected: isSelected,
-                onTap: () {
-                  _tabController!.index = index;
-                  setState(() {});
-                },
-              );
-            }),
-        ],
+      child: BlocBuilder<ServiceTypesCubit, ServiceTypesState>(
+        builder: (context, typesState) {
+          final serviceTypes = typesState is ServiceTypesLoadedState
+              ? typesState.serviceTypes
+              : <ServiceTypeItem>[];
+
+          return ListView(
+            scrollDirection: Axis.horizontal,
+            padding: EdgeInsets.symmetric(horizontal: 16.w),
+            children: [
+              // Search Icon
+              _buildSearchIcon(),
+              wGap10,
+
+              // Service Type chips (only for category-based navigation)
+              if (widget.category != null && serviceTypes.isNotEmpty) ...[
+                // "All" chip
+                _buildServiceTypeChip(
+                  label: _allLabel(),
+                  isSelected: _selectedServiceTypeId == null,
+                  onTap: () => setState(() => _selectedServiceTypeId = null),
+                ),
+                // Dynamic type chips
+                ...serviceTypes.map((type) {
+                  final isArabic =
+                      Localizations.localeOf(context).languageCode == 'ar';
+                  final label =
+                      isArabic ? (type.nameAr ?? '') : (type.nameEn ?? '');
+                  return _buildServiceTypeChip(
+                    label: label,
+                    isSelected: _selectedServiceTypeId == type.id,
+                    onTap: () =>
+                        setState(() => _selectedServiceTypeId = type.id),
+                  );
+                }),
+              ],
+
+              // Technical service tabs (unchanged)
+              if (widget.technicalService != null)
+                ...List.generate(tabsKeys.length, (index) {
+                  final isSelected = _tabController!.index == index;
+                  final key = tabsKeys[index];
+                  return _buildCategoryChip(
+                    label: translateServiceKey(context, key),
+                    isSelected: isSelected,
+                    onTap: () {
+                      _tabController!.index = index;
+                      setState(() {});
+                    },
+                  );
+                }),
+            ],
+          );
+        },
       ),
     );
+  }
+
+  String _allLabel() {
+    final isArabic = Localizations.localeOf(context).languageCode == 'ar';
+    return isArabic ? 'الكل' : 'All';
   }
 
   Widget _buildSearchIcon() {
@@ -159,6 +213,45 @@ class _ServicesPageState extends State<ServicesPage>
         onPressed: () {
           context.pushNamed(Routes.search);
         },
+      ),
+    );
+  }
+
+  Widget _buildServiceTypeChip({
+    required String label,
+    required bool isSelected,
+    required VoidCallback onTap,
+  }) {
+    return GestureDetector(
+      onTap: onTap,
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 200),
+        margin: EdgeInsets.only(right: 8.w),
+        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
+        decoration: BoxDecoration(
+          color: isSelected ? AppColors.primaryBlue : AppColors.white,
+          borderRadius: BorderRadius.circular(12.r),
+          border: Border.all(
+            color:
+                isSelected ? AppColors.primaryBlue : AppColors.grey.shade300,
+          ),
+          boxShadow: isSelected
+              ? [
+                  BoxShadow(
+                    color: AppColors.primaryBlue.withValues(alpha: 0.25),
+                    blurRadius: 8,
+                    offset: const Offset(0, 3),
+                  ),
+                ]
+              : [],
+        ),
+        child: Text(
+          label,
+          style: CustomTextStyle.kTextStyleF12.copyWith(
+            fontWeight: isSelected ? FontWeight.w600 : FontWeight.w400,
+            color: isSelected ? AppColors.white : AppColors.grey,
+          ),
+        ),
       ),
     );
   }
@@ -339,7 +432,19 @@ class _ServicesPageState extends State<ServicesPage>
         }
 
         if (state is ServicesByCategoryLoaded) {
-          if (state.services.isEmpty) {
+          final isArabic =
+              Localizations.localeOf(context).languageCode == 'ar';
+
+          // Filter services by selected type if any
+          final services = _selectedServiceTypeId == null
+              ? state.services
+              : state.services
+                    .where(
+                      (s) => s.serviceTypeId == _selectedServiceTypeId,
+                    )
+                    .toList();
+
+          if (services.isEmpty) {
             return Center(
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
@@ -365,11 +470,8 @@ class _ServicesPageState extends State<ServicesPage>
           return ListView(
             padding: EdgeInsets.all(16.w),
             children: [
-              ...state.services.map(
+              ...services.map(
                 (service) {
-                  // Convert ServiceItemModel to Map<String, String> format
-                  final isArabic =
-                      Localizations.localeOf(context).languageCode == 'ar';
                   final serviceMap = <String, String>{
                     'title': isArabic
                         ? (service.nameAr ?? service.nameEn ?? '')

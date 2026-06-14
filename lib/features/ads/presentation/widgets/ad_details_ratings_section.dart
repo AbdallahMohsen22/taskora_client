@@ -1,3 +1,4 @@
+import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -104,8 +105,8 @@ class _AdDetailsRatingsSectionState extends State<AdDetailsRatingsSection> {
                 if (widget.productId != null) {
                   try {
                     context.read<AdDetailsCubit>().refreshAdvertisementDetails(
-                          widget.productId!,
-                        );
+                      widget.productId!,
+                    );
                   } catch (e) {
                     // AdDetailsCubit might not be available in this context
                     // This is okay, the parent will handle the refresh
@@ -144,13 +145,13 @@ class _AdDetailsRatingsSectionState extends State<AdDetailsRatingsSection> {
               color: AppColors.primaryBlue,
             ),
           ),
-          hGap15,
+          /*hGap15,
           Text(
             context.tr.product_rating,
             style: CustomTextStyle.kTextStyleF14.copyWith(
               fontWeight: FontWeight.bold,
             ),
-          ),
+          ),*/
           // hGap20,
           // const RatingSummaryItem(),
           hGap20,
@@ -236,7 +237,7 @@ class _AdDetailsRatingsSectionState extends State<AdDetailsRatingsSection> {
             controller: _commentController,
             hint: context.tr.comment,
             stream: const Stream.empty(),
-            maxLines: 4,
+            //maxLines: 4,
             onChanged: (value) {
               setState(() {
                 _currentComment = value;
@@ -253,23 +254,29 @@ class _AdDetailsRatingsSectionState extends State<AdDetailsRatingsSection> {
                     final canSubmit =
                         _currentComment.trim().isNotEmpty && !isLoading;
 
-                    return ElevatedButton(
+                    return IconButton(
                       onPressed: canSubmit
                           ? () => _handleSubmit(context, productId)
                           : null,
-                      child: isLoading
+                      icon: isLoading
                           ? SizedBox(
                               width: 14.w,
                               height: 14.w,
                               child: const CircularProgressIndicator(
                                 strokeWidth: 2,
-                                color: AppColors.white,
+                                color: AppColors.primaryBlue,
                               ),
                             )
-                          : Text(
-                              context.tr.send,
-                              style: CustomTextStyle.kTextStyleF10.copyWith(
-                                color: AppColors.grey,
+                          : Transform.flip(
+                              flipX:
+                                  Directionality.of(context) ==
+                                  ui.TextDirection.rtl,
+                              child: Icon(
+                                Icons.send,
+                                color: canSubmit
+                                    ? AppColors.primaryBlue
+                                    : AppColors.grey.shade400,
+                                size: 20.sp,
                               ),
                             ),
                     );
@@ -283,8 +290,9 @@ class _AdDetailsRatingsSectionState extends State<AdDetailsRatingsSection> {
           /// Reviews section
           Text(
             context.tr.reviews,
-            style: CustomTextStyle.kTextStyleF14.copyWith(
-              fontWeight: FontWeight.bold,
+            style: CustomTextStyle.kTextStyleF18.copyWith(
+              fontWeight: FontWeight.w700,
+              color: AppColors.primaryBlue,
             ),
           ),
           hGap25,
@@ -296,7 +304,9 @@ class _AdDetailsRatingsSectionState extends State<AdDetailsRatingsSection> {
           if (widget.reviews != null && widget.reviews!.isNotEmpty)
             Column(
               children: [
-                ...widget.reviews!.take(3).map(
+                ...widget.reviews!
+                    .take(3)
+                    .map(
                       (review) => Padding(
                         padding: const EdgeInsets.only(bottom: 15),
                         child: ReviewItem(
@@ -370,7 +380,7 @@ class _AdDetailsRatingsSectionState extends State<AdDetailsRatingsSection> {
             controller: _reviewController,
             hint: context.tr.review,
             stream: const Stream.empty(),
-            maxLines: 4,
+            //maxLines: 4,
             onChanged: (value) {
               setState(() {
                 _currentReview = value;
@@ -389,23 +399,29 @@ class _AdDetailsRatingsSectionState extends State<AdDetailsRatingsSection> {
                         _currentReview.trim().isNotEmpty &&
                         !isLoading;
 
-                    return ElevatedButton(
+                    return IconButton(
                       onPressed: canSubmit
                           ? () => _handleReviewSubmit(context, productId)
                           : null,
-                      child: isLoading
+                      icon: isLoading
                           ? SizedBox(
                               width: 14.w,
                               height: 14.w,
                               child: const CircularProgressIndicator(
                                 strokeWidth: 2,
-                                color: AppColors.white,
+                                color: AppColors.primaryBlue,
                               ),
                             )
-                          : Text(
-                              context.tr.send,
-                              style: CustomTextStyle.kTextStyleF10.copyWith(
-                                color: AppColors.grey,
+                          : Transform.flip(
+                              flipX:
+                                  Directionality.of(context) ==
+                                  ui.TextDirection.rtl,
+                              child: Icon(
+                                Icons.send,
+                                color: canSubmit
+                                    ? AppColors.primaryBlue
+                                    : AppColors.grey.shade400,
+                                size: 20.sp,
                               ),
                             ),
                     );
@@ -415,7 +431,7 @@ class _AdDetailsRatingsSectionState extends State<AdDetailsRatingsSection> {
             ),
           ),
           hGap25,
-          const CarouselServiceWidget(),
+          //const CarouselServiceWidget(),
           hGap25,
         ],
       ),
@@ -470,7 +486,9 @@ class _AdDetailsRatingsSectionState extends State<AdDetailsRatingsSection> {
           borderRadius: BorderRadius.circular(16.r),
         ),
         child: Container(
-          constraints: BoxConstraints(maxHeight: MediaQuery.of(context).size.height * 0.8),
+          constraints: BoxConstraints(
+            maxHeight: MediaQuery.of(context).size.height * 0.8,
+          ),
           padding: EdgeInsets.all(16.w),
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -531,7 +549,9 @@ class _AdDetailsRatingsSectionState extends State<AdDetailsRatingsSection> {
           borderRadius: BorderRadius.circular(16.r),
         ),
         child: Container(
-          constraints: BoxConstraints(maxHeight: MediaQuery.of(context).size.height * 0.8),
+          constraints: BoxConstraints(
+            maxHeight: MediaQuery.of(context).size.height * 0.8,
+          ),
           padding: EdgeInsets.all(16.w),
           child: Column(
             mainAxisSize: MainAxisSize.min,

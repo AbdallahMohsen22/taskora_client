@@ -6414,6 +6414,286 @@ class S {
       args: [],
     );
   }
+
+  /// `Please select a category`
+  String get please_select_category {
+    return Intl.message(
+      'Please select a category',
+      name: 'please_select_category',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please enter a title`
+  String get please_enter_title {
+    return Intl.message(
+      'Please enter a title',
+      name: 'please_enter_title',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please enter a short description`
+  String get please_enter_short_description {
+    return Intl.message(
+      'Please enter a short description',
+      name: 'please_enter_short_description',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please enter a description`
+  String get please_enter_description {
+    return Intl.message(
+      'Please enter a description',
+      name: 'please_enter_description',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Failed to get location: {error}`
+  String failed_to_get_location(Object error) {
+    return Intl.message(
+      'Failed to get location: $error',
+      name: 'failed_to_get_location',
+      desc: '',
+      args: [error],
+    );
+  }
+
+  /// `Failed to pick images: {error}`
+  String failed_to_pick_images(Object error) {
+    return Intl.message(
+      'Failed to pick images: $error',
+      name: 'failed_to_pick_images',
+      desc: '',
+      args: [error],
+    );
+  }
+
+  /// `Failed to pick video: {error}`
+  String failed_to_pick_video(Object error) {
+    return Intl.message(
+      'Failed to pick video: $error',
+      name: 'failed_to_pick_video',
+      desc: '',
+      args: [error],
+    );
+  }
+
+  /// `Please select at least one image`
+  String get please_select_at_least_one_image {
+    return Intl.message(
+      'Please select at least one image',
+      name: 'please_select_at_least_one_image',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please agree to terms and conditions`
+  String get please_agree_to_terms {
+    return Intl.message(
+      'Please agree to terms and conditions',
+      name: 'please_agree_to_terms',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please wait for location to load`
+  String get please_wait_for_location_to_load {
+    return Intl.message(
+      'Please wait for location to load',
+      name: 'please_wait_for_location_to_load',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please complete step 1 first`
+  String get please_complete_step1 {
+    return Intl.message(
+      'Please complete step 1 first',
+      name: 'please_complete_step1',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please enter a price`
+  String get please_enter_price {
+    return Intl.message(
+      'Please enter a price',
+      name: 'please_enter_price',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please enter minimum increase`
+  String get please_enter_minimum_increase {
+    return Intl.message(
+      'Please enter minimum increase',
+      name: 'please_enter_minimum_increase',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please select a start date`
+  String get please_select_start_date {
+    return Intl.message(
+      'Please select a start date',
+      name: 'please_select_start_date',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please select an end date`
+  String get please_select_end_date {
+    return Intl.message(
+      'Please select an end date',
+      name: 'please_select_end_date',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `End date must be greater than or equal to start date`
+  String get end_date_greater_than_or_equal_to_start_date {
+    return Intl.message(
+      'End date must be greater than or equal to start date',
+      name: 'end_date_greater_than_or_equal_to_start_date',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please select a start time`
+  String get please_select_start_time {
+    return Intl.message(
+      'Please select a start time',
+      name: 'please_select_start_time',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please select an end time`
+  String get please_select_end_time {
+    return Intl.message(
+      'Please select an end time',
+      name: 'please_select_end_time',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `End time must be after start time`
+  String get end_time_must_be_after_start_time {
+    return Intl.message(
+      'End time must be after start time',
+      name: 'end_time_must_be_after_start_time',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Select Branch`
+  String get select_branch {
+    return Intl.message(
+      'Select Branch',
+      name: 'select_branch',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please select a branch from the map to proceed`
+  String get please_select_branch {
+    return Intl.message(
+      'Please select a branch from the map to proceed',
+      name: 'please_select_branch',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Branch`
+  String get branch {
+    return Intl.message(
+      'Branch',
+      name: 'branch',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Order Type`
+  String get order_type {
+    return Intl.message(
+      'Order Type',
+      name: 'order_type',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Technician Priced`
+  String get technician_priced {
+    return Intl.message(
+      'Technician Priced',
+      name: 'technician_priced',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Fixed Price`
+  String get priced_service {
+    return Intl.message(
+      'Fixed Price',
+      name: 'priced_service',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Order Date`
+  String get order_date {
+    return Intl.message(
+      'Order Date',
+      name: 'order_date',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Cash`
+  String get cash {
+    return Intl.message(
+      'Cash',
+      name: 'cash',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Online`
+  String get online {
+    return Intl.message(
+      'Online',
+      name: 'online',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

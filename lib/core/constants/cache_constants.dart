@@ -8,7 +8,7 @@ class CacheConstants {
   static const String fcmToken = "fcmToken";
   static const String currentUser = "currentUser";
   static const String userBoxName = "userBox";
-  static const String userLocation = "userLocation";
+  static const String userLocation = "userLocation_v2";
   static const String appLang = "app_lang";
   static const String isWashingCarsService = "isWashingCarsService";
   static const String selectedLocation = "selectedLocation";

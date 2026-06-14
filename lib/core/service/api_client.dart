@@ -24,6 +24,7 @@ import 'package:taskora/features/auth/verify_account/data/models/resend_otp_requ
 import 'package:taskora/features/auth/verify_account/data/models/resend_otp_response_model.dart';
 import 'package:taskora/features/auth/verify_account/data/models/verify_account_request_model.dart';
 import 'package:taskora/features/auth/verify_account/data/models/verify_account_response_model.dart';
+import 'package:taskora/features/booking/data/models/get_branches_response_model.dart';
 import 'package:taskora/features/booking/data/models/review_order_request_model.dart';
 import 'package:taskora/features/booking/data/models/review_order_response_model.dart';
 import 'package:taskora/features/comments/data/models/delete_comment_response_model.dart';
@@ -60,10 +61,17 @@ import 'package:taskora/features/pages/data/models/send_message_response_model.d
 import 'package:taskora/features/service_details/data/models/additional_services_response_model.dart';
 import 'package:taskora/features/service_details/data/models/services_details_response_model.dart';
 import 'package:taskora/features/services/data/models/get_all_services_response_model.dart';
+import 'package:taskora/features/services/data/models/get_service_types_response_model.dart';
 import 'package:taskora/features/sliders/data/models/sliders_response_model.dart';
 import 'package:taskora/features/wallet/data/models/charge_wallet_request_body.dart';
 import 'package:taskora/features/wallet/data/models/charge_wallet_response_model.dart';
 import 'package:taskora/features/wallet/data/models/get_balance_response_model.dart';
+import 'package:taskora/features/chat/data/models/start_chat_response_model.dart';
+import 'package:taskora/features/chat/data/models/start_chat_request_body.dart';
+import 'package:taskora/features/chat/data/models/get_messages_response_model.dart';
+import 'package:taskora/features/chat/data/models/send_message_response_model.dart';
+import 'package:taskora/features/chat/data/models/send_message_request_body.dart';
+import 'package:taskora/features/chat/data/models/get_my_chats_response_model.dart';
 
 part 'api_client.g.dart';
 
@@ -125,6 +133,11 @@ abstract class ApiClient {
 
   @GET(ApiConstants.getAllServicesEndPoint)
   Future<GetAllServicesResponseModel> getAllServices();
+
+  @GET(ApiConstants.getServiceTypesEndPoint)
+  Future<GetServiceTypesResponseModel> getServiceTypes(
+    @Path('categoryId') int categoryId,
+  );
 
   @GET(ApiConstants.additionalServicesEndPoint)
   Future<AdditionalServicesResponseModel> getAdditionalServices(
@@ -320,4 +333,33 @@ abstract class ApiClient {
   Future<ChargeWalletResponseModel> chargeWallet(
     @Body() ChargeWalletRequestBody chargeWalletRequestBody,
   );
+
+  @GET(ApiConstants.getBranchesEndPoint)
+  Future<GetBranchesResponseModel> getBranches();
+
+  /// Private Chats
+  @POST(ApiConstants.startPrivateChatEndPoint)
+  Future<StartChatResponseModel> startPrivateChat(
+    @Body() StartChatRequestBody body,
+  );
+
+  @GET(ApiConstants.getMessagesChatEndPoint)
+  Future<GetMessagesResponseModel> getChatMessages(
+    @Path('chat_id') int chatId,
+    @Query('page') int? page,
+  );
+
+  @POST(ApiConstants.sendMessagesChatEndPoint)
+  Future<SendChatMessageResponseModel> sendChatMessage(
+    @Path('chat_id') int chatId,
+    @Body() SendChatMessageRequestBody body,
+  );
+
+  @PATCH(ApiConstants.readMessagesChatEndPoint)
+  Future<dynamic> readMessages(
+    @Path('chat_id') int chatId,
+  );
+
+  @GET(ApiConstants.getMyChatsEndPoint)
+  Future<GetMyChatsResponseModel> getMyChats();
 }

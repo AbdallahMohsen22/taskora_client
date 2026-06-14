@@ -79,6 +79,7 @@ class ServiceItemModel {
     this.descriptionEn,
     this.image,
     this.categoryId,
+    this.serviceTypeId,
     this.createdAt,
     this.updatedAt,
   });
@@ -100,6 +101,8 @@ class ServiceItemModel {
   final String? image;
   @JsonKey(name: 'category_id')
   final int? categoryId;
+  @JsonKey(name: 'service_type_id')
+  final int? serviceTypeId;
   @JsonKey(name: 'created_at')
   final String? createdAt;
   @JsonKey(name: 'updated_at')

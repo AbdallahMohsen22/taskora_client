@@ -52,9 +52,7 @@ class _AuctionsCommentsSectionState extends State<AuctionsCommentsSection> {
             _currentComment = '';
           });
           FocusScope.of(context).unfocus();
-          context
-              .read<CommentsCubit>()
-              .refresh(widget.productId);
+          context.read<CommentsCubit>().refresh(widget.productId);
           context.scaffoldMessenger.showSnackBar(
             SnackBar(content: Text(context.tr.operation_done_successfully)),
           );
@@ -75,13 +73,13 @@ class _AuctionsCommentsSectionState extends State<AuctionsCommentsSection> {
               color: AppColors.primaryBlue,
             ),
           ),
-          hGap15,
+          /*hGap15,
           Text(
             context.tr.most_prominent_comments,
             style: CustomTextStyle.kTextStyleF12.copyWith(
               fontWeight: FontWeight.bold,
             ),
-          ),
+          ),*/
           hGap15,
           BlocBuilder<CommentsCubit, CommentsState>(
             builder: (context, state) {
@@ -100,9 +98,9 @@ class _AuctionsCommentsSectionState extends State<AuctionsCommentsSection> {
                       ),
                     ),
                     TextButton(
-                      onPressed: () => context
-                          .read<CommentsCubit>()
-                          .refresh(widget.productId),
+                      onPressed: () => context.read<CommentsCubit>().refresh(
+                        widget.productId,
+                      ),
                       child: const Text('Retry'),
                     ),
                   ],
@@ -155,7 +153,7 @@ class _AuctionsCommentsSectionState extends State<AuctionsCommentsSection> {
             controller: _commentController,
             hint: context.tr.comment,
             stream: const Stream.empty(),
-            maxLines: 4,
+            //maxLines: 4,
             onChanged: (value) {
               setState(() {
                 _currentComment = value;
@@ -172,23 +170,29 @@ class _AuctionsCommentsSectionState extends State<AuctionsCommentsSection> {
                     final canSubmit =
                         _currentComment.trim().isNotEmpty && !isLoading;
 
-                    return ElevatedButton(
+                    return IconButton(
                       onPressed: canSubmit
                           ? () => _submitComment(context)
                           : null,
-                      child: isLoading
+                      icon: isLoading
                           ? SizedBox(
                               width: 14.w,
                               height: 14.w,
                               child: const CircularProgressIndicator(
                                 strokeWidth: 2,
-                                color: AppColors.white,
+                                color: AppColors.primaryBlue,
                               ),
                             )
-                          : Text(
-                              context.tr.send,
-                              style: CustomTextStyle.kTextStyleF10.copyWith(
-                                color: AppColors.white,
+                          : Transform.flip(
+                              flipX:
+                                  Directionality.of(context) ==
+                                  TextDirection.rtl,
+                              child: Icon(
+                                Icons.send,
+                                color: canSubmit
+                                    ? AppColors.primaryBlue
+                                    : AppColors.grey.shade400,
+                                size: 20.sp,
                               ),
                             ),
                     );
@@ -207,9 +211,9 @@ class _AuctionsCommentsSectionState extends State<AuctionsCommentsSection> {
     if (text.isEmpty) return;
 
     context.read<PostCommentCubit>().submit(
-          productId: widget.productId,
-          comment: text,
-        );
+      productId: widget.productId,
+      comment: text,
+    );
   }
 
   void _showAllCommentsDialog(

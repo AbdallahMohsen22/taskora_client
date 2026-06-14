@@ -45,7 +45,7 @@ class _AuctionGridItemState extends State<AuctionGridItem> {
         return ConstrainedBox(
           constraints: BoxConstraints(
             maxWidth: width * 0.65,
-            maxHeight: 320.h,
+            maxHeight: 240.h,
           ),
           child: GestureDetector(
             onTap: () {
@@ -56,7 +56,7 @@ class _AuctionGridItemState extends State<AuctionGridItem> {
             },
             child: Container(
               width: width * 0.65,
-              height: 320.h,
+              height: 240.h,
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(12.r),
                 color: AppColors.white,
@@ -71,7 +71,7 @@ class _AuctionGridItemState extends State<AuctionGridItem> {
               child: Column(
                 children: [
                   Container(
-                    height: 140.h,
+                    height: 110.h,
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.only(
                         topLeft: Radius.circular(12.r),
@@ -177,7 +177,7 @@ class _AuctionGridItemState extends State<AuctionGridItem> {
                     child: Padding(
                       padding: EdgeInsets.symmetric(
                         horizontal: 8.w,
-                        vertical: 8.h,
+                        vertical: 6.h,
                       ),
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
@@ -203,7 +203,7 @@ class _AuctionGridItemState extends State<AuctionGridItem> {
                               overflow: TextOverflow.ellipsis,
                             ),
                           ),
-                          SizedBox(height: 4.h),
+                          const Spacer(),
                           Row(
                             children: [
                               Text(
@@ -222,7 +222,7 @@ class _AuctionGridItemState extends State<AuctionGridItem> {
                               ),
                             ],
                           ),
-                          SizedBox(height: 6.h),
+                          SizedBox(height: 2.h),
                           Row(
                             children: [
                               Text(
@@ -244,7 +244,7 @@ class _AuctionGridItemState extends State<AuctionGridItem> {
                               ),
                             ],
                           ),
-                          SizedBox(height: 4.h),
+                          SizedBox(height: 2.h),
                           Row(
                             children: [
                               Flexible(
@@ -281,7 +281,7 @@ class _AuctionGridItemState extends State<AuctionGridItem> {
                         );
                       },
                       child: Container(
-                        height: 35.h,
+                        height: 26.h,
                         width: double.infinity,
                         alignment: Alignment.center,
                         decoration: BoxDecoration(

@@ -65,7 +65,7 @@ class _AdGridItemState extends State<AdGridItem> {
         return ConstrainedBox(
           constraints: BoxConstraints(
             maxWidth: width,
-            maxHeight: 280.h,
+            maxHeight: 220.h,
           ),
           child: GestureDetector(
             onTap: () {
@@ -78,7 +78,7 @@ class _AdGridItemState extends State<AdGridItem> {
             },
             child: Container(
               width: width * 0.65,
-              height: 280.h,
+              height: 220.h,
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(12.r),
                 color: AppColors.white,
@@ -93,7 +93,7 @@ class _AdGridItemState extends State<AdGridItem> {
               child: Column(
                 children: [
                   Container(
-                    height: 120.h,
+                    height: 100.h,
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.only(
                         topLeft: Radius.circular(12.r),
@@ -104,8 +104,9 @@ class _AdGridItemState extends State<AdGridItem> {
                       children: [
                         Positioned.fill(
                           child: ClipRRect(
-                            borderRadius: BorderRadius.all(
-                              Radius.circular(5.r),
+                            borderRadius: BorderRadius.only(
+                              topLeft: Radius.circular(12.r),
+                              topRight: Radius.circular(12.r),
                             ),
                             child: imageUrl.isNotEmpty
                                 ? CachedNetworkImage(
@@ -194,7 +195,7 @@ class _AdGridItemState extends State<AdGridItem> {
                     child: Padding(
                       padding: EdgeInsets.symmetric(
                         horizontal: 8.w,
-                        vertical: 8.h,
+                        vertical: 6.h,
                       ),
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
@@ -222,7 +223,7 @@ class _AdGridItemState extends State<AdGridItem> {
                               overflow: TextOverflow.ellipsis,
                             ),
                           ),
-                          SizedBox(height: 10.h),
+                          const Spacer(),
                           Text(
                             _formatPrice(widget.advertisement.price),
                             style: CustomTextStyle.kTextStyleF11.copyWith(
@@ -252,7 +253,7 @@ class _AdGridItemState extends State<AdGridItem> {
                         }
                       },
                       child: Container(
-                        height: 35.h,
+                        height: 26.h,
                         width: double.infinity,
                         alignment: Alignment.center,
                         decoration: BoxDecoration(

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:taskora/core/dependency_injection/injector.dart';
 import 'package:taskora/core/extensions/context_extensions.dart';
 import 'package:taskora/core/helpers/location_provider.dart';
 import 'package:taskora/core/router/routes.dart';
@@ -9,8 +10,10 @@ import 'package:taskora/core/shared/widgets/gaps.dart';
 import 'package:taskora/core/utils/dimensions.dart';
 import 'package:taskora/core/utils/logger.dart';
 import 'package:taskora/features/booking/data/models/booking_data.dart';
+import 'package:taskora/features/booking/presentation/cubits/branches_cubit.dart';
+import 'package:taskora/features/booking/presentation/cubits/branches_state.dart';
 import 'package:taskora/features/booking/presentation/widgets/booking_step_header.dart';
-import 'package:taskora/features/location/presentation/widgets/google_maps/google_maps_widget.dart';
+import 'package:taskora/features/booking/presentation/widgets/branches_map_widget.dart';
 import 'package:taskora/features/main/orders/presentation/cubits/create_order_cubit.dart';
 import 'package:taskora/features/main/orders/presentation/cubits/create_order_state.dart';
 import 'package:taskora/generated/l10n.dart';
@@ -83,84 +86,99 @@ class SecondStepBookingView extends StatelessWidget {
           },
         );
       },
-      child: Scaffold(
-        body: SafeArea(
-          child: CustomScrollView(
-            slivers: [
-              CustomSliverAppBar(
-                locationFuture: LocationProvider.getLocation(),
-              ),
-              SliverToBoxAdapter(
-                child: Padding(
-                  padding: EdgeInsets.symmetric(horizontal: Dimensions.p16.w),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      BookingStepHeader(
-                        currentStepTitle: context.tr.second_step,
-                        title: context.tr.select_location,
-                        currentStep: 1,
-                      ),
-                      const GoogleMapsWidget(),
-                      hGap100,
-                      Row(
-                        children: [
-                          TextButton(
-                            onPressed: () {
-                              Navigator.of(context).pop();
-                            },
-                            child: Text(context.tr.cancel),
-                          ),
-                          const Spacer(),
-                          Expanded(
-                            child: ElevatedButton(
-                              onPressed: () {
-                                final cubit = CreateOrderCubit.get(context);
-                                final selectedBranchId =
-                                    bookingData?.nearestBranchId ??
-                                    1; // Set from location selection
-                                cubit.setNearestBranchId(selectedBranchId);
+      child: BlocProvider(
+        create: (context) => di<BranchesCubit>()..getBranches(),
+        child: Scaffold(
+          body: SafeArea(
+            child: CustomScrollView(
+              slivers: [
+                CustomSliverAppBar(
+                  locationFuture: LocationProvider.getLocation(),
+                ),
+                SliverToBoxAdapter(
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(horizontal: Dimensions.p16.w),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        BookingStepHeader(
+                          currentStepTitle: context.tr.second_step,
+                          title: context.tr.select_branch,
+                          currentStep: 1,
+                        ),
+                        BranchesMapWidget(
+                          onBranchSelected: (branch) {
+                            // Can perform callbacks if necessary
+                          },
+                        ),
+                        hGap30,
+                        BlocBuilder<BranchesCubit, BranchesState>(
+                          builder: (context, branchesState) {
+                            final selectedBranchId = branchesState is BranchesLoaded
+                                ? branchesState.selectedBranchId
+                                : null;
+                            final isButtonActive = selectedBranchId != null;
 
-                                // Populate cubit with all booking data
-                                if (bookingData != null) {
-                                  cubit
-                                    ..setServiceId(bookingData.serviceId)
-                                    ..setItemNumber(bookingData.itemNumber)
-                                    ..setType(bookingData.type)
-                                    ..setPaymentMethod(
-                                      bookingData.paymentMethod ?? 'credit',
-                                    )
-                                    ..setIsScheduled(
-                                      bookingData.isScheduled ?? 0,
-                                    )
-                                    ..setStartDate(bookingData.startDate)
-                                    ..setStartTime(bookingData.startTime)
-                                    ..setOrderDetails(
-                                      bookingData.orderDetails,
-                                    )
-                                    ..setQuantity(bookingData.quantity)
-                                    ..setDiscountValue(
-                                      bookingData.discountValue,
-                                    );
-                                }
+                            return Row(
+                              children: [
+                                TextButton(
+                                  onPressed: () {
+                                    Navigator.of(context).pop();
+                                  },
+                                  child: Text(context.tr.cancel),
+                                ),
+                                const Spacer(),
+                                Expanded(
+                                  child: ElevatedButton(
+                                    onPressed: isButtonActive
+                                        ? () {
+                                            final cubit = CreateOrderCubit.get(context);
+                                            cubit.setNearestBranchId(selectedBranchId);
 
-                                logI(
-                                  'SecondStepBookingView: Creating order with branch ID: $selectedBranchId',
-                                );
-                                // Create the order - BlocListener will handle navigation to PaymentWebView
-                                cubit.createOrder();
-                              },
-                              child: Text(context.tr.complete_order),
-                            ),
-                          ),
-                        ],
-                      ),
-                      hGap35,
-                    ],
+                                            // Populate cubit with all booking data
+                                            if (bookingData != null) {
+                                              cubit
+                                                ..setServiceId(bookingData.serviceId)
+                                                ..setItemNumber(bookingData.itemNumber)
+                                                ..setType(bookingData.type)
+                                                ..setPaymentMethod(
+                                                  bookingData.paymentMethod ?? 'credit',
+                                                )
+                                                ..setIsScheduled(
+                                                  bookingData.isScheduled ?? 0,
+                                                )
+                                                ..setStartDate(bookingData.startDate)
+                                                ..setStartTime(bookingData.startTime)
+                                                ..setOrderDetails(
+                                                  bookingData.orderDetails,
+                                                )
+                                                ..setQuantity(bookingData.quantity)
+                                                ..setDiscountValue(
+                                                  bookingData.discountValue,
+                                                );
+                                            }
+
+                                            logI(
+                                              'SecondStepBookingView: Creating order with branch ID: $selectedBranchId',
+                                            );
+                                            // Create the order - BlocListener will handle navigation to PaymentWebView
+                                            cubit.createOrder();
+                                          }
+                                        : null,
+                                    child: Text(context.tr.complete_order),
+                                  ),
+                                ),
+                              ],
+                            );
+                          },
+                        ),
+                        hGap35,
+                      ],
+                    ),
                   ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),

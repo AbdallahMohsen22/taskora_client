@@ -18,6 +18,7 @@ class ListingTypeAdvantagesSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
+      width: double.infinity,
       padding: const EdgeInsets.symmetric(
         horizontal: Dimensions.p16,
         vertical: Dimensions.p16,

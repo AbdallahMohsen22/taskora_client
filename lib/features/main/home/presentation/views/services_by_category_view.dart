@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:taskora/core/shared/cubits/language_cubit/language_cubit.dart';
 import 'package:taskora/core/shared/cubits/language_cubit/language_state.dart';
 import 'package:taskora/core/shared/widgets/gaps.dart';
@@ -46,6 +47,20 @@ class _ServicesByCategoryViewState extends State<ServicesByCategoryView> {
             SliverAppBar(
               backgroundColor: Colors.white,
               elevation: 1,
+              leading: GestureDetector(
+                onTap: () => Navigator.of(context).pop(),
+                child: Transform.flip(
+                  flipX: Directionality.of(context) == TextDirection.ltr,
+                  child: Padding(
+                    padding: EdgeInsets.all(8.r),
+                    child: SvgPicture.asset(
+                      'assets/svgs/navigate_back.svg',
+                      width: 45.w,
+                      height: 45.h,
+                    ),
+                  ),
+                ),
+              ),
               title: BlocBuilder<LanguageCubit, LanguageState>(
                 builder: (context, languageState) {
                   final isArabic = languageState.locale.languageCode == 'ar';

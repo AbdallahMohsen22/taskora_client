@@ -1,5 +1,6 @@
 import 'package:taskora/features/main/home/data/models/categories_response_model.dart';
 import 'package:taskora/features/main/home/data/models/services_by_category_response_model.dart';
+import 'package:taskora/features/services/data/models/get_service_types_response_model.dart';
 
 abstract class CategoriesState {
   const CategoriesState();
@@ -49,3 +50,23 @@ class ServicesByCategoryError extends CategoriesState {
   final String message;
   final int categoryId;
 }
+
+class ServiceTypesLoading extends CategoriesState {
+  const ServiceTypesLoading();
+}
+
+class ServiceTypesLoaded extends CategoriesState {
+  const ServiceTypesLoaded({
+    required this.serviceTypes,
+    required this.categoryId,
+  });
+  final List<ServiceTypeItem> serviceTypes;
+  final int categoryId;
+}
+
+class ServiceTypesError extends CategoriesState {
+  const ServiceTypesError(this.message, this.categoryId);
+  final String message;
+  final int categoryId;
+}
+

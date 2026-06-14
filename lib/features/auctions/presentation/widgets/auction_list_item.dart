@@ -50,7 +50,7 @@ class _AuctionListItemState extends State<AuctionListItem> {
               );
             },
             child: Container(
-              height: 220.h,
+              height: 145.h,
               decoration: BoxDecoration(
                 color: AppColors.primaryBlue.withValues(alpha: 0.05),
                 borderRadius: BorderRadius.circular(12.r),
@@ -66,15 +66,15 @@ class _AuctionListItemState extends State<AuctionListItem> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   SizedBox(
-                    width: 150.w,
-                    height: 220.h,
+                    width: 145.w,
+                    height: 145.h,
                     child: Stack(
                       children: [
                         Positioned.fill(
                           child: ClipRRect(
-                            borderRadius: BorderRadius.only(
-                              topLeft: Radius.circular(12.r),
-                              bottomLeft: Radius.circular(12.r),
+                            borderRadius: BorderRadiusDirectional.only(
+                              topStart: Radius.circular(12.r),
+                              bottomStart: Radius.circular(12.r),
                             ),
                             child: widget.auction.imageUrl.startsWith('http')
                                 ? CachedNetworkImage(
@@ -99,9 +99,9 @@ class _AuctionListItemState extends State<AuctionListItem> {
                                   ),
                           ),
                         ),
-                        Positioned(
+                        PositionedDirectional(
                           top: 8.h,
-                          right: 8.w,
+                          start: 8.w,
                           child: Container(
                             padding: EdgeInsets.symmetric(
                               horizontal: 8.w,
@@ -141,7 +141,7 @@ class _AuctionListItemState extends State<AuctionListItem> {
                               Expanded(
                                 child: Text(
                                   widget.auction.title,
-                                  style: CustomTextStyle.kTextStyleF14.copyWith(
+                                  style: CustomTextStyle.kTextStyleF12.copyWith(
                                     fontWeight: FontWeight.w700,
                                     color: AppColors.black,
                                   ),
@@ -163,16 +163,16 @@ class _AuctionListItemState extends State<AuctionListItem> {
                                   isLiked
                                       ? Assets.svgsActiveHeart
                                       : Assets.svgsInactiveHeart,
-                                  width: 20.w,
-                                  height: 20.h,
+                                  width: 18.w,
+                                  height: 18.h,
                                 ),
                               ),
                             ],
                           ),
-                          SizedBox(height: 4.h),
+                          SizedBox(height: 2.h),
                           Text(
                             widget.auction.description,
-                            style: CustomTextStyle.kTextStyleF12.copyWith(
+                            style: CustomTextStyle.kTextStyleF10.copyWith(
                               color: AppColors.grey.shade600,
                             ),
                             maxLines: 1,
@@ -191,19 +191,19 @@ class _AuctionListItemState extends State<AuctionListItem> {
                               SizedBox(width: 6.w),
                               Text(
                                 widget.auction.priceAfterDiscount,
-                                style: CustomTextStyle.kTextStyleF12.copyWith(
+                                style: CustomTextStyle.kTextStyleF11.copyWith(
                                   fontWeight: FontWeight.bold,
                                   color: AppColors.primaryBlue,
                                 ),
                               ),
                             ],
                           ),
-                          SizedBox(height: 4.h),
+                          SizedBox(height: 2.h),
                           Row(
                             children: [
                               Text(
                                 context.tr.highest_bidder,
-                                style: CustomTextStyle.kTextStyleF10.copyWith(
+                                style: CustomTextStyle.kTextStyleF9.copyWith(
                                   color: AppColors.grey,
                                 ),
                               ),
@@ -211,7 +211,7 @@ class _AuctionListItemState extends State<AuctionListItem> {
                               Expanded(
                                 child: Text(
                                   widget.auction.highestBidName,
-                                  style: CustomTextStyle.kTextStyleF10.copyWith(
+                                  style: CustomTextStyle.kTextStyleF9.copyWith(
                                     fontWeight: FontWeight.bold,
                                     color: AppColors.primaryBlue,
                                   ),
@@ -221,7 +221,7 @@ class _AuctionListItemState extends State<AuctionListItem> {
                               ),
                             ],
                           ),
-                          SizedBox(height: 4.h),
+                          SizedBox(height: 2.h),
                           Row(
                             children: [
                               Flexible(
@@ -237,14 +237,14 @@ class _AuctionListItemState extends State<AuctionListItem> {
                               SizedBox(width: 4.w),
                               Text(
                                 _formatCountdown(widget.auction.countdown),
-                                style: CustomTextStyle.kTextStyleF10.copyWith(
+                                style: CustomTextStyle.kTextStyleF9.copyWith(
                                   color: AppColors.error,
                                   fontWeight: FontWeight.bold,
                                 ),
                               ),
                             ],
                           ),
-                          SizedBox(height: 10.h),
+                          SizedBox(height: 6.h),
                           GestureDetector(
                             onTap: () {
                               context.pushNamed(
@@ -253,7 +253,7 @@ class _AuctionListItemState extends State<AuctionListItem> {
                               );
                             },
                             child: Container(
-                              height: 31.h,
+                              height: 26.h,
                               width: double.infinity,
                               alignment: Alignment.center,
                               decoration: BoxDecoration(

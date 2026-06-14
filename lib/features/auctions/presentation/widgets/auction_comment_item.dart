@@ -18,8 +18,8 @@ class AuctionCommentItem extends StatelessWidget {
     final createdAt = _formatDate(comment.createdAt);
 
     return Container(
-      margin: EdgeInsets.only(bottom: 20.h),
-      padding: EdgeInsets.all(12.r),
+      margin: EdgeInsets.only(bottom: 10.h),
+      padding: EdgeInsets.all(8.r),
       decoration: BoxDecoration(
         color: AppColors.grey.shade100,
         borderRadius: BorderRadius.circular(12.r),
@@ -27,42 +27,42 @@ class AuctionCommentItem extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.end,
         children: [
-          hGap10,
           Row(
             children: [
-              CircleAvatar(
-                radius: 18.sp,
-                backgroundColor: AppColors.grey.shade300,
-                child: Icon(
-                  Icons.person,
-                  color: AppColors.grey.shade600,
-                  size: 20.sp,
+              Text(
+                createdAt,
+                style: CustomTextStyle.kTextStyleF10.copyWith(
+                  color: AppColors.grey.shade500,
                 ),
               ),
-              wGap10,
+              const Spacer(),
               Text(
                 userName,
                 style: CustomTextStyle.kTextStyleF12.copyWith(
                   fontWeight: FontWeight.bold,
+                  color: AppColors.primaryBlue,
+                ),
+              ),
+              wGap10,
+              CircleAvatar(
+                radius: 14.sp,
+                backgroundColor: AppColors.grey.shade300,
+                child: Icon(
+                  Icons.person,
+                  color: AppColors.grey.shade600,
+                  size: 16.sp,
                 ),
               ),
             ],
           ),
-          hGap10,
+          hGap8,
           Align(
             alignment: Alignment.centerRight,
             child: Text(
               comment.comment ?? '',
-              style: CustomTextStyle.kTextStyleF11,
-            ),
-          ),
-          hGap10,
-          Align(
-            alignment: AlignmentDirectional.centerEnd,
-            child: Text(
-              createdAt,
-              style: CustomTextStyle.kTextStyleF12.copyWith(
-                color: AppColors.primaryBlue,
+              textAlign: TextAlign.right,
+              style: CustomTextStyle.kTextStyleF11.copyWith(
+                color: AppColors.black,
               ),
             ),
           ),

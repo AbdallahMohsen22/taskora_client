@@ -61,10 +61,18 @@ import 'package:taskora/features/auth/verify_account/presentation/cubits/resend_
     as _i329;
 import 'package:taskora/features/auth/verify_account/presentation/cubits/verify_account_cubit.dart'
     as _i287;
+import 'package:taskora/features/booking/presentation/cubits/branches_cubit.dart'
+    as _i356;
 import 'package:taskora/features/booking/presentation/cubits/review_order_cubit.dart'
     as _i139;
 import 'package:taskora/features/cart/presentation/cubits/cart_cubit.dart'
     as _i732;
+import 'package:taskora/features/chat/data/repositories/chat_repository.dart'
+    as _i1046;
+import 'package:taskora/features/chat/presentation/cubits/chat_cubit.dart'
+    as _i728;
+import 'package:taskora/features/chat/presentation/cubits/my_chats_list_cubit.dart'
+    as _i433;
 import 'package:taskora/features/comments/data/repositories/comments_repository.dart'
     as _i44;
 import 'package:taskora/features/comments/presentation/cubits/comments_cubit.dart'
@@ -194,6 +202,7 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i332.CreateOrderCubit>(() => appModule.createOrderCubit);
     gh.factory<_i139.ReviewOrderCubit>(() => appModule.reviewOrderCubit);
     gh.factory<_i545.OrderDetailsCubit>(() => appModule.orderDetailsCubit);
+    gh.factory<_i356.BranchesCubit>(() => appModule.branchesCubit);
     gh.factory<_i60.SendGiftCubit>(() => appModule.sendGiftCubit);
     gh.factory<_i522.CreateAdvertisementCubit>(
         () => appModule.createAdvertisementCubit);
@@ -220,6 +229,8 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i467.AppCubit>(() => appModule.getAppCubit());
     gh.factory<_i12.SendGiftService>(() => _i12.SendGiftService());
+    gh.factory<_i728.ChatCubit>(() => _i728.ChatCubit());
+    gh.factory<_i433.MyChatsListCubit>(() => _i433.MyChatsListCubit());
     gh.lazySingleton<_i136.LocationUpdateRepository>(
         () => appModule.locationUpdateRepository);
     gh.lazySingleton<_i928.LocationUpdateService>(
@@ -276,6 +287,8 @@ extension GetItInjectableX on _i174.GetIt {
         () => _i613.FcmTokenRepository(gh<_i848.ApiClient>()));
     gh.factory<_i104.SlidersRepository>(
         () => _i104.SlidersRepository(gh<_i848.ApiClient>()));
+    gh.factory<_i1046.ChatRepository>(
+        () => _i1046.ChatRepository(gh<_i848.ApiClient>()));
     gh.factory<_i188.GiftCardsService>(
         () => _i188.GiftCardsService(gh<_i392.GiftCardsRepository>()));
     gh.factory<_i780.FcmTokenCubit>(

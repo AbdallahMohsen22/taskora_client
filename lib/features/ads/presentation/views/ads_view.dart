@@ -38,6 +38,20 @@ class _AdsViewState extends State<AdsView> with SingleTickerProviderStateMixin {
   int? maxPrice;
   int? categoryId;
 
+  late final TextEditingController _searchController;
+
+  @override
+  void initState() {
+    super.initState();
+    _searchController = TextEditingController();
+  }
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
+  }
+
   bool isLayoutSelected(StoreTabs tab) {
     return selectedLayout == tab;
   }
@@ -97,8 +111,15 @@ class _AdsViewState extends State<AdsView> with SingleTickerProviderStateMixin {
               CustomSliverAppBar(
                 locationFuture: LocationProvider.getLocation(),
                 currentTab: Tabs.ads,
+                searchController: _searchController,
+                onSearchChanged: (query) {
+                  setState(() {});
+                },
+                onSearchClear: () {
+                  setState(() {});
+                },
               ),
-              SliverToBoxAdapter(child: hGap20),
+              SliverToBoxAdapter(child: hGap5),
               SliverToBoxAdapter(
                 child: Row(
                   children: [
@@ -144,7 +165,7 @@ class _AdsViewState extends State<AdsView> with SingleTickerProviderStateMixin {
                   ],
                 ),
               ),
-              SliverToBoxAdapter(child: hGap10),
+              //SliverToBoxAdapter(child: hGap5),
               // SliverToBoxAdapter(
               //   child: Padding(
               //     padding: EdgeInsets.symmetric(horizontal: Dimensions.p16.w),
@@ -204,14 +225,59 @@ class _AdsViewState extends State<AdsView> with SingleTickerProviderStateMixin {
                         ),
                       ),
                       success: (advertisementsData) {
+                        final searchQuery = _searchController.text
+                            .toLowerCase()
+                            .trim();
+                        final originalAds = advertisementsData.data ?? [];
+                        final filteredAds = originalAds.where((ad) {
+                          if (searchQuery.isEmpty) return true;
+
+                          final title = ad.title?.toLowerCase() ?? '';
+                          final id = ad.id?.toString() ?? '';
+                          final sku = ad.SKU?.toLowerCase() ?? '';
+                          final description =
+                              ad.description?.toLowerCase() ?? '';
+                          final shortDescription =
+                              ad.shortDescription?.toLowerCase() ?? '';
+                          final categoryNameAr =
+                              ad.category?.nameAr?.toLowerCase() ?? '';
+                          final categoryNameEn =
+                              ad.category?.nameEn?.toLowerCase() ?? '';
+
+                          return title.contains(searchQuery) ||
+                              id.contains(searchQuery) ||
+                              sku.contains(searchQuery) ||
+                              description.contains(searchQuery) ||
+                              shortDescription.contains(searchQuery) ||
+                              categoryNameAr.contains(searchQuery) ||
+                              categoryNameEn.contains(searchQuery);
+                        }).toList();
+
+                        if (filteredAds.isEmpty && searchQuery.isNotEmpty) {
+                          return const SliverToBoxAdapter(
+                            child: Center(
+                              child: Padding(
+                                padding: EdgeInsets.all(32.0),
+                                child: Text(
+                                  'No matching advertisements found',
+                                  style: TextStyle(
+                                    fontSize: 16,
+                                    color: Colors.grey,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          );
+                        }
+
                         return isLayoutSelected(StoreTabs.list)
                             ? AdsListView(
                                 tab: selectedTab,
-                                advertisements: advertisementsData.data ?? [],
+                                advertisements: filteredAds,
                               )
                             : AdsGridView(
                                 tab: selectedTab,
-                                advertisements: advertisementsData.data ?? [],
+                                advertisements: filteredAds,
                               );
                       },
                       empty: () => const SliverToBoxAdapter(

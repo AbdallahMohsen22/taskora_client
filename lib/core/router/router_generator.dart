@@ -59,6 +59,10 @@ import 'package:taskora/features/search/presentation/views/search_screen.dart';
 import 'package:taskora/features/service_details/presentation/views/service_details_view.dart';
 import 'package:taskora/features/services/presentation/views/services_page.dart';
 import 'package:taskora/features/wallet/presentation/views/charge_balance_view.dart';
+import 'package:taskora/features/chat/presentation/cubits/chat_cubit.dart';
+import 'package:taskora/features/chat/presentation/cubits/my_chats_list_cubit.dart';
+import 'package:taskora/features/chat/presentation/views/private_chat_view.dart';
+import 'package:taskora/features/chat/presentation/views/my_chats_view.dart';
 import 'package:taskora/main_view.dart';
 import 'package:universal_platform/universal_platform.dart';
 
@@ -240,9 +244,11 @@ class AppRouters {
         return _buildRoute(const AddAuctionsDetailsView(), isIOS, settings);
       case Routes.adDetails:
         return _buildRoute(
-          BlocProvider(
-            create: (context) => di<AdvertisementsCubit>(),
-            child: const AdDetailsView(),
+          _wrapWithUserCubit(
+            BlocProvider(
+              create: (context) => di<AdvertisementsCubit>(),
+              child: const AdDetailsView(),
+            ),
           ),
           isIOS,
           settings,
@@ -259,7 +265,11 @@ class AppRouters {
       case Routes.auctions:
         return _buildRoute(const AuctionsView(), isIOS, settings);
       case Routes.auctionDetails:
-        return _buildRoute(const AuctionDetailsView(), isIOS, settings);
+        return _buildRoute(
+          _wrapWithUserCubit(const AuctionDetailsView()),
+          isIOS,
+          settings,
+        );
       case Routes.selectLocationView:
         return _buildRoute(const SelectLocationView(), isIOS, settings);
       case Routes.chargeBalanceView:
@@ -330,9 +340,53 @@ class AppRouters {
           settings,
         );
 
+      case Routes.privateChat:
+        final args = settings.arguments as Map<String, dynamic>? ?? {};
+        final receiverId = args['receiverId'] as int;
+        final productId = args['productId'] as int? ?? 0;
+        final partnerName = args['partnerName'] as String?;
+        final partnerAvatar = args['partnerAvatar'] as String?;
+        final existingChatId = args['existingChatId'] as int?;
+        return _buildRoute(
+          _wrapWithUserCubit(
+            BlocProvider(
+              create: (context) => di<ChatCubit>()..initializeChat(
+                receiverId,
+                productId,
+                existingChatId: existingChatId,
+              ),
+              child: PrivateChatView(
+                receiverId: receiverId,
+                productId: productId,
+                partnerName: partnerName,
+                partnerAvatar: partnerAvatar,
+                existingChatId: existingChatId,
+              ),
+            ),
+          ),
+          isIOS,
+          settings,
+        );
+
+      case Routes.myChats:
+        return _buildRoute(
+          _wrapWithUserCubit(
+            BlocProvider(
+              create: (context) => di<MyChatsListCubit>(),
+              child: const MyChatsView(),
+            ),
+          ),
+          isIOS,
+          settings,
+        );
+
       default:
         return null;
     }
+  }
+
+  static Widget _wrapWithUserCubit(Widget child) {
+    return child;
   }
 
   static Route<dynamic> _buildRoute(

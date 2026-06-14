@@ -43,9 +43,18 @@ class LocationService {
 
     if (placeMarks.isNotEmpty) {
       final place = placeMarks.first;
+      final city = place.locality ?? place.administrativeArea ?? '';
+      final country = place.country ?? '';
+      if (city.isNotEmpty && country.isNotEmpty) {
+        return "$country، $city";
+      } else if (city.isNotEmpty) {
+        return city;
+      } else if (country.isNotEmpty) {
+        return country;
+      }
       return "${place.postalCode}، ${place.country}";
     }
-    return "Unknown location";
+    return "";
   }
 }
 

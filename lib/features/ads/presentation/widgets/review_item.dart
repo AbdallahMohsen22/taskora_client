@@ -15,7 +15,7 @@ class ReviewItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.all(12.r),
+      padding: EdgeInsets.all(8.r),
       decoration: BoxDecoration(
         color: AppColors.grey.shade100,
         borderRadius: BorderRadius.circular(12.r),
@@ -23,7 +23,47 @@ class ReviewItem extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.end,
         children: [
+          Row(
+            children: [
+              Text(
+                review.daysAgo,
+                style: CustomTextStyle.kTextStyleF10.copyWith(
+                  color: AppColors.grey.shade500,
+                ),
+              ),
+              const Spacer(),
+              Text(
+                review.name,
+                style: CustomTextStyle.kTextStyleF12.copyWith(
+                  fontWeight: FontWeight.bold,
+                  color: AppColors.primaryBlue,
+                ),
+              ),
+              wGap10,
+              CircleAvatar(
+                radius: 14.sp,
+                backgroundColor: AppColors.grey.shade300,
+                child: Icon(
+                  Icons.person,
+                  color: AppColors.grey.shade600,
+                  size: 16.sp,
+                ),
+              ),
+            ],
+          ),
+          hGap8,
+          Align(
+            alignment: Alignment.centerRight,
+            child: Text(
+              review.reviewText,
+              textAlign: TextAlign.right,
+              style: CustomTextStyle.kTextStyleF11.copyWith(
+                color: AppColors.black,
+              ),
+            ),
+          ),
           if (review.rating > 0) ...[
+            hGap5,
             Row(
               mainAxisAlignment: MainAxisAlignment.end,
               children: List.generate(
@@ -33,52 +73,11 @@ class ReviewItem extends StatelessWidget {
                   color: index < review.rating
                       ? AppColors.brightYellow
                       : AppColors.grey.shade400,
-                  size: 20.sp,
+                  size: 14.sp,
                 ),
               ),
             ),
-            hGap10,
           ],
-          Row(
-            mainAxisAlignment: MainAxisAlignment.end,
-            children: [
-              Text(
-                review.name,
-                style: CustomTextStyle.kTextStyleF16.copyWith(
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-              wGap10,
-              CircleAvatar(
-                radius: 18.sp,
-                backgroundColor: AppColors.grey.shade300,
-                child: Icon(
-                  Icons.person,
-                  color: AppColors.grey.shade600,
-                  size: 20.sp,
-                ),
-              ),
-            ],
-          ),
-          hGap10,
-          Align(
-            alignment: Alignment.centerRight,
-            child: Text(
-              review.reviewText,
-              textAlign: TextAlign.right,
-              style: CustomTextStyle.kTextStyleF14,
-            ),
-          ),
-          hGap10,
-          Align(
-            alignment: AlignmentDirectional.centerEnd,
-            child: Text(
-              review.daysAgo,
-              style: CustomTextStyle.kTextStyleF12.copyWith(
-                color: Colors.grey,
-              ),
-            ),
-          ),
         ],
       ),
     );

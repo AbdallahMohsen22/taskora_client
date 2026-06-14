@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -8,6 +9,7 @@ import 'package:taskora/core/constants/api_constants.dart';
 import 'package:taskora/core/dependency_injection/injector.dart';
 import 'package:taskora/core/extensions/context_extensions.dart';
 import 'package:taskora/core/helpers/location_provider.dart';
+import 'package:taskora/core/shared/cubits/user_cubit/user_cubit.dart';
 import 'package:taskora/core/shared/enums.dart';
 import 'package:taskora/core/shared/models/review_model.dart';
 import 'package:taskora/core/shared/widgets/custom_form_field.dart';
@@ -194,6 +196,14 @@ class _AuctionDetailsViewState extends State<AuctionDetailsView> {
                     final minimumIncrease =
                         auctionDetails.auction.minimumIncrease;
 
+                    final currentUserId = context
+                        .watch<UserCubit>()
+                        .state
+                        .maybeWhen(
+                          loaded: (user) => user.id,
+                          orElse: () => null,
+                        );
+
                     return SliverToBoxAdapter(
                       child: Padding(
                         padding: EdgeInsets.symmetric(
@@ -207,6 +217,7 @@ class _AuctionDetailsViewState extends State<AuctionDetailsView> {
                               ListingTypeDetailsImageSection(
                                 listingType: ListingType.auction,
                                 images: allImages,
+                                auction: auctionDetails.toProduct(),
                               ),
                             hGap15,
                             ListingTypeNumberSection(
@@ -227,12 +238,19 @@ class _AuctionDetailsViewState extends State<AuctionDetailsView> {
                               AuctionVideoSection(
                                 image: _getImageUrl(auctionDetails.videoPath),
                               ),
-                            hGap25,
-                            ContactTheAdvertiserSection(
-                              phoneNumber:
-                                  auctionDetails.sellerPhone ??
-                                  auctionDetails.user.phone,
-                            ),
+                            if (auctionDetails.userId != currentUserId) ...[
+                              hGap25,
+                              ContactTheAdvertiserSection(
+                                phoneNumber:
+                                    auctionDetails.sellerPhone ??
+                                    auctionDetails.user.phone,
+                                sellerId: auctionDetails.userId,
+                                productId: auctionDetails.id,
+                                sellerName:
+                                    '${auctionDetails.user.firstName} ${auctionDetails.user.lastName}'
+                                        .trim(),
+                              ),
+                            ],
                             hGap25,
                             ListingTypeAdvantagesSection(
                               description: auctionDetails.description,
@@ -334,7 +352,7 @@ class _AuctionDetailsViewState extends State<AuctionDetailsView> {
                               ),
                             ),
                             hGap20,
-                            const CarouselServiceWidget(),
+                            //const CarouselServiceWidget(),
                             hGap20,
                           ],
                         ),
@@ -1059,8 +1077,9 @@ class _AuctionReviewsSectionState extends State<_AuctionReviewsSection> {
           /// Reviews section
           Text(
             context.tr.reviews,
-            style: CustomTextStyle.kTextStyleF14.copyWith(
+            style: CustomTextStyle.kTextStyleF18.copyWith(
               fontWeight: FontWeight.bold,
+              color: AppColors.primaryBlue,
             ),
           ),
           hGap25,
@@ -1114,7 +1133,7 @@ class _AuctionReviewsSectionState extends State<_AuctionReviewsSection> {
             alignment: Alignment.centerRight,
             heightFactor: 1,
             child: Wrap(
-              spacing: 4.w,
+              spacing: 8.w,
               children: List.generate(
                 5,
                 (index) {
@@ -1145,7 +1164,7 @@ class _AuctionReviewsSectionState extends State<_AuctionReviewsSection> {
             controller: _reviewController,
             hint: context.tr.review,
             stream: const Stream.empty(),
-            maxLines: 4,
+            //maxLines: 4,
             onChanged: (value) {
               setState(() {
                 _currentReview = value;
@@ -1164,23 +1183,29 @@ class _AuctionReviewsSectionState extends State<_AuctionReviewsSection> {
                         _currentReview.trim().isNotEmpty &&
                         !isLoading;
 
-                    return ElevatedButton(
+                    return IconButton(
                       onPressed: canSubmit
                           ? () => _handleReviewSubmit(context, widget.productId)
                           : null,
-                      child: isLoading
+                      icon: isLoading
                           ? SizedBox(
                               width: 14.w,
                               height: 14.w,
                               child: const CircularProgressIndicator(
                                 strokeWidth: 2,
-                                color: AppColors.white,
+                                color: AppColors.primaryBlue,
                               ),
                             )
-                          : Text(
-                              context.tr.send,
-                              style: CustomTextStyle.kTextStyleF10.copyWith(
-                                color: AppColors.white,
+                          : Transform.flip(
+                              flipX:
+                                  Directionality.of(context) ==
+                                  ui.TextDirection.rtl,
+                              child: Icon(
+                                Icons.send,
+                                color: canSubmit
+                                    ? AppColors.primaryBlue
+                                    : AppColors.grey.shade400,
+                                size: 20.sp,
                               ),
                             ),
                     );

@@ -13,15 +13,28 @@ class BalanceCubit extends Cubit<BalanceState> {
 
   final WalletRepository _walletRepository = di<WalletRepository>();
 
-  Future<void> getMyBalance() async {
+  Future<void> getMyBalance({bool forceRefresh = false}) async {
+    // If not forcing refresh and repository has a valid cache, emit success immediately
+    if (!forceRefresh && _walletRepository.hasValidCache) {
+      final cached = _walletRepository.cachedBalance;
+      if (cached != null && cached.data != null) {
+        emit(BalanceSuccess(balanceData: cached.data!));
+        return;
+      }
+    }
+
     emit(const BalanceLoading());
 
     try {
-      final response = await _walletRepository.getMyBalance();
+      final response = await _walletRepository.getMyBalance(forceRefresh: forceRefresh);
 
-      if (response.success && response.data != null) {
-        emit(BalanceSuccess(balanceData: response.data!));
-        logI('Balance loaded successfully: ${response.data!.balance}');
+      if (response.success) {
+        if (response.data != null) {
+          emit(BalanceSuccess(balanceData: response.data!));
+          logI('Balance loaded successfully: ${response.data!.balance}');
+        } else {
+          emit(const BalanceError(message: 'Balance data is empty'));
+        }
       } else {
         emit(BalanceError(message: response.message));
         logE('Failed to load balance: ${response.message}');
@@ -33,6 +46,6 @@ class BalanceCubit extends Cubit<BalanceState> {
   }
 
   void refreshBalance() {
-    getMyBalance();
+    getMyBalance(forceRefresh: true);
   }
 }

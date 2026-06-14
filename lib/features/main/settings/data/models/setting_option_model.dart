@@ -26,6 +26,10 @@ List<SettingOption> getSettingsOptions(BuildContext context) => [
       }
     },
   ),
+  SettingOption(
+    title: 'My Conversations',
+    onTap: () => context.pushNamed(Routes.myChats),
+  ),
   //SettingOption(title: context.tr.personal_details, onTap: () {}),
   SettingOption(
     title: context.tr.my_favorites,

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:taskora/core/dependency_injection/injector.dart';
 import 'package:taskora/core/extensions/context_extensions.dart';
 import 'package:taskora/core/shared/widgets/gaps.dart';
@@ -33,10 +34,18 @@ class FavoritesView extends StatelessWidget {
                       hGap15,
                       Row(
                         children: [
-                          IconButton(
-                            onPressed: () => Navigator.pop(context),
-                            icon: const Icon(Icons.arrow_back_ios_new),
+                          GestureDetector(
+                            onTap: () => Navigator.pop(context),
+                            child: Transform.flip(
+                              flipX: Directionality.of(context) == TextDirection.ltr,
+                              child: SvgPicture.asset(
+                                'assets/svgs/navigate_back.svg',
+                                width: 45.w,
+                                height: 45.h,
+                              ),
+                            ),
                           ),
+                          wGap10,
                           Text(
                             context.tr.my_favorites,
                             style: TextStyle(

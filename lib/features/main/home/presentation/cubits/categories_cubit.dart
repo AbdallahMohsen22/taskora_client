@@ -111,6 +111,37 @@ class CategoriesCubit extends Cubit<CategoriesState> {
     }
   }
 
+  Future<void> getServiceTypes(int categoryId) async {
+    emit(const ServiceTypesLoading());
+
+    try {
+      final response = await _categoriesRepository.getServiceTypes(categoryId);
+
+      if (response.success ?? false) {
+        emit(
+          ServiceTypesLoaded(
+            serviceTypes: response.data ?? [],
+            categoryId: categoryId,
+          ),
+        );
+      } else {
+        emit(
+          ServiceTypesError(
+            response.message ?? 'Failed to load service types',
+            categoryId,
+          ),
+        );
+      }
+    } on DioException catch (e) {
+      final response = e.response;
+      final data = response?.data;
+      final errorMessage = _extractErrorMessage(data);
+      emit(ServiceTypesError(errorMessage, categoryId));
+    } catch (e) {
+      emit(ServiceTypesError(e.toString(), categoryId));
+    }
+  }
+
   void clearSearch() {
     _filteredCategories = _allCategories;
     emit(CategoriesLoaded(categories: _filteredCategories));
@@ -128,3 +159,4 @@ class CategoriesCubit extends Cubit<CategoriesState> {
     return 'An error occurred';
   }
 }
+

@@ -37,6 +37,20 @@ class _AuctionsViewState extends State<AuctionsView> {
   int? maxPrice;
   int? categoryId;
 
+  late final TextEditingController _searchController;
+
+  @override
+  void initState() {
+    super.initState();
+    _searchController = TextEditingController();
+  }
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
+  }
+
   bool isLayoutSelected(StoreTabs tab) => selectedLayout == tab;
 
   bool isFilterSelected(AuctionTabs tab) => selectedTab == tab;
@@ -94,8 +108,15 @@ class _AuctionsViewState extends State<AuctionsView> {
               CustomSliverAppBar(
                 locationFuture: LocationProvider.getLocation(),
                 currentTab: Tabs.auctions,
+                searchController: _searchController,
+                onSearchChanged: (query) {
+                  setState(() {});
+                },
+                onSearchClear: () {
+                  setState(() {});
+                },
               ),
-              SliverToBoxAdapter(child: hGap20),
+              SliverToBoxAdapter(child: hGap5),
               SliverToBoxAdapter(
                 child: Padding(
                   padding: EdgeInsets.symmetric(horizontal: Dimensions.p8.w),
@@ -135,7 +156,7 @@ class _AuctionsViewState extends State<AuctionsView> {
                   ),
                 ),
               ),
-              SliverToBoxAdapter(child: hGap20),
+              //SliverToBoxAdapter(child: hGap5),
               // SliverToBoxAdapter(
               //   child: Padding(
               //     padding: EdgeInsets.symmetric(horizontal: Dimensions.p8.w),
@@ -238,14 +259,66 @@ class _AuctionsViewState extends State<AuctionsView> {
                         ),
                       ),
                       success: (auctionsData) {
+                        final searchQuery = _searchController.text
+                            .toLowerCase()
+                            .trim();
+                        final originalAuctions = auctionsData.data ?? [];
+                        final filteredAuctions = originalAuctions.where((
+                          auctionProduct,
+                        ) {
+                          if (searchQuery.isEmpty) return true;
+
+                          final title =
+                              auctionProduct.title?.toLowerCase() ?? '';
+                          final id = auctionProduct.id?.toString() ?? '';
+                          final sku = auctionProduct.SKU?.toLowerCase() ?? '';
+                          final description =
+                              auctionProduct.description?.toLowerCase() ?? '';
+                          final shortDescription =
+                              auctionProduct.short_description?.toLowerCase() ??
+                              '';
+                          final categoryNameAr =
+                              auctionProduct.category?.name_ar?.toLowerCase() ??
+                              '';
+                          final categoryNameEn =
+                              auctionProduct.category?.name_en?.toLowerCase() ??
+                              '';
+
+                          return title.contains(searchQuery) ||
+                              id.contains(searchQuery) ||
+                              sku.contains(searchQuery) ||
+                              description.contains(searchQuery) ||
+                              shortDescription.contains(searchQuery) ||
+                              categoryNameAr.contains(searchQuery) ||
+                              categoryNameEn.contains(searchQuery);
+                        }).toList();
+
+                        if (filteredAuctions.isEmpty &&
+                            searchQuery.isNotEmpty) {
+                          return const SliverToBoxAdapter(
+                            child: Center(
+                              child: Padding(
+                                padding: EdgeInsets.all(32.0),
+                                child: Text(
+                                  'No matching auctions found',
+                                  style: TextStyle(
+                                    fontSize: 16,
+                                    color: Colors.grey,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          );
+                        }
+
                         return isLayoutSelected(StoreTabs.list)
                             ? AuctionsListView(
                                 tab: selectedTab,
-                                auctions: auctionsData.data ?? [],
+                                auctions: filteredAuctions,
                               )
                             : AuctionsGridView(
                                 tab: selectedTab,
-                                auctions: auctionsData.data ?? [],
+                                auctions: filteredAuctions,
                               );
                       },
                       empty: () => const SliverToBoxAdapter(

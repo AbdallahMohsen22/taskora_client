@@ -151,6 +151,7 @@ dependencies:
   google_maps_flutter: ^2.13.1
   dotted_line: ^3.2.3
   flutter_rating_bar: ^4.0.1
+  share_plus: ^11.1.0
 
 dev_dependencies:
   # Core Flutter Dependencies

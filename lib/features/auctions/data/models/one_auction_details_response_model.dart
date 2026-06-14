@@ -1,4 +1,5 @@
 import 'package:json_annotation/json_annotation.dart';
+import 'package:taskora/features/auctions/data/models/get_all_auctions_response_model.dart' as get_all;
 
 part 'one_auction_details_response_model.g.dart';
 
@@ -109,6 +110,59 @@ class AuctionDetailsData {
   final List<CommentModel> comments;
 
   Map<String, dynamic> toJson() => _$AuctionDetailsDataToJson(this);
+
+  get_all.Product toProduct() {
+    return get_all.Product(
+      id: id,
+      title: title,
+      price: price?.toInt(),
+      SKU: SKU,
+      location: location != null ? get_all.Location(lat: location!.lat, long: location!.longValue) : null,
+      video_path: videoPath,
+      status: status,
+      seller_phone: sellerPhone,
+      short_description: shortDescription,
+      description: description,
+      is_distinct: isDistinct,
+      type: type,
+      category_id: categoryId,
+      user_id: userId,
+      created_at: createdAt,
+      updated_at: updatedAt,
+      views_number: viewsNumber,
+      auction: get_all.Auction(
+        id: auction.id,
+        product_id: auction.productId,
+        winner_id: auction.winnerId,
+        date: auction.date,
+        start_time: auction.startTime,
+        end_time: auction.endTime,
+        current_price: auction.currentPrice,
+        minimum_increase: auction.minimumIncrease,
+        auto_start_after_end: auction.autoStartAfterEnd,
+        created_at: auction.createdAt,
+        updated_at: auction.updatedAt,
+      ),
+      images: images.map((img) => get_all.Image(
+        id: img.id,
+        path: img.path,
+        imageable_type: img.imageableType,
+        imageable_id: img.imageableId,
+      )).toList(),
+      category: category != null ? get_all.Category(
+        id: category!.id,
+        name_ar: category!.nameAr,
+        name_en: category!.nameEn,
+      ) : null,
+      user: get_all.User(
+        id: user.id,
+        first_name: user.firstName,
+        last_name: user.lastName,
+        phone: user.phone,
+      ),
+      auction_bids: const [],
+    );
+  }
 }
 
 @JsonSerializable()

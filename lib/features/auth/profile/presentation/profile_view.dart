@@ -4,6 +4,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:taskora/core/constants/api_constants.dart';
 import 'package:taskora/core/extensions/context_extensions.dart';
@@ -111,6 +112,20 @@ class _ProfileViewState extends State<ProfileView> {
       child: Scaffold(
         appBar: AppBar(
           title: Text(context.tr.personal_details),
+          leading: GestureDetector(
+            onTap: () => Navigator.of(context).pop(),
+            child: Transform.flip(
+              flipX: Directionality.of(context) == TextDirection.ltr,
+              child: Padding(
+                padding: EdgeInsets.all(8.r),
+                child: SvgPicture.asset(
+                  'assets/svgs/navigate_back.svg',
+                  width: 45.w,
+                  height: 45.h,
+                ),
+              ),
+            ),
+          ),
         ),
         body: BlocConsumer<UpdateProfileCubit, UpdateProfileState>(
           listener: (context, state) {

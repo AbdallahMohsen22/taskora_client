@@ -38,6 +38,8 @@ class _AddAuctionsDetailsFormState extends State<AddAuctionsDetailsForm> {
   final _minimumIncreaseController = TextEditingController();
   final _dateController = TextEditingController();
   final _timeController = TextEditingController();
+  final _endDateController = TextEditingController();
+  final _endTimeController = TextEditingController();
 
   bool _agreeToTerms = false;
   List<File> _selectedImages = [];
@@ -45,7 +47,9 @@ class _AddAuctionsDetailsFormState extends State<AddAuctionsDetailsForm> {
   double? _locationLat;
   double? _locationLong;
   DateTime _selectedDate = DateTime.now();
-  TimeOfDay _selectedTime = const TimeOfDay(hour: 8, minute: 0);
+  TimeOfDay _selectedTime = TimeOfDay.now();
+  DateTime _selectedEndDate = DateTime.now().add(const Duration(days: 1));
+  TimeOfDay _selectedEndTime = TimeOfDay.now();
 
   final ImagePicker _imagePicker = ImagePicker();
   final LocationService _locationService = di<LocationService>();
@@ -64,6 +68,8 @@ class _AddAuctionsDetailsFormState extends State<AddAuctionsDetailsForm> {
     _minimumIncreaseController.dispose();
     _dateController.dispose();
     _timeController.dispose();
+    _endDateController.dispose();
+    _endTimeController.dispose();
     super.dispose();
   }
 
@@ -73,19 +79,19 @@ class _AddAuctionsDetailsFormState extends State<AddAuctionsDetailsForm> {
       'en_US',
     ).format(_selectedDate);
     _timeController.text = formatTimeOfDay(_selectedTime, use24Hour: true);
+
+    // Do not prefill end date and end time text fields
+    _endDateController.text = '';
+    _endTimeController.text = '';
+
     // Update form data with initial values
     final formDataCubit = AuctionFormDataCubit.get(context);
-
-    // Default end date is same as start date
-    // Default end time is 2 hours after start time or end of day
-    final defaultEndDate = _dateController.text;
-    final defaultEndTime = '23:59';
 
     formDataCubit.updateStep2Data(
       date: _dateController.text,
       startTime: _timeController.text,
-      endDate: defaultEndDate,
-      endTime: defaultEndTime,
+      endDate: null,
+      endTime: null,
     );
   }
 
@@ -120,6 +126,32 @@ class _AddAuctionsDetailsFormState extends State<AddAuctionsDetailsForm> {
         // Keep default time
       }
     }
+    if (formData.endDate != null && formData.endDate!.isNotEmpty) {
+      _endDateController.text = formData.endDate!;
+      try {
+        _selectedEndDate = DateFormat('yyyy-MM-dd').parse(formData.endDate!);
+      } catch (e) {
+        // Keep default date
+      }
+    } else {
+      _endDateController.text = '';
+    }
+    if (formData.endTime != null && formData.endTime!.isNotEmpty) {
+      _endTimeController.text = formData.endTime!;
+      try {
+        final parts = formData.endTime!.split(':');
+        if (parts.length == 2) {
+          _selectedEndTime = TimeOfDay(
+            hour: int.parse(parts[0]),
+            minute: int.parse(parts[1]),
+          );
+        }
+      } catch (e) {
+        // Keep default time
+      }
+    } else {
+      _endTimeController.text = '';
+    }
     _agreeToTerms = formData.agreeToTerms;
     _selectedImages = List.from(formData.images);
     _selectedVideo = formData.video;
@@ -143,7 +175,7 @@ class _AddAuctionsDetailsFormState extends State<AddAuctionsDetailsForm> {
       if (mounted) {
         context.defaultSnackBar(
           title: context.tr.error,
-          description: 'Failed to get location: $e',
+          description: context.tr.failed_to_get_location(e.toString()),
           type: ToastificationType.error,
         );
       }
@@ -167,7 +199,7 @@ class _AddAuctionsDetailsFormState extends State<AddAuctionsDetailsForm> {
       if (mounted) {
         context.defaultSnackBar(
           title: context.tr.error,
-          description: 'Failed to pick images: $e',
+          description: context.tr.failed_to_pick_images(e.toString()),
           type: ToastificationType.error,
         );
       }
@@ -191,7 +223,7 @@ class _AddAuctionsDetailsFormState extends State<AddAuctionsDetailsForm> {
       if (mounted) {
         context.defaultSnackBar(
           title: context.tr.error,
-          description: 'Failed to pick video: $e',
+          description: context.tr.failed_to_pick_video(e.toString()),
           type: ToastificationType.error,
         );
       }
@@ -210,10 +242,19 @@ class _AddAuctionsDetailsFormState extends State<AddAuctionsDetailsForm> {
       setState(() {
         _selectedDate = picked;
         _dateController.text = DateFormat('yyyy-MM-dd', 'en_US').format(picked);
+        // If end date is already selected and is now before start date, shift it to match or exceed
+        if (_endDateController.text.isNotEmpty && _selectedEndDate.isBefore(picked)) {
+          _selectedEndDate = picked.add(const Duration(days: 1));
+          _endDateController.text = DateFormat(
+            'yyyy-MM-dd',
+            'en_US',
+          ).format(_selectedEndDate);
+        }
       });
       final formDataCubit = AuctionFormDataCubit.get(context);
       formDataCubit.updateStep2Data(
         date: _dateController.text,
+        endDate: _endDateController.text.isNotEmpty ? _endDateController.text : null,
       );
     }
   }
@@ -238,6 +279,55 @@ class _AddAuctionsDetailsFormState extends State<AddAuctionsDetailsForm> {
       final formDataCubit = AuctionFormDataCubit.get(context);
       formDataCubit.updateStep2Data(
         startTime: _timeController.text,
+      );
+    }
+  }
+
+  Future<void> _pickEndDate() async {
+    final now = DateTime.now();
+    final firstDate = _selectedDate;
+    final picked = await showDatePicker(
+      context: context,
+      initialDate: _selectedEndDate.isBefore(firstDate)
+          ? firstDate
+          : _selectedEndDate,
+      firstDate: firstDate,
+      lastDate: DateTime(now.year + 2),
+    );
+    if (picked != null && mounted) {
+      setState(() {
+        _selectedEndDate = picked;
+        _endDateController.text = DateFormat(
+          'yyyy-MM-dd',
+          'en_US',
+        ).format(picked);
+      });
+      final formDataCubit = AuctionFormDataCubit.get(context);
+      formDataCubit.updateStep2Data(
+        endDate: _endDateController.text,
+      );
+    }
+  }
+
+  Future<void> _pickEndTime() async {
+    final picked = await showTimePicker(
+      context: context,
+      initialTime: _selectedEndTime,
+      builder: (context, child) {
+        return MediaQuery(
+          data: MediaQuery.of(context).copyWith(alwaysUse24HourFormat: true),
+          child: child!,
+        );
+      },
+    );
+    if (picked != null && mounted) {
+      setState(() {
+        _selectedEndTime = picked;
+        _endTimeController.text = formatTimeOfDay(picked, use24Hour: true);
+      });
+      final formDataCubit = AuctionFormDataCubit.get(context);
+      formDataCubit.updateStep2Data(
+        endTime: _endTimeController.text,
       );
     }
   }
@@ -275,7 +365,7 @@ class _AddAuctionsDetailsFormState extends State<AddAuctionsDetailsForm> {
     if (_selectedImages.isEmpty) {
       context.defaultSnackBar(
         title: context.tr.error,
-        description: 'Please select at least one image',
+        description: context.tr.please_select_at_least_one_image,
         type: ToastificationType.error,
       );
       return;
@@ -284,7 +374,7 @@ class _AddAuctionsDetailsFormState extends State<AddAuctionsDetailsForm> {
     if (!_agreeToTerms) {
       context.defaultSnackBar(
         title: context.tr.error,
-        description: 'Please agree to terms and conditions',
+        description: context.tr.please_agree_to_terms,
         type: ToastificationType.error,
       );
       return;
@@ -293,7 +383,7 @@ class _AddAuctionsDetailsFormState extends State<AddAuctionsDetailsForm> {
     if (_locationLat == null || _locationLong == null) {
       context.defaultSnackBar(
         title: context.tr.error,
-        description: 'Please wait for location to load',
+        description: context.tr.please_wait_for_location_to_load,
         type: ToastificationType.error,
       );
       return;
@@ -308,19 +398,18 @@ class _AddAuctionsDetailsFormState extends State<AddAuctionsDetailsForm> {
         formData.description == null) {
       context.defaultSnackBar(
         title: context.tr.error,
-        description: 'Please complete step 1 first',
+        description: context.tr.please_complete_step1,
         type: ToastificationType.error,
       );
       return;
     }
 
-    // Ensure start_time is in HH:mm format (e.g., "08:00")
+    // Ensure start_time and end_time are in HH:mm format (e.g., "08:00")
     final formattedStartTime = _formatTimeToHHmm(_timeController.text);
+    final formattedEndTime = _formatTimeToHHmm(_endTimeController.text);
 
-    // For now, defaulting end_date to same as date and end_time to 23:59
-    // In a real app, these should probably be selected by the user
-    final endDate = _dateController.text;
-    final endTime = '23:59';
+    final endDate = _endDateController.text;
+    final endTime = formattedEndTime;
 
     // Update Step 2 data
     formDataCubit.updateStep2Data(
@@ -413,7 +502,7 @@ class _AddAuctionsDetailsFormState extends State<AddAuctionsDetailsForm> {
               onChanged: (value) {},
               validator: (value) {
                 if (value == null || value.trim().isEmpty) {
-                  return 'Please enter a price';
+                  return context.tr.please_enter_price;
                 }
                 return null;
               },
@@ -439,50 +528,133 @@ class _AddAuctionsDetailsFormState extends State<AddAuctionsDetailsForm> {
               onChanged: (value) {},
               validator: (value) {
                 if (value == null || value.trim().isEmpty) {
-                  return 'Please enter minimum increase';
+                  return context.tr.please_enter_minimum_increase;
                 }
                 return null;
               },
             ),
             hGap20,
 
-            /// Date
-            GestureDetector(
-              onTap: _pickDate,
-              child: AbsorbPointer(
-                child: CustomFormField(
-                  hint: 'Date (YYYY-MM-DD)',
-                  controller: _dateController,
-                  stream: const Stream.empty(),
-                  onChanged: (value) {},
-                  validator: (value) {
-                    if (value == null || value.trim().isEmpty) {
-                      return 'Please select a date';
-                    }
-                    return null;
-                  },
+            /// Date Fields (Start Date & End Date)
+            Row(
+              children: [
+                Expanded(
+                  child: GestureDetector(
+                    onTap: _pickDate,
+                    child: AbsorbPointer(
+                      child: CustomFormField(
+                        hint: context.tr.auction_start_date,
+                        controller: _dateController,
+                        stream: const Stream.empty(),
+                        onChanged: (value) {},
+                        validator: (value) {
+                          if (value == null || value.trim().isEmpty) {
+                            return context.tr.please_select_start_date;
+                          }
+                          return null;
+                        },
+                      ),
+                    ),
+                  ),
                 ),
-              ),
+                wGap15,
+                Expanded(
+                  child: GestureDetector(
+                    onTap: _pickEndDate,
+                    child: AbsorbPointer(
+                      child: CustomFormField(
+                        hint: context.tr.auction_end_date,
+                        controller: _endDateController,
+                        stream: const Stream.empty(),
+                        onChanged: (value) {},
+                        validator: (value) {
+                          if (value == null || value.trim().isEmpty) {
+                            return context.tr.please_select_end_date;
+                          }
+                          try {
+                            final startDate = DateFormat(
+                              'yyyy-MM-dd',
+                            ).parse(_dateController.text);
+                            final endDate = DateFormat(
+                              'yyyy-MM-dd',
+                            ).parse(value);
+                            if (endDate.isBefore(startDate)) {
+                              return context.tr.end_date_greater_than_or_equal_to_start_date;
+                            }
+                          } catch (_) {}
+                          return null;
+                        },
+                      ),
+                    ),
+                  ),
+                ),
+              ],
             ),
             hGap20,
 
-            /// Start Time
-            GestureDetector(
-              onTap: _pickTime,
-              child: AbsorbPointer(
-                child: CustomFormField(
-                  hint: 'Start Time (HH:mm)',
-                  controller: _timeController,
-                  stream: const Stream.empty(),
-                  onChanged: (value) {},
-                  validator: (value) {
-                    if (value == null || value.trim().isEmpty) {
-                      return 'Please select a start time';
-                    }
-                    return null;
-                  },
+            /// Time Fields (Start Time & End Time)
+            Row(
+              children: [
+                Expanded(
+                  child: GestureDetector(
+                    onTap: _pickTime,
+                    child: AbsorbPointer(
+                      child: CustomFormField(
+                        hint: context.tr.auction_start_time,
+                        controller: _timeController,
+                        stream: const Stream.empty(),
+                        onChanged: (value) {},
+                        validator: (value) {
+                          if (value == null || value.trim().isEmpty) {
+                            return context.tr.please_select_start_time;
+                          }
+                          return null;
+                        },
+                      ),
+                    ),
+                  ),
                 ),
-              ),
+                wGap15,
+                Expanded(
+                  child: GestureDetector(
+                    onTap: _pickEndTime,
+                    child: AbsorbPointer(
+                      child: CustomFormField(
+                        hint: context.tr.auction_end_time,
+                        controller: _endTimeController,
+                        stream: const Stream.empty(),
+                        onChanged: (value) {},
+                        validator: (value) {
+                          if (value == null || value.trim().isEmpty) {
+                            return context.tr.please_select_end_time;
+                          }
+                          if (_dateController.text == _endDateController.text) {
+                            try {
+                              final startParts = _timeController.text.split(
+                                ':',
+                              );
+                              final endParts = value.split(':');
+                              if (startParts.length == 2 &&
+                                  endParts.length == 2) {
+                                final startMin =
+                                    int.parse(startParts[0]) * 60 +
+                                    int.parse(startParts[1]);
+                                final endMin =
+                                    int.parse(endParts[0]) * 60 +
+                                    int.parse(endParts[1]);
+                                if (endMin <= startMin) {
+                                  return context.tr.end_time_must_be_after_start_time;
+                                }
+                              }
+                            } catch (_) {}
+                          }
+                          return null;
+                        },
+                      ),
+                    ),
+                  ),
+                ),
+              ],
             ),
             hGap20,
 

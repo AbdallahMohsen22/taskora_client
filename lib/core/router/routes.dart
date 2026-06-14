@@ -40,4 +40,6 @@ class Routes {
   static const String search = '/searchView';
   static const String chargeBalanceView = '/chargeBalanceView';
   static const String favorites = '/favoritesView';
+  static const String privateChat = '/privateChat';
+  static const String myChats = '/myChatsView';
 }

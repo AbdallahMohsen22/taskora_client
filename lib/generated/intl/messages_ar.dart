@@ -25,39 +25,45 @@ class MessageLookup extends MessageLookupByLibrary {
   static String m1(amount) =>
       "سيتم خصم مبلغ قدره ${amount} ريال سعودي للتحقق من بطاقتك. سيتم استرداد المبلغ فورًا";
 
-  static String m2(errCode) => "خطأ: ${errCode}";
+  static String m2(error) => "فشل في الحصول على الموقع: ${error}";
 
-  static String m3(date) => "${date} ساعة";
+  static String m3(error) => "فشل في اختيار الصور: ${error}";
 
-  static String m4(invoiceNo) => "الفاتورة رقم #${invoiceNo}";
+  static String m4(error) => "فشل في اختيار الفيديو: ${error}";
 
-  static String m5(meter) => "${meter} متر";
+  static String m5(errCode) => "خطأ: ${errCode}";
 
-  static String m6(orderNumber) => "رقم الطلب ${orderNumber}";
+  static String m6(date) => "${date} ساعة";
 
-  static String m7(email) => "تم إرسال رمز التحقق إلى ${email}";
+  static String m7(invoiceNo) => "الفاتورة رقم #${invoiceNo}";
 
-  static String m8(product) => "تفاصيل المنتج <a>(${product})</a>";
+  static String m8(meter) => "${meter} متر";
 
-  static String m9(amount) => "${amount} ريال";
+  static String m9(orderNumber) => "رقم الطلب ${orderNumber}";
 
-  static String m10(id) => "الرقم الضريبي: ${id}";
+  static String m10(email) => "تم إرسال رمز التحقق إلى ${email}";
 
-  static String m11(count) =>
-      "${Intl.plural(count, one: 'منذ يوم واحد', other: 'منذ ${count} أيام')}";
+  static String m11(product) => "تفاصيل المنتج <a>(${product})</a>";
 
-  static String m12(count) =>
-      "${Intl.plural(count, one: 'منذ ساعة واحدة', other: 'منذ ${count} ساعات')}";
+  static String m12(amount) => "${amount} ريال";
 
-  static String m13(count) =>
-      "${Intl.plural(count, one: 'منذ دقيقة واحدة', other: 'منذ ${count} دقائق')}";
+  static String m13(id) => "الرقم الضريبي: ${id}";
 
   static String m14(count) =>
+      "${Intl.plural(count, one: 'منذ يوم واحد', other: 'منذ ${count} أيام')}";
+
+  static String m15(count) =>
+      "${Intl.plural(count, one: 'منذ ساعة واحدة', other: 'منذ ${count} ساعات')}";
+
+  static String m16(count) =>
+      "${Intl.plural(count, one: 'منذ دقيقة واحدة', other: 'منذ ${count} دقائق')}";
+
+  static String m17(count) =>
       "${Intl.plural(count, zero: 'الآن', one: 'منذ ثانية واحدة', other: 'منذ ${count} ثوانٍ')}";
 
-  static String m15(vat) => "القيمة المضافة (${vat})";
+  static String m18(vat) => "القيمة المضافة (${vat})";
 
-  static String m16(points) => "لديك ${points} نقطة";
+  static String m19(points) => "لديك ${points} نقطة";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -71,10 +77,10 @@ class MessageLookup extends MessageLookupByLibrary {
                 "تم العثور على أفضل فني منطقتك"),
         "The_final_price_for_services_will_be_confirmed_after_the_visit_and_completion_of_the_inspection":
             MessageLookupByLibrary.simpleMessage(
-                "يتم تأكيد السعر النهائي للخدمات بعد الزيارة والانتهاء من الفحص"),
+                "سيتم تأكيد السعر النهائي للخدمات بعد الزيارة وإتمام المعاينة."),
         "Your_request_has_been_confirmed_and_we_are_searching_for_the_best_technician_in_your_area":
             MessageLookupByLibrary.simpleMessage(
-                "تم تأكيد طلبك وجاري البحث عن أفضل فني في منطقتك"),
+                "تم تأكيد طلبك وجاري البحث عن أفضل فني في منطقتك."),
         "aboutProduct": m0,
         "aboutSupplier": MessageLookupByLibrary.simpleMessage("حول المورد"),
         "about_app": MessageLookupByLibrary.simpleMessage("عن التطبيق"),
@@ -190,6 +196,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "book": MessageLookupByLibrary.simpleMessage("حجز"),
         "book_service": MessageLookupByLibrary.simpleMessage("حجز الخدمة"),
         "booking_details": MessageLookupByLibrary.simpleMessage("تفاصيل الحجز"),
+        "branch": MessageLookupByLibrary.simpleMessage("الفرع"),
         "brand": MessageLookupByLibrary.simpleMessage("العلامة التجارية"),
         "buy": MessageLookupByLibrary.simpleMessage("شراء"),
         "buy_now": MessageLookupByLibrary.simpleMessage("اشتر الان"),
@@ -210,6 +217,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "cars": MessageLookupByLibrary.simpleMessage("سيارات"),
         "cars_wash": MessageLookupByLibrary.simpleMessage("غسيل السيارات"),
         "cart": MessageLookupByLibrary.simpleMessage("السلة"),
+        "cash": MessageLookupByLibrary.simpleMessage("نقدي"),
         "cashOnDelivery":
             MessageLookupByLibrary.simpleMessage("الدفع عند الاستلام"),
         "categories": MessageLookupByLibrary.simpleMessage("الأقسام"),
@@ -320,7 +328,13 @@ class MessageLookup extends MessageLookupByLibrary {
         "email": MessageLookupByLibrary.simpleMessage("البريد الإلكتروني"),
         "enable_location": MessageLookupByLibrary.simpleMessage("تفعيل الموقع"),
         "end_date": MessageLookupByLibrary.simpleMessage("نهايه التاريخ"),
+        "end_date_greater_than_or_equal_to_start_date":
+            MessageLookupByLibrary.simpleMessage(
+                "يجب أن يكون تاريخ الانتهاء بعد أو يساوي تاريخ البدء"),
         "end_time": MessageLookupByLibrary.simpleMessage("نهايه الوقت"),
+        "end_time_must_be_after_start_time":
+            MessageLookupByLibrary.simpleMessage(
+                "يجب أن يكون وقت الانتهاء بعد وقت البدء"),
         "ended": MessageLookupByLibrary.simpleMessage("منتهي"),
         "ended_auctions":
             MessageLookupByLibrary.simpleMessage("المزادات المنتهية"),
@@ -408,6 +422,9 @@ class MessageLookup extends MessageLookupByLibrary {
         "expiry_date":
             MessageLookupByLibrary.simpleMessage("تاريخ انتهاء البطاقة"),
         "fabricSoftener": MessageLookupByLibrary.simpleMessage("منعم ملابس"),
+        "failed_to_get_location": m2,
+        "failed_to_pick_images": m3,
+        "failed_to_pick_video": m4,
         "failed_to_select_location":
             MessageLookupByLibrary.simpleMessage("فشل تحديد الموقع"),
         "faq": MessageLookupByLibrary.simpleMessage("الاسئلة الشائعة"),
@@ -451,7 +468,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "full_name": MessageLookupByLibrary.simpleMessage("الاسم بالكامل"),
         "furniture_equipment":
             MessageLookupByLibrary.simpleMessage("معدات اثاث"),
-        "general_error": m2,
+        "general_error": m5,
         "general_noImageAvailable":
             MessageLookupByLibrary.simpleMessage("لا توجد صورة متاحة"),
         "gift_details": MessageLookupByLibrary.simpleMessage("تفاصيل الهدية"),
@@ -476,7 +493,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("المزايد الاعلى"),
         "history": MessageLookupByLibrary.simpleMessage("السجل"),
         "home": MessageLookupByLibrary.simpleMessage("الخدمات"),
-        "hour": m3,
+        "hour": m6,
         "household_tools": MessageLookupByLibrary.simpleMessage("ادوات منزلية"),
         "howDoesItWork":
             MessageLookupByLibrary.simpleMessage("ما هي طريقة العمل؟"),
@@ -498,7 +515,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "ifThisOptionIsEnabledTheLaundryWillUseFabricSoftenerIfRequired":
             MessageLookupByLibrary.simpleMessage(
                 "في حال تفعيل الخيار سيتم من قبل المغسلة استخدام منعم الملابس في حال تطلب ذلك."),
-        "invoiceNo": m4,
+        "invoiceNo": m7,
         "iron": MessageLookupByLibrary.simpleMessage("كوي"),
         "ironing": MessageLookupByLibrary.simpleMessage("كوي"),
         "it_is_2_5_km2_away_from_your_location":
@@ -545,7 +562,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "meeting_delivery": MessageLookupByLibrary.simpleMessage(
             "يتم اللقاء بين الطرفين لتسليم المنتج"),
         "merchant_rating": MessageLookupByLibrary.simpleMessage("تقييم التاجر"),
-        "meter": m5,
+        "meter": m8,
         "minimumOrderPrice":
             MessageLookupByLibrary.simpleMessage("الحد الادنى للطلب"),
         "mobile": MessageLookupByLibrary.simpleMessage("الجوال"),
@@ -590,6 +607,7 @@ class MessageLookup extends MessageLookupByLibrary {
             "اطلب بضغطة زر وتتبع حالة توصيلك في الوقت الفعلي"),
         "onboardingTitle3": MessageLookupByLibrary.simpleMessage(
             "استفد من العروض اليومية والخصومات الحصرية لك!"),
+        "online": MessageLookupByLibrary.simpleMessage("أونلاين"),
         "onlineOrder": MessageLookupByLibrary.simpleMessage("طلب اونلاين"),
         "operation_done_successfully":
             MessageLookupByLibrary.simpleMessage("تمت العمليه بنجاح"),
@@ -601,10 +619,12 @@ class MessageLookup extends MessageLookupByLibrary {
         "orderValue": MessageLookupByLibrary.simpleMessage("قيمة الطلب"),
         "order_cancelled":
             MessageLookupByLibrary.simpleMessage("تم الغاء الطلب"),
+        "order_date": MessageLookupByLibrary.simpleMessage("تاريخ الطلب"),
         "order_details": MessageLookupByLibrary.simpleMessage("تفاصيل الطلب"),
-        "order_number": m6,
+        "order_number": m9,
+        "order_type": MessageLookupByLibrary.simpleMessage("نوع الطلب"),
         "orders": MessageLookupByLibrary.simpleMessage("الطلبات"),
-        "otpSent": m7,
+        "otpSent": m10,
         "otp_sent_to":
             MessageLookupByLibrary.simpleMessage("تم إرسال رمز OTP إلى"),
         "ourServices": MessageLookupByLibrary.simpleMessage("خدماتنا"),
@@ -663,11 +683,43 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("الرجاء إدخال رقم الهاتف"),
         "pleaseSelectTheWashType":
             MessageLookupByLibrary.simpleMessage("الرجاء اختيار نوع الغسل"),
+        "please_agree_to_terms": MessageLookupByLibrary.simpleMessage(
+            "يرجى الموافقة على الشروط والأحكام"),
+        "please_complete_step1": MessageLookupByLibrary.simpleMessage(
+            "يرجى إكمال الخطوة الأولى أولاً"),
+        "please_enter_description":
+            MessageLookupByLibrary.simpleMessage("يرجى إدخال الوصف"),
+        "please_enter_minimum_increase": MessageLookupByLibrary.simpleMessage(
+            "يرجى إدخال الحد الأدنى للزيادة"),
+        "please_enter_price":
+            MessageLookupByLibrary.simpleMessage("يرجى إدخال السعر"),
+        "please_enter_short_description":
+            MessageLookupByLibrary.simpleMessage("يرجى إدخال وصف قصير"),
+        "please_enter_title":
+            MessageLookupByLibrary.simpleMessage("يرجى إدخال العنوان"),
         "please_select_a_location_first":
             MessageLookupByLibrary.simpleMessage("الرجاء اختيار موقع أولا"),
+        "please_select_at_least_one_image":
+            MessageLookupByLibrary.simpleMessage(
+                "يرجى اختيار صورة واحدة على الأقل"),
+        "please_select_branch": MessageLookupByLibrary.simpleMessage(
+            "يرجى اختيار فرع من الخريطة للمتابعة"),
+        "please_select_category":
+            MessageLookupByLibrary.simpleMessage("يرجى اختيار القسم"),
+        "please_select_end_date":
+            MessageLookupByLibrary.simpleMessage("يرجى اختيار تاريخ الانتهاء"),
+        "please_select_end_time":
+            MessageLookupByLibrary.simpleMessage("يرجى اختيار وقت الانتهاء"),
         "please_select_location_and_enter_address":
             MessageLookupByLibrary.simpleMessage(
                 "الرجاء اختيار الموقع وادخال العنوان"),
+        "please_select_start_date":
+            MessageLookupByLibrary.simpleMessage("يرجى اختيار تاريخ البدء"),
+        "please_select_start_time":
+            MessageLookupByLibrary.simpleMessage("يرجى اختيار وقت البدء"),
+        "please_wait_for_location_to_load":
+            MessageLookupByLibrary.simpleMessage(
+                "يرجى الانتظار حتى يتم تحميل الموقع"),
         "points": MessageLookupByLibrary.simpleMessage("نقاط"),
         "prepareYourOrder": MessageLookupByLibrary.simpleMessage(
             "جهز طلبك سيتم الاستلام  في الوقت المحدد مسبقا"),
@@ -687,12 +739,13 @@ class MessageLookup extends MessageLookupByLibrary {
         "price_range": MessageLookupByLibrary.simpleMessage("نطاق السعر"),
         "price_vs_quality":
             MessageLookupByLibrary.simpleMessage("السعر مقابل الجودة"),
+        "priced_service": MessageLookupByLibrary.simpleMessage("سعر ثابت"),
         "privacyPolicy": MessageLookupByLibrary.simpleMessage("سياسة الخصوصية"),
         "privacy_policy":
             MessageLookupByLibrary.simpleMessage("سياسة الخصوصية"),
         "privacy_policy_description": MessageLookupByLibrary.simpleMessage(
             "في \"تاسكورا بروفايدر\"، نحترم خصوصيتك ونسعى لحماية جميع بياناتك الشخصية. يتم جمع البيانات الضرورية فقط لتقديم وتحسين تجربة الاستخدام، مثل الاسم، رقم الهاتف، والموقع. لا تتم مشاركة معلوماتك مع أي طرف ثالث خارج نطاق تقديم الخدمة، ويتم تخزينها باستخدام أنظمة أمان متقدمة. باستخدامك للتطبيق، فإنك توافق على سياسة الخصوصية هذه، ونلتزم بإشعارك بأي تغييرات مستقبلية على السياسات."),
-        "productDetails": m8,
+        "productDetails": m11,
         "product_address": MessageLookupByLibrary.simpleMessage("عنوان المنتج"),
         "product_description":
             MessageLookupByLibrary.simpleMessage("وصف المنتج"),
@@ -744,7 +797,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "review_data": MessageLookupByLibrary.simpleMessage("مراجعة البيانات"),
         "reviews": MessageLookupByLibrary.simpleMessage("التقييمات"),
         "rial": MessageLookupByLibrary.simpleMessage("ريال"),
-        "riyal": m9,
+        "riyal": m12,
         "roaming_auctions":
             MessageLookupByLibrary.simpleMessage("المزادات المجوله"),
         "satellite": MessageLookupByLibrary.simpleMessage("ستاليت"),
@@ -768,6 +821,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "selectServiceDates":
             MessageLookupByLibrary.simpleMessage("حدد تاريخ الخدمة"),
         "selectTime": MessageLookupByLibrary.simpleMessage("اختر الوقت"),
+        "select_branch": MessageLookupByLibrary.simpleMessage("تحديد الفرع"),
         "select_location": MessageLookupByLibrary.simpleMessage("تحديد الموقع"),
         "select_price_type":
             MessageLookupByLibrary.simpleMessage("اختر نوع السعر"),
@@ -874,7 +928,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "tabs_store": MessageLookupByLibrary.simpleMessage("المتجر"),
         "taskora_gifts": MessageLookupByLibrary.simpleMessage("هدايا تاسكورا"),
         "taskora_offers": MessageLookupByLibrary.simpleMessage("عروض تاسكورا"),
-        "taxId": m10,
+        "taxId": m13,
         "technical_support":
             MessageLookupByLibrary.simpleMessage("الدعم الفني"),
         "technical_support_address": MessageLookupByLibrary.simpleMessage(
@@ -883,6 +937,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("+966 55 768 6624"),
         "technician_on_way":
             MessageLookupByLibrary.simpleMessage("الفني في الطريق اليك"),
+        "technician_priced":
+            MessageLookupByLibrary.simpleMessage("مسعر بواسطة الفني"),
         "tenAMToTwelvePM":
             MessageLookupByLibrary.simpleMessage("10 مساء - 12 مساء"),
         "tenPMToTwelveAM":
@@ -910,10 +966,10 @@ class MessageLookup extends MessageLookupByLibrary {
         "third_step": MessageLookupByLibrary.simpleMessage("خطوه 3"),
         "this_address_already_exists":
             MessageLookupByLibrary.simpleMessage("هذا العنوان موجود بالفعل"),
-        "timeAgo_day": m11,
-        "timeAgo_hour": m12,
-        "timeAgo_minute": m13,
-        "timeAgo_second": m14,
+        "timeAgo_day": m14,
+        "timeAgo_hour": m15,
+        "timeAgo_minute": m16,
+        "timeAgo_second": m17,
         "toMyOrder": MessageLookupByLibrary.simpleMessage("للطلب الخاص بي"),
         "total": MessageLookupByLibrary.simpleMessage("مجموع"),
         "totalAfterDiscount":
@@ -956,7 +1012,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "updates": MessageLookupByLibrary.simpleMessage("التحديثات"),
         "useCode": MessageLookupByLibrary.simpleMessage("استخدام الكود"),
         "used": MessageLookupByLibrary.simpleMessage("مستعمل"),
-        "vat": m15,
+        "vat": m18,
         "vat15": MessageLookupByLibrary.simpleMessage("القيمة المضافة (15%)"),
         "verifyAccount": MessageLookupByLibrary.simpleMessage("تحقق من الحساب"),
         "veryGood": MessageLookupByLibrary.simpleMessage("جيدة جدًا"),
@@ -992,7 +1048,7 @@ class MessageLookup extends MessageLookupByLibrary {
             "تقدر تلغي الطلب قبل خروج الكابتن واستلام شنطة الملابس"),
         "youCanPayNow":
             MessageLookupByLibrary.simpleMessage("يمكنك الدفع الان"),
-        "youHavePoints": m16,
+        "youHavePoints": m19,
         "youHaveReceivedYourOrder":
             MessageLookupByLibrary.simpleMessage("تم استلام طلبك"),
         "yourLaundryHasBeenStarted": MessageLookupByLibrary.simpleMessage(

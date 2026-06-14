@@ -27,6 +27,8 @@ class ApiConstants {
   static const getCategoriesEndPoint = "v1/categories"; // Get All Categories
   static const getServicesByCategoryIdEndPoint =
       "v1/categories/{categoryId}/services"; // Get All services by categoryId
+  static const getServiceTypesEndPoint =
+      "v1/service-types?category_id={categoryId}"; // Get All services types by categoryId
   static const slidersEndPoint = "v1/sliders";
   static const servicesDetailsEndPoint = "v1/services/{serviceId}";
   static const getAllServicesEndPoint = "v1/services";
@@ -78,10 +80,12 @@ class ApiConstants {
   static const getOneAuctionEndPoint = "v1/auctions/{auctionId}";
   static const updateAuctionEndPoint = "v1/auctions/{auctionId}";
   static const placeBidEndPoint = "v1/auctiones/{auctionId}/place-bid";
+  static const auctionBuyNowEndPoint = "v1/auctiones/{auctionId}/buy-now";
   static const userReceiveAuctionEndPoint = "v1/auctiones/{auctionId}/received";
 
   /// Wallet
   static const getMyBalanceEndPoint = "v1/wallets/my-balance";
+  static const chargeWalletEndPoint = "v1/wallets/charge";
 
   /// Offers
   static const getAllOffersEndPoint = "v1/offers";
@@ -97,6 +101,17 @@ class ApiConstants {
   static const incrementViewsNumberEndPoint =
       "v1/products/{productId}/increment-views";
 
-  /// Wallet
-  static const chargeWalletEndPoint = "v1/wallets/charge";
+  /// Branches
+  static const getBranchesEndPoint = "v1/branches";
+
+  /// Private Chats
+  static const getMyChatsEndPoint = "v1/chats"; // GET - MY CHATS
+  static const startPrivateChatEndPoint =
+      "v1/chats"; // POST - CREATE CHAT (receiver_id and product_id in body)
+  static const getMessagesChatEndPoint =
+      "v1/chats/{chat_id}/messages"; // GET - GET MESSAGES by chat_id
+  static const sendMessagesChatEndPoint =
+      "v1/chats/{chat_id}/messages"; // POST - SEND MESSAGE in body (message)
+  static const readMessagesChatEndPoint =
+      "v1/chats/{chat_id}/read"; // PATCH - READ MESSAGES by chat_id
 }

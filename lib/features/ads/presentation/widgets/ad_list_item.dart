@@ -72,7 +72,7 @@ class _AdListItemState extends State<AdListItem> {
               }
             },
             child: Container(
-              height: 180.h,
+              height: 130.h,
               decoration: BoxDecoration(
                 color: AppColors.primaryBlue.withValues(alpha: 0.05),
                 borderRadius: BorderRadius.circular(12.r),
@@ -88,15 +88,15 @@ class _AdListItemState extends State<AdListItem> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   SizedBox(
-                    width: 150.w,
-                    height: 180.h,
+                    width: 130.w,
+                    height: 130.h,
                     child: Stack(
                       children: [
                         Positioned.fill(
                           child: ClipRRect(
-                            borderRadius: BorderRadius.only(
-                              topLeft: Radius.circular(12.r),
-                              bottomLeft: Radius.circular(12.r),
+                            borderRadius: BorderRadiusDirectional.only(
+                              topStart: Radius.circular(12.r),
+                              bottomStart: Radius.circular(12.r),
                             ),
                             child: imageUrl.isNotEmpty
                                 ? CachedNetworkImage(
@@ -122,9 +122,9 @@ class _AdListItemState extends State<AdListItem> {
                           ),
                         ),
                         if (widget.advertisement.status != null)
-                          Positioned(
+                          PositionedDirectional(
                             top: 8.h,
-                            right: 8.w,
+                            start: 8.w,
                             child: Container(
                               padding: EdgeInsets.symmetric(
                                 horizontal: 8.w,
@@ -161,7 +161,7 @@ class _AdListItemState extends State<AdListItem> {
                               Expanded(
                                 child: Text(
                                   widget.advertisement.title ?? '',
-                                  style: CustomTextStyle.kTextStyleF14.copyWith(
+                                  style: CustomTextStyle.kTextStyleF12.copyWith(
                                     fontWeight: FontWeight.w700,
                                     color: AppColors.black,
                                   ),
@@ -181,37 +181,41 @@ class _AdListItemState extends State<AdListItem> {
                                   isLiked
                                       ? Assets.svgsActiveHeart
                                       : Assets.svgsInactiveHeart,
-                                  width: 20.w,
-                                  height: 20.h,
+                                  width: 18.w,
+                                  height: 18.h,
                                 ),
                               ),
                             ],
                           ),
-                          SizedBox(height: 4.h),
+                          SizedBox(height: 2.h),
                           Text(
                             widget.advertisement.shortDescription ?? '',
-                            style: CustomTextStyle.kTextStyleF12.copyWith(
+                            style: CustomTextStyle.kTextStyleF10.copyWith(
                               color: AppColors.grey.shade600,
                             ),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                           ),
                           const Spacer(),
-                          Text(
-                            _formatPrice(widget.advertisement.price),
-                            style: CustomTextStyle.kTextStyleF12.copyWith(
-                              fontWeight: FontWeight.bold,
-                              color: AppColors.primaryBlue,
-                            ),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Text(
+                                _formatPrice(widget.advertisement.price),
+                                style: CustomTextStyle.kTextStyleF12.copyWith(
+                                  fontWeight: FontWeight.bold,
+                                  color: AppColors.primaryBlue,
+                                ),
+                              ),
+                              Text(
+                                _formatDate(widget.advertisement.createdAt),
+                                style: CustomTextStyle.kTextStyleF9.copyWith(
+                                  color: AppColors.grey.shade500,
+                                ),
+                              ),
+                            ],
                           ),
-                          SizedBox(height: 4.h),
-                          Text(
-                            _formatDate(widget.advertisement.createdAt),
-                            style: CustomTextStyle.kTextStyleF10.copyWith(
-                              color: AppColors.grey.shade500,
-                            ),
-                          ),
-                          SizedBox(height: 10.h),
+                          SizedBox(height: 6.h),
                           GestureDetector(
                             onTap: () {
                               if (widget.advertisement.id != null) {
@@ -222,7 +226,7 @@ class _AdListItemState extends State<AdListItem> {
                               }
                             },
                             child: Container(
-                              height: 31.h,
+                              height: 26.h,
                               width: double.infinity,
                               alignment: Alignment.center,
                               decoration: BoxDecoration(

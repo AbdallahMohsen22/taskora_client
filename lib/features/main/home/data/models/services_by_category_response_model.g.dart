@@ -76,6 +76,7 @@ ServiceItemModel _$ServiceItemModelFromJson(Map<String, dynamic> json) =>
       descriptionEn: json['description_en'] as String?,
       image: json['image'] as String?,
       categoryId: (json['category_id'] as num?)?.toInt(),
+      serviceTypeId: (json['service_type_id'] as num?)?.toInt(),
       createdAt: json['created_at'] as String?,
       updatedAt: json['updated_at'] as String?,
     );
@@ -91,6 +92,7 @@ Map<String, dynamic> _$ServiceItemModelToJson(ServiceItemModel instance) =>
       'description_en': instance.descriptionEn,
       'image': instance.image,
       'category_id': instance.categoryId,
+      'service_type_id': instance.serviceTypeId,
       'created_at': instance.createdAt,
       'updated_at': instance.updatedAt,
     };

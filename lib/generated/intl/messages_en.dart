@@ -25,39 +25,45 @@ class MessageLookup extends MessageLookupByLibrary {
   static String m1(amount) =>
       "An amount of SAR ${amount} will be charged to verify your card. The amount will be refunded immediately";
 
-  static String m2(errCode) => "Error: ${errCode}";
+  static String m2(error) => "Failed to get location: ${error}";
 
-  static String m3(date) => "${date} Hr";
+  static String m3(error) => "Failed to pick images: ${error}";
 
-  static String m4(invoiceNo) => "Invoice No #${invoiceNo}";
+  static String m4(error) => "Failed to pick video: ${error}";
 
-  static String m5(meter) => "${meter} meter";
+  static String m5(errCode) => "Error: ${errCode}";
 
-  static String m6(orderNumber) => "Order No ${orderNumber}";
+  static String m6(date) => "${date} Hr";
 
-  static String m7(email) => "OTP sent to ${email}";
+  static String m7(invoiceNo) => "Invoice No #${invoiceNo}";
 
-  static String m8(product) => "Product Details <a>(${product})</a>";
+  static String m8(meter) => "${meter} meter";
 
-  static String m9(amount) => "${amount} Riyal";
+  static String m9(orderNumber) => "Order No ${orderNumber}";
 
-  static String m10(id) => "Tax ID: ${id}";
+  static String m10(email) => "OTP sent to ${email}";
 
-  static String m11(count) =>
-      "${Intl.plural(count, one: '1 day ago', other: '${count} days ago')}";
+  static String m11(product) => "Product Details <a>(${product})</a>";
 
-  static String m12(count) =>
-      "${Intl.plural(count, one: '1 hour ago', other: '${count} hours ago')}";
+  static String m12(amount) => "${amount} Riyal";
 
-  static String m13(count) =>
-      "${Intl.plural(count, one: '1 minute ago', other: '${count} minutes ago')}";
+  static String m13(id) => "Tax ID: ${id}";
 
   static String m14(count) =>
+      "${Intl.plural(count, one: '1 day ago', other: '${count} days ago')}";
+
+  static String m15(count) =>
+      "${Intl.plural(count, one: '1 hour ago', other: '${count} hours ago')}";
+
+  static String m16(count) =>
+      "${Intl.plural(count, one: '1 minute ago', other: '${count} minutes ago')}";
+
+  static String m17(count) =>
       "${Intl.plural(count, zero: 'just now', one: '1 second ago', other: '${count} seconds ago')}";
 
-  static String m15(vat) => "vat (${vat})";
+  static String m18(vat) => "vat (${vat})";
 
-  static String m16(points) => "You have ${points} points";
+  static String m19(points) => "You have ${points} points";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -202,6 +208,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "book_service": MessageLookupByLibrary.simpleMessage("Book Service"),
         "booking_details":
             MessageLookupByLibrary.simpleMessage("Booking Details"),
+        "branch": MessageLookupByLibrary.simpleMessage("Branch"),
         "brand": MessageLookupByLibrary.simpleMessage("Brand"),
         "buy": MessageLookupByLibrary.simpleMessage("Buy"),
         "buy_now": MessageLookupByLibrary.simpleMessage("Buy Now"),
@@ -221,6 +228,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "cars": MessageLookupByLibrary.simpleMessage("Cars"),
         "cars_wash": MessageLookupByLibrary.simpleMessage("Cars Wash"),
         "cart": MessageLookupByLibrary.simpleMessage("Cart"),
+        "cash": MessageLookupByLibrary.simpleMessage("Cash"),
         "cashOnDelivery":
             MessageLookupByLibrary.simpleMessage("Cash on Delivery"),
         "categories": MessageLookupByLibrary.simpleMessage("Categories"),
@@ -341,7 +349,13 @@ class MessageLookup extends MessageLookupByLibrary {
         "enable_location":
             MessageLookupByLibrary.simpleMessage("Enable Location"),
         "end_date": MessageLookupByLibrary.simpleMessage("End Date"),
+        "end_date_greater_than_or_equal_to_start_date":
+            MessageLookupByLibrary.simpleMessage(
+                "End date must be greater than or equal to start date"),
         "end_time": MessageLookupByLibrary.simpleMessage("End Time"),
+        "end_time_must_be_after_start_time":
+            MessageLookupByLibrary.simpleMessage(
+                "End time must be after start time"),
         "ended": MessageLookupByLibrary.simpleMessage("Ended"),
         "ended_auctions":
             MessageLookupByLibrary.simpleMessage("Ended Auctions"),
@@ -429,6 +443,9 @@ class MessageLookup extends MessageLookupByLibrary {
         "expiry_date": MessageLookupByLibrary.simpleMessage("Expiry Card Date"),
         "fabricSoftener":
             MessageLookupByLibrary.simpleMessage("Fabric softener"),
+        "failed_to_get_location": m2,
+        "failed_to_pick_images": m3,
+        "failed_to_pick_video": m4,
         "failed_to_select_location":
             MessageLookupByLibrary.simpleMessage("Failed to select location"),
         "faq": MessageLookupByLibrary.simpleMessage("FAQ"),
@@ -475,7 +492,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "full_name": MessageLookupByLibrary.simpleMessage("Full Name"),
         "furniture_equipment":
             MessageLookupByLibrary.simpleMessage("Furniture equipment"),
-        "general_error": m2,
+        "general_error": m5,
         "general_noImageAvailable":
             MessageLookupByLibrary.simpleMessage("No image available"),
         "gift_details": MessageLookupByLibrary.simpleMessage("Gift Details"),
@@ -499,7 +516,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Highest Bidder"),
         "history": MessageLookupByLibrary.simpleMessage("History"),
         "home": MessageLookupByLibrary.simpleMessage("Services"),
-        "hour": m3,
+        "hour": m6,
         "household_tools":
             MessageLookupByLibrary.simpleMessage("Household tools"),
         "howDoesItWork":
@@ -523,7 +540,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "ifThisOptionIsEnabledTheLaundryWillUseFabricSoftenerIfRequired":
             MessageLookupByLibrary.simpleMessage(
                 "If this option is enabled, the laundry will use fabric softener if required."),
-        "invoiceNo": m4,
+        "invoiceNo": m7,
         "iron": MessageLookupByLibrary.simpleMessage("Iron"),
         "ironing": MessageLookupByLibrary.simpleMessage("Ironing"),
         "it_is_2_5_km2_away_from_your_location":
@@ -573,7 +590,7 @@ class MessageLookup extends MessageLookupByLibrary {
             "Meeting takes place between both parties to deliver the product"),
         "merchant_rating":
             MessageLookupByLibrary.simpleMessage("Merchant Rating"),
-        "meter": m5,
+        "meter": m8,
         "minimumOrderPrice":
             MessageLookupByLibrary.simpleMessage("Minimum order price"),
         "mobile": MessageLookupByLibrary.simpleMessage("Mobile"),
@@ -617,6 +634,7 @@ class MessageLookup extends MessageLookupByLibrary {
             "Order at the click of a button and track your delivery status in real time"),
         "onboardingTitle3": MessageLookupByLibrary.simpleMessage(
             "Take advantage of daily deals and exclusive discounts for you!"),
+        "online": MessageLookupByLibrary.simpleMessage("Online"),
         "onlineOrder": MessageLookupByLibrary.simpleMessage("Online Order"),
         "operation_done_successfully":
             MessageLookupByLibrary.simpleMessage("Operation Done Successfully"),
@@ -628,10 +646,12 @@ class MessageLookup extends MessageLookupByLibrary {
         "orderValue": MessageLookupByLibrary.simpleMessage("Order value"),
         "order_cancelled":
             MessageLookupByLibrary.simpleMessage("Order cancelled"),
+        "order_date": MessageLookupByLibrary.simpleMessage("Order Date"),
         "order_details": MessageLookupByLibrary.simpleMessage("Order Details"),
-        "order_number": m6,
+        "order_number": m9,
+        "order_type": MessageLookupByLibrary.simpleMessage("Order Type"),
         "orders": MessageLookupByLibrary.simpleMessage("Orders"),
-        "otpSent": m7,
+        "otpSent": m10,
         "otp_sent_to": MessageLookupByLibrary.simpleMessage("OTP code sent to"),
         "ourServices": MessageLookupByLibrary.simpleMessage("Our Services"),
         "overall_experience":
@@ -694,11 +714,43 @@ class MessageLookup extends MessageLookupByLibrary {
             "Please enter your phone number"),
         "pleaseSelectTheWashType":
             MessageLookupByLibrary.simpleMessage("Please select the wash type"),
+        "please_agree_to_terms": MessageLookupByLibrary.simpleMessage(
+            "Please agree to terms and conditions"),
+        "please_complete_step1": MessageLookupByLibrary.simpleMessage(
+            "Please complete step 1 first"),
+        "please_enter_description":
+            MessageLookupByLibrary.simpleMessage("Please enter a description"),
+        "please_enter_minimum_increase": MessageLookupByLibrary.simpleMessage(
+            "Please enter minimum increase"),
+        "please_enter_price":
+            MessageLookupByLibrary.simpleMessage("Please enter a price"),
+        "please_enter_short_description": MessageLookupByLibrary.simpleMessage(
+            "Please enter a short description"),
+        "please_enter_title":
+            MessageLookupByLibrary.simpleMessage("Please enter a title"),
         "please_select_a_location_first": MessageLookupByLibrary.simpleMessage(
             "Please select a location first"),
+        "please_select_at_least_one_image":
+            MessageLookupByLibrary.simpleMessage(
+                "Please select at least one image"),
+        "please_select_branch": MessageLookupByLibrary.simpleMessage(
+            "Please select a branch from the map to proceed"),
+        "please_select_category":
+            MessageLookupByLibrary.simpleMessage("Please select a category"),
+        "please_select_end_date":
+            MessageLookupByLibrary.simpleMessage("Please select an end date"),
+        "please_select_end_time":
+            MessageLookupByLibrary.simpleMessage("Please select an end time"),
         "please_select_location_and_enter_address":
             MessageLookupByLibrary.simpleMessage(
                 "Please select location and enter address"),
+        "please_select_start_date":
+            MessageLookupByLibrary.simpleMessage("Please select a start date"),
+        "please_select_start_time":
+            MessageLookupByLibrary.simpleMessage("Please select a start time"),
+        "please_wait_for_location_to_load":
+            MessageLookupByLibrary.simpleMessage(
+                "Please wait for location to load"),
         "points": MessageLookupByLibrary.simpleMessage("Points"),
         "prepareYourOrder": MessageLookupByLibrary.simpleMessage(
             "Prepare your order and it will be delivered on time"),
@@ -718,12 +770,13 @@ class MessageLookup extends MessageLookupByLibrary {
         "price_range": MessageLookupByLibrary.simpleMessage("Price Range"),
         "price_vs_quality":
             MessageLookupByLibrary.simpleMessage("Price vs Quality"),
+        "priced_service": MessageLookupByLibrary.simpleMessage("Fixed Price"),
         "privacyPolicy": MessageLookupByLibrary.simpleMessage("Privacy Policy"),
         "privacy_policy":
             MessageLookupByLibrary.simpleMessage("Privacy Policy"),
         "privacy_policy_description": MessageLookupByLibrary.simpleMessage(
             "At Taskura Provider, we respect your privacy and are committed to protecting your personal data. We only collect the information necessary to provide and improve our service, such as your name, phone number, and location. Your information will not be shared with any third parties outside of the service provision context, and it is stored using advanced security systems. By using the application, you agree to this privacy policy, and we will notify you of any future changes to this policy."),
-        "productDetails": m8,
+        "productDetails": m11,
         "product_address":
             MessageLookupByLibrary.simpleMessage("Product Address"),
         "product_description":
@@ -778,7 +831,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "review_data": MessageLookupByLibrary.simpleMessage("Review Data"),
         "reviews": MessageLookupByLibrary.simpleMessage("Reviews"),
         "rial": MessageLookupByLibrary.simpleMessage("Riyal"),
-        "riyal": m9,
+        "riyal": m12,
         "roaming_auctions":
             MessageLookupByLibrary.simpleMessage("Roaming Auctions"),
         "satellite": MessageLookupByLibrary.simpleMessage("Satellite"),
@@ -804,6 +857,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "selectServiceDates":
             MessageLookupByLibrary.simpleMessage("Select the service date"),
         "selectTime": MessageLookupByLibrary.simpleMessage("Select Time"),
+        "select_branch": MessageLookupByLibrary.simpleMessage("Select Branch"),
         "select_location":
             MessageLookupByLibrary.simpleMessage("Select Location"),
         "select_price_type":
@@ -920,7 +974,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "taskora_gifts": MessageLookupByLibrary.simpleMessage("Taskora Gifts"),
         "taskora_offers":
             MessageLookupByLibrary.simpleMessage("Taskora Offers"),
-        "taxId": m10,
+        "taxId": m13,
         "technical_support":
             MessageLookupByLibrary.simpleMessage("Technical Support"),
         "technical_support_address": MessageLookupByLibrary.simpleMessage(
@@ -929,6 +983,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("+966 55 768 6624"),
         "technician_on_way":
             MessageLookupByLibrary.simpleMessage("Technician on the way"),
+        "technician_priced":
+            MessageLookupByLibrary.simpleMessage("Technician Priced"),
         "tenAMToTwelvePM":
             MessageLookupByLibrary.simpleMessage("10:00 AM - 12:00 PM"),
         "tenPMToTwelveAM":
@@ -958,10 +1014,10 @@ class MessageLookup extends MessageLookupByLibrary {
         "third_step": MessageLookupByLibrary.simpleMessage("Third Step"),
         "this_address_already_exists":
             MessageLookupByLibrary.simpleMessage("This address already exists"),
-        "timeAgo_day": m11,
-        "timeAgo_hour": m12,
-        "timeAgo_minute": m13,
-        "timeAgo_second": m14,
+        "timeAgo_day": m14,
+        "timeAgo_hour": m15,
+        "timeAgo_minute": m16,
+        "timeAgo_second": m17,
         "toMyOrder": MessageLookupByLibrary.simpleMessage("To my order"),
         "total": MessageLookupByLibrary.simpleMessage("Total"),
         "totalAfterDiscount":
@@ -1006,7 +1062,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "updates": MessageLookupByLibrary.simpleMessage("Updates"),
         "useCode": MessageLookupByLibrary.simpleMessage("Use code"),
         "used": MessageLookupByLibrary.simpleMessage("Used"),
-        "vat": m15,
+        "vat": m18,
         "vat15": MessageLookupByLibrary.simpleMessage("VAT(15%)"),
         "verifyAccount": MessageLookupByLibrary.simpleMessage("Verify Account"),
         "veryGood": MessageLookupByLibrary.simpleMessage("Very Good"),
@@ -1044,7 +1100,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "youCanCancelTheOrderAtAnyTime": MessageLookupByLibrary.simpleMessage(
             "You can cancel the order before the end and receive the captain\'s bag of clothes"),
         "youCanPayNow": MessageLookupByLibrary.simpleMessage("You can pay now"),
-        "youHavePoints": m16,
+        "youHavePoints": m19,
         "youHaveReceivedYourOrder": MessageLookupByLibrary.simpleMessage(
             "You have received your order"),
         "yourLaundryHasBeenStarted": MessageLookupByLibrary.simpleMessage(

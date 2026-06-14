@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:taskora/core/extensions/context_extensions.dart';
 import 'package:taskora/core/shared/enums.dart';
 import 'package:taskora/core/theme/app_colors.dart';
@@ -16,18 +17,14 @@ class SecondAddStepHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     return ListTile(
       contentPadding: EdgeInsets.zero,
-      leading: CircleAvatar(
-        backgroundColor: AppColors.grey.shade100,
-        child: Center(
-          child: IconButton(
-            onPressed: () {
-              Navigator.pop(context);
-            },
-            icon: Icon(
-              Icons.arrow_back_ios,
-              color: AppColors.primaryBlue,
-              size: 20.sp,
-            ),
+      leading: GestureDetector(
+        onTap: () => Navigator.pop(context),
+        child: Transform.flip(
+          flipX: Directionality.of(context) == TextDirection.ltr,
+          child: SvgPicture.asset(
+            'assets/svgs/navigate_back.svg',
+            width: 45.w,
+            height: 45.h,
           ),
         ),
       ),

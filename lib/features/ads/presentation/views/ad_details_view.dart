@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:taskora/core/constants/api_constants.dart';
 import 'package:taskora/core/dependency_injection/injector.dart';
 import 'package:taskora/core/helpers/location_provider.dart';
+import 'package:taskora/core/shared/cubits/user_cubit/user_cubit.dart';
 import 'package:taskora/core/shared/enums.dart';
 import 'package:taskora/core/shared/widgets/custom_sliver_app_bar.dart';
 import 'package:taskora/core/shared/widgets/gaps.dart';
@@ -93,6 +94,14 @@ class _AdDetailsViewState extends State<AdDetailsView> {
                                   .toList()
                             : <String>[];
 
+                        final currentUserId = context
+                            .watch<UserCubit>()
+                            .state
+                            .maybeWhen(
+                              loaded: (user) => user.id,
+                              orElse: () => null,
+                            );
+
                         return SliverList(
                           delegate: SliverChildListDelegate.fixed(
                             [
@@ -120,12 +129,21 @@ class _AdDetailsViewState extends State<AdDetailsView> {
                                 price: advertisementDetails.price,
                                 adTitle: advertisementDetails.title,
                               ),
-                              hGap25,
-                              ContactTheAdvertiserSection(
-                                phoneNumber:
-                                    advertisementDetails.sellerPhone ??
-                                    advertisementDetails.user?.phone,
-                              ),
+                              if (advertisementDetails.userId !=
+                                  currentUserId) ...[
+                                hGap25,
+                                ContactTheAdvertiserSection(
+                                  phoneNumber:
+                                      advertisementDetails.sellerPhone ??
+                                      advertisementDetails.user?.phone,
+                                  sellerId: advertisementDetails.userId,
+                                  productId: advertisementDetails.id,
+                                  sellerName: advertisementDetails.user != null
+                                      ? '${advertisementDetails.user!.firstName ?? ''} ${advertisementDetails.user!.lastName ?? ''}'
+                                            .trim()
+                                      : null,
+                                ),
+                              ],
                               hGap25,
                               ListingTypeAdvantagesSection(
                                 description: advertisementDetails.description,

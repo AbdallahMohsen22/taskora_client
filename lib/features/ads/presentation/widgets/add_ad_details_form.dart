@@ -88,7 +88,7 @@ class _AdDetailsFormState extends State<AdDetailsForm> {
       if (mounted) {
         context.defaultSnackBar(
           title: context.tr.error,
-          description: 'Failed to get location: $e',
+          description: context.tr.failed_to_get_location(e.toString()),
           type: ToastificationType.error,
         );
       }
@@ -112,7 +112,7 @@ class _AdDetailsFormState extends State<AdDetailsForm> {
       if (mounted) {
         context.defaultSnackBar(
           title: context.tr.error,
-          description: 'Failed to pick images: $e',
+          description: context.tr.failed_to_pick_images(e.toString()),
           type: ToastificationType.error,
         );
       }
@@ -127,7 +127,7 @@ class _AdDetailsFormState extends State<AdDetailsForm> {
     if (_selectedImages.isEmpty) {
       context.defaultSnackBar(
         title: context.tr.error,
-        description: 'Please select at least one image',
+        description: context.tr.please_select_at_least_one_image,
         type: ToastificationType.error,
       );
       return;
@@ -136,7 +136,7 @@ class _AdDetailsFormState extends State<AdDetailsForm> {
     if (!_agreeToTerms) {
       context.defaultSnackBar(
         title: context.tr.error,
-        description: 'Please agree to terms and conditions',
+        description: context.tr.please_agree_to_terms,
         type: ToastificationType.error,
       );
       return;
@@ -145,7 +145,7 @@ class _AdDetailsFormState extends State<AdDetailsForm> {
     if (_locationLat == null || _locationLong == null) {
       context.defaultSnackBar(
         title: context.tr.error,
-        description: 'Please wait for location to load',
+        description: context.tr.please_wait_for_location_to_load,
         type: ToastificationType.error,
       );
       return;
@@ -160,7 +160,7 @@ class _AdDetailsFormState extends State<AdDetailsForm> {
         formData.description == null) {
       context.defaultSnackBar(
         title: context.tr.error,
-        description: 'Please complete step 1 first',
+        description: context.tr.please_complete_step1,
         type: ToastificationType.error,
       );
       return;
@@ -257,7 +257,7 @@ class _AdDetailsFormState extends State<AdDetailsForm> {
                   onChanged: (value) {},
                   validator: (value) {
                     if (value == null || value.trim().isEmpty) {
-                      return 'Please enter a price';
+                      return context.tr.please_enter_price;
                     }
                     return null;
                   },

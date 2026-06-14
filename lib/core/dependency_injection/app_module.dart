@@ -25,7 +25,9 @@ import 'package:taskora/features/auth/profile/presentation/cubits/update_profile
 import 'package:taskora/features/auth/register/presentation/cubits/register_cubit.dart';
 import 'package:taskora/features/auth/verify_account/presentation/cubits/resend_otp_cubit.dart';
 import 'package:taskora/features/auth/verify_account/presentation/cubits/verify_account_cubit.dart';
+import 'package:taskora/features/booking/presentation/cubits/branches_cubit.dart';
 import 'package:taskora/features/booking/presentation/cubits/review_order_cubit.dart';
+import 'package:taskora/features/cart/presentation/cubits/cart_cubit.dart';
 import 'package:taskora/features/comments/data/repositories/comments_repository.dart';
 import 'package:taskora/features/comments/presentation/cubits/comments_cubit.dart';
 import 'package:taskora/features/comments/presentation/cubits/post_comment_cubit.dart';
@@ -64,7 +66,6 @@ import 'package:taskora/features/sliders/presentation/cubits/sliders_cubit.dart'
 import 'package:taskora/features/wallet/data/repositories/wallet_repository.dart';
 import 'package:taskora/features/wallet/presentation/cubits/balance_cubit.dart';
 import 'package:taskora/features/wallet/presentation/cubits/charge_wallet_cubit.dart';
-import 'package:taskora/features/cart/presentation/cubits/cart_cubit.dart';
 
 @module
 abstract class AppModule {
@@ -196,6 +197,9 @@ abstract class AppModule {
 
   @injectable
   OrderDetailsCubit get orderDetailsCubit => OrderDetailsCubit();
+
+  @injectable
+  BranchesCubit get branchesCubit => BranchesCubit();
 
   /// <!------ Gift Cards ------->
 

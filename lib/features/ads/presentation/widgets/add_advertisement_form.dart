@@ -9,9 +9,9 @@ import 'package:taskora/core/shared/widgets/custom_form_field.dart';
 import 'package:taskora/core/shared/widgets/gaps.dart';
 import 'package:taskora/features/ads/presentation/cubits/advertisement_form_data_cubit.dart';
 import 'package:taskora/features/listings/presentation/widgets/listing_status_field.dart';
-import 'package:taskora/features/ads/presentation/cubits/product_categories_cubit.dart';
-import 'package:taskora/features/ads/presentation/cubits/product_categories_state.dart';
-import 'package:taskora/generated/l10n.dart';
+import 'package:taskora/features/main/home/presentation/cubits/categories_cubit.dart';
+import 'package:taskora/features/main/home/presentation/cubits/categories_state.dart';
+
 
 class AddAdvertisementForm extends StatefulWidget {
   const AddAdvertisementForm({super.key});
@@ -65,9 +65,9 @@ class _AddAdvertisementFormState extends State<AddAdvertisementForm> {
   }
 
   Future<void> _loadCategories() async {
-    final cubit = ProductCategoriesCubit.get(context);
-    if (cubit.state is! ProductCategoriesLoaded) {
-      await cubit.getProductCategories();
+    final cubit = CategoriesCubit.get(context);
+    if (cubit.state is! CategoriesLoaded) {
+      await cubit.getCategories();
     }
   }
 
@@ -81,10 +81,6 @@ class _AddAdvertisementFormState extends State<AddAdvertisementForm> {
 
   void _onNext() {
     if (!_formKey.currentState!.validate()) {
-      return;
-    }
-
-    if (_selectedCategoryId == null) {
       return;
     }
 
@@ -110,10 +106,10 @@ class _AddAdvertisementFormState extends State<AddAdvertisementForm> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           // Category Dropdown
-          BlocBuilder<ProductCategoriesCubit, ProductCategoriesState>(
+          BlocBuilder<CategoriesCubit, CategoriesState>(
             builder: (context, state) {
               var entries = <DropdownMenuEntry<String>>[];
-              if (state is ProductCategoriesLoaded) {
+              if (state is CategoriesLoaded) {
                 entries = state.categories.map((category) {
                   final isArabic =
                       Localizations.localeOf(context).languageCode == 'ar';
@@ -127,25 +123,56 @@ class _AddAdvertisementFormState extends State<AddAdvertisementForm> {
                 }).toList();
               }
 
-              return SizedBox(
-                height: 60.h,
-                child: CustomDropDownMenu(
-                  dropdownMenuEntries: entries,
-                  hintText: context.tr.choose_ad_category,
-                  onSelected: (value) {
-                    if (value != null) {
-                      setState(() {
-                        _selectedCategoryId = int.tryParse(value);
-                      });
-                      final formDataCubit = AdvertisementFormDataCubit.get(
-                        context,
-                      );
-                      formDataCubit.updateStep1Data(
-                        categoryId: _selectedCategoryId,
-                      );
-                    }
-                  },
-                ),
+              return FormField<int>(
+                initialValue: _selectedCategoryId,
+                validator: (value) {
+                  if (value == null) {
+                    return context.tr.please_select_category;
+                  }
+                  return null;
+                },
+                builder: (FormFieldState<int> fieldState) {
+                  return Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      SizedBox(
+                        height: 60.h,
+                        child: CustomDropDownMenu(
+                          dropdownMenuEntries: entries,
+                          hintText: context.tr.choose_ad_category,
+                          onSelected: (value) {
+                            if (value != null) {
+                              final categoryId = int.tryParse(value);
+                              setState(() {
+                                _selectedCategoryId = categoryId;
+                              });
+                              fieldState.didChange(categoryId);
+                              final formDataCubit = AdvertisementFormDataCubit.get(
+                                context,
+                              );
+                              formDataCubit.updateStep1Data(
+                                categoryId: _selectedCategoryId,
+                              );
+                            }
+                          },
+                        ),
+                      ),
+                      if (fieldState.hasError) ...[
+                        hGap5,
+                        Padding(
+                          padding: EdgeInsets.symmetric(horizontal: 12.w),
+                          child: Text(
+                            fieldState.errorText!,
+                            style: TextStyle(
+                              color: Theme.of(context).colorScheme.error,
+                              fontSize: 12.sp,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ],
+                  );
+                },
               );
             },
           ),
@@ -159,7 +186,7 @@ class _AddAdvertisementFormState extends State<AddAdvertisementForm> {
             onChanged: (value) {},
             validator: (value) {
               if (value == null || value.trim().isEmpty) {
-                return 'Please enter a title';
+                return context.tr.please_enter_title;
               }
               return null;
             },
@@ -168,14 +195,14 @@ class _AddAdvertisementFormState extends State<AddAdvertisementForm> {
 
           /// Short Description
           CustomFormField(
-            hint: S.of(context).shortDescription,
+            hint: context.tr.shortDescription,
             controller: _shortDescriptionController,
             stream: const Stream.empty(),
             maxLines: 2,
             onChanged: (value) {},
             validator: (value) {
               if (value == null || value.trim().isEmpty) {
-                return 'Please enter a short description';
+                return context.tr.please_enter_short_description;
               }
               return null;
             },
@@ -191,7 +218,7 @@ class _AddAdvertisementFormState extends State<AddAdvertisementForm> {
             onChanged: (value) {},
             validator: (value) {
               if (value == null || value.trim().isEmpty) {
-                return 'Please enter a description';
+                return context.tr.please_enter_description;
               }
               return null;
             },

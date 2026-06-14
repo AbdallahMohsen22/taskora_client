@@ -9,11 +9,13 @@ class OrdersList extends StatefulWidget {
   const OrdersList({
     required this.orders,
     required this.hasNextPage,
+    this.isSearching = false,
     super.key,
   });
 
   final List<OrdersModel> orders;
   final bool hasNextPage;
+  final bool isSearching;
 
   @override
   State<OrdersList> createState() => _OrdersListState();
@@ -28,6 +30,7 @@ class _OrdersListState extends State<OrdersList> {
     if (widget.orders.isNotEmpty &&
         index >= widget.orders.length - 3 &&
         widget.hasNextPage &&
+        !widget.isSearching &&
         index != _lastTriggeredIndex) {
       _lastTriggeredIndex = index;
 

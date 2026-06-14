@@ -152,10 +152,10 @@ class _FirstStepBookingViewState extends State<FirstStepBookingView> {
                     const DiscountContainer(
                       leadingIcon: Assets.svgsRefresh,
                     ),
-                    hGap15,
+                    /* hGap15,
                     const DiscountContainer(
                       leadingIcon: Assets.svgsExplanationMark,
-                    ),
+                    ),*/
                     hGap35,
                     CheckBoxItem(
                       title: context.tr.requestSchedule,

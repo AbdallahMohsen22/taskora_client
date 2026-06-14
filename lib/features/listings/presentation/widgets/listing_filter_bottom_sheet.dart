@@ -36,7 +36,7 @@ class _ListingFilterBottomSheetState extends State<ListingFilterBottomSheet> {
     super.initState();
     _priceRange = RangeValues(
       (widget.initialMinPrice ?? 0).toDouble(),
-      (widget.initialMaxPrice ?? 10000).toDouble(),
+      (widget.initialMaxPrice ?? 500000).toDouble(),
     );
     _selectedCategoryId = widget.initialCategoryId;
   }
@@ -81,7 +81,7 @@ class _ListingFilterBottomSheetState extends State<ListingFilterBottomSheet> {
           RangeSlider(
             values: _priceRange,
             min: 0,
-            max: 10000,
+            max: 1000000,
             divisions: 100,
             labels: RangeLabels(
               _priceRange.start.round().toString(),

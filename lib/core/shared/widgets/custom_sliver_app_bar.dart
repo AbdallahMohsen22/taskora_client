@@ -18,11 +18,19 @@ class CustomSliverAppBar extends StatefulWidget {
   const CustomSliverAppBar({
     required Future<String> locationFuture,
     this.currentTab,
+    this.onSearchChanged,
+    this.searchController,
+    this.searchHintText,
+    this.onSearchClear,
     super.key,
   }) : _locationFuture = locationFuture;
 
   final Future<String> _locationFuture;
   final Tabs? currentTab;
+  final ValueChanged<String>? onSearchChanged;
+  final TextEditingController? searchController;
+  final String? searchHintText;
+  final VoidCallback? onSearchClear;
 
   @override
   State<CustomSliverAppBar> createState() => _CustomSliverAppBarState();
@@ -49,8 +57,25 @@ class _CustomSliverAppBarState extends State<CustomSliverAppBar> {
       value: _balanceCubit,
       child: BlocBuilder<BalanceCubit, BalanceState>(
         builder: (context, balanceState) {
+          final canPop = Navigator.of(context).canPop();
           return SliverAppBar(
             automaticallyImplyLeading: false,
+            leading: (canPop && widget.currentTab == null)
+                ? GestureDetector(
+                    onTap: () => Navigator.of(context).pop(),
+                    child: Transform.flip(
+                      flipX: Directionality.of(context) == TextDirection.ltr,
+                      child: Padding(
+                        padding: EdgeInsets.all(8.r),
+                        child: SvgPicture.asset(
+                          'assets/svgs/navigate_back.svg',
+                          width: 45.w,
+                          height: 45.h,
+                        ),
+                      ),
+                    ),
+                  )
+                : null,
             expandedHeight:
                 showSearchTextField(widget.currentTab ?? Tabs.settings)
                 ? 120.h
@@ -61,17 +86,37 @@ class _CustomSliverAppBarState extends State<CustomSliverAppBar> {
               children: [
                 SvgPicture.asset(Assets.svgsLocation),
                 wGap8,
-                FutureBuilder<String>(
-                  future: widget._locationFuture,
-                  builder: (context, snapshot) {
-                    if (snapshot.connectionState == ConnectionState.waiting) {
-                      return Text(context.tr.loading);
-                    } else if (snapshot.hasError) {
-                      return Text(context.tr.error);
-                    } else {
-                      return Text(snapshot.data ?? context.tr.unknown);
-                    }
-                  },
+                Expanded(
+                  child: FutureBuilder<String>(
+                    future: widget._locationFuture,
+                    builder: (context, snapshot) {
+                      if (snapshot.connectionState == ConnectionState.waiting) {
+                        return Text(
+                          context.tr.loading,
+                          style: CustomTextStyle.kTextStyleF12.copyWith(
+                            color: AppColors.grey,
+                          ),
+                        );
+                      } else if (snapshot.hasError) {
+                        return Text(
+                          context.tr.error,
+                          style: CustomTextStyle.kTextStyleF12.copyWith(
+                            color: AppColors.error,
+                          ),
+                        );
+                      } else {
+                        return Text(
+                          snapshot.data ?? context.tr.unknown,
+                          overflow: TextOverflow.ellipsis,
+                          maxLines: 1,
+                          style: CustomTextStyle.kTextStyleF12.copyWith(
+                            fontWeight: FontWeight.bold,
+                            color: AppColors.darkGrey,
+                          ),
+                        );
+                      }
+                    },
+                  ),
                 ),
               ],
             ),
@@ -151,7 +196,12 @@ class _CustomSliverAppBarState extends State<CustomSliverAppBar> {
                 ? FlexibleSpaceBar(
                     background: Padding(
                       padding: EdgeInsets.only(top: 60.h),
-                      child: const CustomSearchTextField(),
+                      child: CustomSearchTextField(
+                        onChanged: widget.onSearchChanged,
+                        controller: widget.searchController,
+                        hintText: widget.searchHintText,
+                        onClear: widget.onSearchClear,
+                      ),
                     ),
                   )
                 : null,

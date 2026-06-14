@@ -325,6 +325,7 @@ class _ThirdStepBookingViewState extends State<ThirdStepBookingView> {
                                           children: [
                                             OrderDetailsWidget(
                                               location: customerLocation,
+                                              orderData: orderData,
                                             ),
                                             hGap20,
 
@@ -423,13 +424,14 @@ class _ThirdStepBookingViewState extends State<ThirdStepBookingView> {
                                               paymentMethod:
                                                   details.paymentMethod,
                                               subtotal: details.subTotalPrice,
-                                              serviceFee:
-                                                  details.addedValue?.toStringAsFixed(2),
+                                              serviceFee: details.addedValue
+                                                  ?.toStringAsFixed(2),
                                               total: details.totalPrice,
-                                              discountValue:
-                                                  details.discountValue?.toStringAsFixed(2),
-                                              addedValue:
-                                                  details.addedValue?.toStringAsFixed(2),
+                                              discountValue: details
+                                                  .discountValue
+                                                  ?.toStringAsFixed(2),
+                                              addedValue: details.addedValue
+                                                  ?.toStringAsFixed(2),
                                               pricePerService:
                                                   details.pricePerService,
                                               acceptPrice: details.acceptPrice,
@@ -501,24 +503,28 @@ class _ThirdStepBookingViewState extends State<ThirdStepBookingView> {
                                   hGap20,
 
                                   /// cancel order button
-                                  if (currentTrackingStep != 3 &&
+                                  /*if (currentTrackingStep != 3 &&
                                       currentTrackingStep != -1)
-                                    TextButton(
-                                      onPressed: () {},
-                                      child: Text(context.tr.cancel_order),
-                                    ),
+                                    Center(
+                                      child: TextButton(
+                                        onPressed: () {},
+                                        child: Text(context.tr.cancel_order),
+                                      ),
+                                    ),*/
 
                                   /// back to home button
                                   if (currentTrackingStep != 3 &&
                                       currentTrackingStep != -1)
-                                    TextButton(
-                                      onPressed: () {
-                                        context.pushNamedAndRemoveUntil(
-                                          Routes.navBar,
-                                          predicate: (route) => false,
-                                        );
-                                      },
-                                      child: Text(context.tr.back_to_home),
+                                    Center(
+                                      child: TextButton(
+                                        onPressed: () {
+                                          context.pushNamedAndRemoveUntil(
+                                            Routes.navBar,
+                                            predicate: (route) => false,
+                                          );
+                                        },
+                                        child: Text(context.tr.back_to_home),
+                                      ),
                                     ),
 
                                   /// Show cancelled message if order is cancelled

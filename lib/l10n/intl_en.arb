@@ -697,5 +697,48 @@
   "apply": "Apply",
   "show_cart": "View Cart",
   "delete_account": "Delete Account",
-  "delete_account_confirmation": "Are you sure you want to delete your account? This action is permanent and cannot be undone."
+  "delete_account_confirmation": "Are you sure you want to delete your account? This action is permanent and cannot be undone.",
+  "please_select_category": "Please select a category",
+  "please_enter_title": "Please enter a title",
+  "please_enter_short_description": "Please enter a short description",
+  "please_enter_description": "Please enter a description",
+  "failed_to_get_location": "Failed to get location: {error}",
+  "@failed_to_get_location": {
+    "placeholders": {
+      "error": {}
+    }
+  },
+  "failed_to_pick_images": "Failed to pick images: {error}",
+  "@failed_to_pick_images": {
+    "placeholders": {
+      "error": {}
+    }
+  },
+  "failed_to_pick_video": "Failed to pick video: {error}",
+  "@failed_to_pick_video": {
+    "placeholders": {
+      "error": {}
+    }
+  },
+  "please_select_at_least_one_image": "Please select at least one image",
+  "please_agree_to_terms": "Please agree to terms and conditions",
+  "please_wait_for_location_to_load": "Please wait for location to load",
+  "please_complete_step1": "Please complete step 1 first",
+  "please_enter_price": "Please enter a price",
+  "please_enter_minimum_increase": "Please enter minimum increase",
+  "please_select_start_date": "Please select a start date",
+  "please_select_end_date": "Please select an end date",
+  "end_date_greater_than_or_equal_to_start_date": "End date must be greater than or equal to start date",
+  "please_select_start_time": "Please select a start time",
+  "please_select_end_time": "Please select an end time",
+  "end_time_must_be_after_start_time": "End time must be after start time",
+  "select_branch": "Select Branch",
+  "please_select_branch": "Please select a branch from the map to proceed",
+  "branch": "Branch",
+  "order_type": "Order Type",
+  "technician_priced": "Technician Priced",
+  "priced_service": "Fixed Price",
+  "order_date": "Order Date",
+  "cash": "Cash",
+  "online": "Online"
 }

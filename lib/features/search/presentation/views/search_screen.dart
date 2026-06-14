@@ -46,9 +46,16 @@ class _SearchScreenState extends State<SearchScreen> {
     return Scaffold(
       appBar: AppBar(
         title: Text(context.tr.search),
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back),
-          onPressed: () => Navigator.of(context).pop(),
+        leading: GestureDetector(
+          onTap: () => Navigator.of(context).pop(),
+          child: Transform.flip(
+            flipX: Directionality.of(context) == TextDirection.ltr,
+            child: SvgPicture.asset(
+              'assets/svgs/navigate_back.svg',
+              width: 45.w,
+              height: 45.h,
+            ),
+          ),
         ),
       ),
       body: Column(

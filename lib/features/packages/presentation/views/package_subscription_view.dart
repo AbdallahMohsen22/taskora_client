@@ -1,6 +1,8 @@
+import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:intl/intl.dart';
 import 'package:taskora/core/extensions/context_extensions.dart';
 import 'package:taskora/core/shared/widgets/gaps.dart';
@@ -60,12 +62,16 @@ class _PackageSubscriptionViewState extends State<PackageSubscriptionView> {
       appBar: AppBar(
         backgroundColor: AppColors.white,
         elevation: 0,
-        leading: IconButton(
-          icon: const Icon(
-            Icons.arrow_back_ios,
-            color: AppColors.primaryBlue,
+        leading: GestureDetector(
+          onTap: () => Navigator.of(context).pop(),
+          child: Transform.flip(
+            flipX: Directionality.of(context) == ui.TextDirection.ltr,
+            child: SvgPicture.asset(
+              'assets/svgs/navigate_back.svg',
+              width: 45.w,
+              height: 45.h,
+            ),
           ),
-          onPressed: () => Navigator.of(context).pop(),
         ),
         title: Text(
           S.of(context).subscribeToPackage,
