@@ -222,7 +222,7 @@ class _AuctionDetailsViewState extends State<AuctionDetailsView> {
                               ),
                             hGap15,
                             ListingTypeNumberSection(
-                              status: auctionDetails.status,
+                              status: context.localizeAuctionStatus(auctionDetails.status),
                               listingType: ListingType.auction,
                               sku: "#${auctionDetails.id}",
                             ),
@@ -435,15 +435,13 @@ class _AuctionDetailsViewState extends State<AuctionDetailsView> {
                   if (response.success) {
                     context.defaultSnackBar(
                       title: context.tr.success,
-                      description: response.message,
+                      description: _localizeBidMessage(context, response.message, null),
                       type: ToastificationType.success,
                     );
                   } else {
                     context.defaultSnackBar(
                       title: context.tr.error,
-                      description: response.errors != null
-                          ? '${response.message}\n${response.errors}'
-                          : response.message,
+                      description: _localizeBidMessage(context, response.message, response.errors),
                       type: ToastificationType.error,
                     );
                   }
@@ -482,7 +480,9 @@ class _AuctionStatusSectionWrapperState
 
   Duration _calculateCountdown() {
     try {
-      final date = widget.auctionDetails.auction.date;
+      final date = widget.auctionDetails.auction.endDate?.isNotEmpty == true
+          ? widget.auctionDetails.auction.endDate!
+          : widget.auctionDetails.auction.date;
       final endTime = widget.auctionDetails.auction.endTime;
       final startTime = widget.auctionDetails.auction.startTime;
 
@@ -695,17 +695,23 @@ class _AuctionActiveSectionFromApi extends StatelessWidget {
   final Duration countdown;
   final int? currentUserId;
 
-  String _formatCountdown(Duration duration) {
+  String _formatCountdown(BuildContext context, Duration duration) {
     if (duration.isNegative || duration.inSeconds <= 0) {
       return "00:00:00";
     }
-    // Format as HH:MM:SS (total hours, not just remainder)
-    // This matches the image format: "40:50:00 ساعة"
-    final totalHours = duration.inHours;
+    final isArabic = Localizations.localeOf(context).languageCode == 'ar';
+    String twoDigits(int n) => n.toString().padLeft(2, "0");
+    final days = duration.inDays;
+    final hours = duration.inHours.remainder(24);
     final minutes = duration.inMinutes.remainder(60);
     final seconds = duration.inSeconds.remainder(60);
 
-    return "${totalHours.toString().padLeft(2, '0')}:${minutes.toString().padLeft(2, '0')}:${seconds.toString().padLeft(2, '0')}";
+    if (days > 0) {
+      return isArabic
+          ? "$days يوم و ${twoDigits(hours)}:${twoDigits(minutes)}:${twoDigits(seconds)}"
+          : "${days}d ${twoDigits(hours)}:${twoDigits(minutes)}:${twoDigits(seconds)}";
+    }
+    return "${twoDigits(hours)}:${twoDigits(minutes)}:${twoDigits(seconds)}";
   }
 
   @override
@@ -792,15 +798,13 @@ class _AuctionActiveSectionFromApi extends StatelessWidget {
                       if (response.success) {
                         context.defaultSnackBar(
                           title: context.tr.success,
-                          description: response.message,
+                          description: _localizeBidMessage(context, response.message, null),
                           type: ToastificationType.success,
                         );
                       } else {
                         context.defaultSnackBar(
                           title: context.tr.error,
-                          description: response.errors != null
-                              ? '${response.message}\n${response.errors}'
-                              : response.message,
+                          description: _localizeBidMessage(context, response.message, response.errors),
                           type: ToastificationType.error,
                         );
                       }
@@ -832,10 +836,10 @@ class _AuctionActiveSectionFromApi extends StatelessWidget {
               ),
               SizedBox(height: 4.h),
               Text(
-                "${_formatCountdown(countdown)} ساعة",
+                _formatCountdown(context, countdown),
                 style: CustomTextStyle.kTextStyleF14.copyWith(
                   color: AppColors.error,
-                  fontWeight: FontWeight.w400,
+                  fontWeight: FontWeight.bold,
                 ),
               ),
             ],
@@ -1301,9 +1305,8 @@ class _AuctionReviewsSectionState extends State<_AuctionReviewsSection> {
             },
             trailingButton: SizedBox(
               width: 60.w,
-              height: 40.h,
-              child: Align(
-                alignment: Alignment.centerRight,
+              height: 52.h,
+              child: Center(
                 child: BlocBuilder<PostReviewCubit, PostReviewState>(
                   builder: (context, state) {
                     final isLoading = state is PostReviewLoading;
@@ -1313,6 +1316,8 @@ class _AuctionReviewsSectionState extends State<_AuctionReviewsSection> {
                         !isLoading;
 
                     return IconButton(
+                      padding: EdgeInsets.zero,
+                      constraints: const BoxConstraints(),
                       onPressed: canSubmit
                           ? () => _handleReviewSubmit(context, widget.productId)
                           : null,
@@ -1347,4 +1352,44 @@ class _AuctionReviewsSectionState extends State<_AuctionReviewsSection> {
       ),
     );
   }
+}
+
+String _localizeBidMessage(BuildContext context, String message, String? errors) {
+  final isArabic = Localizations.localeOf(context).languageCode == 'ar';
+  if (!isArabic) {
+    return errors != null ? '$message\n$errors' : message;
+  }
+
+  String localMessage = message;
+  if (message.toLowerCase().contains('placing bid failed')) {
+    localMessage = 'فشلت عملية المزايدة';
+  } else if (message.toLowerCase().contains('placed successfully') || message.toLowerCase().contains('success')) {
+    localMessage = 'تمت المزايدة بنجاح';
+  } else if (message.toLowerCase().contains('buying now failed')) {
+    localMessage = 'فشلت عملية الشراء المباشر';
+  }
+
+  if (errors == null || errors.isEmpty) {
+    return localMessage;
+  }
+
+  String localErrors = errors;
+  final regex = RegExp(
+    r'must be at least\s+(\d+(?:\.\d+)?)\s+higher than the current price\s*\(([\d.]+)\)',
+    caseSensitive: false,
+  );
+  final match = regex.firstMatch(errors);
+  if (match != null) {
+    final increment = match.group(1);
+    final currentPriceVal = match.group(2);
+    localErrors = 'يجب أن تكون المزايدة أعلى بـ $increment على الأقل من السعر الحالي ($currentPriceVal).';
+  } else if (errors.toLowerCase().contains('insufficient balance') || errors.toLowerCase().contains('not enough') || errors.toLowerCase().contains('balance')) {
+    localErrors = 'رصيد المحفظة غير كافٍ.';
+  } else if (errors.toLowerCase().contains('own auction') || errors.toLowerCase().contains('yourself')) {
+    localErrors = 'لا يمكنك المزايدة على المزاد الخاص بك.';
+  } else if (errors.toLowerCase().contains('ended') || errors.toLowerCase().contains('finished')) {
+    localErrors = 'لقد انتهى هذا المزاد بالفعل.';
+  }
+
+  return '$localMessage\n$localErrors';
 }

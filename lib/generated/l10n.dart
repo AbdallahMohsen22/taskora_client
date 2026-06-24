@@ -5825,6 +5825,26 @@ class S {
     );
   }
 
+  /// `Time remaining to start:`
+  String get time_remaining_to_start {
+    return Intl.message(
+      'Time remaining to start:',
+      name: 'time_remaining_to_start',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Auction ends:`
+  String get auction_ends {
+    return Intl.message(
+      'Auction ends:',
+      name: 'auction_ends',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Currently`
   String get currently {
     return Intl.message(
@@ -6695,11 +6715,41 @@ class S {
     );
   }
 
+  /// `Wallet Balance`
+  String get wallet_balance {
+    return Intl.message(
+      'Wallet Balance',
+      name: 'wallet_balance',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Charge Wallet`
+  String get charge_wallet {
+    return Intl.message(
+      'Charge Wallet',
+      name: 'charge_wallet',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Online`
   String get online {
     return Intl.message(
       'Online',
       name: 'online',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Bids`
+  String get bids {
+    return Intl.message(
+      'Bids',
+      name: 'bids',
       desc: '',
       args: [],
     );

@@ -173,6 +173,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Auction End Date"),
         "auction_end_time":
             MessageLookupByLibrary.simpleMessage("Auction End Time"),
+        "auction_ends": MessageLookupByLibrary.simpleMessage("Auction ends:"),
         "auction_images":
             MessageLookupByLibrary.simpleMessage("Auction Images"),
         "auction_number":
@@ -204,6 +205,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "bidding": MessageLookupByLibrary.simpleMessage("Bidding"),
         "bidding_is_at_a_value_of":
             MessageLookupByLibrary.simpleMessage("Bidding is at a value of"),
+        "bids": MessageLookupByLibrary.simpleMessage("Bids"),
         "book": MessageLookupByLibrary.simpleMessage("Book"),
         "book_service": MessageLookupByLibrary.simpleMessage("Book Service"),
         "booking_details":
@@ -251,6 +253,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Change Language"),
         "chargeYourBalance":
             MessageLookupByLibrary.simpleMessage("charge your balance"),
+        "charge_wallet": MessageLookupByLibrary.simpleMessage("Charge Wallet"),
         "checkout": MessageLookupByLibrary.simpleMessage("Checkout"),
         "choose_ad_category":
             MessageLookupByLibrary.simpleMessage("Select Ad Category"),
@@ -1020,6 +1023,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "timeAgo_hour": m15,
         "timeAgo_minute": m16,
         "timeAgo_second": m17,
+        "time_remaining_to_start":
+            MessageLookupByLibrary.simpleMessage("Time remaining to start:"),
         "toMyOrder": MessageLookupByLibrary.simpleMessage("To my order"),
         "total": MessageLookupByLibrary.simpleMessage("Total"),
         "totalAfterDiscount":
@@ -1078,6 +1083,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "waiting_for_technician":
             MessageLookupByLibrary.simpleMessage("Waiting for The Technician"),
         "wallet": MessageLookupByLibrary.simpleMessage("Wallet"),
+        "wallet_balance":
+            MessageLookupByLibrary.simpleMessage("Wallet Balance"),
         "warning": MessageLookupByLibrary.simpleMessage("Warning"),
         "washAndIron": MessageLookupByLibrary.simpleMessage("Wash and iron"),
         "weDeliverItAndHangItOnYourDoorWithout":

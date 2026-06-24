@@ -32,6 +32,22 @@ class ReviewItem extends StatelessWidget {
                 ),
               ),
               const Spacer(),
+              if (review.rating > 0) ...[
+                Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: List.generate(
+                    5,
+                    (index) => Icon(
+                      Icons.star,
+                      color: index < review.rating
+                          ? AppColors.brightYellow
+                          : AppColors.grey.shade400,
+                      size: 14.sp,
+                    ),
+                  ),
+                ),
+                wGap10,
+              ],
               Text(
                 review.name,
                 style: CustomTextStyle.kTextStyleF12.copyWith(
@@ -62,22 +78,6 @@ class ReviewItem extends StatelessWidget {
               ),
             ),
           ),
-          if (review.rating > 0) ...[
-            hGap5,
-            Row(
-              mainAxisAlignment: MainAxisAlignment.end,
-              children: List.generate(
-                5,
-                (index) => Icon(
-                  Icons.star,
-                  color: index < review.rating
-                      ? AppColors.brightYellow
-                      : AppColors.grey.shade400,
-                  size: 14.sp,
-                ),
-              ),
-            ),
-          ],
         ],
       ),
     );

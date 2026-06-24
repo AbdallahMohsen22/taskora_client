@@ -639,6 +639,8 @@
   "roaming_auctions": "Roaming Auctions",
   "follow_the_auction": "Follow the Auction",
   "descending_auction_fairness": "New Auction:",
+  "time_remaining_to_start": "Time remaining to start:",
+  "auction_ends": "Auction ends:",
   "currently": "Currently",
   "lowest_bid_for_the_advertiser": "Lowest bid for the advertiser",
   "auto_increment": "Auto Increment",
@@ -741,5 +743,9 @@
   "order_date": "Order Date",
   "cash": "Cash",
   "myConversations": "My Conversations",
-  "online": "Online"
+  "wallet_balance": "Wallet Balance",
+  "charge_wallet": "Charge Wallet",
+  "wallet":"Wallet",
+  "online": "Online",
+  "bids": "Bids"
 }

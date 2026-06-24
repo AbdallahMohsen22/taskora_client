@@ -641,6 +641,8 @@
   "roaming_auctions": "المزادات المجوله",
   "follow_the_auction": "متابعه المزاد",
   "descending_auction_fairness": "مزاد جديد:",
+  "time_remaining_to_start": "الوقت المتبقي لبدء المزاد:",
+  "auction_ends": "ينتهي المزاد:",
   "currently": "حاليا",
   "lowest_bid_for_the_advertiser": "الحد الادنى للمعلن",
   "auto_increment": "زيادة تلقائية",
@@ -743,5 +745,9 @@
   "order_date": "تاريخ الطلب",
   "cash": "نقدي",
   "myConversations": "محادثاتي",
-  "online": "أونلاين"
+  "wallet_balance": "رصيد المحفظة",
+  "charge_wallet": "شحن المحفظة",
+  "wallet":"المحفظة",
+  "online": "أونلاين",
+  "bids": "المزايدات"
 }

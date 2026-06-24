@@ -284,7 +284,7 @@ abstract class AppModule {
   @lazySingleton
   WalletRepository get walletRepository => WalletRepository();
 
-  @injectable
+  @lazySingleton
   BalanceCubit get balanceCubit => BalanceCubit();
 
   @injectable

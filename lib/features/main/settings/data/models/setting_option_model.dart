@@ -26,15 +26,15 @@ List<SettingOption> getSettingsOptions(BuildContext context) => [
       }
     },
   ),
-  SettingOption(
+  /*SettingOption(
     title: context.tr.myConversations,
     onTap: () => context.pushNamed(Routes.myChats),
-  ),
+  ),*/
   //SettingOption(title: context.tr.personal_details, onTap: () {}),
-  SettingOption(
+  /*SettingOption(
     title: context.tr.my_favorites,
     onTap: () => context.pushNamed(Routes.favorites),
-  ),
+  ),*/
   SettingOption(
     title: context.tr.packages,
     onTap: () => context.pushNamed(Routes.packages),
@@ -60,12 +60,12 @@ List<SettingOption> getSettingsOptions(BuildContext context) => [
   //     );
   //   },
   // ),
-  SettingOption(
+  /*SettingOption(
     title: context.tr.tabs_offers,
     onTap: () => context.pushNamed(
       Routes.offersView,
     ),
-  ),
+  ),*/
 
   // SettingOption(
   //   title: context.tr.add_ad,
@@ -81,16 +81,16 @@ List<SettingOption> getSettingsOptions(BuildContext context) => [
   //     arguments: ListingType.auction,
   //   ),
   // ),
-  SettingOption(
+  /*SettingOption(
     title: context.tr.technical_support,
     onTap: () => context.pushNamed(Routes.technicalSupport),
-  ),
+  ),*/
   SettingOption(
     title: context.tr.privacyPolicy,
     onTap: () => context.pushNamed(Routes.privacyPolicy),
   ),
   SettingOption(
-    title: context.tr.chargeYourBalance,
+    title: context.tr.wallet,
     onTap: () {
       context.pushNamed(Routes.chargeBalanceView);
     },

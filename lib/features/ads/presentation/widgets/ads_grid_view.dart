@@ -46,7 +46,7 @@ class AdsGridView extends StatelessWidget {
         crossAxisCount: 2,
         mainAxisSpacing: 12.h,
         crossAxisSpacing: 12.w,
-        childAspectRatio: 0.72,
+        childAspectRatio: 0.68,
       ),
     );
   }

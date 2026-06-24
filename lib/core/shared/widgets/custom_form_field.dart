@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:taskora/core/theme/app_text_styles.dart';
 
 class CustomFormField extends StatefulWidget {
@@ -53,51 +54,73 @@ class CustomFormField extends StatefulWidget {
 class _CustomFormFieldState extends State<CustomFormField> {
   @override
   Widget build(BuildContext context) {
+    final isActionField = widget.trailingButton != null;
+
     return StreamBuilder(
       stream: widget.stream,
       builder: (ctx, snapShot) {
+        Widget textFormField = TextFormField(
+          controller: widget.controller,
+          onChanged: widget.onChanged,
+          obscureText: widget.isPassword,
+          obscuringCharacter: "*",
+          keyboardType: isActionField ? TextInputType.multiline : widget.keyboardType,
+          textInputAction: isActionField ? TextInputAction.newline : widget.nextAction,
+          maxLength: widget.maxLength,
+          maxLines: isActionField ? null : widget.maxLines,
+          expands: isActionField,
+          initialValue: widget.initValue,
+          inputFormatters: widget.formatters,
+          validator: widget.validator,
+          style: CustomTextStyle.kFormFieldTextStyle,
+          textAlignVertical: isActionField ? TextAlignVertical.center : null,
+          decoration: InputDecoration(
+            alignLabelWithHint: true,
+            contentPadding: widget.contentPadding ??
+                (isActionField
+                    ? EdgeInsetsDirectional.only(
+                        start: 12.w,
+                        end: 80.w,
+                        top: 8.h,
+                        bottom: 8.h,
+                      )
+                    : EdgeInsets.symmetric(horizontal: 12.w, vertical: 16.h)),
+            prefixIcon: widget.preIcon,
+            suffixIcon: widget.postIcon,
+            counter: const Offstage(),
+            labelText: widget.label,
+            floatingLabelBehavior: widget.floatingLabel
+                ? FloatingLabelBehavior.always
+                : FloatingLabelBehavior.auto,
+            helperText: widget.helperText,
+            hintText: widget.hint,
+            errorText: snapShot.hasError ? snapShot.error.toString() : null,
+          ),
+        );
+
+        if (isActionField) {
+          textFormField = SizedBox(
+            height: 52.h,
+            child: textFormField,
+          );
+        }
+
         return Stack(
           children: [
-            TextFormField(
-              controller: widget.controller,
-              onChanged: widget.onChanged,
-              obscureText: widget.isPassword,
-              obscuringCharacter: "*",
-              keyboardType: widget.keyboardType,
-              textInputAction: widget.nextAction,
-              maxLength: widget.maxLength,
-              maxLines: widget.maxLines,
-              initialValue: widget.initValue,
-              inputFormatters: widget.formatters,
-              validator: widget.validator,
-              style: CustomTextStyle.kFormFieldTextStyle,
-              decoration: InputDecoration(
-                alignLabelWithHint: true,
-                contentPadding:
-                    widget.contentPadding ??
-                    const EdgeInsets.symmetric(horizontal: 12, vertical: 16),
-                prefixIcon: widget.preIcon,
-                suffixIcon: widget.postIcon,
-                counter: const Offstage(),
-                labelText: widget.label,
-                floatingLabelBehavior: widget.floatingLabel
-                    ? FloatingLabelBehavior.always
-                    : FloatingLabelBehavior.auto,
-                helperText: widget.helperText,
-                hintText: widget.hint,
-                errorText: snapShot.hasError ? snapShot.error.toString() : null,
-              ),
-            ),
-            if (widget.trailingButton != null)
+            textFormField,
+            if (isActionField)
               Positioned(
-                bottom: 8,
+                top: 0,
+                bottom: 0,
                 left: Directionality.of(context) == TextDirection.rtl
-                    ? 8
+                    ? 8.w
                     : null,
                 right: Directionality.of(context) == TextDirection.rtl
                     ? null
-                    : 8,
-                child: widget.trailingButton!,
+                    : 8.w,
+                child: Center(
+                  child: widget.trailingButton,
+                ),
               ),
           ],
         );

@@ -245,9 +245,8 @@ class _AdDetailsRatingsSectionState extends State<AdDetailsRatingsSection> {
             },
             trailingButton: SizedBox(
               width: 50.w,
-              height: 40.h,
-              child: Align(
-                alignment: Alignment.centerRight,
+              height: 52.h,
+              child: Center(
                 child: BlocBuilder<PostCommentCubit, PostCommentState>(
                   builder: (context, state) {
                     final isLoading = state is PostCommentLoading;
@@ -255,6 +254,8 @@ class _AdDetailsRatingsSectionState extends State<AdDetailsRatingsSection> {
                         _currentComment.trim().isNotEmpty && !isLoading;
 
                     return IconButton(
+                      padding: EdgeInsets.zero,
+                      constraints: const BoxConstraints(),
                       onPressed: canSubmit
                           ? () => _handleSubmit(context, productId)
                           : null,
@@ -388,9 +389,8 @@ class _AdDetailsRatingsSectionState extends State<AdDetailsRatingsSection> {
             },
             trailingButton: SizedBox(
               width: 60.w,
-              height: 40.h,
-              child: Align(
-                alignment: Alignment.centerRight,
+              height: 52.h,
+              child: Center(
                 child: BlocBuilder<PostReviewCubit, PostReviewState>(
                   builder: (context, state) {
                     final isLoading = state is PostReviewLoading;
@@ -400,6 +400,8 @@ class _AdDetailsRatingsSectionState extends State<AdDetailsRatingsSection> {
                         !isLoading;
 
                     return IconButton(
+                      padding: EdgeInsets.zero,
+                      constraints: const BoxConstraints(),
                       onPressed: canSubmit
                           ? () => _handleReviewSubmit(context, productId)
                           : null,

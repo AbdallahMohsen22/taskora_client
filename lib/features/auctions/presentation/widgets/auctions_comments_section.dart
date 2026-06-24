@@ -161,9 +161,8 @@ class _AuctionsCommentsSectionState extends State<AuctionsCommentsSection> {
             },
             trailingButton: SizedBox(
               width: 50.w,
-              height: 40.h,
-              child: Align(
-                alignment: Alignment.centerRight,
+              height: 52.h,
+              child: Center(
                 child: BlocBuilder<PostCommentCubit, PostCommentState>(
                   builder: (context, state) {
                     final isLoading = state is PostCommentLoading;
@@ -171,6 +170,8 @@ class _AuctionsCommentsSectionState extends State<AuctionsCommentsSection> {
                         _currentComment.trim().isNotEmpty && !isLoading;
 
                     return IconButton(
+                      padding: EdgeInsets.zero,
+                      constraints: const BoxConstraints(),
                       onPressed: canSubmit
                           ? () => _submitComment(context)
                           : null,

@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:taskora/core/extensions/context_extensions.dart';
@@ -9,10 +10,9 @@ import 'package:taskora/core/theme/app_colors.dart';
 import 'package:taskora/core/theme/app_text_styles.dart';
 import 'package:taskora/core/utils/dimensions.dart';
 import 'package:taskora/features/auctions/data/models/auction_model.dart';
-import 'package:taskora/generated/assets.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:taskora/features/favorites/presentation/cubits/favorites_cubit.dart';
 import 'package:taskora/features/favorites/presentation/cubits/favorites_state.dart';
+import 'package:taskora/generated/assets.dart';
 
 class AuctionGridItem extends StatefulWidget {
   const AuctionGridItem({required this.auction, super.key});
@@ -34,12 +34,35 @@ class _AuctionGridItemState extends State<AuctionGridItem> {
     _startTimer();
   }
 
-  Duration _calculateRemainingTime() {
-    if (widget.auction.endDateTime != null) {
-      final diff = widget.auction.endDateTime!.difference(DateTime.now());
-      return diff.isNegative ? Duration.zero : diff;
+  bool get _isUpcoming {
+    final status = widget.auction.status.toLowerCase().replaceAll('-', '_').trim();
+    if (status == 'scheduled' ||
+        status == 'upcoming' ||
+        status == 'soon' ||
+        status == 'قريباً' ||
+        status == 'قادم' ||
+        status == 'under_revision' ||
+        status == 'under-revision' ||
+        status == 'under revision') {
+      return true;
     }
-    return widget.auction.countdown;
+    final start = widget.auction.startDateTime ?? widget.auction.date;
+    return DateTime.now().isBefore(start);
+  }
+
+  Duration _calculateRemainingTime() {
+    final now = DateTime.now();
+    if (_isUpcoming) {
+      final start = widget.auction.startDateTime ?? widget.auction.date;
+      final diff = start.difference(now);
+      return diff.isNegative ? Duration.zero : diff;
+    } else {
+      if (widget.auction.endDateTime != null) {
+        final diff = widget.auction.endDateTime!.difference(now);
+        return diff.isNegative ? Duration.zero : diff;
+      }
+      return widget.auction.countdown;
+    }
   }
 
   void _startTimer() {
@@ -47,7 +70,7 @@ class _AuctionGridItemState extends State<AuctionGridItem> {
       if (mounted) {
         setState(() {
           _remainingTime = _calculateRemainingTime();
-          if (_remainingTime == Duration.zero) {
+          if (!_isUpcoming && _remainingTime == Duration.zero) {
             _timer?.cancel();
           }
         });
@@ -59,7 +82,8 @@ class _AuctionGridItemState extends State<AuctionGridItem> {
   void didUpdateWidget(covariant AuctionGridItem oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.auction.endDateTime != widget.auction.endDateTime ||
-        oldWidget.auction.countdown != widget.auction.countdown) {
+        oldWidget.auction.countdown != widget.auction.countdown ||
+        oldWidget.auction.startDateTime != widget.auction.startDateTime) {
       _timer?.cancel();
       _remainingTime = _calculateRemainingTime();
       _startTimer();
@@ -76,10 +100,18 @@ class _AuctionGridItemState extends State<AuctionGridItem> {
     if (countdown.isNegative || countdown.inSeconds <= 0) {
       return "00:00:00";
     }
+    final isArabic = Localizations.localeOf(context).languageCode == 'ar';
     String twoDigits(int n) => n.toString().padLeft(2, "0");
-    final hours = countdown.inHours;
+    final days = countdown.inDays;
+    final hours = countdown.inHours.remainder(24);
     final minutes = countdown.inMinutes.remainder(60);
     final seconds = countdown.inSeconds.remainder(60);
+
+    if (days > 0) {
+      return isArabic
+          ? "$days يوم و ${twoDigits(hours)}:${twoDigits(minutes)}:${twoDigits(seconds)}"
+          : "${days}d ${twoDigits(hours)}:${twoDigits(minutes)}:${twoDigits(seconds)}";
+    }
     return "${twoDigits(hours)}:${twoDigits(minutes)}:${twoDigits(seconds)}";
   }
 
@@ -211,7 +243,9 @@ class _AuctionGridItemState extends State<AuctionGridItem> {
                               ),
                             ),
                             child: Text(
-                              widget.auction.status,
+                              context.localizeAuctionStatus(
+                                widget.auction.status,
+                              ),
                               style: CustomTextStyle.kTextStyleF10.copyWith(
                                 fontWeight: FontWeight.w600,
                                 color: AppColors.white,
@@ -255,18 +289,30 @@ class _AuctionGridItemState extends State<AuctionGridItem> {
                           const Spacer(),
                           Row(
                             children: [
-                              Text(
-                                widget.auction.priceBeforeDiscount,
-                                style: CustomTextStyle.kTextStyleF9.copyWith(
-                                  color: AppColors.grey,
-                                  decoration: TextDecoration.lineThrough,
+                              Expanded(
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Flexible(
+                                      child: Text(
+                                        widget.auction.priceAfterDiscount,
+                                        style: CustomTextStyle.kTextStyleF11
+                                            .copyWith(
+                                              fontWeight: FontWeight.w400,
+                                            ),
+                                        overflow: TextOverflow.ellipsis,
+                                        maxLines: 1,
+                                      ),
+                                    ),
+                                  ],
                                 ),
                               ),
                               SizedBox(width: 5.w),
                               Text(
-                                widget.auction.priceAfterDiscount,
-                                style: CustomTextStyle.kTextStyleF11.copyWith(
-                                  fontWeight: FontWeight.w400,
+                                "${context.tr.bids}: ${widget.auction.bidsCount}",
+                                style: CustomTextStyle.kTextStyleF9.copyWith(
+                                  fontWeight: FontWeight.bold,
+                                  color: AppColors.grey.shade600,
                                 ),
                               ),
                             ],
@@ -298,7 +344,9 @@ class _AuctionGridItemState extends State<AuctionGridItem> {
                             children: [
                               Flexible(
                                 child: Text(
-                                  context.tr.descending_auction_fairness,
+                                  _isUpcoming
+                                      ? context.tr.time_remaining_to_start
+                                      : context.tr.auction_ends,
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                   style: CustomTextStyle.kTextStyleF9.copyWith(

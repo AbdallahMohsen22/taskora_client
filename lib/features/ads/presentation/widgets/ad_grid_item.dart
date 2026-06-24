@@ -2,9 +2,11 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:geocoding/geocoding.dart';
 import 'package:intl/intl.dart';
 import 'package:taskora/core/constants/api_constants.dart';
 import 'package:taskora/core/extensions/context_extensions.dart';
+import 'package:taskora/core/extensions/date_extensions.dart';
 import 'package:taskora/core/router/routes.dart';
 import 'package:taskora/core/theme/app_colors.dart';
 import 'package:taskora/core/theme/app_text_styles.dart';
@@ -26,6 +28,97 @@ class AdGridItem extends StatefulWidget {
 }
 
 class _AdGridItemState extends State<AdGridItem> {
+  static final Map<String, String> _cityCache = {};
+
+  String? _cachedCityName;
+  bool _isGeocoding = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadCityName();
+  }
+
+  Future<void> _loadCityName() async {
+    final loc = widget.advertisement.location;
+    if (loc == null || loc.lat == null || loc.long == null) return;
+
+    final latStr = loc.lat!.trim();
+    final longStr = loc.long!.trim();
+    if (latStr.isEmpty || longStr.isEmpty) return;
+
+    final cacheKey = '$latStr,$longStr';
+    if (_cityCache.containsKey(cacheKey)) {
+      if (mounted) {
+        setState(() {
+          _cachedCityName = _cityCache[cacheKey];
+        });
+      }
+      return;
+    }
+
+    if (mounted) {
+      setState(() {
+        _isGeocoding = true;
+      });
+    }
+
+    try {
+      final lat = double.tryParse(latStr);
+      final long = double.tryParse(longStr);
+      if (lat != null && long != null) {
+        final placemarks = await placemarkFromCoordinates(
+          lat,
+          long,
+        ).timeout(const Duration(seconds: 3));
+        if (placemarks.isNotEmpty) {
+          final place = placemarks.first;
+          final city =
+              place.locality ??
+              place.administrativeArea ??
+              place.subAdministrativeArea ??
+              '';
+          if (city.isNotEmpty) {
+            _cityCache[cacheKey] = city;
+            if (mounted) {
+              setState(() {
+                _cachedCityName = city;
+                _isGeocoding = false;
+              });
+            }
+            return;
+          }
+        }
+      }
+    } catch (e) {
+      debugPrint('Geocoding error for ($latStr, $longStr): $e');
+    }
+
+    if (mounted) {
+      setState(() {
+        _isGeocoding = false;
+      });
+    }
+  }
+
+  void _viewLocationOnMap() {
+    final loc = widget.advertisement.location;
+    if (loc == null) return;
+    final lat = double.tryParse(loc.lat ?? '');
+    final lng = double.tryParse(loc.long ?? '');
+
+    if (lat == null || lng == null) return;
+
+    context.pushNamed(
+      Routes.viewLocationOnMap,
+      arguments: {
+        'lat': lat,
+        'lng': lng,
+        'address': _cachedCityName ?? '',
+      },
+    );
+  }
+
   String _getImageUrl() {
     if (widget.advertisement.images != null &&
         widget.advertisement.images!.isNotEmpty) {
@@ -47,7 +140,7 @@ class _AdGridItemState extends State<AdGridItem> {
     if (dateString == null) return '';
     try {
       final date = DateTime.parse(dateString);
-      return DateFormat('yyyy-MM-dd').format(date);
+      return date.stringFormat(DateFormatType.timeAgo);
     } catch (e) {
       return dateString;
     }
@@ -65,7 +158,7 @@ class _AdGridItemState extends State<AdGridItem> {
         return ConstrainedBox(
           constraints: BoxConstraints(
             maxWidth: width,
-            maxHeight: 220.h,
+            maxHeight: 235.h,
           ),
           child: GestureDetector(
             onTap: () {
@@ -78,7 +171,7 @@ class _AdGridItemState extends State<AdGridItem> {
             },
             child: Container(
               width: width * 0.65,
-              height: 220.h,
+              height: 235.h,
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(12.r),
                 color: AppColors.white,
@@ -224,18 +317,122 @@ class _AdGridItemState extends State<AdGridItem> {
                             ),
                           ),
                           const Spacer(),
-                          Text(
-                            _formatPrice(widget.advertisement.price),
-                            style: CustomTextStyle.kTextStyleF11.copyWith(
-                              fontWeight: FontWeight.w400,
-                            ),
+                          // Location + Date/Time Row
+                          Row(
+                            children: [
+                              // Location
+                              if (widget.advertisement.location != null &&
+                                  widget.advertisement.location!.lat != null &&
+                                  widget.advertisement.location!.long != null &&
+                                  widget.advertisement.location!.lat!
+                                      .trim()
+                                      .isNotEmpty &&
+                                  widget.advertisement.location!.long!
+                                      .trim()
+                                      .isNotEmpty)
+                                Expanded(
+                                  child: GestureDetector(
+                                    onTap: _viewLocationOnMap,
+                                    behavior: HitTestBehavior.opaque,
+                                    child: Row(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        SvgPicture.asset(
+                                          Assets.svgsLocation,
+                                          width: 10.w,
+                                          height: 12.h,
+                                          colorFilter: const ColorFilter.mode(
+                                            AppColors.primaryBlue,
+                                            BlendMode.srcIn,
+                                          ),
+                                        ),
+                                        SizedBox(width: 4.w),
+                                        Flexible(
+                                          child: Text(
+                                            _cachedCityName ??
+                                                (_isGeocoding
+                                                    ? '...'
+                                                    : context.tr.address_location),
+                                            style: CustomTextStyle.kTextStyleF9
+                                                .copyWith(
+                                                  color: AppColors.grey.shade600,
+                                                  fontWeight: FontWeight.w500,
+                                                ),
+                                            maxLines: 1,
+                                            overflow: TextOverflow.ellipsis,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                )
+                              else
+                                const SizedBox.shrink(),
+
+                              SizedBox(width: 4.w),
+
+                              // Date/Time
+                              Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  SvgPicture.asset(
+                                    Assets.svgsTime,
+                                    width: 10.w,
+                                    height: 10.h,
+                                    colorFilter: ColorFilter.mode(
+                                      AppColors.grey.shade500,
+                                      BlendMode.srcIn,
+                                    ),
+                                  ),
+                                  SizedBox(width: 4.w),
+                                  Text(
+                                    _formatDate(widget.advertisement.createdAt),
+                                    style: CustomTextStyle.kTextStyleF9
+                                        .copyWith(
+                                          color: AppColors.grey.shade500,
+                                        ),
+                                  ),
+                                ],
+                              ),
+                            ],
                           ),
-                          SizedBox(height: 2.h),
-                          Text(
-                            _formatDate(widget.advertisement.createdAt),
-                            style: CustomTextStyle.kTextStyleF9.copyWith(
-                              fontWeight: FontWeight.w600,
-                            ),
+
+                          SizedBox(height: 4.h),
+
+                          // Price & Views Row
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              // Price
+                              Text(
+                                _formatPrice(widget.advertisement.price),
+                                style: CustomTextStyle.kTextStyleF11.copyWith(
+                                  fontWeight: FontWeight.bold,
+                                  color: AppColors.primaryBlue,
+                                ),
+                              ),
+
+                              // Views
+                              if (widget.advertisement.viewsNumber != null)
+                                Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Icon(
+                                      Icons.remove_red_eye_outlined,
+                                      size: 12.r,
+                                      color: AppColors.grey.shade400,
+                                    ),
+                                    SizedBox(width: 4.w),
+                                    Text(
+                                      '${widget.advertisement.viewsNumber}',
+                                      style: CustomTextStyle.kTextStyleF9
+                                          .copyWith(
+                                            color: AppColors.grey.shade500,
+                                          ),
+                                    ),
+                                  ],
+                                ),
+                            ],
                           ),
                         ],
                       ),

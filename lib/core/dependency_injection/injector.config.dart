@@ -220,7 +220,6 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i155.PostCommentCubit>(() => appModule.postCommentCubit);
     gh.factory<_i300.PostReviewCubit>(() => appModule.postReviewCubit);
     gh.factory<_i247.SearchCubit>(() => appModule.searchCubit);
-    gh.factory<_i767.BalanceCubit>(() => appModule.balanceCubit);
     gh.factory<_i507.ChargeWalletCubit>(() => appModule.chargeWalletCubit);
     await gh.factoryAsync<_i361.Dio>(
       () => appModule.dio,
@@ -256,6 +255,7 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i225.AuctionFormDataCubit>(
         () => appModule.auctionFormDataCubit);
     gh.lazySingleton<_i126.WalletRepository>(() => appModule.walletRepository);
+    gh.lazySingleton<_i767.BalanceCubit>(() => appModule.balanceCubit);
     gh.lazySingleton<_i732.CartCubit>(() => appModule.cartCubit);
     gh.lazySingleton<_i37.LocationService>(
         () => appModule.getLocationService());

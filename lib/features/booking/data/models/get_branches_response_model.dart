@@ -55,7 +55,6 @@ class BranchData {
   Map<String, dynamic> toJson() => _$BranchDataToJson(this);
 }
 
-@JsonSerializable()
 class BranchLocation {
   final double? lat;
   final double? lng;
@@ -65,10 +64,37 @@ class BranchLocation {
     this.lng,
   });
 
-  factory BranchLocation.fromJson(Map<String, dynamic> json) =>
-      _$BranchLocationFromJson(json);
+  factory BranchLocation.fromJson(Map<String, dynamic> json) {
+    double? parsedLat;
+    final rawLat = json['lat'];
+    if (rawLat != null) {
+      if (rawLat is num) {
+        parsedLat = rawLat.toDouble();
+      } else if (rawLat is String) {
+        parsedLat = double.tryParse(rawLat);
+      }
+    }
 
-  Map<String, dynamic> toJson() => _$BranchLocationToJson(this);
+    double? parsedLng;
+    final rawLng = json['lng'] ?? json['long'];
+    if (rawLng != null) {
+      if (rawLng is num) {
+        parsedLng = rawLng.toDouble();
+      } else if (rawLng is String) {
+        parsedLng = double.tryParse(rawLng);
+      }
+    }
+
+    return BranchLocation(
+      lat: parsedLat,
+      lng: parsedLng,
+    );
+  }
+
+  Map<String, dynamic> toJson() => {
+        'lat': lat,
+        'lng': lng,
+      };
 }
 
 @JsonSerializable()

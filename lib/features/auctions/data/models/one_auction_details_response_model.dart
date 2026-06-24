@@ -194,6 +194,7 @@ class AuctionModel {
     required this.date,
     required this.startTime,
     required this.endTime,
+    this.endDate,
     this.currentPrice,
     this.minimumIncrease,
     this.autoStartAfterEnd,
@@ -216,6 +217,9 @@ class AuctionModel {
   final int? winnerId;
 
   final String date;
+
+  @JsonKey(name: 'end_date')
+  final String? endDate;
 
   @JsonKey(name: 'start_time')
   final String startTime;

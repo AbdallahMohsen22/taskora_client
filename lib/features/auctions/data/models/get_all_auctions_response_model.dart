@@ -145,6 +145,7 @@ class Auction {
     this.date,
     this.start_time,
     this.end_time,
+    this.end_date,
     this.current_price,
     this.minimum_increase,
     this.auto_start_after_end,
@@ -163,6 +164,7 @@ class Auction {
   final String? date;
   final String? start_time;
   final String? end_time;
+  final String? end_date;
   final String? current_price;
   final int? minimum_increase;
   final int? auto_start_after_end;

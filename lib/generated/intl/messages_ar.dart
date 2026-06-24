@@ -165,6 +165,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("تاريخ انتهاء المزاد"),
         "auction_end_time":
             MessageLookupByLibrary.simpleMessage("وقت انتهاء المزاد"),
+        "auction_ends": MessageLookupByLibrary.simpleMessage("ينتهي المزاد:"),
         "auction_images": MessageLookupByLibrary.simpleMessage("صور المزاد"),
         "auction_number": MessageLookupByLibrary.simpleMessage("رقم المزاد"),
         "auction_purpose": MessageLookupByLibrary.simpleMessage("غرض المزاد"),
@@ -193,6 +194,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "bidding": MessageLookupByLibrary.simpleMessage("مزايدة"),
         "bidding_is_at_a_value_of":
             MessageLookupByLibrary.simpleMessage("يتم المزايدة بقيمة"),
+        "bids": MessageLookupByLibrary.simpleMessage("المزايدات"),
         "book": MessageLookupByLibrary.simpleMessage("حجز"),
         "book_service": MessageLookupByLibrary.simpleMessage("حجز الخدمة"),
         "booking_details": MessageLookupByLibrary.simpleMessage("تفاصيل الحجز"),
@@ -238,6 +240,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("تغيير كلمة المرور"),
         "change_language": MessageLookupByLibrary.simpleMessage("تغيير اللغة"),
         "chargeYourBalance": MessageLookupByLibrary.simpleMessage("اشحن رصيدك"),
+        "charge_wallet": MessageLookupByLibrary.simpleMessage("شحن المحفظة"),
         "checkout": MessageLookupByLibrary.simpleMessage("الدفع"),
         "choose_ad_category":
             MessageLookupByLibrary.simpleMessage("اختر فئة الاعلان"),
@@ -971,6 +974,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "timeAgo_hour": m15,
         "timeAgo_minute": m16,
         "timeAgo_second": m17,
+        "time_remaining_to_start":
+            MessageLookupByLibrary.simpleMessage("الوقت المتبقي لبدء المزاد:"),
         "toMyOrder": MessageLookupByLibrary.simpleMessage("للطلب الخاص بي"),
         "total": MessageLookupByLibrary.simpleMessage("مجموع"),
         "totalAfterDiscount":
@@ -1026,6 +1031,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "waiting_for_technician":
             MessageLookupByLibrary.simpleMessage("فى انتظار الفني"),
         "wallet": MessageLookupByLibrary.simpleMessage("المحفظة"),
+        "wallet_balance": MessageLookupByLibrary.simpleMessage("رصيد المحفظة"),
         "warning": MessageLookupByLibrary.simpleMessage("تحذير"),
         "washAndIron": MessageLookupByLibrary.simpleMessage("اغسل واكوي"),
         "weDeliverItAndHangItOnYourDoorWithout":

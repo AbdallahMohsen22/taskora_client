@@ -2,8 +2,11 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:taskora/core/constants/api_constants.dart';
+import 'package:taskora/core/extensions/context_extensions.dart';
 import 'package:taskora/core/helpers/location_provider.dart';
+import 'package:taskora/core/router/routes.dart';
 import 'package:taskora/core/shared/cubits/user_cubit/user_cubit.dart';
 import 'package:taskora/core/shared/cubits/user_cubit/user_state.dart';
 import 'package:taskora/core/shared/enums.dart';
@@ -15,6 +18,7 @@ import 'package:taskora/core/theme/app_text_styles.dart';
 import 'package:taskora/core/utils/dimensions.dart';
 import 'package:taskora/features/main/settings/data/models/setting_option_model.dart';
 import 'package:taskora/features/main/settings/presentation/widgets/settings_item.dart';
+import 'package:taskora/generated/assets.dart';
 
 class SettingsView extends StatefulWidget {
   const SettingsView({super.key});
@@ -202,18 +206,81 @@ class _SettingsViewState extends State<SettingsView>
             color: AppColors.primaryBlue,
           ),
         ),
-        if (role.isNotEmpty) ...[
-          hGap8,
-          // Role
-          Text(
-            role,
-            style: CustomTextStyle.kTextStyleF16.copyWith(
-              color: AppColors.primaryBlue,
-              fontWeight: FontWeight.w400,
+        //SizedBox(height: 10.h),
+        _buildQuickActions(context, role),
+      ],
+    );
+  }
+
+  Widget _buildQuickActions(BuildContext context, String role) {
+    return Padding(
+      padding: EdgeInsets.only(top: 2.h),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+        children: [
+          _buildQuickActionIcon(
+            icon: SvgPicture.asset(
+              Assets.svgsMessage,
+              width: 30.w,
+              height: 30.w,
+              colorFilter: const ColorFilter.mode(
+                AppColors.primaryBlue,
+                BlendMode.srcIn,
+              ),
             ),
+            onTap: () => context.pushNamed(Routes.myChats),
+          ),
+
+          _buildQuickActionIcon(
+            icon: SvgPicture.asset(
+              Assets.svgsInactiveHeart,
+              width: 30.w,
+              height: 30.w,
+              colorFilter: const ColorFilter.mode(
+                AppColors.primaryBlue,
+                BlendMode.srcIn,
+              ),
+            ),
+            onTap: () => context.pushNamed(Routes.favorites),
+          ),
+
+          _buildQuickActionIcon(
+            icon: SvgPicture.asset(
+              Assets.svgsInactiveOffers,
+              width: 30.w,
+              height: 30.w,
+              colorFilter: const ColorFilter.mode(
+                AppColors.primaryBlue,
+                BlendMode.srcIn,
+              ),
+            ),
+            onTap: () => context.pushNamed(Routes.offersView),
+          ),
+
+          _buildQuickActionIcon(
+            icon: Icon(
+              Icons.support_agent_rounded,
+              color: AppColors.primaryBlue,
+              size: 32.w,
+            ),
+            onTap: () => context.pushNamed(Routes.technicalSupport),
           ),
         ],
-      ],
+      ),
+    );
+  }
+
+  Widget _buildQuickActionIcon({
+    required Widget icon,
+    required VoidCallback onTap,
+  }) {
+    return GestureDetector(
+      onTap: onTap,
+      behavior: HitTestBehavior.opaque,
+      child: Padding(
+        padding: EdgeInsets.all(8.r),
+        child: icon,
+      ),
     );
   }
 

@@ -13,6 +13,7 @@ import 'package:taskora/core/theme/app_colors.dart';
 import 'package:taskora/core/utils/dimensions.dart';
 import 'package:taskora/core/utils/dimensions.dart';
 import 'package:taskora/features/ads/presentation/cubits/product_categories_cubit.dart';
+import 'package:taskora/features/auctions/data/models/product_to_auction_mapper.dart';
 import 'package:taskora/features/auctions/presentation/cubits/auctions_cubit.dart';
 import 'package:taskora/features/auctions/presentation/cubits/auctions_state.dart';
 import 'package:taskora/features/auctions/presentation/widgets/auctions_grid_view.dart';
@@ -36,6 +37,7 @@ class _AuctionsViewState extends State<AuctionsView> {
   int? minPrice;
   int? maxPrice;
   int? categoryId;
+  String? selectedAuctionStatus;
 
   late final TextEditingController _searchController;
 
@@ -74,11 +76,14 @@ class _AuctionsViewState extends State<AuctionsView> {
           initialMinPrice: minPrice,
           initialMaxPrice: maxPrice,
           initialCategoryId: categoryId,
-          onApply: (min, max, catId) {
+          initialAuctionStatus: selectedAuctionStatus,
+          showAuctionStatusFilter: true,
+          onApply: (min, max, catId, status) {
             setState(() {
               minPrice = min;
               maxPrice = max;
               categoryId = catId;
+              selectedAuctionStatus = status;
             });
             context.read<AuctionsCubit>().loadAuctions(
               minPrice: minPrice,
@@ -266,6 +271,30 @@ class _AuctionsViewState extends State<AuctionsView> {
                         final filteredAuctions = originalAuctions.where((
                           auctionProduct,
                         ) {
+                          // Client-side auction status/period filtering
+                          if (selectedAuctionStatus != null) {
+                            final auctionModel = auctionProduct
+                                .toAuctionModel();
+                            final status = auctionModel.status.toLowerCase();
+                            if (selectedAuctionStatus == 'active') {
+                              if (status != 'جارى' &&
+                                  status != 'جاري' &&
+                                  status != 'active')
+                                return false;
+                            } else if (selectedAuctionStatus == 'ended') {
+                              if (status != 'منتهى' &&
+                                  status != 'منتهي' &&
+                                  status != 'ended')
+                                return false;
+                            } else if (selectedAuctionStatus == 'upcoming') {
+                              if (status != 'قريباً' &&
+                                  status != 'قادم' &&
+                                  status != 'scheduled' &&
+                                  status != 'upcoming')
+                                return false;
+                            }
+                          }
+
                           if (searchQuery.isEmpty) return true;
 
                           final title =

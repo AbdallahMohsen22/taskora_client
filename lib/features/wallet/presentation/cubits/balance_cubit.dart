@@ -14,6 +14,12 @@ class BalanceCubit extends Cubit<BalanceState> {
   final WalletRepository _walletRepository = di<WalletRepository>();
 
   Future<void> getMyBalance({bool forceRefresh = false}) async {
+    // Avoid loading if already loading
+    if (state is BalanceLoading) return;
+
+    // Avoid loading if already loaded and not forcing refresh
+    if (!forceRefresh && state is BalanceSuccess) return;
+
     // If not forcing refresh and repository has a valid cache, emit success immediately
     if (!forceRefresh && _walletRepository.hasValidCache) {
       final cached = _walletRepository.cachedBalance;

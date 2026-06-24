@@ -45,19 +45,15 @@ class _ListingTypeDetailsImageSectionState
 
   void _share() {
     final isAd = widget.listingType == ListingType.advertisement;
-    final String text;
+    final String shareText;
     if (isAd) {
-      final title = widget.ad?.title ?? '';
-      final desc = widget.ad?.shortDescription ?? '';
-      text = '$title\n$desc';
+      final id = widget.ad?.id;
+      shareText = 'أعجبني هذا العرض في تاسكورا\n\nhttps://taskora-sa.com/advertisements/$id';
     } else {
-      final title = widget.auction?.title ?? '';
-      final desc = widget.auction?.description ?? '';
-      text = '$title\n$desc';
+      final id = widget.auction?.id;
+      shareText = 'أعجبني هذا العرض في تاسكورا\n\nhttps://taskora-sa.com/auctions/$id';
     }
-    if (text.trim().isNotEmpty) {
-      Share.share(text);
-    }
+    Share.share(shareText);
   }
 
   void _goToPrevious() {

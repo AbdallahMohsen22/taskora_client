@@ -17,7 +17,7 @@ class SecondAddStepHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     return ListTile(
       contentPadding: EdgeInsets.zero,
-      leading: GestureDetector(
+      /*leading: GestureDetector(
         onTap: () => Navigator.pop(context),
         child: Transform.flip(
           flipX: Directionality.of(context) == TextDirection.ltr,
@@ -27,7 +27,7 @@ class SecondAddStepHeader extends StatelessWidget {
             height: 45.h,
           ),
         ),
-      ),
+      ),*/
       title: Text(
         listingType == ListingType.auction
             ? context.tr.auction_details

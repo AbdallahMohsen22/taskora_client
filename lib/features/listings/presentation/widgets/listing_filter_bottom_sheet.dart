@@ -12,13 +12,17 @@ class ListingFilterBottomSheet extends StatefulWidget {
   final int? initialMinPrice;
   final int? initialMaxPrice;
   final int? initialCategoryId;
-  final Function(int? minPrice, int? maxPrice, int? categoryId) onApply;
+  final String? initialAuctionStatus;
+  final bool showAuctionStatusFilter;
+  final Function(int? minPrice, int? maxPrice, int? categoryId, String? auctionStatus) onApply;
 
   const ListingFilterBottomSheet({
     super.key,
     this.initialMinPrice,
     this.initialMaxPrice,
     this.initialCategoryId,
+    this.initialAuctionStatus,
+    this.showAuctionStatusFilter = false,
     required this.onApply,
   });
 
@@ -30,6 +34,7 @@ class ListingFilterBottomSheet extends StatefulWidget {
 class _ListingFilterBottomSheetState extends State<ListingFilterBottomSheet> {
   late RangeValues _priceRange;
   int? _selectedCategoryId;
+  String? _selectedAuctionStatus;
 
   @override
   void initState() {
@@ -39,6 +44,7 @@ class _ListingFilterBottomSheetState extends State<ListingFilterBottomSheet> {
       (widget.initialMaxPrice ?? 500000).toDouble(),
     );
     _selectedCategoryId = widget.initialCategoryId;
+    _selectedAuctionStatus = widget.initialAuctionStatus;
   }
 
   @override
@@ -116,12 +122,12 @@ class _ListingFilterBottomSheetState extends State<ListingFilterBottomSheet> {
                 return const Center(child: CircularProgressIndicator());
               }
               if (state is ProductCategoriesLoaded) {
+                final isArabic =
+                    Localizations.localeOf(context).languageCode == 'ar';
                 return Wrap(
                   spacing: 10.w,
                   children: state.categories.map((category) {
                     final isSelected = _selectedCategoryId == category.id;
-                    final isArabic =
-                        Localizations.localeOf(context).languageCode == 'ar';
                     final name = isArabic
                         ? (category.nameAr ?? category.nameEn ?? '')
                         : (category.nameEn ?? category.nameAr ?? '');
@@ -147,6 +153,48 @@ class _ListingFilterBottomSheetState extends State<ListingFilterBottomSheet> {
               return const SizedBox.shrink();
             },
           ),
+          if (widget.showAuctionStatusFilter) ...[
+            hGap20,
+            Text(
+              Localizations.localeOf(context).languageCode == 'ar'
+                  ? 'فترة المزاد'
+                  : 'Auction Period',
+              style: TextStyle(
+                fontSize: 16.sp,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+            hGap10,
+            Wrap(
+              spacing: 10.w,
+              children: [
+                {'key': 'upcoming', 'en': 'Upcoming', 'ar': 'قادم'},
+                {'key': 'active', 'en': 'Active', 'ar': 'جاري'},
+                {'key': 'ended', 'en': 'Ended', 'ar': 'منتهي'},
+              ].map((opt) {
+                final isSelected = _selectedAuctionStatus == opt['key'];
+                final isArabic =
+                    Localizations.localeOf(context).languageCode == 'ar';
+                final label = isArabic ? opt['ar']! : opt['en']!;
+
+                return FilterChip(
+                  label: Text(label),
+                  selected: isSelected,
+                  onSelected: (selected) {
+                    setState(() {
+                      if (selected) {
+                        _selectedAuctionStatus = opt['key'];
+                      } else {
+                        _selectedAuctionStatus = null;
+                      }
+                    });
+                  },
+                  selectedColor: AppColors.primary.withOpacity(0.2),
+                  checkmarkColor: AppColors.primary,
+                );
+              }).toList(),
+            ),
+          ],
           hGap30,
           SizedBox(
             width: double.infinity,
@@ -156,6 +204,7 @@ class _ListingFilterBottomSheetState extends State<ListingFilterBottomSheet> {
                   _priceRange.start.round(),
                   _priceRange.end.round(),
                   _selectedCategoryId,
+                  _selectedAuctionStatus,
                 );
                 Navigator.pop(context);
               },

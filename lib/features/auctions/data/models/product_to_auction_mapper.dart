@@ -11,9 +11,10 @@ extension ProductToAuctionMapper on Product {
     var statusText = status ?? "غير محدد";
 
     try {
-      // Parse date (format: YYYY-MM-DD)
-      if (auction.date != null) {
-        final dateParts = auction.date!.split('-');
+      // Parse end date (falling back to start date if null)
+      final targetDateStr = auction.end_date ?? auction.date;
+      if (targetDateStr != null) {
+        final dateParts = targetDateStr.split('-');
         if (dateParts.length == 3) {
           final year = int.parse(dateParts[0]);
           final month = int.parse(dateParts[1]);
@@ -41,7 +42,7 @@ extension ProductToAuctionMapper on Product {
           }
         }
       }
-    } catch (e) {
+    } on Object {
       // If parsing fails, use default values
       countdown = Duration.zero;
       statusText = status ?? "غير محدد";
@@ -110,18 +111,30 @@ extension ProductToAuctionMapper on Product {
       if (auction.date != null) {
         final dateParts = auction.date!.split('-');
         if (dateParts.length == 3) {
-          auctionDate = DateTime(
-            int.parse(dateParts[0]),
-            int.parse(dateParts[1]),
-            int.parse(dateParts[2]),
-          );
+          final year = int.parse(dateParts[0]);
+          final month = int.parse(dateParts[1]);
+          final day = int.parse(dateParts[2]);
+
+          if (auction.start_time != null && auction.start_time!.isNotEmpty) {
+            final timeParts = auction.start_time!.split(':');
+            if (timeParts.length >= 2) {
+              final hour = int.parse(timeParts[0]);
+              final minute = int.parse(timeParts[1]);
+              final second = timeParts.length > 2 ? int.parse(timeParts[2]) : 0;
+              auctionDate = DateTime.utc(year, month, day, hour, minute, second).toLocal();
+            } else {
+              auctionDate = DateTime(year, month, day);
+            }
+          } else {
+            auctionDate = DateTime(year, month, day);
+          }
         } else {
           auctionDate = DateTime.now();
         }
       } else {
         auctionDate = DateTime.now();
       }
-    } catch (e) {
+    } on Object {
       auctionDate = DateTime.now();
     }
 
@@ -139,7 +152,9 @@ extension ProductToAuctionMapper on Product {
       priceAfterDiscount: priceAfterDiscount,
       priceBeforeDiscount: priceBeforeDiscount,
       date: auctionDate,
+      bidsCount: auction_bids?.length ?? 0,
       endDateTime: auctionEndDateTime,
+      startDateTime: auctionDate,
       originalProduct: this,
     );
   }

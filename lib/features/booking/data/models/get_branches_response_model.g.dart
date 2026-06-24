@@ -55,18 +55,6 @@ Map<String, dynamic> _$BranchDataToJson(BranchData instance) =>
       'district': instance.district,
     };
 
-BranchLocation _$BranchLocationFromJson(Map<String, dynamic> json) =>
-    BranchLocation(
-      lat: (json['lat'] as num?)?.toDouble(),
-      lng: (json['lng'] as num?)?.toDouble(),
-    );
-
-Map<String, dynamic> _$BranchLocationToJson(BranchLocation instance) =>
-    <String, dynamic>{
-      'lat': instance.lat,
-      'lng': instance.lng,
-    };
-
 BranchCity _$BranchCityFromJson(Map<String, dynamic> json) => BranchCity(
       id: (json['id'] as num?)?.toInt(),
       nameAr: json['name_ar'] as String?,

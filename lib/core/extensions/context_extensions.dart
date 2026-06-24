@@ -81,4 +81,68 @@ extension ContextExtensions on BuildContext {
   double get queryHeight => MediaQuery.of(this).size.height;
 
   TextScaler get queryText => MediaQuery.of(this).textScaler;
+
+  String localizeAuctionStatus(String? status) {
+    if (status == null || status.isEmpty) return '';
+    final isArabic = Localizations.localeOf(this).languageCode == 'ar';
+    final normalized = status.toLowerCase().replaceAll('-', '_').trim();
+    if (isArabic) {
+      switch (normalized) {
+        case 'under_revision':
+        case 'under-revision':
+        case 'under revision':
+        case 'تحت المراجعه':
+        case 'تحت المراجعة':
+          return 'تحت المراجعه';
+        case 'active':
+        case 'running':
+        case 'ongoing':
+        case 'جارى':
+        case 'جاري':
+          return 'جاري';
+        case 'ended':
+        case 'finished':
+        case 'منتهى':
+        case 'منتهي':
+          return 'منتهي';
+        case 'scheduled':
+        case 'upcoming':
+        case 'soon':
+        case 'قريباً':
+        case 'قادم':
+          return 'قادم';
+        default:
+          return status;
+      }
+    } else {
+      switch (normalized) {
+        case 'under_revision':
+        case 'under-revision':
+        case 'under revision':
+          return 'Under Revision';
+        case 'active':
+        case 'running':
+        case 'ongoing':
+        case 'جاري':
+        case 'جارى':
+          return 'Active';
+        case 'ended':
+        case 'finished':
+        case 'منتهي':
+        case 'منتهى':
+          return 'Ended';
+        case 'scheduled':
+        case 'upcoming':
+        case 'soon':
+        case 'قادم':
+        case 'قريباً':
+          return 'Scheduled';
+        default:
+          if (status.isNotEmpty) {
+            return status[0].toUpperCase() + status.substring(1);
+          }
+          return status;
+      }
+    }
+  }
 }

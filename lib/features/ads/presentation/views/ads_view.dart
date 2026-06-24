@@ -77,7 +77,7 @@ class _AdsViewState extends State<AdsView> with SingleTickerProviderStateMixin {
           initialMinPrice: minPrice,
           initialMaxPrice: maxPrice,
           initialCategoryId: categoryId,
-          onApply: (min, max, catId) {
+          onApply: (min, max, catId, _) {
             setState(() {
               minPrice = min;
               maxPrice = max;

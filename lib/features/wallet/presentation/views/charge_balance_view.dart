@@ -38,8 +38,8 @@ class _ChargeBalanceViewState extends State<ChargeBalanceView> {
   Widget build(BuildContext context) {
     return MultiBlocProvider(
       providers: [
-        BlocProvider(
-          create: (_) => di<BalanceCubit>()..getMyBalance(),
+        BlocProvider.value(
+          value: di<BalanceCubit>()..getMyBalance(),
         ),
         BlocProvider(
           create: (_) => di<ChargeWalletCubit>(),
@@ -104,7 +104,7 @@ class _ChargeBalanceViewState extends State<ChargeBalanceView> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        context.tr.chargeYourBalance,
+                        context.tr.wallet_balance,
                         style: CustomTextStyle.kTextStyleF20.copyWith(
                           fontWeight: FontWeight.bold,
                           color: AppColors.primaryBlue,
@@ -187,7 +187,7 @@ class _ChargeBalanceViewState extends State<ChargeBalanceView> {
                             color: AppColors.white,
                           ),
                         )
-                      : Text(context.tr.chargeYourBalance),
+                      : Text(context.tr.charge_wallet),
                 ),
               );
             },
