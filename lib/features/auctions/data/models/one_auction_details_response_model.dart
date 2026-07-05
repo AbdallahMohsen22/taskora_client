@@ -339,6 +339,7 @@ class AuctionReviewModel {
     required this.productId,
     required this.createdAt,
     required this.updatedAt,
+    this.user,
   });
 
   factory AuctionReviewModel.fromJson(Map<String, dynamic> json) =>
@@ -363,7 +364,41 @@ class AuctionReviewModel {
   @JsonKey(name: 'updated_at')
   final String updatedAt;
 
+  final ReviewUserModel? user;
+
   Map<String, dynamic> toJson() => _$AuctionReviewModelToJson(this);
+}
+
+@JsonSerializable()
+class ReviewUserModel {
+  ReviewUserModel({
+    this.id,
+    this.firstName,
+    this.lastName,
+    this.avatar,
+  });
+
+  factory ReviewUserModel.fromJson(Map<String, dynamic> json) =>
+      _$ReviewUserModelFromJson(json);
+
+  final int? id;
+
+  @JsonKey(name: 'first_name')
+  final String? firstName;
+
+  @JsonKey(name: 'last_name')
+  final String? lastName;
+
+  final String? avatar;
+
+  String get name {
+    final first = firstName?.trim() ?? '';
+    final last = lastName?.trim() ?? '';
+    final full = [first, last].where((v) => v.isNotEmpty).join(' ');
+    return full.isEmpty ? '—' : full;
+  }
+
+  Map<String, dynamic> toJson() => _$ReviewUserModelToJson(this);
 }
 
 @JsonSerializable()

@@ -191,6 +191,9 @@ AuctionReviewModel _$AuctionReviewModelFromJson(Map<String, dynamic> json) =>
       productId: (json['product_id'] as num).toInt(),
       createdAt: json['created_at'] as String,
       updatedAt: json['updated_at'] as String,
+      user: json['user'] == null
+          ? null
+          : ReviewUserModel.fromJson(json['user'] as Map<String, dynamic>),
     );
 
 Map<String, dynamic> _$AuctionReviewModelToJson(AuctionReviewModel instance) =>
@@ -203,6 +206,23 @@ Map<String, dynamic> _$AuctionReviewModelToJson(AuctionReviewModel instance) =>
       'product_id': instance.productId,
       'created_at': instance.createdAt,
       'updated_at': instance.updatedAt,
+      'user': instance.user?.toJson(),
+    };
+
+ReviewUserModel _$ReviewUserModelFromJson(Map<String, dynamic> json) =>
+    ReviewUserModel(
+      id: (json['id'] as num?)?.toInt(),
+      firstName: json['first_name'] as String?,
+      lastName: json['last_name'] as String?,
+      avatar: json['avatar'] as String?,
+    );
+
+Map<String, dynamic> _$ReviewUserModelToJson(ReviewUserModel instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'first_name': instance.firstName,
+      'last_name': instance.lastName,
+      'avatar': instance.avatar,
     };
 
 CommentModel _$CommentModelFromJson(Map<String, dynamic> json) => CommentModel(

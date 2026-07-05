@@ -195,7 +195,7 @@ class AdvertisementUser {
   Map<String, dynamic> toJson() => _$AdvertisementUserToJson(this);
 }
 
-@JsonSerializable()
+@JsonSerializable(explicitToJson: true)
 class AdvertisementReview {
   final int? id;
   final int? rating;
@@ -216,6 +216,8 @@ class AdvertisementReview {
   @JsonKey(name: 'updated_at')
   final String? updatedAt;
 
+  final AdvertisementReviewUser? user;
+
   AdvertisementReview({
     this.id,
     this.rating,
@@ -225,12 +227,45 @@ class AdvertisementReview {
     this.productId,
     this.createdAt,
     this.updatedAt,
+    this.user,
   });
 
   factory AdvertisementReview.fromJson(Map<String, dynamic> json) =>
       _$AdvertisementReviewFromJson(json);
 
   Map<String, dynamic> toJson() => _$AdvertisementReviewToJson(this);
+}
+
+@JsonSerializable()
+class AdvertisementReviewUser {
+  final int? id;
+
+  @JsonKey(name: 'first_name')
+  final String? firstName;
+
+  @JsonKey(name: 'last_name')
+  final String? lastName;
+
+  final String? avatar;
+
+  AdvertisementReviewUser({
+    this.id,
+    this.firstName,
+    this.lastName,
+    this.avatar,
+  });
+
+  factory AdvertisementReviewUser.fromJson(Map<String, dynamic> json) =>
+      _$AdvertisementReviewUserFromJson(json);
+
+  String get name {
+    final first = firstName?.trim() ?? '';
+    final last = lastName?.trim() ?? '';
+    final full = [first, last].where((v) => v.isNotEmpty).join(' ');
+    return full.isEmpty ? '—' : full;
+  }
+
+  Map<String, dynamic> toJson() => _$AdvertisementReviewUserToJson(this);
 }
 
 @JsonSerializable()

@@ -312,7 +312,7 @@ class _AdDetailsRatingsSectionState extends State<AdDetailsRatingsSection> {
                         padding: const EdgeInsets.only(bottom: 15),
                         child: ReviewItem(
                           review: ReviewModel(
-                            name: 'User ${review.userId ?? '—'}',
+                            name: review.user?.name ?? '—',
                             imageUrl: '',
                             reviewText: review.review ?? '',
                             rating: review.rating ?? 0,
@@ -585,7 +585,7 @@ class _AdDetailsRatingsSectionState extends State<AdDetailsRatingsSection> {
                       padding: EdgeInsets.only(bottom: 15.h),
                       child: ReviewItem(
                         review: ReviewModel(
-                          name: 'User ${review.userId ?? '—'}',
+                          name: review.user?.name ?? '—',
                           imageUrl: '',
                           reviewText: review.review ?? '',
                           rating: review.rating ?? 0,

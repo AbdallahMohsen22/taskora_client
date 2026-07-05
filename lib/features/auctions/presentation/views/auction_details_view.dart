@@ -1119,7 +1119,7 @@ class _AuctionReviewsSectionState extends State<_AuctionReviewsSection> {
                                   padding: EdgeInsets.only(bottom: 15.h),
                                   child: ReviewItem(
                                     review: ReviewModel(
-                                      name: 'User ${review.userId}',
+                                      name: review.user?.name ?? '—',
                                       imageUrl: '',
                                       reviewText: review.review,
                                       rating: review.rating,
@@ -1231,7 +1231,7 @@ class _AuctionReviewsSectionState extends State<_AuctionReviewsSection> {
                         padding: const EdgeInsets.only(bottom: 15),
                         child: ReviewItem(
                           review: ReviewModel(
-                            name: 'User ${review.userId}',
+                            name: review.user?.name ?? '—',
                             imageUrl: '',
                             reviewText: review.review,
                             rating: review.rating,
