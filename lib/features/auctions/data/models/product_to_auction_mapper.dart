@@ -151,6 +151,7 @@ extension ProductToAuctionMapper on Product {
       type: auctionType,
       priceAfterDiscount: priceAfterDiscount,
       priceBeforeDiscount: priceBeforeDiscount,
+      minimumIncrease: auction.minimum_increase,
       date: auctionDate,
       bidsCount: auction_bids?.length ?? 0,
       endDateTime: auctionEndDateTime,

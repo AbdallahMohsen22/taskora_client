@@ -35,7 +35,10 @@ class _AuctionGridItemState extends State<AuctionGridItem> {
   }
 
   bool get _isUpcoming {
-    final status = widget.auction.status.toLowerCase().replaceAll('-', '_').trim();
+    final status = widget.auction.status
+        .toLowerCase()
+        .replaceAll('-', '_')
+        .trim();
     if (status == 'scheduled' ||
         status == 'upcoming' ||
         status == 'soon' ||
@@ -126,7 +129,7 @@ class _AuctionGridItemState extends State<AuctionGridItem> {
         return ConstrainedBox(
           constraints: BoxConstraints(
             maxWidth: width * 0.65,
-            maxHeight: 240.h,
+            maxHeight: 260.h,
           ),
           child: GestureDetector(
             onTap: () {
@@ -137,7 +140,7 @@ class _AuctionGridItemState extends State<AuctionGridItem> {
             },
             child: Container(
               width: width * 0.65,
-              height: 240.h,
+              height: 260.h,
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(12.r),
                 color: AppColors.white,
@@ -298,7 +301,8 @@ class _AuctionGridItemState extends State<AuctionGridItem> {
                                         widget.auction.priceAfterDiscount,
                                         style: CustomTextStyle.kTextStyleF11
                                             .copyWith(
-                                              fontWeight: FontWeight.w400,
+                                              fontWeight: FontWeight.bold,
+                                              color: AppColors.primaryBlue,
                                             ),
                                         overflow: TextOverflow.ellipsis,
                                         maxLines: 1,
@@ -313,6 +317,33 @@ class _AuctionGridItemState extends State<AuctionGridItem> {
                                 style: CustomTextStyle.kTextStyleF9.copyWith(
                                   fontWeight: FontWeight.bold,
                                   color: AppColors.grey.shade600,
+                                ),
+                              ),
+                            ],
+                          ),
+                          SizedBox(height: 2.h),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              /*Flexible(
+                                child: Text(
+                                  "${context.tr.start_price}: ${widget.auction.priceBeforeDiscount}",
+                                  style: CustomTextStyle.kTextStyleF8.copyWith(
+                                    color: AppColors.grey.shade600,
+                                  ),
+                                  overflow: TextOverflow.ellipsis,
+                                  maxLines: 1,
+                                ),
+                              ),
+                              SizedBox(width: 4.w),*/
+                              Flexible(
+                                child: Text(
+                                  "${context.tr.minimum_increase}: ${widget.auction.minimumIncrease != null ? 'رس ${widget.auction.minimumIncrease}' : '—'}",
+                                  style: CustomTextStyle.kTextStyleF8.copyWith(
+                                    color: AppColors.grey.shade600,
+                                  ),
+                                  overflow: TextOverflow.ellipsis,
+                                  maxLines: 1,
                                 ),
                               ),
                             ],

@@ -34,7 +34,10 @@ class _AuctionListItemState extends State<AuctionListItem> {
   }
 
   bool get _isUpcoming {
-    final status = widget.auction.status.toLowerCase().replaceAll('-', '_').trim();
+    final status = widget.auction.status
+        .toLowerCase()
+        .replaceAll('-', '_')
+        .trim();
     if (status == 'scheduled' ||
         status == 'upcoming' ||
         status == 'soon' ||
@@ -131,7 +134,7 @@ class _AuctionListItemState extends State<AuctionListItem> {
               );
             },
             child: Container(
-              height: 145.h,
+              height: 160.h,
               decoration: BoxDecoration(
                 color: AppColors.primaryBlue.withValues(alpha: 0.05),
                 borderRadius: BorderRadius.circular(12.r),
@@ -147,8 +150,8 @@ class _AuctionListItemState extends State<AuctionListItem> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   SizedBox(
-                    width: 145.w,
-                    height: 145.h,
+                    width: 160.w,
+                    height: 160.h,
                     child: Stack(
                       children: [
                         Positioned.fill(
@@ -289,6 +292,33 @@ class _AuctionListItemState extends State<AuctionListItem> {
                                 style: CustomTextStyle.kTextStyleF9.copyWith(
                                   fontWeight: FontWeight.bold,
                                   color: AppColors.grey.shade600,
+                                ),
+                              ),
+                            ],
+                          ),
+                          SizedBox(height: 2.h),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              /*Flexible(
+                                child: Text(
+                                  "${context.tr.start_price}: ${widget.auction.priceBeforeDiscount}",
+                                  style: CustomTextStyle.kTextStyleF9.copyWith(
+                                    color: AppColors.grey.shade600,
+                                  ),
+                                  overflow: TextOverflow.ellipsis,
+                                  maxLines: 1,
+                                ),
+                              ),
+                              SizedBox(width: 6.w),*/
+                              Flexible(
+                                child: Text(
+                                  "${context.tr.minimum_increase}: ${widget.auction.minimumIncrease != null ? 'رس ${widget.auction.minimumIncrease}' : '—'}",
+                                  style: CustomTextStyle.kTextStyleF9.copyWith(
+                                    color: AppColors.grey.shade600,
+                                  ),
+                                  overflow: TextOverflow.ellipsis,
+                                  maxLines: 1,
                                 ),
                               ),
                             ],

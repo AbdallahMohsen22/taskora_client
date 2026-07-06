@@ -50,7 +50,7 @@ class AuctionsGridView extends StatelessWidget {
         crossAxisCount: 2,
         mainAxisSpacing: 12.h,
         crossAxisSpacing: 12.w,
-        childAspectRatio: 0.66,
+        childAspectRatio: 0.60,
       ),
     );
   }

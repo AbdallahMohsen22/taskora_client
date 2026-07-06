@@ -6565,6 +6565,16 @@ class S {
     );
   }
 
+  /// `Minimum Increase`
+  String get minimum_increase {
+    return Intl.message(
+      'Minimum Increase',
+      name: 'minimum_increase',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Please select a start date`
   String get please_select_start_date {
     return Intl.message(

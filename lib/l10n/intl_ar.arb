@@ -730,6 +730,7 @@
   "please_complete_step1": "يرجى إكمال الخطوة الأولى أولاً",
   "please_enter_price": "يرجى إدخال السعر",
   "please_enter_minimum_increase": "يرجى إدخال الحد الأدنى للزيادة",
+  "minimum_increase": "الحد الأدنى للزيادة",
   "please_select_start_date": "يرجى اختيار تاريخ البدء",
   "please_select_end_date": "يرجى اختيار تاريخ الانتهاء",
   "end_date_greater_than_or_equal_to_start_date": "يجب أن يكون تاريخ الانتهاء بعد أو يساوي تاريخ البدء",

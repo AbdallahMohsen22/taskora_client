@@ -568,6 +568,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "meter": m8,
         "minimumOrderPrice":
             MessageLookupByLibrary.simpleMessage("الحد الادنى للطلب"),
+        "minimum_increase":
+            MessageLookupByLibrary.simpleMessage("الحد الأدنى للزيادة"),
         "mobile": MessageLookupByLibrary.simpleMessage("الجوال"),
         "more": MessageLookupByLibrary.simpleMessage("المزيد"),
         "most_prominent_comments":
