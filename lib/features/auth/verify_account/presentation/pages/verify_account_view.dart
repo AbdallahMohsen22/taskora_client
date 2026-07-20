@@ -136,7 +136,7 @@ class _VerifyAccountViewState extends State<VerifyAccountView> {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        const Icon(
+                        const FaIcon(
                           FontAwesomeIcons.whatsapp,
                           color: AppColors.success,
                         ),

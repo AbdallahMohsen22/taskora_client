@@ -120,7 +120,7 @@ dependencies:
   asset_showcase: ^1.0.4
   high_q_notifications: ^2.0.0
   syncfusion_flutter_sliders: ^30.2.6
-  font_awesome_flutter: ^10.9.1
+  font_awesome_flutter: ^11.0.0
   location: ^8.0.1
   geocoding: ^4.0.0
   flutter_local_notifications: ^19.4.1
@@ -139,20 +139,22 @@ dev_dependencies:
 
   # Code Generators
   build_runner: ^2.4.5 # Build system for code generation
-  intl_translation: ^0.20.1
   bloc_test: ^10.0.0
   envied_generator: ^1.1.1 # Generator for Envied package
   freezed: ^2.4.5 # Downgraded for compatibility
   json_serializable: ^6.7.1 # JSON serialization code generator
   hive_generator: ^2.0.1 # Generates TypeAdapters for Hive
   injectable_generator: ^2.6.2 # Dependency injection code generator
-  retrofit_generator: 7.0.8 # Generator for Retrofit-based HTTP client
+  retrofit_generator: ^8.0.0 # Generator for Retrofit-based HTTP client
   flutter_lints: ^4.0.0 # Downgraded for compatibility
 
   # Web Support
   build_web_compilers: ^4.0.11 # Wraps dart2js and DDC compilers
   dart_code_metrics_presets: 2.25.1
   easy_stepper: ^0.8.5+1
+
+dependency_overrides:
+  analyzer: ^8.0.0
 
 flutter_intl:
   enabled: true
