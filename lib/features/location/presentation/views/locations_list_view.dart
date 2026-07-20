@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:taskora/core/helpers/location_provider.dart';
 import 'package:taskora/core/shared/widgets/custom_sliver_app_bar.dart';
 import 'package:taskora/core/shared/widgets/gaps.dart';
 import 'package:taskora/core/utils/dimensions.dart';
@@ -27,9 +26,7 @@ class LocationsListContent extends StatelessWidget {
       body: SafeArea(
         child: CustomScrollView(
           slivers: [
-            CustomSliverAppBar(
-              locationFuture: LocationProvider.getLocation(),
-            ),
+            CustomSliverAppBar(),
             SliverToBoxAdapter(
               child: Padding(
                 padding: EdgeInsets.symmetric(horizontal: Dimensions.p16.w),

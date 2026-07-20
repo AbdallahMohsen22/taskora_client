@@ -5,7 +5,6 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:taskora/core/dependency_injection/injector.dart';
 import 'package:taskora/core/extensions/context_extensions.dart';
 import 'package:taskora/core/extensions/localization_extension.dart';
-import 'package:taskora/core/helpers/location_provider.dart';
 import 'package:taskora/core/router/routes.dart';
 import 'package:taskora/core/shared/enums.dart';
 import 'package:taskora/core/shared/widgets/custom_sliver_app_bar.dart';
@@ -14,11 +13,11 @@ import 'package:taskora/core/theme/app_colors.dart';
 import 'package:taskora/core/utils/dimensions.dart';
 import 'package:taskora/features/ads/presentation/cubits/advertisements_cubit.dart';
 import 'package:taskora/features/ads/presentation/cubits/advertisements_state.dart';
-import 'package:taskora/features/ads/presentation/cubits/product_categories_cubit.dart';
 import 'package:taskora/features/ads/presentation/widgets/ad_tab_button.dart';
 import 'package:taskora/features/ads/presentation/widgets/ads_grid_view.dart';
 import 'package:taskora/features/ads/presentation/widgets/ads_list_view.dart';
 import 'package:taskora/features/listings/presentation/widgets/listing_filter_bottom_sheet.dart';
+import 'package:taskora/features/main/home/presentation/cubits/categories_cubit.dart';
 import 'package:taskora/features/listings/presentation/widgets/listing_type_layout_button.dart';
 import 'package:taskora/generated/assets.dart';
 import 'package:taskora/generated/l10n.dart';
@@ -70,7 +69,7 @@ class _AdsViewState extends State<AdsView> with SingleTickerProviderStateMixin {
           BlocProvider.value(value: context.read<AdvertisementsCubit>()),
           BlocProvider(
             create: (context) =>
-                di<ProductCategoriesCubit>()..getProductCategories(),
+                di<CategoriesCubit>()..getCategories(categoryType: 'ad'),
           ),
         ],
         child: ListingFilterBottomSheet(
@@ -109,7 +108,6 @@ class _AdsViewState extends State<AdsView> with SingleTickerProviderStateMixin {
           child: CustomScrollView(
             slivers: [
               CustomSliverAppBar(
-                locationFuture: LocationProvider.getLocation(),
                 currentTab: Tabs.ads,
                 searchController: _searchController,
                 onSearchChanged: (query) {

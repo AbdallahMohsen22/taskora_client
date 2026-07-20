@@ -66,7 +66,7 @@ class _AddAuctionsFormState extends State<AddAuctionsForm> {
   Future<void> _loadCategories() async {
     final cubit = CategoriesCubit.get(context);
     if (cubit.state is! CategoriesLoaded) {
-      await cubit.getCategories();
+      await cubit.getCategories(categoryType: 'auction');
     }
   }
 
@@ -146,7 +146,9 @@ class _AddAuctionsFormState extends State<AddAuctionsForm> {
                                 _selectedCategoryId = categoryId;
                               });
                               fieldState.didChange(categoryId);
-                              final formDataCubit = AuctionFormDataCubit.get(context);
+                              final formDataCubit = AuctionFormDataCubit.get(
+                                context,
+                              );
                               formDataCubit.updateStep1Data(
                                 categoryId: _selectedCategoryId,
                               );

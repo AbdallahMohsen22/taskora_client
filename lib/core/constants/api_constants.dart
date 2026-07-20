@@ -66,7 +66,6 @@ class ApiConstants {
   static const getReceivedGiftEndPoint = "v1/gifts/received";
 
   /// Advertisements
-  static const getProductCategoriesEndPoint = "v1/product-categories";
   static const createAdvertisementsEndPoint = "v1/advertisements";
   static const getAllAdvertisementsEndPoint = "v1/advertisementes/all";
   static const getOneAdvertisementEndPoint =

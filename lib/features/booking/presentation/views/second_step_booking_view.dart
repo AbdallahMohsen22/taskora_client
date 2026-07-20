@@ -3,7 +3,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:taskora/core/dependency_injection/injector.dart';
 import 'package:taskora/core/extensions/context_extensions.dart';
-import 'package:taskora/core/helpers/location_provider.dart';
 import 'package:taskora/core/router/routes.dart';
 import 'package:taskora/core/shared/widgets/custom_sliver_app_bar.dart';
 import 'package:taskora/core/shared/widgets/gaps.dart';
@@ -92,9 +91,7 @@ class SecondStepBookingView extends StatelessWidget {
           body: SafeArea(
             child: CustomScrollView(
               slivers: [
-                CustomSliverAppBar(
-                  locationFuture: LocationProvider.getLocation(),
-                ),
+                CustomSliverAppBar(),
                 SliverToBoxAdapter(
                   child: Padding(
                     padding: EdgeInsets.symmetric(horizontal: Dimensions.p16.w),
@@ -114,7 +111,8 @@ class SecondStepBookingView extends StatelessWidget {
                         hGap30,
                         BlocBuilder<BranchesCubit, BranchesState>(
                           builder: (context, branchesState) {
-                            final selectedBranchId = branchesState is BranchesLoaded
+                            final selectedBranchId =
+                                branchesState is BranchesLoaded
                                 ? branchesState.selectedBranchId
                                 : null;
                             final isButtonActive = selectedBranchId != null;
@@ -132,27 +130,42 @@ class SecondStepBookingView extends StatelessWidget {
                                   child: ElevatedButton(
                                     onPressed: isButtonActive
                                         ? () {
-                                            final cubit = CreateOrderCubit.get(context);
-                                            cubit.setNearestBranchId(selectedBranchId);
+                                            final cubit = CreateOrderCubit.get(
+                                              context,
+                                            );
+                                            cubit.setNearestBranchId(
+                                              selectedBranchId,
+                                            );
 
                                             // Populate cubit with all booking data
                                             if (bookingData != null) {
                                               cubit
-                                                ..setServiceId(bookingData.serviceId)
-                                                ..setItemNumber(bookingData.itemNumber)
+                                                ..setServiceId(
+                                                  bookingData.serviceId,
+                                                )
+                                                ..setItemNumber(
+                                                  bookingData.itemNumber,
+                                                )
                                                 ..setType(bookingData.type)
                                                 ..setPaymentMethod(
-                                                  bookingData.paymentMethod ?? 'credit',
+                                                  bookingData.paymentMethod ??
+                                                      'credit',
                                                 )
                                                 ..setIsScheduled(
                                                   bookingData.isScheduled ?? 0,
                                                 )
-                                                ..setStartDate(bookingData.startDate)
-                                                ..setStartTime(bookingData.startTime)
+                                                ..setStartDate(
+                                                  bookingData.startDate,
+                                                )
+                                                ..setStartTime(
+                                                  bookingData.startTime,
+                                                )
                                                 ..setOrderDetails(
                                                   bookingData.orderDetails,
                                                 )
-                                                ..setQuantity(bookingData.quantity)
+                                                ..setQuantity(
+                                                  bookingData.quantity,
+                                                )
                                                 ..setDiscountValue(
                                                   bookingData.discountValue,
                                                 );

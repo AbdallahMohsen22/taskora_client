@@ -4,15 +4,12 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:taskora/core/dependency_injection/injector.dart';
 import 'package:taskora/core/extensions/context_extensions.dart';
-import 'package:taskora/core/helpers/location_provider.dart';
 import 'package:taskora/core/router/routes.dart';
 import 'package:taskora/core/shared/enums.dart';
 import 'package:taskora/core/shared/widgets/custom_sliver_app_bar.dart';
 import 'package:taskora/core/shared/widgets/gaps.dart';
 import 'package:taskora/core/theme/app_colors.dart';
 import 'package:taskora/core/utils/dimensions.dart';
-import 'package:taskora/core/utils/dimensions.dart';
-import 'package:taskora/features/ads/presentation/cubits/product_categories_cubit.dart';
 import 'package:taskora/features/auctions/data/models/product_to_auction_mapper.dart';
 import 'package:taskora/features/auctions/presentation/cubits/auctions_cubit.dart';
 import 'package:taskora/features/auctions/presentation/cubits/auctions_state.dart';
@@ -20,6 +17,7 @@ import 'package:taskora/features/auctions/presentation/widgets/auctions_grid_vie
 import 'package:taskora/features/auctions/presentation/widgets/auctions_list_view.dart';
 import 'package:taskora/features/listings/presentation/widgets/listing_filter_bottom_sheet.dart';
 import 'package:taskora/features/listings/presentation/widgets/listing_type_layout_button.dart';
+import 'package:taskora/features/main/home/presentation/cubits/categories_cubit.dart';
 import 'package:taskora/generated/assets.dart';
 
 class AuctionsView extends StatefulWidget {
@@ -69,7 +67,7 @@ class _AuctionsViewState extends State<AuctionsView> {
           BlocProvider.value(value: context.read<AuctionsCubit>()),
           BlocProvider(
             create: (context) =>
-                di<ProductCategoriesCubit>()..getProductCategories(),
+                di<CategoriesCubit>()..getCategories(categoryType: 'auction'),
           ),
         ],
         child: ListingFilterBottomSheet(
@@ -111,7 +109,6 @@ class _AuctionsViewState extends State<AuctionsView> {
           child: CustomScrollView(
             slivers: [
               CustomSliverAppBar(
-                locationFuture: LocationProvider.getLocation(),
                 currentTab: Tabs.auctions,
                 searchController: _searchController,
                 onSearchChanged: (query) {

@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:taskora/core/extensions/context_extensions.dart';
-import 'package:taskora/core/helpers/location_provider.dart';
 import 'package:taskora/core/shared/enums.dart';
 import 'package:taskora/core/shared/widgets/custom_sliver_app_bar.dart';
 import 'package:taskora/core/shared/widgets/gaps.dart';
@@ -37,7 +36,6 @@ class _StoreViewState extends State<StoreView>
         body: CustomScrollView(
           slivers: [
             CustomSliverAppBar(
-              locationFuture: LocationProvider.getLocation(),
               currentTab: Tabs.store,
             ),
             SliverToBoxAdapter(child: hGap20),

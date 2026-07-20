@@ -10,8 +10,11 @@ class CategoriesRepository {
 
   final ApiClient _apiClient;
 
-  Future<CategoriesResponseModel> getCategories() {
-    return _apiClient.getCategories();
+  Future<CategoriesResponseModel> getCategories({
+    String? categoryType,
+    int? page,
+  }) {
+    return _apiClient.getCategories(categoryType: categoryType, page: page);
   }
 
   Future<CategoriesResponseModel> searchCategories(String query) {
@@ -28,4 +31,3 @@ class CategoriesRepository {
     return _apiClient.getServiceTypes(categoryId);
   }
 }
-

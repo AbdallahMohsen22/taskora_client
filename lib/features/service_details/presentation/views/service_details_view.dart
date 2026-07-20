@@ -6,7 +6,6 @@ import 'package:intl/intl.dart';
 import 'package:taskora/core/constants/api_constants.dart';
 import 'package:taskora/core/dependency_injection/injector.dart';
 import 'package:taskora/core/extensions/context_extensions.dart';
-import 'package:taskora/core/helpers/location_provider.dart';
 import 'package:taskora/core/router/routes.dart';
 import 'package:taskora/core/shared/widgets/custom_sliver_app_bar.dart';
 import 'package:taskora/core/shared/widgets/gaps.dart';
@@ -59,9 +58,7 @@ class _ServiceDetailsViewState extends State<ServiceDetailsView> {
             builder: (context, state) {
               return CustomScrollView(
                 slivers: [
-                  CustomSliverAppBar(
-                    locationFuture: LocationProvider.getLocation(),
-                  ),
+                  CustomSliverAppBar(),
                   SliverToBoxAdapter(child: hGap20),
                   SliverToBoxAdapter(
                     child: Padding(

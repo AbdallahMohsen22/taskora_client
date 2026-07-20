@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:taskora/core/helpers/location_provider.dart';
 import 'package:taskora/core/shared/enums.dart';
 import 'package:taskora/core/shared/widgets/custom_sliver_app_bar.dart';
 import 'package:taskora/core/utils/dimensions.dart';
@@ -44,7 +43,6 @@ class _OrdersViewState extends State<OrdersView> {
               child: CustomScrollView(
                 slivers: [
                   CustomSliverAppBar(
-                    locationFuture: LocationProvider.getLocation(),
                     currentTab: Tabs.requests,
                     searchController: _searchController,
                     onSearchChanged: (query) {
@@ -69,15 +67,20 @@ class _OrdersViewState extends State<OrdersView> {
                         ),
                       ),
                       success: (ordersData, isLoadingMore) {
-                        final searchQuery = _searchController.text.toLowerCase().trim();
+                        final searchQuery = _searchController.text
+                            .toLowerCase()
+                            .trim();
                         final originalOrders = ordersData.data ?? [];
                         final filteredOrders = originalOrders.where((order) {
                           if (searchQuery.isEmpty) return true;
 
                           final orderIdStr = order.id?.toString() ?? '';
-                          final orderNumStr = order.orderNumber?.toString() ?? '';
-                          final serviceNameAr = order.service?.nameAr?.toLowerCase() ?? '';
-                          final serviceNameEn = order.service?.nameEn?.toLowerCase() ?? '';
+                          final orderNumStr =
+                              order.orderNumber?.toString() ?? '';
+                          final serviceNameAr =
+                              order.service?.nameAr?.toLowerCase() ?? '';
+                          final serviceNameEn =
+                              order.service?.nameEn?.toLowerCase() ?? '';
                           final type = order.type?.toLowerCase() ?? '';
                           final status = order.status?.toLowerCase() ?? '';
 
@@ -110,7 +113,10 @@ class _OrdersViewState extends State<OrdersView> {
 
                         return OrdersList(
                           orders: filteredOrders,
-                          hasNextPage: hasNextPage && !isLoadingMore && searchQuery.isEmpty,
+                          hasNextPage:
+                              hasNextPage &&
+                              !isLoadingMore &&
+                              searchQuery.isEmpty,
                           isSearching: searchQuery.isNotEmpty,
                         );
                       },

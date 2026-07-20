@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:taskora/core/constants/api_constants.dart';
 import 'package:taskora/core/dependency_injection/injector.dart';
-import 'package:taskora/core/helpers/location_provider.dart';
 import 'package:taskora/core/shared/cubits/user_cubit/user_cubit.dart';
 import 'package:taskora/core/shared/enums.dart';
 import 'package:taskora/core/shared/widgets/custom_sliver_app_bar.dart';
@@ -69,9 +68,7 @@ class _AdDetailsViewState extends State<AdDetailsView> {
         body: SafeArea(
           child: CustomScrollView(
             slivers: [
-              CustomSliverAppBar(
-                locationFuture: LocationProvider.getLocation(),
-              ),
+              CustomSliverAppBar(),
               BlocBuilder<AdDetailsCubit, AdDetailsState>(
                 builder: (context, state) {
                   return SliverPadding(

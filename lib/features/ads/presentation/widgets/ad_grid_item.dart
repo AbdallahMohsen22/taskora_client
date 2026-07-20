@@ -304,8 +304,8 @@ class _AdGridItemState extends State<AdGridItem> {
                               overflow: TextOverflow.ellipsis,
                             ),
                           ),
-                          SizedBox(height: 2.h),
-                          Flexible(
+                          /*SizedBox(height: 2.h),
+                          Flexible( 
                             child: Text(
                               widget.advertisement.shortDescription ?? '',
                               style: CustomTextStyle.kTextStyleF8.copyWith(
@@ -315,7 +315,7 @@ class _AdGridItemState extends State<AdGridItem> {
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                             ),
-                          ),
+                          ),*/
                           const Spacer(),
                           // Location + Date/Time Row
                           Row(
@@ -352,10 +352,13 @@ class _AdGridItemState extends State<AdGridItem> {
                                             _cachedCityName ??
                                                 (_isGeocoding
                                                     ? '...'
-                                                    : context.tr.address_location),
+                                                    : context
+                                                          .tr
+                                                          .address_location),
                                             style: CustomTextStyle.kTextStyleF9
                                                 .copyWith(
-                                                  color: AppColors.grey.shade600,
+                                                  color:
+                                                      AppColors.grey.shade600,
                                                   fontWeight: FontWeight.w500,
                                                 ),
                                             maxLines: 1,

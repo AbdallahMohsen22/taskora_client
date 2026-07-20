@@ -5,7 +5,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart';
 import 'package:taskora/core/constants/api_constants.dart';
 import 'package:taskora/core/extensions/context_extensions.dart';
-import 'package:taskora/core/helpers/location_provider.dart';
 import 'package:taskora/core/shared/widgets/custom_sliver_app_bar.dart';
 import 'package:taskora/core/theme/app_colors.dart';
 import 'package:taskora/core/theme/app_text_styles.dart';
@@ -27,7 +26,6 @@ class OffersView extends StatelessWidget {
       return false;
     }
   }
-
 
   String _getOfferStatusText(OfferItem offer, BuildContext context) {
     if (_isOfferExpired(offer)) {
@@ -60,7 +58,6 @@ class OffersView extends StatelessWidget {
       body: CustomScrollView(
         slivers: [
           CustomSliverAppBar(
-            locationFuture: LocationProvider.getLocation(),
             //currentTab: Tabs.offers,
           ),
           SliverToBoxAdapter(child: SizedBox(height: Dimensions.p34.h)),
@@ -87,10 +84,13 @@ class OffersView extends StatelessWidget {
                     padding: EdgeInsets.symmetric(horizontal: Dimensions.p16.w),
                     sliver: SliverList(
                       delegate: SliverChildBuilderDelegate(
-                            (context, index) {
+                        (context, index) {
                           final offer = offersData[index];
                           //final isAvailable = _isOfferAvailable(offer);
-                          final statusText = _getOfferStatusText(offer, context);
+                          final statusText = _getOfferStatusText(
+                            offer,
+                            context,
+                          );
                           final statusColor = _getOfferStatusColor(offer);
 
                           return Container(
@@ -141,25 +141,38 @@ class OffersView extends StatelessWidget {
                                     children: [
                                       AspectRatio(
                                         aspectRatio: 343 / 105,
-                                        child: offer.image != null && offer.image!.isNotEmpty
+                                        child:
+                                            offer.image != null &&
+                                                offer.image!.isNotEmpty
                                             ? CachedNetworkImage(
-                                          imageUrl: "${ApiConstants.imageUrl}${offer.image}",
-                                          fit: BoxFit.contain,
-                                          placeholder: (context, url) => ColoredBox(
-                                            color: AppColors.grey.shade200,
-                                            child: const Center(
-                                              child: CircularProgressIndicator(),
-                                            ),
-                                          ),
-                                          errorWidget: (context, url, error) => ColoredBox(
-                                            color: AppColors.grey.shade200,
-                                            child: const Icon(Icons.error),
-                                          ),
-                                        )
+                                                imageUrl:
+                                                    "${ApiConstants.imageUrl}${offer.image}",
+                                                fit: BoxFit.contain,
+                                                placeholder: (context, url) =>
+                                                    ColoredBox(
+                                                      color: AppColors
+                                                          .grey
+                                                          .shade200,
+                                                      child: const Center(
+                                                        child:
+                                                            CircularProgressIndicator(),
+                                                      ),
+                                                    ),
+                                                errorWidget:
+                                                    (context, url, error) =>
+                                                        ColoredBox(
+                                                          color: AppColors
+                                                              .grey
+                                                              .shade200,
+                                                          child: const Icon(
+                                                            Icons.error,
+                                                          ),
+                                                        ),
+                                              )
                                             : ColoredBox(
-                                          color: AppColors.grey.shade200,
-                                          child: const Icon(Icons.image),
-                                        ),
+                                                color: AppColors.grey.shade200,
+                                                child: const Icon(Icons.image),
+                                              ),
                                       ),
                                     ],
                                   ),
@@ -167,26 +180,30 @@ class OffersView extends StatelessWidget {
                                 Padding(
                                   padding: EdgeInsets.all(Dimensions.p16.r),
                                   child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
                                     children: [
                                       Row(
                                         children: [
                                           Expanded(
                                             child: Text(
                                               offer.titleAr ?? "",
-                                              style: CustomTextStyle.kTextStyleF12.copyWith(
-                                                fontWeight: FontWeight.bold,
-                                              ),
+                                              style: CustomTextStyle
+                                                  .kTextStyleF12
+                                                  .copyWith(
+                                                    fontWeight: FontWeight.bold,
+                                                  ),
                                               maxLines: 1,
                                               overflow: TextOverflow.ellipsis,
                                             ),
                                           ),
                                           Text(
                                             statusText,
-                                            style: CustomTextStyle.kTextStyleF11.copyWith(
-                                              fontWeight: FontWeight.bold,
-                                              color: statusColor,
-                                            ),
+                                            style: CustomTextStyle.kTextStyleF11
+                                                .copyWith(
+                                                  fontWeight: FontWeight.bold,
+                                                  color: statusColor,
+                                                ),
                                             maxLines: 1,
                                             overflow: TextOverflow.ellipsis,
                                           ),
@@ -197,14 +214,16 @@ class OffersView extends StatelessWidget {
                                         Intl.getCurrentLocale() == "en"
                                             ? offer.descriptionEn ?? ""
                                             : offer.descriptionAr ?? "الوصف ",
-                                        style: CustomTextStyle.kTextStyleF11.copyWith(
-                                          fontWeight: FontWeight.w400,
-                                        ),
+                                        style: CustomTextStyle.kTextStyleF11
+                                            .copyWith(
+                                              fontWeight: FontWeight.w400,
+                                            ),
                                         maxLines: 3,
                                         overflow: TextOverflow.ellipsis,
                                       ),
                                       // Show expire date if available
-                                      if (offer.expireDate != null && offer.expireDate!.isNotEmpty)
+                                      if (offer.expireDate != null &&
+                                          offer.expireDate!.isNotEmpty)
                                         Padding(
                                           padding: EdgeInsets.only(top: 8.h),
                                           child: Row(
@@ -219,12 +238,18 @@ class OffersView extends StatelessWidget {
                                               SizedBox(width: 4.w),
                                               Text(
                                                 '${context.tr.unavailable}: ${_formatExpireDate(offer.expireDate)}',
-                                                style: CustomTextStyle.kTextStyleF10.copyWith(
-                                                  color: _isOfferExpired(offer)
-                                                      ? AppColors.error
-                                                      : AppColors.grey.shade600,
-                                                  fontWeight: FontWeight.w500,
-                                                ),
+                                                style: CustomTextStyle
+                                                    .kTextStyleF10
+                                                    .copyWith(
+                                                      color:
+                                                          _isOfferExpired(offer)
+                                                          ? AppColors.error
+                                                          : AppColors
+                                                                .grey
+                                                                .shade600,
+                                                      fontWeight:
+                                                          FontWeight.w500,
+                                                    ),
                                               ),
                                             ],
                                           ),

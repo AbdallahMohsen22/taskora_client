@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:taskora/core/extensions/context_extensions.dart';
-import 'package:taskora/core/helpers/location_provider.dart';
 import 'package:taskora/core/router/routes.dart';
 import 'package:taskora/core/shared/widgets/checkbox_item.dart';
 import 'package:taskora/core/shared/widgets/custom_sliver_app_bar.dart';
@@ -102,9 +101,7 @@ class _FirstStepBookingViewState extends State<FirstStepBookingView> {
       body: SafeArea(
         child: CustomScrollView(
           slivers: [
-            CustomSliverAppBar(
-              locationFuture: LocationProvider.getLocation(),
-            ),
+            CustomSliverAppBar(),
             SliverToBoxAdapter(
               child: Padding(
                 padding: EdgeInsets.symmetric(horizontal: Dimensions.p16.w),

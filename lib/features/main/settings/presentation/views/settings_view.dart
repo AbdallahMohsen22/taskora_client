@@ -5,7 +5,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:taskora/core/constants/api_constants.dart';
 import 'package:taskora/core/extensions/context_extensions.dart';
-import 'package:taskora/core/helpers/location_provider.dart';
 import 'package:taskora/core/router/routes.dart';
 import 'package:taskora/core/shared/cubits/user_cubit/user_cubit.dart';
 import 'package:taskora/core/shared/cubits/user_cubit/user_state.dart';
@@ -295,7 +294,6 @@ class _SettingsViewState extends State<SettingsView>
             return CustomScrollView(
               slivers: [
                 CustomSliverAppBar(
-                  locationFuture: LocationProvider.getLocation(),
                   currentTab: Tabs.settings,
                 ),
                 SliverToBoxAdapter(

@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:taskora/core/extensions/context_extensions.dart';
-import 'package:taskora/core/helpers/location_provider.dart';
 import 'package:taskora/core/shared/enums.dart';
 import 'package:taskora/core/shared/widgets/custom_sliver_app_bar.dart';
 import 'package:taskora/core/shared/widgets/gaps.dart';
@@ -29,7 +28,6 @@ class CartView extends StatelessWidget {
             return CustomScrollView(
               slivers: [
                 CustomSliverAppBar(
-                  locationFuture: LocationProvider.getLocation(),
                   currentTab: Tabs.home,
                 ),
                 SliverToBoxAdapter(child: hGap20),

@@ -9,7 +9,6 @@ import 'package:intl/intl.dart';
 import 'package:taskora/core/constants/api_constants.dart';
 import 'package:taskora/core/dependency_injection/injector.dart';
 import 'package:taskora/core/extensions/context_extensions.dart';
-import 'package:taskora/core/helpers/location_provider.dart';
 import 'package:taskora/core/shared/cubits/user_cubit/user_cubit.dart';
 import 'package:taskora/core/shared/enums.dart';
 import 'package:taskora/core/shared/models/review_model.dart';
@@ -24,6 +23,7 @@ import 'package:taskora/features/ads/presentation/widgets/review_item.dart';
 import 'package:taskora/features/auctions/data/models/auction_model.dart'
     as old_model;
 import 'package:taskora/features/auctions/data/models/one_auction_details_response_model.dart';
+import 'package:taskora/features/auctions/data/models/product_to_auction_mapper.dart';
 import 'package:taskora/features/auctions/presentation/cubits/auction_details_cubit.dart';
 import 'package:taskora/features/auctions/presentation/cubits/auction_details_state.dart';
 import 'package:taskora/features/auctions/presentation/widgets/auction_video_section.dart';
@@ -121,9 +121,7 @@ class _AuctionDetailsViewState extends State<AuctionDetailsView> {
         body: SafeArea(
           child: CustomScrollView(
             slivers: [
-              CustomSliverAppBar(
-                locationFuture: LocationProvider.getLocation(),
-              ),
+              CustomSliverAppBar(),
               BlocBuilder<AuctionDetailsCubit, AuctionDetailsState>(
                 builder: (context, state) {
                   // Use pattern matching with runtime type checking
@@ -193,6 +191,14 @@ class _AuctionDetailsViewState extends State<AuctionDetailsView> {
                     final highestBidderName = _getHighestBidderName(
                       auctionDetails,
                     );
+                    // The details endpoint's raw `status` field is always
+                    // "under_revision" regardless of the auction's real
+                    // state, so derive it the same way the auctions list
+                    // does: from the auction's end date/time.
+                    final computedStatus = auctionDetails
+                        .toProduct()
+                        .toAuctionModel()
+                        .status;
                     final currentPrice = auctionDetails.auction.currentPrice;
                     final minimumIncrease =
                         auctionDetails.auction.minimumIncrease;
@@ -222,7 +228,9 @@ class _AuctionDetailsViewState extends State<AuctionDetailsView> {
                               ),
                             hGap15,
                             ListingTypeNumberSection(
-                              status: context.localizeAuctionStatus(auctionDetails.status),
+                              status: context.localizeAuctionStatus(
+                                computedStatus,
+                              ),
                               listingType: ListingType.auction,
                               sku: "#${auctionDetails.id}",
                             ),
@@ -264,6 +272,7 @@ class _AuctionDetailsViewState extends State<AuctionDetailsView> {
                             hGap25,
                             _AuctionStatusSectionWrapper(
                               auctionDetails: auctionDetails,
+                              status: computedStatus,
                               highestBidderName: highestBidderName,
                               currentUserId: currentUserId,
                             ),
@@ -273,7 +282,10 @@ class _AuctionDetailsViewState extends State<AuctionDetailsView> {
                                 children: [
                                   Expanded(
                                     child: ElevatedButton(
-                                      onPressed: () => _showAutoIncrementDialog(context, auctionDetails),
+                                      onPressed: () => _showAutoIncrementDialog(
+                                        context,
+                                        auctionDetails,
+                                      ),
                                       child: Text(
                                         context.tr.auto_increment,
                                       ),
@@ -392,9 +404,13 @@ class _AuctionDetailsViewState extends State<AuctionDetailsView> {
     );
   }
 
-  void _showAutoIncrementDialog(BuildContext context, AuctionDetailsData auctionDetails) {
+  void _showAutoIncrementDialog(
+    BuildContext context,
+    AuctionDetailsData auctionDetails,
+  ) {
     final cubit = context.read<AuctionDetailsCubit>();
-    final currentPrice = int.tryParse(auctionDetails.auction.currentPrice ?? '0') ?? 0;
+    final currentPrice =
+        int.tryParse(auctionDetails.auction.currentPrice ?? '0') ?? 0;
     final minimumIncrease = auctionDetails.auction.minimumIncrease ?? 0;
     final requiredAmount = currentPrice + minimumIncrease;
 
@@ -435,13 +451,21 @@ class _AuctionDetailsViewState extends State<AuctionDetailsView> {
                   if (response.success) {
                     context.defaultSnackBar(
                       title: context.tr.success,
-                      description: _localizeBidMessage(context, response.message, null),
+                      description: _localizeBidMessage(
+                        context,
+                        response.message,
+                        null,
+                      ),
                       type: ToastificationType.success,
                     );
                   } else {
                     context.defaultSnackBar(
                       title: context.tr.error,
-                      description: _localizeBidMessage(context, response.message, response.errors),
+                      description: _localizeBidMessage(
+                        context,
+                        response.message,
+                        response.errors,
+                      ),
                       type: ToastificationType.error,
                     );
                   }
@@ -460,11 +484,13 @@ class _AuctionDetailsViewState extends State<AuctionDetailsView> {
 class _AuctionStatusSectionWrapper extends StatefulWidget {
   const _AuctionStatusSectionWrapper({
     required this.auctionDetails,
+    required this.status,
     required this.highestBidderName,
     this.currentUserId,
   });
 
   final AuctionDetailsData auctionDetails;
+  final String status;
   final String highestBidderName;
   final int? currentUserId;
 
@@ -544,7 +570,14 @@ class _AuctionStatusSectionWrapperState
                 : 0;
 
             if (hour != null && minute != null) {
-              targetDateTime = DateTime.utc(year, month, day, hour, minute, second).toLocal();
+              targetDateTime = DateTime.utc(
+                year,
+                month,
+                day,
+                hour,
+                minute,
+                second,
+              ).toLocal();
               debugPrint('  Calculated endDateTime: $targetDateTime');
             } else {
               debugPrint(
@@ -658,15 +691,17 @@ class _AuctionStatusSectionWrapperState
 
   @override
   Widget build(BuildContext context) {
-    // Convert API data to the format expected by AuctionStatusSection
-    // For now, we'll create a custom widget that works directly with API data
-    final status = widget.auctionDetails.status.toLowerCase() ?? '';
+    // The details endpoint's raw status is unreliable (always
+    // "under_revision"), so rely on the status computed from the auction's
+    // end date/time instead — the same source used by the auctions list.
+    final status = widget.status.toLowerCase();
     final isEnded =
         status == 'منتهى' || status == 'ended' || status == 'finished';
 
     if (isEnded) {
       return _AuctionEndedSectionFromApi(
         auctionDetails: widget.auctionDetails,
+        status: widget.status,
         highestBidderName: widget.highestBidderName,
         currentUserId: widget.currentUserId,
       );
@@ -798,13 +833,21 @@ class _AuctionActiveSectionFromApi extends StatelessWidget {
                       if (response.success) {
                         context.defaultSnackBar(
                           title: context.tr.success,
-                          description: _localizeBidMessage(context, response.message, null),
+                          description: _localizeBidMessage(
+                            context,
+                            response.message,
+                            null,
+                          ),
                           type: ToastificationType.success,
                         );
                       } else {
                         context.defaultSnackBar(
                           title: context.tr.error,
-                          description: _localizeBidMessage(context, response.message, response.errors),
+                          description: _localizeBidMessage(
+                            context,
+                            response.message,
+                            response.errors,
+                          ),
                           type: ToastificationType.error,
                         );
                       }
@@ -855,11 +898,13 @@ class _AuctionActiveSectionFromApi extends StatelessWidget {
 class _AuctionEndedSectionFromApi extends StatelessWidget {
   const _AuctionEndedSectionFromApi({
     required this.auctionDetails,
+    required this.status,
     required this.highestBidderName,
     this.currentUserId,
   });
 
   final AuctionDetailsData auctionDetails;
+  final String status;
   final String highestBidderName;
   final int? currentUserId;
 
@@ -921,7 +966,7 @@ class _AuctionEndedSectionFromApi extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      auctionDetails.status,
+                      context.localizeAuctionStatus(status),
                       style: CustomTextStyle.kTextStyleF12.copyWith(
                         color: AppColors.black,
                         fontWeight: FontWeight.w700,
@@ -1046,7 +1091,6 @@ class _AuctionReviewsSectionState extends State<_AuctionReviewsSection> {
         .fold(0, (sum, rating) => sum + rating);
     return totalRating / widget.reviews.length;
   }
-
 
   void _showAllReviewsDialog(BuildContext context) {
     // Get the cubit from the parent context before showing the dialog
@@ -1354,7 +1398,11 @@ class _AuctionReviewsSectionState extends State<_AuctionReviewsSection> {
   }
 }
 
-String _localizeBidMessage(BuildContext context, String message, String? errors) {
+String _localizeBidMessage(
+  BuildContext context,
+  String message,
+  String? errors,
+) {
   final isArabic = Localizations.localeOf(context).languageCode == 'ar';
   if (!isArabic) {
     return errors != null ? '$message\n$errors' : message;
@@ -1363,7 +1411,8 @@ String _localizeBidMessage(BuildContext context, String message, String? errors)
   String localMessage = message;
   if (message.toLowerCase().contains('placing bid failed')) {
     localMessage = 'فشلت عملية المزايدة';
-  } else if (message.toLowerCase().contains('placed successfully') || message.toLowerCase().contains('success')) {
+  } else if (message.toLowerCase().contains('placed successfully') ||
+      message.toLowerCase().contains('success')) {
     localMessage = 'تمت المزايدة بنجاح';
   } else if (message.toLowerCase().contains('buying now failed')) {
     localMessage = 'فشلت عملية الشراء المباشر';
@@ -1382,12 +1431,17 @@ String _localizeBidMessage(BuildContext context, String message, String? errors)
   if (match != null) {
     final increment = match.group(1);
     final currentPriceVal = match.group(2);
-    localErrors = 'يجب أن تكون المزايدة أعلى بـ $increment على الأقل من السعر الحالي ($currentPriceVal).';
-  } else if (errors.toLowerCase().contains('insufficient balance') || errors.toLowerCase().contains('not enough') || errors.toLowerCase().contains('balance')) {
+    localErrors =
+        'يجب أن تكون المزايدة أعلى بـ $increment على الأقل من السعر الحالي ($currentPriceVal).';
+  } else if (errors.toLowerCase().contains('insufficient balance') ||
+      errors.toLowerCase().contains('not enough') ||
+      errors.toLowerCase().contains('balance')) {
     localErrors = 'رصيد المحفظة غير كافٍ.';
-  } else if (errors.toLowerCase().contains('own auction') || errors.toLowerCase().contains('yourself')) {
+  } else if (errors.toLowerCase().contains('own auction') ||
+      errors.toLowerCase().contains('yourself')) {
     localErrors = 'لا يمكنك المزايدة على المزاد الخاص بك.';
-  } else if (errors.toLowerCase().contains('ended') || errors.toLowerCase().contains('finished')) {
+  } else if (errors.toLowerCase().contains('ended') ||
+      errors.toLowerCase().contains('finished')) {
     localErrors = 'لقد انتهى هذا المزاد بالفعل.';
   }
 

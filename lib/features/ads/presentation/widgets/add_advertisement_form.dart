@@ -12,7 +12,6 @@ import 'package:taskora/features/listings/presentation/widgets/listing_status_fi
 import 'package:taskora/features/main/home/presentation/cubits/categories_cubit.dart';
 import 'package:taskora/features/main/home/presentation/cubits/categories_state.dart';
 
-
 class AddAdvertisementForm extends StatefulWidget {
   const AddAdvertisementForm({super.key});
 
@@ -67,7 +66,7 @@ class _AddAdvertisementFormState extends State<AddAdvertisementForm> {
   Future<void> _loadCategories() async {
     final cubit = CategoriesCubit.get(context);
     if (cubit.state is! CategoriesLoaded) {
-      await cubit.getCategories();
+      await cubit.getCategories(categoryType: 'ad');
     }
   }
 
@@ -147,9 +146,10 @@ class _AddAdvertisementFormState extends State<AddAdvertisementForm> {
                                 _selectedCategoryId = categoryId;
                               });
                               fieldState.didChange(categoryId);
-                              final formDataCubit = AdvertisementFormDataCubit.get(
-                                context,
-                              );
+                              final formDataCubit =
+                                  AdvertisementFormDataCubit.get(
+                                    context,
+                                  );
                               formDataCubit.updateStep1Data(
                                 categoryId: _selectedCategoryId,
                               );

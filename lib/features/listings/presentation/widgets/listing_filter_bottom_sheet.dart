@@ -5,8 +5,8 @@ import 'package:taskora/core/extensions/context_extensions.dart';
 import 'package:taskora/core/shared/widgets/gaps.dart';
 import 'package:taskora/core/theme/app_colors.dart';
 import 'package:taskora/core/utils/dimensions.dart';
-import 'package:taskora/features/ads/presentation/cubits/product_categories_cubit.dart';
-import 'package:taskora/features/ads/presentation/cubits/product_categories_state.dart';
+import 'package:taskora/features/main/home/presentation/cubits/categories_cubit.dart';
+import 'package:taskora/features/main/home/presentation/cubits/categories_state.dart';
 
 class ListingFilterBottomSheet extends StatefulWidget {
   final int? initialMinPrice;
@@ -14,7 +14,13 @@ class ListingFilterBottomSheet extends StatefulWidget {
   final int? initialCategoryId;
   final String? initialAuctionStatus;
   final bool showAuctionStatusFilter;
-  final Function(int? minPrice, int? maxPrice, int? categoryId, String? auctionStatus) onApply;
+  final Function(
+    int? minPrice,
+    int? maxPrice,
+    int? categoryId,
+    String? auctionStatus,
+  )
+  onApply;
 
   const ListingFilterBottomSheet({
     super.key,
@@ -116,12 +122,12 @@ class _ListingFilterBottomSheetState extends State<ListingFilterBottomSheet> {
             ),
           ),
           hGap10,
-          BlocBuilder<ProductCategoriesCubit, ProductCategoriesState>(
+          BlocBuilder<CategoriesCubit, CategoriesState>(
             builder: (context, state) {
-              if (state is ProductCategoriesLoading) {
+              if (state is CategoriesLoading) {
                 return const Center(child: CircularProgressIndicator());
               }
-              if (state is ProductCategoriesLoaded) {
+              if (state is CategoriesLoaded) {
                 final isArabic =
                     Localizations.localeOf(context).languageCode == 'ar';
                 return Wrap(
@@ -167,32 +173,33 @@ class _ListingFilterBottomSheetState extends State<ListingFilterBottomSheet> {
             hGap10,
             Wrap(
               spacing: 10.w,
-              children: [
-                {'key': 'upcoming', 'en': 'Upcoming', 'ar': 'قادم'},
-                {'key': 'active', 'en': 'Active', 'ar': 'جاري'},
-                {'key': 'ended', 'en': 'Ended', 'ar': 'منتهي'},
-              ].map((opt) {
-                final isSelected = _selectedAuctionStatus == opt['key'];
-                final isArabic =
-                    Localizations.localeOf(context).languageCode == 'ar';
-                final label = isArabic ? opt['ar']! : opt['en']!;
+              children:
+                  [
+                    {'key': 'upcoming', 'en': 'Upcoming', 'ar': 'قادم'},
+                    {'key': 'active', 'en': 'Active', 'ar': 'جاري'},
+                    {'key': 'ended', 'en': 'Ended', 'ar': 'منتهي'},
+                  ].map((opt) {
+                    final isSelected = _selectedAuctionStatus == opt['key'];
+                    final isArabic =
+                        Localizations.localeOf(context).languageCode == 'ar';
+                    final label = isArabic ? opt['ar']! : opt['en']!;
 
-                return FilterChip(
-                  label: Text(label),
-                  selected: isSelected,
-                  onSelected: (selected) {
-                    setState(() {
-                      if (selected) {
-                        _selectedAuctionStatus = opt['key'];
-                      } else {
-                        _selectedAuctionStatus = null;
-                      }
-                    });
-                  },
-                  selectedColor: AppColors.primary.withOpacity(0.2),
-                  checkmarkColor: AppColors.primary,
-                );
-              }).toList(),
+                    return FilterChip(
+                      label: Text(label),
+                      selected: isSelected,
+                      onSelected: (selected) {
+                        setState(() {
+                          if (selected) {
+                            _selectedAuctionStatus = opt['key'];
+                          } else {
+                            _selectedAuctionStatus = null;
+                          }
+                        });
+                      },
+                      selectedColor: AppColors.primary.withOpacity(0.2),
+                      checkmarkColor: AppColors.primary,
+                    );
+                  }).toList(),
             ),
           ],
           hGap30,

@@ -20,19 +20,39 @@ class CategoriesCubit extends Cubit<CategoriesState> {
   List<CategoryItem> get allCategories => _allCategories;
   List<CategoryItem> get filteredCategories => _filteredCategories;
 
-  Future<void> getCategories() async {
+  Future<void> getCategories({String? categoryType}) async {
     emit(const CategoriesLoading());
 
     try {
-      final response = await _categoriesRepository.getCategories();
+      final categories = <CategoryItem>[];
+      var page = 1;
 
-      if (response.success ?? false && response.data?.data != null) {
-        _allCategories = response.data!.data!;
-        _filteredCategories = _allCategories;
-        emit(CategoriesLoaded(categories: _filteredCategories));
-      } else {
-        emit(CategoriesError(response.message ?? 'Failed to load categories'));
+      // The endpoint paginates its results, so keep requesting pages
+      // until the API reports there are no more left.
+      while (true) {
+        final response = await _categoriesRepository.getCategories(
+          categoryType: categoryType,
+          page: page,
+        );
+
+        if (!(response.success ?? false) || response.data?.data == null) {
+          emit(
+            CategoriesError(response.message ?? 'Failed to load categories'),
+          );
+          return;
+        }
+
+        categories.addAll(response.data!.data!);
+
+        final currentPage = response.data!.currentPage ?? page;
+        final lastPage = response.data!.lastPage ?? currentPage;
+        if (currentPage >= lastPage) break;
+        page = currentPage + 1;
       }
+
+      _allCategories = categories;
+      _filteredCategories = _allCategories;
+      emit(CategoriesLoaded(categories: _filteredCategories));
     } on DioException catch (e) {
       final response = e.response;
       final data = response?.data;
@@ -159,4 +179,3 @@ class CategoriesCubit extends Cubit<CategoriesState> {
     return 'An error occurred';
   }
 }
-

@@ -279,9 +279,7 @@ class _ThirdStepBookingViewState extends State<ThirdStepBookingView> {
                     children: [
                       CustomScrollView(
                         slivers: [
-                          CustomSliverAppBar(
-                            locationFuture: LocationProvider.getLocation(),
-                          ),
+                          CustomSliverAppBar(),
                           SliverToBoxAdapter(
                             child: Padding(
                               padding: EdgeInsets.symmetric(

@@ -1,11 +1,11 @@
 import 'package:json_annotation/json_annotation.dart';
-import 'package:taskora/features/auctions/data/models/get_all_auctions_response_model.dart' as get_all;
+import 'package:taskora/features/auctions/data/models/get_all_auctions_response_model.dart'
+    as get_all;
 
 part 'one_auction_details_response_model.g.dart';
 
 @JsonSerializable(explicitToJson: true)
 class OneAuctionDetailsResponseModel {
-
   OneAuctionDetailsResponseModel({
     required this.success,
     required this.message,
@@ -24,7 +24,6 @@ class OneAuctionDetailsResponseModel {
 
 @JsonSerializable(explicitToJson: true)
 class AuctionDetailsData {
-
   AuctionDetailsData({
     required this.id,
     this.title,
@@ -117,7 +116,9 @@ class AuctionDetailsData {
       title: title,
       price: price?.toInt(),
       SKU: SKU,
-      location: location != null ? get_all.Location(lat: location!.lat, long: location!.longValue) : null,
+      location: location != null
+          ? get_all.Location(lat: location!.lat, long: location!.longValue)
+          : null,
       video_path: videoPath,
       status: status,
       seller_phone: sellerPhone,
@@ -137,23 +138,30 @@ class AuctionDetailsData {
         date: auction.date,
         start_time: auction.startTime,
         end_time: auction.endTime,
+        end_date: auction.endDate,
         current_price: auction.currentPrice,
         minimum_increase: auction.minimumIncrease,
         auto_start_after_end: auction.autoStartAfterEnd,
         created_at: auction.createdAt,
         updated_at: auction.updatedAt,
       ),
-      images: images.map((img) => get_all.Image(
-        id: img.id,
-        path: img.path,
-        imageable_type: img.imageableType,
-        imageable_id: img.imageableId,
-      )).toList(),
-      category: category != null ? get_all.Category(
-        id: category!.id,
-        name_ar: category!.nameAr,
-        name_en: category!.nameEn,
-      ) : null,
+      images: images
+          .map(
+            (img) => get_all.Image(
+              id: img.id,
+              path: img.path,
+              imageable_type: img.imageableType,
+              imageable_id: img.imageableId,
+            ),
+          )
+          .toList(),
+      category: category != null
+          ? get_all.Category(
+              id: category!.id,
+              name_ar: category!.nameAr,
+              name_en: category!.nameEn,
+            )
+          : null,
       user: get_all.User(
         id: user.id,
         first_name: user.firstName,
@@ -167,7 +175,6 @@ class AuctionDetailsData {
 
 @JsonSerializable()
 class LocationModel {
-
   LocationModel({
     required this.lat,
     required this.longValue,
@@ -186,7 +193,6 @@ class LocationModel {
 
 @JsonSerializable()
 class AuctionModel {
-
   AuctionModel({
     required this.id,
     this.productId,
@@ -255,7 +261,6 @@ class AuctionModel {
 
 @JsonSerializable()
 class ImageModel {
-
   ImageModel({
     required this.id,
     required this.path,
@@ -280,7 +285,6 @@ class ImageModel {
 
 @JsonSerializable()
 class CategoryModel {
-
   CategoryModel({
     required this.id,
     required this.nameAr,
@@ -303,7 +307,6 @@ class CategoryModel {
 
 @JsonSerializable()
 class UserModel {
-
   UserModel({
     required this.id,
     required this.firstName,
@@ -329,7 +332,6 @@ class UserModel {
 
 @JsonSerializable()
 class AuctionReviewModel {
-
   AuctionReviewModel({
     required this.id,
     required this.rating,
@@ -403,7 +405,6 @@ class ReviewUserModel {
 
 @JsonSerializable()
 class CommentModel {
-
   CommentModel({
     required this.id,
     required this.comment,

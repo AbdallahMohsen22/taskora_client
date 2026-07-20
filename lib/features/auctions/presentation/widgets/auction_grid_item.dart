@@ -4,7 +4,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:geocoding/geocoding.dart';
 import 'package:taskora/core/extensions/context_extensions.dart';
+import 'package:taskora/core/extensions/date_extensions.dart';
 import 'package:taskora/core/router/routes.dart';
 import 'package:taskora/core/theme/app_colors.dart';
 import 'package:taskora/core/theme/app_text_styles.dart';
@@ -24,14 +26,19 @@ class AuctionGridItem extends StatefulWidget {
 }
 
 class _AuctionGridItemState extends State<AuctionGridItem> {
+  static final Map<String, String> _cityCache = {};
+
   Timer? _timer;
   late Duration _remainingTime;
+  String? _cachedCityName;
+  bool _isGeocoding = false;
 
   @override
   void initState() {
     super.initState();
     _remainingTime = _calculateRemainingTime();
     _startTimer();
+    _loadCityName();
   }
 
   bool get _isUpcoming {
@@ -97,6 +104,96 @@ class _AuctionGridItemState extends State<AuctionGridItem> {
   void dispose() {
     _timer?.cancel();
     super.dispose();
+  }
+
+  Future<void> _loadCityName() async {
+    final loc = widget.auction.originalProduct?.location;
+    if (loc == null || loc.lat == null || loc.long == null) return;
+
+    final latStr = loc.lat!.trim();
+    final longStr = loc.long!.trim();
+    if (latStr.isEmpty || longStr.isEmpty) return;
+
+    final cacheKey = '$latStr,$longStr';
+    if (_cityCache.containsKey(cacheKey)) {
+      if (mounted) {
+        setState(() {
+          _cachedCityName = _cityCache[cacheKey];
+        });
+      }
+      return;
+    }
+
+    if (mounted) {
+      setState(() {
+        _isGeocoding = true;
+      });
+    }
+
+    try {
+      final lat = double.tryParse(latStr);
+      final long = double.tryParse(longStr);
+      if (lat != null && long != null) {
+        final placemarks = await placemarkFromCoordinates(
+          lat,
+          long,
+        ).timeout(const Duration(seconds: 3));
+        if (placemarks.isNotEmpty) {
+          final place = placemarks.first;
+          final city =
+              place.locality ??
+              place.administrativeArea ??
+              place.subAdministrativeArea ??
+              '';
+          if (city.isNotEmpty) {
+            _cityCache[cacheKey] = city;
+            if (mounted) {
+              setState(() {
+                _cachedCityName = city;
+                _isGeocoding = false;
+              });
+            }
+            return;
+          }
+        }
+      }
+    } catch (e) {
+      debugPrint('Geocoding error for ($latStr, $longStr): $e');
+    }
+
+    if (mounted) {
+      setState(() {
+        _isGeocoding = false;
+      });
+    }
+  }
+
+  void _viewLocationOnMap() {
+    final loc = widget.auction.originalProduct?.location;
+    if (loc == null) return;
+    final lat = double.tryParse(loc.lat ?? '');
+    final lng = double.tryParse(loc.long ?? '');
+
+    if (lat == null || lng == null) return;
+
+    context.pushNamed(
+      Routes.viewLocationOnMap,
+      arguments: {
+        'lat': lat,
+        'lng': lng,
+        'address': _cachedCityName ?? '',
+      },
+    );
+  }
+
+  String _formatDate(String? dateString) {
+    if (dateString == null) return '';
+    try {
+      final date = DateTime.parse(dateString);
+      return date.stringFormat(DateFormatType.timeAgo);
+    } catch (e) {
+      return dateString;
+    }
   }
 
   String _formatCountdown(Duration countdown) {
@@ -277,7 +374,7 @@ class _AuctionGridItemState extends State<AuctionGridItem> {
                               ),
                             ),
                           ),
-                          SizedBox(height: 2.h),
+                          /*SizedBox(height: 2.h),
                           Flexible(
                             child: Text(
                               widget.auction.description,
@@ -288,8 +385,111 @@ class _AuctionGridItemState extends State<AuctionGridItem> {
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                             ),
-                          ),
+                          ),*/
                           const Spacer(),
+
+                          // Location + Date/Time Row
+                          Row(
+                            children: [
+                              // Location
+                              if (widget.auction.originalProduct?.location !=
+                                      null &&
+                                  widget
+                                          .auction
+                                          .originalProduct!
+                                          .location!
+                                          .lat !=
+                                      null &&
+                                  widget
+                                          .auction
+                                          .originalProduct!
+                                          .location!
+                                          .long !=
+                                      null &&
+                                  widget.auction.originalProduct!.location!.lat!
+                                      .trim()
+                                      .isNotEmpty &&
+                                  widget
+                                      .auction
+                                      .originalProduct!
+                                      .location!
+                                      .long!
+                                      .trim()
+                                      .isNotEmpty)
+                                Expanded(
+                                  child: GestureDetector(
+                                    onTap: _viewLocationOnMap,
+                                    behavior: HitTestBehavior.opaque,
+                                    child: Row(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        SvgPicture.asset(
+                                          Assets.svgsLocation,
+                                          width: 10.w,
+                                          height: 12.h,
+                                          colorFilter: const ColorFilter.mode(
+                                            AppColors.primaryBlue,
+                                            BlendMode.srcIn,
+                                          ),
+                                        ),
+                                        SizedBox(width: 4.w),
+                                        Flexible(
+                                          child: Text(
+                                            _cachedCityName ??
+                                                (_isGeocoding
+                                                    ? '...'
+                                                    : context
+                                                          .tr
+                                                          .address_location),
+                                            style: CustomTextStyle.kTextStyleF9
+                                                .copyWith(
+                                                  color:
+                                                      AppColors.grey.shade600,
+                                                  fontWeight: FontWeight.w500,
+                                                ),
+                                            maxLines: 1,
+                                            overflow: TextOverflow.ellipsis,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                )
+                              else
+                                const SizedBox.shrink(),
+
+                              SizedBox(width: 4.w),
+
+                              // Date/Time
+                              Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  SvgPicture.asset(
+                                    Assets.svgsTime,
+                                    width: 10.w,
+                                    height: 10.h,
+                                    colorFilter: ColorFilter.mode(
+                                      AppColors.grey.shade500,
+                                      BlendMode.srcIn,
+                                    ),
+                                  ),
+                                  SizedBox(width: 4.w),
+                                  Text(
+                                    _formatDate(
+                                      widget.auction.originalProduct?.created_at,
+                                    ),
+                                    style: CustomTextStyle.kTextStyleF9
+                                        .copyWith(
+                                          color: AppColors.grey.shade500,
+                                        ),
+                                  ),
+                                ],
+                              ),
+                            ],
+                          ),
+
+                          SizedBox(height: 4.h),
+
                           Row(
                             children: [
                               Expanded(

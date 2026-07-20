@@ -5,7 +5,6 @@ import 'package:taskora/core/config/service_tabs_configs.dart';
 import 'package:taskora/core/dependency_injection/injector.dart';
 import 'package:taskora/core/extensions/context_extensions.dart';
 import 'package:taskora/core/extensions/localization_extension.dart';
-import 'package:taskora/core/helpers/location_provider.dart';
 import 'package:taskora/core/shared/widgets/custom_sliver_app_bar.dart';
 import 'package:taskora/core/shared/widgets/gaps.dart';
 import 'package:taskora/core/theme/app_colors.dart';
@@ -95,9 +94,7 @@ class _ServicesPageState extends State<ServicesPage>
             children: [
               NestedScrollView(
                 headerSliverBuilder: (context, innerBoxIsScrolled) => [
-                  CustomSliverAppBar(
-                    locationFuture: LocationProvider.getLocation(),
-                  ),
+                  CustomSliverAppBar(),
                   SliverToBoxAdapter(child: hGap20),
 
                   SliverToBoxAdapter(
@@ -162,8 +159,9 @@ class _ServicesPageState extends State<ServicesPage>
                 ...serviceTypes.map((type) {
                   final isArabic =
                       Localizations.localeOf(context).languageCode == 'ar';
-                  final label =
-                      isArabic ? (type.nameAr ?? '') : (type.nameEn ?? '');
+                  final label = isArabic
+                      ? (type.nameAr ?? '')
+                      : (type.nameEn ?? '');
                   return _buildServiceTypeChip(
                     label: label,
                     isSelected: _selectedServiceTypeId == type.id,
@@ -232,8 +230,7 @@ class _ServicesPageState extends State<ServicesPage>
           color: isSelected ? AppColors.primaryBlue : AppColors.white,
           borderRadius: BorderRadius.circular(12.r),
           border: Border.all(
-            color:
-                isSelected ? AppColors.primaryBlue : AppColors.grey.shade300,
+            color: isSelected ? AppColors.primaryBlue : AppColors.grey.shade300,
           ),
           boxShadow: isSelected
               ? [
@@ -432,8 +429,7 @@ class _ServicesPageState extends State<ServicesPage>
         }
 
         if (state is ServicesByCategoryLoaded) {
-          final isArabic =
-              Localizations.localeOf(context).languageCode == 'ar';
+          final isArabic = Localizations.localeOf(context).languageCode == 'ar';
 
           // Filter services by selected type if any
           final services = _selectedServiceTypeId == null

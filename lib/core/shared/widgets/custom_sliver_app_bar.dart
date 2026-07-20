@@ -4,7 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:taskora/core/dependency_injection/injector.dart';
 import 'package:taskora/core/extensions/context_extensions.dart';
-import 'package:taskora/core/router/routes.dart';
+import 'package:taskora/core/helpers/location_provider.dart';
 import 'package:taskora/core/shared/enums.dart';
 import 'package:taskora/core/shared/widgets/custom_search_text_field.dart';
 import 'package:taskora/core/shared/widgets/gaps.dart';
@@ -16,16 +16,14 @@ import 'package:taskora/generated/assets.dart';
 
 class CustomSliverAppBar extends StatefulWidget {
   const CustomSliverAppBar({
-    required Future<String> locationFuture,
     this.currentTab,
     this.onSearchChanged,
     this.searchController,
     this.searchHintText,
     this.onSearchClear,
     super.key,
-  }) : _locationFuture = locationFuture;
+  });
 
-  final Future<String> _locationFuture;
   final Tabs? currentTab;
   final ValueChanged<String>? onSearchChanged;
   final TextEditingController? searchController;
@@ -38,11 +36,15 @@ class CustomSliverAppBar extends StatefulWidget {
 
 class _CustomSliverAppBarState extends State<CustomSliverAppBar> {
   late final BalanceCubit _balanceCubit;
+  late final Future<String> _locationFuture;
 
   @override
   void initState() {
     super.initState();
     _balanceCubit = di<BalanceCubit>();
+    // Fetched once per screen visit so the search field (or any other
+    // in-screen setState) never re-triggers a GPS/geocoding round-trip.
+    _locationFuture = LocationProvider.getLocation();
     // Load balance when widget is initialized
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) {
@@ -88,7 +90,7 @@ class _CustomSliverAppBarState extends State<CustomSliverAppBar> {
                 wGap8,
                 Expanded(
                   child: FutureBuilder<String>(
-                    future: widget._locationFuture,
+                    future: _locationFuture,
                     builder: (context, snapshot) {
                       if (snapshot.connectionState == ConnectionState.waiting) {
                         return Text(

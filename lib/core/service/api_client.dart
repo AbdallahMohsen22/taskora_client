@@ -7,7 +7,6 @@ import 'package:taskora/features/ads/data/create_advertisement_response_model.da
 import 'package:taskora/features/ads/data/models/get_all_advertisement_response_model.dart';
 import 'package:taskora/features/ads/data/models/increment_views_number_response_model.dart';
 import 'package:taskora/features/ads/data/models/one_advertisement_details_response_model.dart';
-import 'package:taskora/features/ads/data/models/product_category_response_model.dart';
 import 'package:taskora/features/auctions/data/models/create_auction_response_model.dart';
 import 'package:taskora/features/auctions/data/models/get_all_auctions_response_model.dart';
 import 'package:taskora/features/auctions/data/models/one_auction_details_response_model.dart';
@@ -115,7 +114,10 @@ abstract class ApiClient {
 
   /// Services & Categories
   @GET(ApiConstants.getCategoriesEndPoint)
-  Future<CategoriesResponseModel> getCategories();
+  Future<CategoriesResponseModel> getCategories({
+    @Query('category_type') String? categoryType,
+    @Query('page') int? page,
+  });
 
   @GET(ApiConstants.searchCategoriesEndPoint)
   Future<CategoriesResponseModel> searchCategories(
@@ -216,9 +218,6 @@ abstract class ApiClient {
   );
 
   /// Advertisements
-  @GET(ApiConstants.getProductCategoriesEndPoint)
-  Future<ProductCategoryResponseModel> getProductCategories();
-
   @MultiPart()
   @POST(ApiConstants.createAdvertisementsEndPoint)
   Future<CreateAdvertisementResponseModel> createAdvertisements(

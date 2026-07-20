@@ -4,7 +4,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:taskora/core/dependency_injection/injector.dart';
 import 'package:taskora/core/extensions/context_extensions.dart';
-import 'package:taskora/core/helpers/location_provider.dart';
 import 'package:taskora/core/shared/widgets/custom_sliver_app_bar.dart';
 import 'package:taskora/core/theme/app_colors.dart';
 import 'package:taskora/core/theme/app_text_styles.dart';
@@ -91,9 +90,7 @@ class _ChargeBalanceViewState extends State<ChargeBalanceView> {
         child: Scaffold(
           body: CustomScrollView(
             slivers: [
-              CustomSliverAppBar(
-                locationFuture: LocationProvider.getLocation(),
-              ),
+              CustomSliverAppBar(),
               SliverToBoxAdapter(
                 child: Padding(
                   padding: EdgeInsets.symmetric(
