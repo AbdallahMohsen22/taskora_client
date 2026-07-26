@@ -7,22 +7,22 @@ part of 'contact_us_response_model.dart';
 // **************************************************************************
 
 ContactUsResponseModel _$ContactUsResponseModelFromJson(
-        Map<String, dynamic> json) =>
-    ContactUsResponseModel(
-      success: json['success'] as bool?,
-      message: json['message'] as String?,
-      data: json['data'] == null
-          ? null
-          : ContactUsData.fromJson(json['data'] as Map<String, dynamic>),
-    );
+  Map<String, dynamic> json,
+) => ContactUsResponseModel(
+  success: json['success'] as bool?,
+  message: json['message'] as String?,
+  data: json['data'] == null
+      ? null
+      : ContactUsData.fromJson(json['data'] as Map<String, dynamic>),
+);
 
 Map<String, dynamic> _$ContactUsResponseModelToJson(
-        ContactUsResponseModel instance) =>
-    <String, dynamic>{
-      'success': instance.success,
-      'message': instance.message,
-      'data': instance.data?.toJson(),
-    };
+  ContactUsResponseModel instance,
+) => <String, dynamic>{
+  'success': instance.success,
+  'message': instance.message,
+  'data': instance.data?.toJson(),
+};
 
 ContactUsData _$ContactUsDataFromJson(Map<String, dynamic> json) =>
     ContactUsData(

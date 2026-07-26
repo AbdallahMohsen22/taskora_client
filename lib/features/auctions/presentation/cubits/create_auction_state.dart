@@ -3,7 +3,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 part 'create_auction_state.freezed.dart';
 
 @freezed
-class CreateAuctionState with _$CreateAuctionState {
+sealed class CreateAuctionState with _$CreateAuctionState {
   const factory CreateAuctionState.initial() = _Initial;
   const factory CreateAuctionState.loading() = _Loading;
   const factory CreateAuctionState.success({

@@ -220,11 +220,11 @@ class OrderDetailsWidget extends StatelessWidget {
       case 'pending':
         return context.tr.pending;
       case 'accepted':
-        return 'Accepted';
+        return context.tr.accepted;
       case 'completed':
-        return 'Completed';
+        return context.tr.completed;
       case 'cancelled':
-        return 'Cancelled';
+        return context.tr.cancelled;
       default:
         return status;
     }

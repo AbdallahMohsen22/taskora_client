@@ -7,37 +7,37 @@ part of 'get_my_chats_response_model.dart';
 // **************************************************************************
 
 GetMyChatsResponseModel _$GetMyChatsResponseModelFromJson(
-        Map<String, dynamic> json) =>
-    GetMyChatsResponseModel(
-      success: json['success'] as bool?,
-      message: json['message'] as String?,
-      data: (json['data'] as List<dynamic>?)
-          ?.map((e) => ChatSummary.fromJson(e as Map<String, dynamic>))
-          .toList(),
-    );
+  Map<String, dynamic> json,
+) => GetMyChatsResponseModel(
+  success: json['success'] as bool?,
+  message: json['message'] as String?,
+  data: (json['data'] as List<dynamic>?)
+      ?.map((e) => ChatSummary.fromJson(e as Map<String, dynamic>))
+      .toList(),
+);
 
 Map<String, dynamic> _$GetMyChatsResponseModelToJson(
-        GetMyChatsResponseModel instance) =>
-    <String, dynamic>{
-      'success': instance.success,
-      'message': instance.message,
-      'data': instance.data?.map((e) => e.toJson()).toList(),
-    };
+  GetMyChatsResponseModel instance,
+) => <String, dynamic>{
+  'success': instance.success,
+  'message': instance.message,
+  'data': instance.data?.map((e) => e.toJson()).toList(),
+};
 
 ChatSummary _$ChatSummaryFromJson(Map<String, dynamic> json) => ChatSummary(
-      id: (json['id'] as num?)?.toInt(),
-      otherUser: json['other_user'] == null
-          ? null
-          : ChatUser.fromJson(json['other_user'] as Map<String, dynamic>),
-      product: json['product'] == null
-          ? null
-          : ChatProduct.fromJson(json['product'] as Map<String, dynamic>),
-      lastMessage: json['last_message'] == null
-          ? null
-          : ChatMessage.fromJson(json['last_message'] as Map<String, dynamic>),
-      unreadCount: (json['unread_count'] as num?)?.toInt(),
-      updatedAt: json['updated_at'] as String?,
-    );
+  id: (json['id'] as num?)?.toInt(),
+  otherUser: json['other_user'] == null
+      ? null
+      : ChatUser.fromJson(json['other_user'] as Map<String, dynamic>),
+  product: json['product'] == null
+      ? null
+      : ChatProduct.fromJson(json['product'] as Map<String, dynamic>),
+  lastMessage: json['last_message'] == null
+      ? null
+      : ChatMessage.fromJson(json['last_message'] as Map<String, dynamic>),
+  unreadCount: (json['unread_count'] as num?)?.toInt(),
+  updatedAt: json['updated_at'] as String?,
+);
 
 Map<String, dynamic> _$ChatSummaryToJson(ChatSummary instance) =>
     <String, dynamic>{

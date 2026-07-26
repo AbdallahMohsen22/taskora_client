@@ -9,6 +9,7 @@ import 'package:taskora/core/theme/app_text_styles.dart';
 import 'package:taskora/core/utils/dimensions.dart';
 import 'package:taskora/features/auctions/presentation/cubits/auction_bids_cubit.dart';
 import 'package:taskora/features/auctions/presentation/cubits/auction_bids_state.dart';
+import 'package:taskora/features/auctions/presentation/utils/bid_message_localizer.dart';
 import 'package:toastification/toastification.dart';
 
 class AuctionBidsView extends StatefulWidget {
@@ -112,6 +113,11 @@ class _AuctionBidsViewState extends State<AuctionBidsView> {
                                         DateTime.parse(bid.created_at!).toLocal(),
                                       )
                                     : '';
+                                final amount = bid.bids_amount?.trim();
+                                final amountText =
+                                    amount == null || amount.isEmpty
+                                    ? '—'
+                                    : '$amount ريال';
 
                                 return Container(
                                   margin: EdgeInsets.only(bottom: 12.h),
@@ -153,7 +159,7 @@ class _AuctionBidsViewState extends State<AuctionBidsView> {
                                         ],
                                       ),
                                       Text(
-                                        '${bid.bids_amount} ريال',
+                                        amountText,
                                         style: CustomTextStyle.kTextStyleF14
                                             .copyWith(
                                           fontWeight: FontWeight.bold,
@@ -239,15 +245,21 @@ class _AuctionBidsViewState extends State<AuctionBidsView> {
                             _amountController.clear();
                             context.defaultSnackBar(
                               title: context.tr.success,
-                              description: response.message,
+                              description: localizeBidMessage(
+                                context,
+                                response.message,
+                                null,
+                              ),
                               type: ToastificationType.success,
                             );
                           } else {
                             context.defaultSnackBar(
                               title: context.tr.error,
-                              description: response.errors != null
-                                  ? '${response.message}\n${response.errors}'
-                                  : response.message,
+                              description: localizeBidMessage(
+                                context,
+                                response.message,
+                                response.errors,
+                              ),
                               type: ToastificationType.error,
                             );
                           }

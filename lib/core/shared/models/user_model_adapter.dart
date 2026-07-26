@@ -1,10 +1,17 @@
-// GENERATED CODE - DO NOT MODIFY BY HAND
+// Hand-maintained Hive TypeAdapter for [UserModel].
+//
+// This was originally produced by `hive_generator`, which is pinned to
+// `analyzer <7.0.0` and is therefore incompatible with the analyzer required by
+// the rest of the code-generation toolchain. `UserModel` is the only Hive type
+// in the app, so the adapter is maintained by hand instead.
+//
+// IMPORTANT: when adding a field to [UserModel], give it the next unused
+// `@HiveField` index, add it to `read`, add a matching `..writeByte(i)` /
+// `..write(...)` pair to `write`, and bump the `writeByte(...)` field count at
+// the top of `write`. Never reuse or reorder existing indices — doing so
+// corrupts already-persisted boxes.
 
 part of 'user_model.dart';
-
-// **************************************************************************
-// TypeAdapterGenerator
-// **************************************************************************
 
 class UserModelAdapter extends TypeAdapter<UserModel> {
   @override

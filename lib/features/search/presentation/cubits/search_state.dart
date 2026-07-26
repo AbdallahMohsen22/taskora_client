@@ -4,7 +4,7 @@ import 'package:taskora/features/services/data/models/get_all_services_response_
 part 'search_state.freezed.dart';
 
 @freezed
-class SearchState with _$SearchState {
+sealed class SearchState with _$SearchState {
   const factory SearchState.initial() = _Initial;
   const factory SearchState.loading() = _Loading;
   const factory SearchState.success({

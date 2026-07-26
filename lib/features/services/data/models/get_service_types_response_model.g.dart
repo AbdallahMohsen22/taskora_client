@@ -7,22 +7,22 @@ part of 'get_service_types_response_model.dart';
 // **************************************************************************
 
 GetServiceTypesResponseModel _$GetServiceTypesResponseModelFromJson(
-        Map<String, dynamic> json) =>
-    GetServiceTypesResponseModel(
-      success: json['success'] as bool?,
-      message: json['message'] as String?,
-      data: (json['data'] as List<dynamic>?)
-          ?.map((e) => ServiceTypeItem.fromJson(e as Map<String, dynamic>))
-          .toList(),
-    );
+  Map<String, dynamic> json,
+) => GetServiceTypesResponseModel(
+  success: json['success'] as bool?,
+  message: json['message'] as String?,
+  data: (json['data'] as List<dynamic>?)
+      ?.map((e) => ServiceTypeItem.fromJson(e as Map<String, dynamic>))
+      .toList(),
+);
 
 Map<String, dynamic> _$GetServiceTypesResponseModelToJson(
-        GetServiceTypesResponseModel instance) =>
-    <String, dynamic>{
-      'success': instance.success,
-      'message': instance.message,
-      'data': instance.data?.map((e) => e.toJson()).toList(),
-    };
+  GetServiceTypesResponseModel instance,
+) => <String, dynamic>{
+  'success': instance.success,
+  'message': instance.message,
+  'data': instance.data?.map((e) => e.toJson()).toList(),
+};
 
 ServiceTypeItem _$ServiceTypeItemFromJson(Map<String, dynamic> json) =>
     ServiceTypeItem(

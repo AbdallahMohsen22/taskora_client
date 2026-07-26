@@ -4,7 +4,7 @@ import 'package:taskora/features/main/orders/data/models/get_all_orders_response
 part 'orders_state.freezed.dart';
 
 @freezed
-class OrdersState with _$OrdersState {
+sealed class OrdersState with _$OrdersState {
   const factory OrdersState.initial() = _Initial;
   const factory OrdersState.loading() = _Loading;
   const factory OrdersState.success({

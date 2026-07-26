@@ -1,7 +1,7 @@
 import 'package:hive/hive.dart';
 import 'package:taskora/features/location/data/models/location_updated_response_model.dart';
 
-part 'user_model.g.dart';
+part 'user_model_adapter.dart';
 
 @HiveType(typeId: 1)
 class UserModel {

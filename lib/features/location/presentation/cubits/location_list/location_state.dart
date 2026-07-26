@@ -3,7 +3,7 @@ import 'package:taskora/features/location/data/models/location_model.dart';
 part 'location_state.freezed.dart';
 
 @freezed
-class LocationState with _$LocationState {
+abstract class LocationState with _$LocationState {
   const factory LocationState({
     @Default([]) List<LocationModel> savedLocations,
     LocationModel? selectedLocation,

@@ -4,7 +4,7 @@ import 'package:taskora/features/auctions/data/models/get_all_auctions_response_
 part 'auctions_state.freezed.dart';
 
 @freezed
-class AuctionsState with _$AuctionsState {
+sealed class AuctionsState with _$AuctionsState {
   const factory AuctionsState.initial() = _Initial;
   const factory AuctionsState.loading() = _Loading;
   const factory AuctionsState.success({

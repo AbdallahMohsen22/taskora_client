@@ -7,22 +7,22 @@ part of 'get_all_advertisement_response_model.dart';
 // **************************************************************************
 
 GetAllAdvertisementResponseModel _$GetAllAdvertisementResponseModelFromJson(
-        Map<String, dynamic> json) =>
-    GetAllAdvertisementResponseModel(
-      success: json['success'] as bool?,
-      message: json['message'] as String?,
-      data: json['data'] == null
-          ? null
-          : AdvertisementData.fromJson(json['data'] as Map<String, dynamic>),
-    );
+  Map<String, dynamic> json,
+) => GetAllAdvertisementResponseModel(
+  success: json['success'] as bool?,
+  message: json['message'] as String?,
+  data: json['data'] == null
+      ? null
+      : AdvertisementData.fromJson(json['data'] as Map<String, dynamic>),
+);
 
 Map<String, dynamic> _$GetAllAdvertisementResponseModelToJson(
-        GetAllAdvertisementResponseModel instance) =>
-    <String, dynamic>{
-      'success': instance.success,
-      'message': instance.message,
-      'data': instance.data,
-    };
+  GetAllAdvertisementResponseModel instance,
+) => <String, dynamic>{
+  'success': instance.success,
+  'message': instance.message,
+  'data': instance.data,
+};
 
 AdvertisementData _$AdvertisementDataFromJson(Map<String, dynamic> json) =>
     AdvertisementData(
@@ -71,7 +71,8 @@ Advertisement _$AdvertisementFromJson(Map<String, dynamic> json) =>
       location: json['location'] == null
           ? null
           : AdvertisementLocation.fromJson(
-              json['location'] as Map<String, dynamic>),
+              json['location'] as Map<String, dynamic>,
+            ),
       videoPath: json['video_path'] as String?,
       status: json['status'] as String?,
       sellerPhone: json['seller_phone'] as String?,
@@ -116,18 +117,15 @@ Map<String, dynamic> _$AdvertisementToJson(Advertisement instance) =>
     };
 
 AdvertisementLocation _$AdvertisementLocationFromJson(
-        Map<String, dynamic> json) =>
-    AdvertisementLocation(
-      lat: json['lat'] as String?,
-      long: json['long'] as String?,
-    );
+  Map<String, dynamic> json,
+) => AdvertisementLocation(
+  lat: json['lat'] as String?,
+  long: json['long'] as String?,
+);
 
 Map<String, dynamic> _$AdvertisementLocationToJson(
-        AdvertisementLocation instance) =>
-    <String, dynamic>{
-      'lat': instance.lat,
-      'long': instance.long,
-    };
+  AdvertisementLocation instance,
+) => <String, dynamic>{'lat': instance.lat, 'long': instance.long};
 
 AdvertisementImage _$AdvertisementImageFromJson(Map<String, dynamic> json) =>
     AdvertisementImage(
@@ -146,13 +144,13 @@ Map<String, dynamic> _$AdvertisementImageToJson(AdvertisementImage instance) =>
     };
 
 PageLink _$PageLinkFromJson(Map<String, dynamic> json) => PageLink(
-      url: json['url'] as String?,
-      label: json['label'] as String?,
-      active: json['active'] as bool?,
-    );
+  url: json['url'] as String?,
+  label: json['label'] as String?,
+  active: json['active'] as bool?,
+);
 
 Map<String, dynamic> _$PageLinkToJson(PageLink instance) => <String, dynamic>{
-      'url': instance.url,
-      'label': instance.label,
-      'active': instance.active,
-    };
+  'url': instance.url,
+  'label': instance.label,
+  'active': instance.active,
+};

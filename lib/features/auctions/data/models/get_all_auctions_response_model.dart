@@ -212,6 +212,13 @@ class AuctionBid {
   factory AuctionBid.fromJson(Map<String, dynamic> json) =>
       _$AuctionBidFromJson(json);
   final int? id;
+
+  /// The bid value. The API is inconsistent here: depending on the endpoint it
+  /// is keyed `bids_amount`, `bid_amount`, or `amount`, and it may arrive as a
+  /// JSON number rather than a string. Reading it strictly as
+  /// `json['bids_amount'] as String?` therefore yielded `null` (rendered as
+  /// "null ريال" in the bids list), so all the variants are accepted here.
+  @JsonKey(readValue: _readBidsAmount, fromJson: _bidsAmountFromJson)
   final String? bids_amount;
   final int? user_id;
   final int? auction_id;
@@ -220,6 +227,15 @@ class AuctionBid {
   final User? user;
 
   Map<String, dynamic> toJson() => _$AuctionBidToJson(this);
+}
+
+Object? _readBidsAmount(Map<dynamic, dynamic> json, String key) =>
+    json[key] ?? json['bid_amount'] ?? json['amount'];
+
+String? _bidsAmountFromJson(Object? value) {
+  if (value == null) return null;
+  final text = value.toString().trim();
+  return text.isEmpty ? null : text;
 }
 
 @JsonSerializable()

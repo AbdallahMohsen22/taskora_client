@@ -7,22 +7,22 @@ part of 'start_chat_response_model.dart';
 // **************************************************************************
 
 StartChatResponseModel _$StartChatResponseModelFromJson(
-        Map<String, dynamic> json) =>
-    StartChatResponseModel(
-      success: json['success'] as bool?,
-      message: json['message'] as String?,
-      data: json['data'] == null
-          ? null
-          : ChatRoomModel.fromJson(json['data'] as Map<String, dynamic>),
-    );
+  Map<String, dynamic> json,
+) => StartChatResponseModel(
+  success: json['success'] as bool?,
+  message: json['message'] as String?,
+  data: json['data'] == null
+      ? null
+      : ChatRoomModel.fromJson(json['data'] as Map<String, dynamic>),
+);
 
 Map<String, dynamic> _$StartChatResponseModelToJson(
-        StartChatResponseModel instance) =>
-    <String, dynamic>{
-      'success': instance.success,
-      'message': instance.message,
-      'data': instance.data?.toJson(),
-    };
+  StartChatResponseModel instance,
+) => <String, dynamic>{
+  'success': instance.success,
+  'message': instance.message,
+  'data': instance.data?.toJson(),
+};
 
 ChatRoomModel _$ChatRoomModelFromJson(Map<String, dynamic> json) =>
     ChatRoomModel(

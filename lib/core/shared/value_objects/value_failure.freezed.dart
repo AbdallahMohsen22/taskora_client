@@ -1,5 +1,5 @@
-// coverage:ignore-file
 // GENERATED CODE - DO NOT MODIFY BY HAND
+// coverage:ignore-file
 // ignore_for_file: type=lint
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
@@ -9,1891 +9,899 @@ part of 'value_failure.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// dart format off
 T _$identity<T>(T value) => value;
-
-final _privateConstructorUsedError = UnsupportedError(
-    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
-
 /// @nodoc
-mixin _$ValueFailure<T> {
-  T get failedValue => throw _privateConstructorUsedError;
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function(T failedValue, int max) exceedingLength,
-    required TResult Function(T failedValue) empty,
-    required TResult Function(T failedValue) multiline,
-    required TResult Function(T failedValue, num max) numberTooLarge,
-    required TResult Function(T failedValue, int max) listTooLong,
-    required TResult Function(T failedValue) invalidEmail,
-    required TResult Function(T failedValue) shortPassword,
-    required TResult Function(T failedValue) invalidPhotoUrl,
-    required TResult Function(T failedValue) invalidAutoId,
-  }) =>
-      throw _privateConstructorUsedError;
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function(T failedValue, int max)? exceedingLength,
-    TResult? Function(T failedValue)? empty,
-    TResult? Function(T failedValue)? multiline,
-    TResult? Function(T failedValue, num max)? numberTooLarge,
-    TResult? Function(T failedValue, int max)? listTooLong,
-    TResult? Function(T failedValue)? invalidEmail,
-    TResult? Function(T failedValue)? shortPassword,
-    TResult? Function(T failedValue)? invalidPhotoUrl,
-    TResult? Function(T failedValue)? invalidAutoId,
-  }) =>
-      throw _privateConstructorUsedError;
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function(T failedValue, int max)? exceedingLength,
-    TResult Function(T failedValue)? empty,
-    TResult Function(T failedValue)? multiline,
-    TResult Function(T failedValue, num max)? numberTooLarge,
-    TResult Function(T failedValue, int max)? listTooLong,
-    TResult Function(T failedValue)? invalidEmail,
-    TResult Function(T failedValue)? shortPassword,
-    TResult Function(T failedValue)? invalidPhotoUrl,
-    TResult Function(T failedValue)? invalidAutoId,
-    required TResult orElse(),
-  }) =>
-      throw _privateConstructorUsedError;
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(ExceedingLength<T> value) exceedingLength,
-    required TResult Function(Empty<T> value) empty,
-    required TResult Function(Multiline<T> value) multiline,
-    required TResult Function(NumberTooLarge<T> value) numberTooLarge,
-    required TResult Function(ListTooLong<T> value) listTooLong,
-    required TResult Function(InvalidEmail<T> value) invalidEmail,
-    required TResult Function(ShortPassword<T> value) shortPassword,
-    required TResult Function(InvalidPhotoUrl<T> value) invalidPhotoUrl,
-    required TResult Function(InvalidAutoId<T> value) invalidAutoId,
-  }) =>
-      throw _privateConstructorUsedError;
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(ExceedingLength<T> value)? exceedingLength,
-    TResult? Function(Empty<T> value)? empty,
-    TResult? Function(Multiline<T> value)? multiline,
-    TResult? Function(NumberTooLarge<T> value)? numberTooLarge,
-    TResult? Function(ListTooLong<T> value)? listTooLong,
-    TResult? Function(InvalidEmail<T> value)? invalidEmail,
-    TResult? Function(ShortPassword<T> value)? shortPassword,
-    TResult? Function(InvalidPhotoUrl<T> value)? invalidPhotoUrl,
-    TResult? Function(InvalidAutoId<T> value)? invalidAutoId,
-  }) =>
-      throw _privateConstructorUsedError;
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(ExceedingLength<T> value)? exceedingLength,
-    TResult Function(Empty<T> value)? empty,
-    TResult Function(Multiline<T> value)? multiline,
-    TResult Function(NumberTooLarge<T> value)? numberTooLarge,
-    TResult Function(ListTooLong<T> value)? listTooLong,
-    TResult Function(InvalidEmail<T> value)? invalidEmail,
-    TResult Function(ShortPassword<T> value)? shortPassword,
-    TResult Function(InvalidPhotoUrl<T> value)? invalidPhotoUrl,
-    TResult Function(InvalidAutoId<T> value)? invalidAutoId,
-    required TResult orElse(),
-  }) =>
-      throw _privateConstructorUsedError;
+mixin _$ValueFailure<T> implements DiagnosticableTreeMixin {
 
-  @JsonKey(ignore: true)
-  $ValueFailureCopyWith<T, ValueFailure<T>> get copyWith =>
-      throw _privateConstructorUsedError;
+ T get failedValue;
+/// Create a copy of ValueFailure
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$ValueFailureCopyWith<T, ValueFailure<T>> get copyWith => _$ValueFailureCopyWithImpl<T, ValueFailure<T>>(this as ValueFailure<T>, _$identity);
+
+
+@override
+void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+  properties
+    ..add(DiagnosticsProperty('type', 'ValueFailure<$T>'))
+    ..add(DiagnosticsProperty('failedValue', failedValue));
+}
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ValueFailure<T>&&const DeepCollectionEquality().equals(other.failedValue, failedValue));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(failedValue));
+
+@override
+String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
+  return 'ValueFailure<$T>(failedValue: $failedValue)';
+}
+
+
 }
 
 /// @nodoc
-abstract class $ValueFailureCopyWith<T, $Res> {
-  factory $ValueFailureCopyWith(
-          ValueFailure<T> value, $Res Function(ValueFailure<T>) then) =
-      _$ValueFailureCopyWithImpl<T, $Res, ValueFailure<T>>;
-  @useResult
-  $Res call({T failedValue});
-}
+abstract mixin class $ValueFailureCopyWith<T,$Res>  {
+  factory $ValueFailureCopyWith(ValueFailure<T> value, $Res Function(ValueFailure<T>) _then) = _$ValueFailureCopyWithImpl;
+@useResult
+$Res call({
+ T failedValue
+});
 
+
+
+
+}
 /// @nodoc
-class _$ValueFailureCopyWithImpl<T, $Res, $Val extends ValueFailure<T>>
+class _$ValueFailureCopyWithImpl<T,$Res>
     implements $ValueFailureCopyWith<T, $Res> {
-  _$ValueFailureCopyWithImpl(this._value, this._then);
+  _$ValueFailureCopyWithImpl(this._self, this._then);
 
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
+  final ValueFailure<T> _self;
+  final $Res Function(ValueFailure<T>) _then;
 
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? failedValue = freezed,
-  }) {
-    return _then(_value.copyWith(
-      failedValue: freezed == failedValue
-          ? _value.failedValue
-          : failedValue // ignore: cast_nullable_to_non_nullable
-              as T,
-    ) as $Val);
-  }
+/// Create a copy of ValueFailure
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? failedValue = freezed,}) {
+  return _then(_self.copyWith(
+failedValue: freezed == failedValue ? _self.failedValue : failedValue // ignore: cast_nullable_to_non_nullable
+as T,
+  ));
 }
 
-/// @nodoc
-abstract class _$$ExceedingLengthImplCopyWith<T, $Res>
-    implements $ValueFailureCopyWith<T, $Res> {
-  factory _$$ExceedingLengthImplCopyWith(_$ExceedingLengthImpl<T> value,
-          $Res Function(_$ExceedingLengthImpl<T>) then) =
-      __$$ExceedingLengthImplCopyWithImpl<T, $Res>;
-  @override
-  @useResult
-  $Res call({T failedValue, int max});
 }
 
-/// @nodoc
-class __$$ExceedingLengthImplCopyWithImpl<T, $Res>
-    extends _$ValueFailureCopyWithImpl<T, $Res, _$ExceedingLengthImpl<T>>
-    implements _$$ExceedingLengthImplCopyWith<T, $Res> {
-  __$$ExceedingLengthImplCopyWithImpl(_$ExceedingLengthImpl<T> _value,
-      $Res Function(_$ExceedingLengthImpl<T>) _then)
-      : super(_value, _then);
 
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? failedValue = freezed,
-    Object? max = null,
-  }) {
-    return _then(_$ExceedingLengthImpl<T>(
-      failedValue: freezed == failedValue
-          ? _value.failedValue
-          : failedValue // ignore: cast_nullable_to_non_nullable
-              as T,
-      max: null == max
-          ? _value.max
-          : max // ignore: cast_nullable_to_non_nullable
-              as int,
-    ));
-  }
+/// Adds pattern-matching-related methods to [ValueFailure].
+extension ValueFailurePatterns<T> on ValueFailure<T> {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( ExceedingLength<T> value)?  exceedingLength,TResult Function( Empty<T> value)?  empty,TResult Function( Multiline<T> value)?  multiline,TResult Function( NumberTooLarge<T> value)?  numberTooLarge,TResult Function( ListTooLong<T> value)?  listTooLong,TResult Function( InvalidEmail<T> value)?  invalidEmail,TResult Function( ShortPassword<T> value)?  shortPassword,TResult Function( InvalidPhotoUrl<T> value)?  invalidPhotoUrl,TResult Function( InvalidAutoId<T> value)?  invalidAutoId,required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case ExceedingLength() when exceedingLength != null:
+return exceedingLength(_that);case Empty() when empty != null:
+return empty(_that);case Multiline() when multiline != null:
+return multiline(_that);case NumberTooLarge() when numberTooLarge != null:
+return numberTooLarge(_that);case ListTooLong() when listTooLong != null:
+return listTooLong(_that);case InvalidEmail() when invalidEmail != null:
+return invalidEmail(_that);case ShortPassword() when shortPassword != null:
+return shortPassword(_that);case InvalidPhotoUrl() when invalidPhotoUrl != null:
+return invalidPhotoUrl(_that);case InvalidAutoId() when invalidAutoId != null:
+return invalidAutoId(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( ExceedingLength<T> value)  exceedingLength,required TResult Function( Empty<T> value)  empty,required TResult Function( Multiline<T> value)  multiline,required TResult Function( NumberTooLarge<T> value)  numberTooLarge,required TResult Function( ListTooLong<T> value)  listTooLong,required TResult Function( InvalidEmail<T> value)  invalidEmail,required TResult Function( ShortPassword<T> value)  shortPassword,required TResult Function( InvalidPhotoUrl<T> value)  invalidPhotoUrl,required TResult Function( InvalidAutoId<T> value)  invalidAutoId,}){
+final _that = this;
+switch (_that) {
+case ExceedingLength():
+return exceedingLength(_that);case Empty():
+return empty(_that);case Multiline():
+return multiline(_that);case NumberTooLarge():
+return numberTooLarge(_that);case ListTooLong():
+return listTooLong(_that);case InvalidEmail():
+return invalidEmail(_that);case ShortPassword():
+return shortPassword(_that);case InvalidPhotoUrl():
+return invalidPhotoUrl(_that);case InvalidAutoId():
+return invalidAutoId(_that);}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( ExceedingLength<T> value)?  exceedingLength,TResult? Function( Empty<T> value)?  empty,TResult? Function( Multiline<T> value)?  multiline,TResult? Function( NumberTooLarge<T> value)?  numberTooLarge,TResult? Function( ListTooLong<T> value)?  listTooLong,TResult? Function( InvalidEmail<T> value)?  invalidEmail,TResult? Function( ShortPassword<T> value)?  shortPassword,TResult? Function( InvalidPhotoUrl<T> value)?  invalidPhotoUrl,TResult? Function( InvalidAutoId<T> value)?  invalidAutoId,}){
+final _that = this;
+switch (_that) {
+case ExceedingLength() when exceedingLength != null:
+return exceedingLength(_that);case Empty() when empty != null:
+return empty(_that);case Multiline() when multiline != null:
+return multiline(_that);case NumberTooLarge() when numberTooLarge != null:
+return numberTooLarge(_that);case ListTooLong() when listTooLong != null:
+return listTooLong(_that);case InvalidEmail() when invalidEmail != null:
+return invalidEmail(_that);case ShortPassword() when shortPassword != null:
+return shortPassword(_that);case InvalidPhotoUrl() when invalidPhotoUrl != null:
+return invalidPhotoUrl(_that);case InvalidAutoId() when invalidAutoId != null:
+return invalidAutoId(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( T failedValue,  int max)?  exceedingLength,TResult Function( T failedValue)?  empty,TResult Function( T failedValue)?  multiline,TResult Function( T failedValue,  num max)?  numberTooLarge,TResult Function( T failedValue,  int max)?  listTooLong,TResult Function( T failedValue)?  invalidEmail,TResult Function( T failedValue)?  shortPassword,TResult Function( T failedValue)?  invalidPhotoUrl,TResult Function( T failedValue)?  invalidAutoId,required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case ExceedingLength() when exceedingLength != null:
+return exceedingLength(_that.failedValue,_that.max);case Empty() when empty != null:
+return empty(_that.failedValue);case Multiline() when multiline != null:
+return multiline(_that.failedValue);case NumberTooLarge() when numberTooLarge != null:
+return numberTooLarge(_that.failedValue,_that.max);case ListTooLong() when listTooLong != null:
+return listTooLong(_that.failedValue,_that.max);case InvalidEmail() when invalidEmail != null:
+return invalidEmail(_that.failedValue);case ShortPassword() when shortPassword != null:
+return shortPassword(_that.failedValue);case InvalidPhotoUrl() when invalidPhotoUrl != null:
+return invalidPhotoUrl(_that.failedValue);case InvalidAutoId() when invalidAutoId != null:
+return invalidAutoId(_that.failedValue);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( T failedValue,  int max)  exceedingLength,required TResult Function( T failedValue)  empty,required TResult Function( T failedValue)  multiline,required TResult Function( T failedValue,  num max)  numberTooLarge,required TResult Function( T failedValue,  int max)  listTooLong,required TResult Function( T failedValue)  invalidEmail,required TResult Function( T failedValue)  shortPassword,required TResult Function( T failedValue)  invalidPhotoUrl,required TResult Function( T failedValue)  invalidAutoId,}) {final _that = this;
+switch (_that) {
+case ExceedingLength():
+return exceedingLength(_that.failedValue,_that.max);case Empty():
+return empty(_that.failedValue);case Multiline():
+return multiline(_that.failedValue);case NumberTooLarge():
+return numberTooLarge(_that.failedValue,_that.max);case ListTooLong():
+return listTooLong(_that.failedValue,_that.max);case InvalidEmail():
+return invalidEmail(_that.failedValue);case ShortPassword():
+return shortPassword(_that.failedValue);case InvalidPhotoUrl():
+return invalidPhotoUrl(_that.failedValue);case InvalidAutoId():
+return invalidAutoId(_that.failedValue);}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( T failedValue,  int max)?  exceedingLength,TResult? Function( T failedValue)?  empty,TResult? Function( T failedValue)?  multiline,TResult? Function( T failedValue,  num max)?  numberTooLarge,TResult? Function( T failedValue,  int max)?  listTooLong,TResult? Function( T failedValue)?  invalidEmail,TResult? Function( T failedValue)?  shortPassword,TResult? Function( T failedValue)?  invalidPhotoUrl,TResult? Function( T failedValue)?  invalidAutoId,}) {final _that = this;
+switch (_that) {
+case ExceedingLength() when exceedingLength != null:
+return exceedingLength(_that.failedValue,_that.max);case Empty() when empty != null:
+return empty(_that.failedValue);case Multiline() when multiline != null:
+return multiline(_that.failedValue);case NumberTooLarge() when numberTooLarge != null:
+return numberTooLarge(_that.failedValue,_that.max);case ListTooLong() when listTooLong != null:
+return listTooLong(_that.failedValue,_that.max);case InvalidEmail() when invalidEmail != null:
+return invalidEmail(_that.failedValue);case ShortPassword() when shortPassword != null:
+return shortPassword(_that.failedValue);case InvalidPhotoUrl() when invalidPhotoUrl != null:
+return invalidPhotoUrl(_that.failedValue);case InvalidAutoId() when invalidAutoId != null:
+return invalidAutoId(_that.failedValue);case _:
+  return null;
+
+}
 }
 
-/// @nodoc
-
-class _$ExceedingLengthImpl<T>
-    with DiagnosticableTreeMixin
-    implements ExceedingLength<T> {
-  const _$ExceedingLengthImpl({required this.failedValue, required this.max});
-
-  @override
-  final T failedValue;
-  @override
-  final int max;
-
-  @override
-  String toString({DiagnosticLevel minLevel = DiagnosticLevel.info}) {
-    return 'ValueFailure<$T>.exceedingLength(failedValue: $failedValue, max: $max)';
-  }
-
-  @override
-  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
-    super.debugFillProperties(properties);
-    properties
-      ..add(DiagnosticsProperty('type', 'ValueFailure<$T>.exceedingLength'))
-      ..add(DiagnosticsProperty('failedValue', failedValue))
-      ..add(DiagnosticsProperty('max', max));
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$ExceedingLengthImpl<T> &&
-            const DeepCollectionEquality()
-                .equals(other.failedValue, failedValue) &&
-            (identical(other.max, max) || other.max == max));
-  }
-
-  @override
-  int get hashCode => Object.hash(
-      runtimeType, const DeepCollectionEquality().hash(failedValue), max);
-
-  @JsonKey(ignore: true)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$ExceedingLengthImplCopyWith<T, _$ExceedingLengthImpl<T>> get copyWith =>
-      __$$ExceedingLengthImplCopyWithImpl<T, _$ExceedingLengthImpl<T>>(
-          this, _$identity);
-
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function(T failedValue, int max) exceedingLength,
-    required TResult Function(T failedValue) empty,
-    required TResult Function(T failedValue) multiline,
-    required TResult Function(T failedValue, num max) numberTooLarge,
-    required TResult Function(T failedValue, int max) listTooLong,
-    required TResult Function(T failedValue) invalidEmail,
-    required TResult Function(T failedValue) shortPassword,
-    required TResult Function(T failedValue) invalidPhotoUrl,
-    required TResult Function(T failedValue) invalidAutoId,
-  }) {
-    return exceedingLength(failedValue, max);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function(T failedValue, int max)? exceedingLength,
-    TResult? Function(T failedValue)? empty,
-    TResult? Function(T failedValue)? multiline,
-    TResult? Function(T failedValue, num max)? numberTooLarge,
-    TResult? Function(T failedValue, int max)? listTooLong,
-    TResult? Function(T failedValue)? invalidEmail,
-    TResult? Function(T failedValue)? shortPassword,
-    TResult? Function(T failedValue)? invalidPhotoUrl,
-    TResult? Function(T failedValue)? invalidAutoId,
-  }) {
-    return exceedingLength?.call(failedValue, max);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function(T failedValue, int max)? exceedingLength,
-    TResult Function(T failedValue)? empty,
-    TResult Function(T failedValue)? multiline,
-    TResult Function(T failedValue, num max)? numberTooLarge,
-    TResult Function(T failedValue, int max)? listTooLong,
-    TResult Function(T failedValue)? invalidEmail,
-    TResult Function(T failedValue)? shortPassword,
-    TResult Function(T failedValue)? invalidPhotoUrl,
-    TResult Function(T failedValue)? invalidAutoId,
-    required TResult orElse(),
-  }) {
-    if (exceedingLength != null) {
-      return exceedingLength(failedValue, max);
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(ExceedingLength<T> value) exceedingLength,
-    required TResult Function(Empty<T> value) empty,
-    required TResult Function(Multiline<T> value) multiline,
-    required TResult Function(NumberTooLarge<T> value) numberTooLarge,
-    required TResult Function(ListTooLong<T> value) listTooLong,
-    required TResult Function(InvalidEmail<T> value) invalidEmail,
-    required TResult Function(ShortPassword<T> value) shortPassword,
-    required TResult Function(InvalidPhotoUrl<T> value) invalidPhotoUrl,
-    required TResult Function(InvalidAutoId<T> value) invalidAutoId,
-  }) {
-    return exceedingLength(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(ExceedingLength<T> value)? exceedingLength,
-    TResult? Function(Empty<T> value)? empty,
-    TResult? Function(Multiline<T> value)? multiline,
-    TResult? Function(NumberTooLarge<T> value)? numberTooLarge,
-    TResult? Function(ListTooLong<T> value)? listTooLong,
-    TResult? Function(InvalidEmail<T> value)? invalidEmail,
-    TResult? Function(ShortPassword<T> value)? shortPassword,
-    TResult? Function(InvalidPhotoUrl<T> value)? invalidPhotoUrl,
-    TResult? Function(InvalidAutoId<T> value)? invalidAutoId,
-  }) {
-    return exceedingLength?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(ExceedingLength<T> value)? exceedingLength,
-    TResult Function(Empty<T> value)? empty,
-    TResult Function(Multiline<T> value)? multiline,
-    TResult Function(NumberTooLarge<T> value)? numberTooLarge,
-    TResult Function(ListTooLong<T> value)? listTooLong,
-    TResult Function(InvalidEmail<T> value)? invalidEmail,
-    TResult Function(ShortPassword<T> value)? shortPassword,
-    TResult Function(InvalidPhotoUrl<T> value)? invalidPhotoUrl,
-    TResult Function(InvalidAutoId<T> value)? invalidAutoId,
-    required TResult orElse(),
-  }) {
-    if (exceedingLength != null) {
-      return exceedingLength(this);
-    }
-    return orElse();
-  }
-}
-
-abstract class ExceedingLength<T> implements ValueFailure<T> {
-  const factory ExceedingLength(
-      {required final T failedValue,
-      required final int max}) = _$ExceedingLengthImpl<T>;
-
-  @override
-  T get failedValue;
-  int get max;
-  @override
-  @JsonKey(ignore: true)
-  _$$ExceedingLengthImplCopyWith<T, _$ExceedingLengthImpl<T>> get copyWith =>
-      throw _privateConstructorUsedError;
-}
-
-/// @nodoc
-abstract class _$$EmptyImplCopyWith<T, $Res>
-    implements $ValueFailureCopyWith<T, $Res> {
-  factory _$$EmptyImplCopyWith(
-          _$EmptyImpl<T> value, $Res Function(_$EmptyImpl<T>) then) =
-      __$$EmptyImplCopyWithImpl<T, $Res>;
-  @override
-  @useResult
-  $Res call({T failedValue});
-}
-
-/// @nodoc
-class __$$EmptyImplCopyWithImpl<T, $Res>
-    extends _$ValueFailureCopyWithImpl<T, $Res, _$EmptyImpl<T>>
-    implements _$$EmptyImplCopyWith<T, $Res> {
-  __$$EmptyImplCopyWithImpl(
-      _$EmptyImpl<T> _value, $Res Function(_$EmptyImpl<T>) _then)
-      : super(_value, _then);
-
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? failedValue = freezed,
-  }) {
-    return _then(_$EmptyImpl<T>(
-      failedValue: freezed == failedValue
-          ? _value.failedValue
-          : failedValue // ignore: cast_nullable_to_non_nullable
-              as T,
-    ));
-  }
 }
 
 /// @nodoc
 
-class _$EmptyImpl<T> with DiagnosticableTreeMixin implements Empty<T> {
-  const _$EmptyImpl({required this.failedValue});
 
-  @override
-  final T failedValue;
+class ExceedingLength<T> with DiagnosticableTreeMixin implements ValueFailure<T> {
+  const ExceedingLength({required this.failedValue, required this.max});
+  
 
-  @override
-  String toString({DiagnosticLevel minLevel = DiagnosticLevel.info}) {
-    return 'ValueFailure<$T>.empty(failedValue: $failedValue)';
-  }
+@override final  T failedValue;
+ final  int max;
 
-  @override
-  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
-    super.debugFillProperties(properties);
-    properties
-      ..add(DiagnosticsProperty('type', 'ValueFailure<$T>.empty'))
-      ..add(DiagnosticsProperty('failedValue', failedValue));
-  }
+/// Create a copy of ValueFailure
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$ExceedingLengthCopyWith<T, ExceedingLength<T>> get copyWith => _$ExceedingLengthCopyWithImpl<T, ExceedingLength<T>>(this, _$identity);
 
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$EmptyImpl<T> &&
-            const DeepCollectionEquality()
-                .equals(other.failedValue, failedValue));
-  }
 
-  @override
-  int get hashCode => Object.hash(
-      runtimeType, const DeepCollectionEquality().hash(failedValue));
-
-  @JsonKey(ignore: true)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$EmptyImplCopyWith<T, _$EmptyImpl<T>> get copyWith =>
-      __$$EmptyImplCopyWithImpl<T, _$EmptyImpl<T>>(this, _$identity);
-
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function(T failedValue, int max) exceedingLength,
-    required TResult Function(T failedValue) empty,
-    required TResult Function(T failedValue) multiline,
-    required TResult Function(T failedValue, num max) numberTooLarge,
-    required TResult Function(T failedValue, int max) listTooLong,
-    required TResult Function(T failedValue) invalidEmail,
-    required TResult Function(T failedValue) shortPassword,
-    required TResult Function(T failedValue) invalidPhotoUrl,
-    required TResult Function(T failedValue) invalidAutoId,
-  }) {
-    return empty(failedValue);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function(T failedValue, int max)? exceedingLength,
-    TResult? Function(T failedValue)? empty,
-    TResult? Function(T failedValue)? multiline,
-    TResult? Function(T failedValue, num max)? numberTooLarge,
-    TResult? Function(T failedValue, int max)? listTooLong,
-    TResult? Function(T failedValue)? invalidEmail,
-    TResult? Function(T failedValue)? shortPassword,
-    TResult? Function(T failedValue)? invalidPhotoUrl,
-    TResult? Function(T failedValue)? invalidAutoId,
-  }) {
-    return empty?.call(failedValue);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function(T failedValue, int max)? exceedingLength,
-    TResult Function(T failedValue)? empty,
-    TResult Function(T failedValue)? multiline,
-    TResult Function(T failedValue, num max)? numberTooLarge,
-    TResult Function(T failedValue, int max)? listTooLong,
-    TResult Function(T failedValue)? invalidEmail,
-    TResult Function(T failedValue)? shortPassword,
-    TResult Function(T failedValue)? invalidPhotoUrl,
-    TResult Function(T failedValue)? invalidAutoId,
-    required TResult orElse(),
-  }) {
-    if (empty != null) {
-      return empty(failedValue);
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(ExceedingLength<T> value) exceedingLength,
-    required TResult Function(Empty<T> value) empty,
-    required TResult Function(Multiline<T> value) multiline,
-    required TResult Function(NumberTooLarge<T> value) numberTooLarge,
-    required TResult Function(ListTooLong<T> value) listTooLong,
-    required TResult Function(InvalidEmail<T> value) invalidEmail,
-    required TResult Function(ShortPassword<T> value) shortPassword,
-    required TResult Function(InvalidPhotoUrl<T> value) invalidPhotoUrl,
-    required TResult Function(InvalidAutoId<T> value) invalidAutoId,
-  }) {
-    return empty(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(ExceedingLength<T> value)? exceedingLength,
-    TResult? Function(Empty<T> value)? empty,
-    TResult? Function(Multiline<T> value)? multiline,
-    TResult? Function(NumberTooLarge<T> value)? numberTooLarge,
-    TResult? Function(ListTooLong<T> value)? listTooLong,
-    TResult? Function(InvalidEmail<T> value)? invalidEmail,
-    TResult? Function(ShortPassword<T> value)? shortPassword,
-    TResult? Function(InvalidPhotoUrl<T> value)? invalidPhotoUrl,
-    TResult? Function(InvalidAutoId<T> value)? invalidAutoId,
-  }) {
-    return empty?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(ExceedingLength<T> value)? exceedingLength,
-    TResult Function(Empty<T> value)? empty,
-    TResult Function(Multiline<T> value)? multiline,
-    TResult Function(NumberTooLarge<T> value)? numberTooLarge,
-    TResult Function(ListTooLong<T> value)? listTooLong,
-    TResult Function(InvalidEmail<T> value)? invalidEmail,
-    TResult Function(ShortPassword<T> value)? shortPassword,
-    TResult Function(InvalidPhotoUrl<T> value)? invalidPhotoUrl,
-    TResult Function(InvalidAutoId<T> value)? invalidAutoId,
-    required TResult orElse(),
-  }) {
-    if (empty != null) {
-      return empty(this);
-    }
-    return orElse();
-  }
+@override
+void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+  properties
+    ..add(DiagnosticsProperty('type', 'ValueFailure<$T>.exceedingLength'))
+    ..add(DiagnosticsProperty('failedValue', failedValue))..add(DiagnosticsProperty('max', max));
 }
 
-abstract class Empty<T> implements ValueFailure<T> {
-  const factory Empty({required final T failedValue}) = _$EmptyImpl<T>;
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ExceedingLength<T>&&const DeepCollectionEquality().equals(other.failedValue, failedValue)&&(identical(other.max, max) || other.max == max));
+}
 
-  @override
-  T get failedValue;
-  @override
-  @JsonKey(ignore: true)
-  _$$EmptyImplCopyWith<T, _$EmptyImpl<T>> get copyWith =>
-      throw _privateConstructorUsedError;
+
+@override
+int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(failedValue),max);
+
+@override
+String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
+  return 'ValueFailure<$T>.exceedingLength(failedValue: $failedValue, max: $max)';
+}
+
+
 }
 
 /// @nodoc
-abstract class _$$MultilineImplCopyWith<T, $Res>
-    implements $ValueFailureCopyWith<T, $Res> {
-  factory _$$MultilineImplCopyWith(
-          _$MultilineImpl<T> value, $Res Function(_$MultilineImpl<T>) then) =
-      __$$MultilineImplCopyWithImpl<T, $Res>;
-  @override
-  @useResult
-  $Res call({T failedValue});
+abstract mixin class $ExceedingLengthCopyWith<T,$Res> implements $ValueFailureCopyWith<T, $Res> {
+  factory $ExceedingLengthCopyWith(ExceedingLength<T> value, $Res Function(ExceedingLength<T>) _then) = _$ExceedingLengthCopyWithImpl;
+@override @useResult
+$Res call({
+ T failedValue, int max
+});
+
+
+
+
+}
+/// @nodoc
+class _$ExceedingLengthCopyWithImpl<T,$Res>
+    implements $ExceedingLengthCopyWith<T, $Res> {
+  _$ExceedingLengthCopyWithImpl(this._self, this._then);
+
+  final ExceedingLength<T> _self;
+  final $Res Function(ExceedingLength<T>) _then;
+
+/// Create a copy of ValueFailure
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? failedValue = freezed,Object? max = null,}) {
+  return _then(ExceedingLength<T>(
+failedValue: freezed == failedValue ? _self.failedValue : failedValue // ignore: cast_nullable_to_non_nullable
+as T,max: null == max ? _self.max : max // ignore: cast_nullable_to_non_nullable
+as int,
+  ));
 }
 
-/// @nodoc
-class __$$MultilineImplCopyWithImpl<T, $Res>
-    extends _$ValueFailureCopyWithImpl<T, $Res, _$MultilineImpl<T>>
-    implements _$$MultilineImplCopyWith<T, $Res> {
-  __$$MultilineImplCopyWithImpl(
-      _$MultilineImpl<T> _value, $Res Function(_$MultilineImpl<T>) _then)
-      : super(_value, _then);
 
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? failedValue = freezed,
-  }) {
-    return _then(_$MultilineImpl<T>(
-      failedValue: freezed == failedValue
-          ? _value.failedValue
-          : failedValue // ignore: cast_nullable_to_non_nullable
-              as T,
-    ));
-  }
 }
 
 /// @nodoc
 
-class _$MultilineImpl<T> with DiagnosticableTreeMixin implements Multiline<T> {
-  const _$MultilineImpl({required this.failedValue});
 
-  @override
-  final T failedValue;
+class Empty<T> with DiagnosticableTreeMixin implements ValueFailure<T> {
+  const Empty({required this.failedValue});
+  
 
-  @override
-  String toString({DiagnosticLevel minLevel = DiagnosticLevel.info}) {
-    return 'ValueFailure<$T>.multiline(failedValue: $failedValue)';
-  }
+@override final  T failedValue;
 
-  @override
-  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
-    super.debugFillProperties(properties);
-    properties
-      ..add(DiagnosticsProperty('type', 'ValueFailure<$T>.multiline'))
-      ..add(DiagnosticsProperty('failedValue', failedValue));
-  }
+/// Create a copy of ValueFailure
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$EmptyCopyWith<T, Empty<T>> get copyWith => _$EmptyCopyWithImpl<T, Empty<T>>(this, _$identity);
 
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$MultilineImpl<T> &&
-            const DeepCollectionEquality()
-                .equals(other.failedValue, failedValue));
-  }
 
-  @override
-  int get hashCode => Object.hash(
-      runtimeType, const DeepCollectionEquality().hash(failedValue));
-
-  @JsonKey(ignore: true)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$MultilineImplCopyWith<T, _$MultilineImpl<T>> get copyWith =>
-      __$$MultilineImplCopyWithImpl<T, _$MultilineImpl<T>>(this, _$identity);
-
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function(T failedValue, int max) exceedingLength,
-    required TResult Function(T failedValue) empty,
-    required TResult Function(T failedValue) multiline,
-    required TResult Function(T failedValue, num max) numberTooLarge,
-    required TResult Function(T failedValue, int max) listTooLong,
-    required TResult Function(T failedValue) invalidEmail,
-    required TResult Function(T failedValue) shortPassword,
-    required TResult Function(T failedValue) invalidPhotoUrl,
-    required TResult Function(T failedValue) invalidAutoId,
-  }) {
-    return multiline(failedValue);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function(T failedValue, int max)? exceedingLength,
-    TResult? Function(T failedValue)? empty,
-    TResult? Function(T failedValue)? multiline,
-    TResult? Function(T failedValue, num max)? numberTooLarge,
-    TResult? Function(T failedValue, int max)? listTooLong,
-    TResult? Function(T failedValue)? invalidEmail,
-    TResult? Function(T failedValue)? shortPassword,
-    TResult? Function(T failedValue)? invalidPhotoUrl,
-    TResult? Function(T failedValue)? invalidAutoId,
-  }) {
-    return multiline?.call(failedValue);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function(T failedValue, int max)? exceedingLength,
-    TResult Function(T failedValue)? empty,
-    TResult Function(T failedValue)? multiline,
-    TResult Function(T failedValue, num max)? numberTooLarge,
-    TResult Function(T failedValue, int max)? listTooLong,
-    TResult Function(T failedValue)? invalidEmail,
-    TResult Function(T failedValue)? shortPassword,
-    TResult Function(T failedValue)? invalidPhotoUrl,
-    TResult Function(T failedValue)? invalidAutoId,
-    required TResult orElse(),
-  }) {
-    if (multiline != null) {
-      return multiline(failedValue);
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(ExceedingLength<T> value) exceedingLength,
-    required TResult Function(Empty<T> value) empty,
-    required TResult Function(Multiline<T> value) multiline,
-    required TResult Function(NumberTooLarge<T> value) numberTooLarge,
-    required TResult Function(ListTooLong<T> value) listTooLong,
-    required TResult Function(InvalidEmail<T> value) invalidEmail,
-    required TResult Function(ShortPassword<T> value) shortPassword,
-    required TResult Function(InvalidPhotoUrl<T> value) invalidPhotoUrl,
-    required TResult Function(InvalidAutoId<T> value) invalidAutoId,
-  }) {
-    return multiline(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(ExceedingLength<T> value)? exceedingLength,
-    TResult? Function(Empty<T> value)? empty,
-    TResult? Function(Multiline<T> value)? multiline,
-    TResult? Function(NumberTooLarge<T> value)? numberTooLarge,
-    TResult? Function(ListTooLong<T> value)? listTooLong,
-    TResult? Function(InvalidEmail<T> value)? invalidEmail,
-    TResult? Function(ShortPassword<T> value)? shortPassword,
-    TResult? Function(InvalidPhotoUrl<T> value)? invalidPhotoUrl,
-    TResult? Function(InvalidAutoId<T> value)? invalidAutoId,
-  }) {
-    return multiline?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(ExceedingLength<T> value)? exceedingLength,
-    TResult Function(Empty<T> value)? empty,
-    TResult Function(Multiline<T> value)? multiline,
-    TResult Function(NumberTooLarge<T> value)? numberTooLarge,
-    TResult Function(ListTooLong<T> value)? listTooLong,
-    TResult Function(InvalidEmail<T> value)? invalidEmail,
-    TResult Function(ShortPassword<T> value)? shortPassword,
-    TResult Function(InvalidPhotoUrl<T> value)? invalidPhotoUrl,
-    TResult Function(InvalidAutoId<T> value)? invalidAutoId,
-    required TResult orElse(),
-  }) {
-    if (multiline != null) {
-      return multiline(this);
-    }
-    return orElse();
-  }
+@override
+void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+  properties
+    ..add(DiagnosticsProperty('type', 'ValueFailure<$T>.empty'))
+    ..add(DiagnosticsProperty('failedValue', failedValue));
 }
 
-abstract class Multiline<T> implements ValueFailure<T> {
-  const factory Multiline({required final T failedValue}) = _$MultilineImpl<T>;
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Empty<T>&&const DeepCollectionEquality().equals(other.failedValue, failedValue));
+}
 
-  @override
-  T get failedValue;
-  @override
-  @JsonKey(ignore: true)
-  _$$MultilineImplCopyWith<T, _$MultilineImpl<T>> get copyWith =>
-      throw _privateConstructorUsedError;
+
+@override
+int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(failedValue));
+
+@override
+String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
+  return 'ValueFailure<$T>.empty(failedValue: $failedValue)';
+}
+
+
 }
 
 /// @nodoc
-abstract class _$$NumberTooLargeImplCopyWith<T, $Res>
-    implements $ValueFailureCopyWith<T, $Res> {
-  factory _$$NumberTooLargeImplCopyWith(_$NumberTooLargeImpl<T> value,
-          $Res Function(_$NumberTooLargeImpl<T>) then) =
-      __$$NumberTooLargeImplCopyWithImpl<T, $Res>;
-  @override
-  @useResult
-  $Res call({T failedValue, num max});
+abstract mixin class $EmptyCopyWith<T,$Res> implements $ValueFailureCopyWith<T, $Res> {
+  factory $EmptyCopyWith(Empty<T> value, $Res Function(Empty<T>) _then) = _$EmptyCopyWithImpl;
+@override @useResult
+$Res call({
+ T failedValue
+});
+
+
+
+
+}
+/// @nodoc
+class _$EmptyCopyWithImpl<T,$Res>
+    implements $EmptyCopyWith<T, $Res> {
+  _$EmptyCopyWithImpl(this._self, this._then);
+
+  final Empty<T> _self;
+  final $Res Function(Empty<T>) _then;
+
+/// Create a copy of ValueFailure
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? failedValue = freezed,}) {
+  return _then(Empty<T>(
+failedValue: freezed == failedValue ? _self.failedValue : failedValue // ignore: cast_nullable_to_non_nullable
+as T,
+  ));
 }
 
-/// @nodoc
-class __$$NumberTooLargeImplCopyWithImpl<T, $Res>
-    extends _$ValueFailureCopyWithImpl<T, $Res, _$NumberTooLargeImpl<T>>
-    implements _$$NumberTooLargeImplCopyWith<T, $Res> {
-  __$$NumberTooLargeImplCopyWithImpl(_$NumberTooLargeImpl<T> _value,
-      $Res Function(_$NumberTooLargeImpl<T>) _then)
-      : super(_value, _then);
 
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? failedValue = freezed,
-    Object? max = null,
-  }) {
-    return _then(_$NumberTooLargeImpl<T>(
-      failedValue: freezed == failedValue
-          ? _value.failedValue
-          : failedValue // ignore: cast_nullable_to_non_nullable
-              as T,
-      max: null == max
-          ? _value.max
-          : max // ignore: cast_nullable_to_non_nullable
-              as num,
-    ));
-  }
 }
 
 /// @nodoc
 
-class _$NumberTooLargeImpl<T>
-    with DiagnosticableTreeMixin
-    implements NumberTooLarge<T> {
-  const _$NumberTooLargeImpl({required this.failedValue, required this.max});
 
-  @override
-  final T failedValue;
-  @override
-  final num max;
+class Multiline<T> with DiagnosticableTreeMixin implements ValueFailure<T> {
+  const Multiline({required this.failedValue});
+  
 
-  @override
-  String toString({DiagnosticLevel minLevel = DiagnosticLevel.info}) {
-    return 'ValueFailure<$T>.numberTooLarge(failedValue: $failedValue, max: $max)';
-  }
+@override final  T failedValue;
 
-  @override
-  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
-    super.debugFillProperties(properties);
-    properties
-      ..add(DiagnosticsProperty('type', 'ValueFailure<$T>.numberTooLarge'))
-      ..add(DiagnosticsProperty('failedValue', failedValue))
-      ..add(DiagnosticsProperty('max', max));
-  }
+/// Create a copy of ValueFailure
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$MultilineCopyWith<T, Multiline<T>> get copyWith => _$MultilineCopyWithImpl<T, Multiline<T>>(this, _$identity);
 
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$NumberTooLargeImpl<T> &&
-            const DeepCollectionEquality()
-                .equals(other.failedValue, failedValue) &&
-            (identical(other.max, max) || other.max == max));
-  }
 
-  @override
-  int get hashCode => Object.hash(
-      runtimeType, const DeepCollectionEquality().hash(failedValue), max);
-
-  @JsonKey(ignore: true)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$NumberTooLargeImplCopyWith<T, _$NumberTooLargeImpl<T>> get copyWith =>
-      __$$NumberTooLargeImplCopyWithImpl<T, _$NumberTooLargeImpl<T>>(
-          this, _$identity);
-
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function(T failedValue, int max) exceedingLength,
-    required TResult Function(T failedValue) empty,
-    required TResult Function(T failedValue) multiline,
-    required TResult Function(T failedValue, num max) numberTooLarge,
-    required TResult Function(T failedValue, int max) listTooLong,
-    required TResult Function(T failedValue) invalidEmail,
-    required TResult Function(T failedValue) shortPassword,
-    required TResult Function(T failedValue) invalidPhotoUrl,
-    required TResult Function(T failedValue) invalidAutoId,
-  }) {
-    return numberTooLarge(failedValue, max);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function(T failedValue, int max)? exceedingLength,
-    TResult? Function(T failedValue)? empty,
-    TResult? Function(T failedValue)? multiline,
-    TResult? Function(T failedValue, num max)? numberTooLarge,
-    TResult? Function(T failedValue, int max)? listTooLong,
-    TResult? Function(T failedValue)? invalidEmail,
-    TResult? Function(T failedValue)? shortPassword,
-    TResult? Function(T failedValue)? invalidPhotoUrl,
-    TResult? Function(T failedValue)? invalidAutoId,
-  }) {
-    return numberTooLarge?.call(failedValue, max);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function(T failedValue, int max)? exceedingLength,
-    TResult Function(T failedValue)? empty,
-    TResult Function(T failedValue)? multiline,
-    TResult Function(T failedValue, num max)? numberTooLarge,
-    TResult Function(T failedValue, int max)? listTooLong,
-    TResult Function(T failedValue)? invalidEmail,
-    TResult Function(T failedValue)? shortPassword,
-    TResult Function(T failedValue)? invalidPhotoUrl,
-    TResult Function(T failedValue)? invalidAutoId,
-    required TResult orElse(),
-  }) {
-    if (numberTooLarge != null) {
-      return numberTooLarge(failedValue, max);
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(ExceedingLength<T> value) exceedingLength,
-    required TResult Function(Empty<T> value) empty,
-    required TResult Function(Multiline<T> value) multiline,
-    required TResult Function(NumberTooLarge<T> value) numberTooLarge,
-    required TResult Function(ListTooLong<T> value) listTooLong,
-    required TResult Function(InvalidEmail<T> value) invalidEmail,
-    required TResult Function(ShortPassword<T> value) shortPassword,
-    required TResult Function(InvalidPhotoUrl<T> value) invalidPhotoUrl,
-    required TResult Function(InvalidAutoId<T> value) invalidAutoId,
-  }) {
-    return numberTooLarge(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(ExceedingLength<T> value)? exceedingLength,
-    TResult? Function(Empty<T> value)? empty,
-    TResult? Function(Multiline<T> value)? multiline,
-    TResult? Function(NumberTooLarge<T> value)? numberTooLarge,
-    TResult? Function(ListTooLong<T> value)? listTooLong,
-    TResult? Function(InvalidEmail<T> value)? invalidEmail,
-    TResult? Function(ShortPassword<T> value)? shortPassword,
-    TResult? Function(InvalidPhotoUrl<T> value)? invalidPhotoUrl,
-    TResult? Function(InvalidAutoId<T> value)? invalidAutoId,
-  }) {
-    return numberTooLarge?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(ExceedingLength<T> value)? exceedingLength,
-    TResult Function(Empty<T> value)? empty,
-    TResult Function(Multiline<T> value)? multiline,
-    TResult Function(NumberTooLarge<T> value)? numberTooLarge,
-    TResult Function(ListTooLong<T> value)? listTooLong,
-    TResult Function(InvalidEmail<T> value)? invalidEmail,
-    TResult Function(ShortPassword<T> value)? shortPassword,
-    TResult Function(InvalidPhotoUrl<T> value)? invalidPhotoUrl,
-    TResult Function(InvalidAutoId<T> value)? invalidAutoId,
-    required TResult orElse(),
-  }) {
-    if (numberTooLarge != null) {
-      return numberTooLarge(this);
-    }
-    return orElse();
-  }
+@override
+void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+  properties
+    ..add(DiagnosticsProperty('type', 'ValueFailure<$T>.multiline'))
+    ..add(DiagnosticsProperty('failedValue', failedValue));
 }
 
-abstract class NumberTooLarge<T> implements ValueFailure<T> {
-  const factory NumberTooLarge(
-      {required final T failedValue,
-      required final num max}) = _$NumberTooLargeImpl<T>;
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Multiline<T>&&const DeepCollectionEquality().equals(other.failedValue, failedValue));
+}
 
-  @override
-  T get failedValue;
-  num get max;
-  @override
-  @JsonKey(ignore: true)
-  _$$NumberTooLargeImplCopyWith<T, _$NumberTooLargeImpl<T>> get copyWith =>
-      throw _privateConstructorUsedError;
+
+@override
+int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(failedValue));
+
+@override
+String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
+  return 'ValueFailure<$T>.multiline(failedValue: $failedValue)';
+}
+
+
 }
 
 /// @nodoc
-abstract class _$$ListTooLongImplCopyWith<T, $Res>
-    implements $ValueFailureCopyWith<T, $Res> {
-  factory _$$ListTooLongImplCopyWith(_$ListTooLongImpl<T> value,
-          $Res Function(_$ListTooLongImpl<T>) then) =
-      __$$ListTooLongImplCopyWithImpl<T, $Res>;
-  @override
-  @useResult
-  $Res call({T failedValue, int max});
+abstract mixin class $MultilineCopyWith<T,$Res> implements $ValueFailureCopyWith<T, $Res> {
+  factory $MultilineCopyWith(Multiline<T> value, $Res Function(Multiline<T>) _then) = _$MultilineCopyWithImpl;
+@override @useResult
+$Res call({
+ T failedValue
+});
+
+
+
+
+}
+/// @nodoc
+class _$MultilineCopyWithImpl<T,$Res>
+    implements $MultilineCopyWith<T, $Res> {
+  _$MultilineCopyWithImpl(this._self, this._then);
+
+  final Multiline<T> _self;
+  final $Res Function(Multiline<T>) _then;
+
+/// Create a copy of ValueFailure
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? failedValue = freezed,}) {
+  return _then(Multiline<T>(
+failedValue: freezed == failedValue ? _self.failedValue : failedValue // ignore: cast_nullable_to_non_nullable
+as T,
+  ));
 }
 
-/// @nodoc
-class __$$ListTooLongImplCopyWithImpl<T, $Res>
-    extends _$ValueFailureCopyWithImpl<T, $Res, _$ListTooLongImpl<T>>
-    implements _$$ListTooLongImplCopyWith<T, $Res> {
-  __$$ListTooLongImplCopyWithImpl(
-      _$ListTooLongImpl<T> _value, $Res Function(_$ListTooLongImpl<T>) _then)
-      : super(_value, _then);
 
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? failedValue = freezed,
-    Object? max = null,
-  }) {
-    return _then(_$ListTooLongImpl<T>(
-      failedValue: freezed == failedValue
-          ? _value.failedValue
-          : failedValue // ignore: cast_nullable_to_non_nullable
-              as T,
-      max: null == max
-          ? _value.max
-          : max // ignore: cast_nullable_to_non_nullable
-              as int,
-    ));
-  }
 }
 
 /// @nodoc
 
-class _$ListTooLongImpl<T>
-    with DiagnosticableTreeMixin
-    implements ListTooLong<T> {
-  const _$ListTooLongImpl({required this.failedValue, required this.max});
 
-  @override
-  final T failedValue;
-  @override
-  final int max;
+class NumberTooLarge<T> with DiagnosticableTreeMixin implements ValueFailure<T> {
+  const NumberTooLarge({required this.failedValue, required this.max});
+  
 
-  @override
-  String toString({DiagnosticLevel minLevel = DiagnosticLevel.info}) {
-    return 'ValueFailure<$T>.listTooLong(failedValue: $failedValue, max: $max)';
-  }
+@override final  T failedValue;
+ final  num max;
 
-  @override
-  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
-    super.debugFillProperties(properties);
-    properties
-      ..add(DiagnosticsProperty('type', 'ValueFailure<$T>.listTooLong'))
-      ..add(DiagnosticsProperty('failedValue', failedValue))
-      ..add(DiagnosticsProperty('max', max));
-  }
+/// Create a copy of ValueFailure
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$NumberTooLargeCopyWith<T, NumberTooLarge<T>> get copyWith => _$NumberTooLargeCopyWithImpl<T, NumberTooLarge<T>>(this, _$identity);
 
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$ListTooLongImpl<T> &&
-            const DeepCollectionEquality()
-                .equals(other.failedValue, failedValue) &&
-            (identical(other.max, max) || other.max == max));
-  }
 
-  @override
-  int get hashCode => Object.hash(
-      runtimeType, const DeepCollectionEquality().hash(failedValue), max);
-
-  @JsonKey(ignore: true)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$ListTooLongImplCopyWith<T, _$ListTooLongImpl<T>> get copyWith =>
-      __$$ListTooLongImplCopyWithImpl<T, _$ListTooLongImpl<T>>(
-          this, _$identity);
-
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function(T failedValue, int max) exceedingLength,
-    required TResult Function(T failedValue) empty,
-    required TResult Function(T failedValue) multiline,
-    required TResult Function(T failedValue, num max) numberTooLarge,
-    required TResult Function(T failedValue, int max) listTooLong,
-    required TResult Function(T failedValue) invalidEmail,
-    required TResult Function(T failedValue) shortPassword,
-    required TResult Function(T failedValue) invalidPhotoUrl,
-    required TResult Function(T failedValue) invalidAutoId,
-  }) {
-    return listTooLong(failedValue, max);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function(T failedValue, int max)? exceedingLength,
-    TResult? Function(T failedValue)? empty,
-    TResult? Function(T failedValue)? multiline,
-    TResult? Function(T failedValue, num max)? numberTooLarge,
-    TResult? Function(T failedValue, int max)? listTooLong,
-    TResult? Function(T failedValue)? invalidEmail,
-    TResult? Function(T failedValue)? shortPassword,
-    TResult? Function(T failedValue)? invalidPhotoUrl,
-    TResult? Function(T failedValue)? invalidAutoId,
-  }) {
-    return listTooLong?.call(failedValue, max);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function(T failedValue, int max)? exceedingLength,
-    TResult Function(T failedValue)? empty,
-    TResult Function(T failedValue)? multiline,
-    TResult Function(T failedValue, num max)? numberTooLarge,
-    TResult Function(T failedValue, int max)? listTooLong,
-    TResult Function(T failedValue)? invalidEmail,
-    TResult Function(T failedValue)? shortPassword,
-    TResult Function(T failedValue)? invalidPhotoUrl,
-    TResult Function(T failedValue)? invalidAutoId,
-    required TResult orElse(),
-  }) {
-    if (listTooLong != null) {
-      return listTooLong(failedValue, max);
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(ExceedingLength<T> value) exceedingLength,
-    required TResult Function(Empty<T> value) empty,
-    required TResult Function(Multiline<T> value) multiline,
-    required TResult Function(NumberTooLarge<T> value) numberTooLarge,
-    required TResult Function(ListTooLong<T> value) listTooLong,
-    required TResult Function(InvalidEmail<T> value) invalidEmail,
-    required TResult Function(ShortPassword<T> value) shortPassword,
-    required TResult Function(InvalidPhotoUrl<T> value) invalidPhotoUrl,
-    required TResult Function(InvalidAutoId<T> value) invalidAutoId,
-  }) {
-    return listTooLong(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(ExceedingLength<T> value)? exceedingLength,
-    TResult? Function(Empty<T> value)? empty,
-    TResult? Function(Multiline<T> value)? multiline,
-    TResult? Function(NumberTooLarge<T> value)? numberTooLarge,
-    TResult? Function(ListTooLong<T> value)? listTooLong,
-    TResult? Function(InvalidEmail<T> value)? invalidEmail,
-    TResult? Function(ShortPassword<T> value)? shortPassword,
-    TResult? Function(InvalidPhotoUrl<T> value)? invalidPhotoUrl,
-    TResult? Function(InvalidAutoId<T> value)? invalidAutoId,
-  }) {
-    return listTooLong?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(ExceedingLength<T> value)? exceedingLength,
-    TResult Function(Empty<T> value)? empty,
-    TResult Function(Multiline<T> value)? multiline,
-    TResult Function(NumberTooLarge<T> value)? numberTooLarge,
-    TResult Function(ListTooLong<T> value)? listTooLong,
-    TResult Function(InvalidEmail<T> value)? invalidEmail,
-    TResult Function(ShortPassword<T> value)? shortPassword,
-    TResult Function(InvalidPhotoUrl<T> value)? invalidPhotoUrl,
-    TResult Function(InvalidAutoId<T> value)? invalidAutoId,
-    required TResult orElse(),
-  }) {
-    if (listTooLong != null) {
-      return listTooLong(this);
-    }
-    return orElse();
-  }
+@override
+void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+  properties
+    ..add(DiagnosticsProperty('type', 'ValueFailure<$T>.numberTooLarge'))
+    ..add(DiagnosticsProperty('failedValue', failedValue))..add(DiagnosticsProperty('max', max));
 }
 
-abstract class ListTooLong<T> implements ValueFailure<T> {
-  const factory ListTooLong(
-      {required final T failedValue,
-      required final int max}) = _$ListTooLongImpl<T>;
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is NumberTooLarge<T>&&const DeepCollectionEquality().equals(other.failedValue, failedValue)&&(identical(other.max, max) || other.max == max));
+}
 
-  @override
-  T get failedValue;
-  int get max;
-  @override
-  @JsonKey(ignore: true)
-  _$$ListTooLongImplCopyWith<T, _$ListTooLongImpl<T>> get copyWith =>
-      throw _privateConstructorUsedError;
+
+@override
+int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(failedValue),max);
+
+@override
+String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
+  return 'ValueFailure<$T>.numberTooLarge(failedValue: $failedValue, max: $max)';
+}
+
+
 }
 
 /// @nodoc
-abstract class _$$InvalidEmailImplCopyWith<T, $Res>
-    implements $ValueFailureCopyWith<T, $Res> {
-  factory _$$InvalidEmailImplCopyWith(_$InvalidEmailImpl<T> value,
-          $Res Function(_$InvalidEmailImpl<T>) then) =
-      __$$InvalidEmailImplCopyWithImpl<T, $Res>;
-  @override
-  @useResult
-  $Res call({T failedValue});
+abstract mixin class $NumberTooLargeCopyWith<T,$Res> implements $ValueFailureCopyWith<T, $Res> {
+  factory $NumberTooLargeCopyWith(NumberTooLarge<T> value, $Res Function(NumberTooLarge<T>) _then) = _$NumberTooLargeCopyWithImpl;
+@override @useResult
+$Res call({
+ T failedValue, num max
+});
+
+
+
+
+}
+/// @nodoc
+class _$NumberTooLargeCopyWithImpl<T,$Res>
+    implements $NumberTooLargeCopyWith<T, $Res> {
+  _$NumberTooLargeCopyWithImpl(this._self, this._then);
+
+  final NumberTooLarge<T> _self;
+  final $Res Function(NumberTooLarge<T>) _then;
+
+/// Create a copy of ValueFailure
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? failedValue = freezed,Object? max = null,}) {
+  return _then(NumberTooLarge<T>(
+failedValue: freezed == failedValue ? _self.failedValue : failedValue // ignore: cast_nullable_to_non_nullable
+as T,max: null == max ? _self.max : max // ignore: cast_nullable_to_non_nullable
+as num,
+  ));
 }
 
-/// @nodoc
-class __$$InvalidEmailImplCopyWithImpl<T, $Res>
-    extends _$ValueFailureCopyWithImpl<T, $Res, _$InvalidEmailImpl<T>>
-    implements _$$InvalidEmailImplCopyWith<T, $Res> {
-  __$$InvalidEmailImplCopyWithImpl(
-      _$InvalidEmailImpl<T> _value, $Res Function(_$InvalidEmailImpl<T>) _then)
-      : super(_value, _then);
 
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? failedValue = freezed,
-  }) {
-    return _then(_$InvalidEmailImpl<T>(
-      failedValue: freezed == failedValue
-          ? _value.failedValue
-          : failedValue // ignore: cast_nullable_to_non_nullable
-              as T,
-    ));
-  }
 }
 
 /// @nodoc
 
-class _$InvalidEmailImpl<T>
-    with DiagnosticableTreeMixin
-    implements InvalidEmail<T> {
-  const _$InvalidEmailImpl({required this.failedValue});
 
-  @override
-  final T failedValue;
+class ListTooLong<T> with DiagnosticableTreeMixin implements ValueFailure<T> {
+  const ListTooLong({required this.failedValue, required this.max});
+  
 
-  @override
-  String toString({DiagnosticLevel minLevel = DiagnosticLevel.info}) {
-    return 'ValueFailure<$T>.invalidEmail(failedValue: $failedValue)';
-  }
+@override final  T failedValue;
+ final  int max;
 
-  @override
-  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
-    super.debugFillProperties(properties);
-    properties
-      ..add(DiagnosticsProperty('type', 'ValueFailure<$T>.invalidEmail'))
-      ..add(DiagnosticsProperty('failedValue', failedValue));
-  }
+/// Create a copy of ValueFailure
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$ListTooLongCopyWith<T, ListTooLong<T>> get copyWith => _$ListTooLongCopyWithImpl<T, ListTooLong<T>>(this, _$identity);
 
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$InvalidEmailImpl<T> &&
-            const DeepCollectionEquality()
-                .equals(other.failedValue, failedValue));
-  }
 
-  @override
-  int get hashCode => Object.hash(
-      runtimeType, const DeepCollectionEquality().hash(failedValue));
-
-  @JsonKey(ignore: true)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$InvalidEmailImplCopyWith<T, _$InvalidEmailImpl<T>> get copyWith =>
-      __$$InvalidEmailImplCopyWithImpl<T, _$InvalidEmailImpl<T>>(
-          this, _$identity);
-
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function(T failedValue, int max) exceedingLength,
-    required TResult Function(T failedValue) empty,
-    required TResult Function(T failedValue) multiline,
-    required TResult Function(T failedValue, num max) numberTooLarge,
-    required TResult Function(T failedValue, int max) listTooLong,
-    required TResult Function(T failedValue) invalidEmail,
-    required TResult Function(T failedValue) shortPassword,
-    required TResult Function(T failedValue) invalidPhotoUrl,
-    required TResult Function(T failedValue) invalidAutoId,
-  }) {
-    return invalidEmail(failedValue);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function(T failedValue, int max)? exceedingLength,
-    TResult? Function(T failedValue)? empty,
-    TResult? Function(T failedValue)? multiline,
-    TResult? Function(T failedValue, num max)? numberTooLarge,
-    TResult? Function(T failedValue, int max)? listTooLong,
-    TResult? Function(T failedValue)? invalidEmail,
-    TResult? Function(T failedValue)? shortPassword,
-    TResult? Function(T failedValue)? invalidPhotoUrl,
-    TResult? Function(T failedValue)? invalidAutoId,
-  }) {
-    return invalidEmail?.call(failedValue);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function(T failedValue, int max)? exceedingLength,
-    TResult Function(T failedValue)? empty,
-    TResult Function(T failedValue)? multiline,
-    TResult Function(T failedValue, num max)? numberTooLarge,
-    TResult Function(T failedValue, int max)? listTooLong,
-    TResult Function(T failedValue)? invalidEmail,
-    TResult Function(T failedValue)? shortPassword,
-    TResult Function(T failedValue)? invalidPhotoUrl,
-    TResult Function(T failedValue)? invalidAutoId,
-    required TResult orElse(),
-  }) {
-    if (invalidEmail != null) {
-      return invalidEmail(failedValue);
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(ExceedingLength<T> value) exceedingLength,
-    required TResult Function(Empty<T> value) empty,
-    required TResult Function(Multiline<T> value) multiline,
-    required TResult Function(NumberTooLarge<T> value) numberTooLarge,
-    required TResult Function(ListTooLong<T> value) listTooLong,
-    required TResult Function(InvalidEmail<T> value) invalidEmail,
-    required TResult Function(ShortPassword<T> value) shortPassword,
-    required TResult Function(InvalidPhotoUrl<T> value) invalidPhotoUrl,
-    required TResult Function(InvalidAutoId<T> value) invalidAutoId,
-  }) {
-    return invalidEmail(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(ExceedingLength<T> value)? exceedingLength,
-    TResult? Function(Empty<T> value)? empty,
-    TResult? Function(Multiline<T> value)? multiline,
-    TResult? Function(NumberTooLarge<T> value)? numberTooLarge,
-    TResult? Function(ListTooLong<T> value)? listTooLong,
-    TResult? Function(InvalidEmail<T> value)? invalidEmail,
-    TResult? Function(ShortPassword<T> value)? shortPassword,
-    TResult? Function(InvalidPhotoUrl<T> value)? invalidPhotoUrl,
-    TResult? Function(InvalidAutoId<T> value)? invalidAutoId,
-  }) {
-    return invalidEmail?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(ExceedingLength<T> value)? exceedingLength,
-    TResult Function(Empty<T> value)? empty,
-    TResult Function(Multiline<T> value)? multiline,
-    TResult Function(NumberTooLarge<T> value)? numberTooLarge,
-    TResult Function(ListTooLong<T> value)? listTooLong,
-    TResult Function(InvalidEmail<T> value)? invalidEmail,
-    TResult Function(ShortPassword<T> value)? shortPassword,
-    TResult Function(InvalidPhotoUrl<T> value)? invalidPhotoUrl,
-    TResult Function(InvalidAutoId<T> value)? invalidAutoId,
-    required TResult orElse(),
-  }) {
-    if (invalidEmail != null) {
-      return invalidEmail(this);
-    }
-    return orElse();
-  }
+@override
+void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+  properties
+    ..add(DiagnosticsProperty('type', 'ValueFailure<$T>.listTooLong'))
+    ..add(DiagnosticsProperty('failedValue', failedValue))..add(DiagnosticsProperty('max', max));
 }
 
-abstract class InvalidEmail<T> implements ValueFailure<T> {
-  const factory InvalidEmail({required final T failedValue}) =
-      _$InvalidEmailImpl<T>;
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ListTooLong<T>&&const DeepCollectionEquality().equals(other.failedValue, failedValue)&&(identical(other.max, max) || other.max == max));
+}
 
-  @override
-  T get failedValue;
-  @override
-  @JsonKey(ignore: true)
-  _$$InvalidEmailImplCopyWith<T, _$InvalidEmailImpl<T>> get copyWith =>
-      throw _privateConstructorUsedError;
+
+@override
+int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(failedValue),max);
+
+@override
+String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
+  return 'ValueFailure<$T>.listTooLong(failedValue: $failedValue, max: $max)';
+}
+
+
 }
 
 /// @nodoc
-abstract class _$$ShortPasswordImplCopyWith<T, $Res>
-    implements $ValueFailureCopyWith<T, $Res> {
-  factory _$$ShortPasswordImplCopyWith(_$ShortPasswordImpl<T> value,
-          $Res Function(_$ShortPasswordImpl<T>) then) =
-      __$$ShortPasswordImplCopyWithImpl<T, $Res>;
-  @override
-  @useResult
-  $Res call({T failedValue});
+abstract mixin class $ListTooLongCopyWith<T,$Res> implements $ValueFailureCopyWith<T, $Res> {
+  factory $ListTooLongCopyWith(ListTooLong<T> value, $Res Function(ListTooLong<T>) _then) = _$ListTooLongCopyWithImpl;
+@override @useResult
+$Res call({
+ T failedValue, int max
+});
+
+
+
+
+}
+/// @nodoc
+class _$ListTooLongCopyWithImpl<T,$Res>
+    implements $ListTooLongCopyWith<T, $Res> {
+  _$ListTooLongCopyWithImpl(this._self, this._then);
+
+  final ListTooLong<T> _self;
+  final $Res Function(ListTooLong<T>) _then;
+
+/// Create a copy of ValueFailure
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? failedValue = freezed,Object? max = null,}) {
+  return _then(ListTooLong<T>(
+failedValue: freezed == failedValue ? _self.failedValue : failedValue // ignore: cast_nullable_to_non_nullable
+as T,max: null == max ? _self.max : max // ignore: cast_nullable_to_non_nullable
+as int,
+  ));
 }
 
-/// @nodoc
-class __$$ShortPasswordImplCopyWithImpl<T, $Res>
-    extends _$ValueFailureCopyWithImpl<T, $Res, _$ShortPasswordImpl<T>>
-    implements _$$ShortPasswordImplCopyWith<T, $Res> {
-  __$$ShortPasswordImplCopyWithImpl(_$ShortPasswordImpl<T> _value,
-      $Res Function(_$ShortPasswordImpl<T>) _then)
-      : super(_value, _then);
 
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? failedValue = freezed,
-  }) {
-    return _then(_$ShortPasswordImpl<T>(
-      failedValue: freezed == failedValue
-          ? _value.failedValue
-          : failedValue // ignore: cast_nullable_to_non_nullable
-              as T,
-    ));
-  }
 }
 
 /// @nodoc
 
-class _$ShortPasswordImpl<T>
-    with DiagnosticableTreeMixin
-    implements ShortPassword<T> {
-  const _$ShortPasswordImpl({required this.failedValue});
 
-  @override
-  final T failedValue;
+class InvalidEmail<T> with DiagnosticableTreeMixin implements ValueFailure<T> {
+  const InvalidEmail({required this.failedValue});
+  
 
-  @override
-  String toString({DiagnosticLevel minLevel = DiagnosticLevel.info}) {
-    return 'ValueFailure<$T>.shortPassword(failedValue: $failedValue)';
-  }
+@override final  T failedValue;
 
-  @override
-  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
-    super.debugFillProperties(properties);
-    properties
-      ..add(DiagnosticsProperty('type', 'ValueFailure<$T>.shortPassword'))
-      ..add(DiagnosticsProperty('failedValue', failedValue));
-  }
+/// Create a copy of ValueFailure
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$InvalidEmailCopyWith<T, InvalidEmail<T>> get copyWith => _$InvalidEmailCopyWithImpl<T, InvalidEmail<T>>(this, _$identity);
 
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$ShortPasswordImpl<T> &&
-            const DeepCollectionEquality()
-                .equals(other.failedValue, failedValue));
-  }
 
-  @override
-  int get hashCode => Object.hash(
-      runtimeType, const DeepCollectionEquality().hash(failedValue));
-
-  @JsonKey(ignore: true)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$ShortPasswordImplCopyWith<T, _$ShortPasswordImpl<T>> get copyWith =>
-      __$$ShortPasswordImplCopyWithImpl<T, _$ShortPasswordImpl<T>>(
-          this, _$identity);
-
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function(T failedValue, int max) exceedingLength,
-    required TResult Function(T failedValue) empty,
-    required TResult Function(T failedValue) multiline,
-    required TResult Function(T failedValue, num max) numberTooLarge,
-    required TResult Function(T failedValue, int max) listTooLong,
-    required TResult Function(T failedValue) invalidEmail,
-    required TResult Function(T failedValue) shortPassword,
-    required TResult Function(T failedValue) invalidPhotoUrl,
-    required TResult Function(T failedValue) invalidAutoId,
-  }) {
-    return shortPassword(failedValue);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function(T failedValue, int max)? exceedingLength,
-    TResult? Function(T failedValue)? empty,
-    TResult? Function(T failedValue)? multiline,
-    TResult? Function(T failedValue, num max)? numberTooLarge,
-    TResult? Function(T failedValue, int max)? listTooLong,
-    TResult? Function(T failedValue)? invalidEmail,
-    TResult? Function(T failedValue)? shortPassword,
-    TResult? Function(T failedValue)? invalidPhotoUrl,
-    TResult? Function(T failedValue)? invalidAutoId,
-  }) {
-    return shortPassword?.call(failedValue);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function(T failedValue, int max)? exceedingLength,
-    TResult Function(T failedValue)? empty,
-    TResult Function(T failedValue)? multiline,
-    TResult Function(T failedValue, num max)? numberTooLarge,
-    TResult Function(T failedValue, int max)? listTooLong,
-    TResult Function(T failedValue)? invalidEmail,
-    TResult Function(T failedValue)? shortPassword,
-    TResult Function(T failedValue)? invalidPhotoUrl,
-    TResult Function(T failedValue)? invalidAutoId,
-    required TResult orElse(),
-  }) {
-    if (shortPassword != null) {
-      return shortPassword(failedValue);
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(ExceedingLength<T> value) exceedingLength,
-    required TResult Function(Empty<T> value) empty,
-    required TResult Function(Multiline<T> value) multiline,
-    required TResult Function(NumberTooLarge<T> value) numberTooLarge,
-    required TResult Function(ListTooLong<T> value) listTooLong,
-    required TResult Function(InvalidEmail<T> value) invalidEmail,
-    required TResult Function(ShortPassword<T> value) shortPassword,
-    required TResult Function(InvalidPhotoUrl<T> value) invalidPhotoUrl,
-    required TResult Function(InvalidAutoId<T> value) invalidAutoId,
-  }) {
-    return shortPassword(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(ExceedingLength<T> value)? exceedingLength,
-    TResult? Function(Empty<T> value)? empty,
-    TResult? Function(Multiline<T> value)? multiline,
-    TResult? Function(NumberTooLarge<T> value)? numberTooLarge,
-    TResult? Function(ListTooLong<T> value)? listTooLong,
-    TResult? Function(InvalidEmail<T> value)? invalidEmail,
-    TResult? Function(ShortPassword<T> value)? shortPassword,
-    TResult? Function(InvalidPhotoUrl<T> value)? invalidPhotoUrl,
-    TResult? Function(InvalidAutoId<T> value)? invalidAutoId,
-  }) {
-    return shortPassword?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(ExceedingLength<T> value)? exceedingLength,
-    TResult Function(Empty<T> value)? empty,
-    TResult Function(Multiline<T> value)? multiline,
-    TResult Function(NumberTooLarge<T> value)? numberTooLarge,
-    TResult Function(ListTooLong<T> value)? listTooLong,
-    TResult Function(InvalidEmail<T> value)? invalidEmail,
-    TResult Function(ShortPassword<T> value)? shortPassword,
-    TResult Function(InvalidPhotoUrl<T> value)? invalidPhotoUrl,
-    TResult Function(InvalidAutoId<T> value)? invalidAutoId,
-    required TResult orElse(),
-  }) {
-    if (shortPassword != null) {
-      return shortPassword(this);
-    }
-    return orElse();
-  }
+@override
+void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+  properties
+    ..add(DiagnosticsProperty('type', 'ValueFailure<$T>.invalidEmail'))
+    ..add(DiagnosticsProperty('failedValue', failedValue));
 }
 
-abstract class ShortPassword<T> implements ValueFailure<T> {
-  const factory ShortPassword({required final T failedValue}) =
-      _$ShortPasswordImpl<T>;
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is InvalidEmail<T>&&const DeepCollectionEquality().equals(other.failedValue, failedValue));
+}
 
-  @override
-  T get failedValue;
-  @override
-  @JsonKey(ignore: true)
-  _$$ShortPasswordImplCopyWith<T, _$ShortPasswordImpl<T>> get copyWith =>
-      throw _privateConstructorUsedError;
+
+@override
+int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(failedValue));
+
+@override
+String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
+  return 'ValueFailure<$T>.invalidEmail(failedValue: $failedValue)';
+}
+
+
 }
 
 /// @nodoc
-abstract class _$$InvalidPhotoUrlImplCopyWith<T, $Res>
-    implements $ValueFailureCopyWith<T, $Res> {
-  factory _$$InvalidPhotoUrlImplCopyWith(_$InvalidPhotoUrlImpl<T> value,
-          $Res Function(_$InvalidPhotoUrlImpl<T>) then) =
-      __$$InvalidPhotoUrlImplCopyWithImpl<T, $Res>;
-  @override
-  @useResult
-  $Res call({T failedValue});
+abstract mixin class $InvalidEmailCopyWith<T,$Res> implements $ValueFailureCopyWith<T, $Res> {
+  factory $InvalidEmailCopyWith(InvalidEmail<T> value, $Res Function(InvalidEmail<T>) _then) = _$InvalidEmailCopyWithImpl;
+@override @useResult
+$Res call({
+ T failedValue
+});
+
+
+
+
+}
+/// @nodoc
+class _$InvalidEmailCopyWithImpl<T,$Res>
+    implements $InvalidEmailCopyWith<T, $Res> {
+  _$InvalidEmailCopyWithImpl(this._self, this._then);
+
+  final InvalidEmail<T> _self;
+  final $Res Function(InvalidEmail<T>) _then;
+
+/// Create a copy of ValueFailure
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? failedValue = freezed,}) {
+  return _then(InvalidEmail<T>(
+failedValue: freezed == failedValue ? _self.failedValue : failedValue // ignore: cast_nullable_to_non_nullable
+as T,
+  ));
 }
 
-/// @nodoc
-class __$$InvalidPhotoUrlImplCopyWithImpl<T, $Res>
-    extends _$ValueFailureCopyWithImpl<T, $Res, _$InvalidPhotoUrlImpl<T>>
-    implements _$$InvalidPhotoUrlImplCopyWith<T, $Res> {
-  __$$InvalidPhotoUrlImplCopyWithImpl(_$InvalidPhotoUrlImpl<T> _value,
-      $Res Function(_$InvalidPhotoUrlImpl<T>) _then)
-      : super(_value, _then);
 
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? failedValue = freezed,
-  }) {
-    return _then(_$InvalidPhotoUrlImpl<T>(
-      failedValue: freezed == failedValue
-          ? _value.failedValue
-          : failedValue // ignore: cast_nullable_to_non_nullable
-              as T,
-    ));
-  }
 }
 
 /// @nodoc
 
-class _$InvalidPhotoUrlImpl<T>
-    with DiagnosticableTreeMixin
-    implements InvalidPhotoUrl<T> {
-  const _$InvalidPhotoUrlImpl({required this.failedValue});
 
-  @override
-  final T failedValue;
+class ShortPassword<T> with DiagnosticableTreeMixin implements ValueFailure<T> {
+  const ShortPassword({required this.failedValue});
+  
 
-  @override
-  String toString({DiagnosticLevel minLevel = DiagnosticLevel.info}) {
-    return 'ValueFailure<$T>.invalidPhotoUrl(failedValue: $failedValue)';
-  }
+@override final  T failedValue;
 
-  @override
-  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
-    super.debugFillProperties(properties);
-    properties
-      ..add(DiagnosticsProperty('type', 'ValueFailure<$T>.invalidPhotoUrl'))
-      ..add(DiagnosticsProperty('failedValue', failedValue));
-  }
+/// Create a copy of ValueFailure
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$ShortPasswordCopyWith<T, ShortPassword<T>> get copyWith => _$ShortPasswordCopyWithImpl<T, ShortPassword<T>>(this, _$identity);
 
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$InvalidPhotoUrlImpl<T> &&
-            const DeepCollectionEquality()
-                .equals(other.failedValue, failedValue));
-  }
 
-  @override
-  int get hashCode => Object.hash(
-      runtimeType, const DeepCollectionEquality().hash(failedValue));
-
-  @JsonKey(ignore: true)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$InvalidPhotoUrlImplCopyWith<T, _$InvalidPhotoUrlImpl<T>> get copyWith =>
-      __$$InvalidPhotoUrlImplCopyWithImpl<T, _$InvalidPhotoUrlImpl<T>>(
-          this, _$identity);
-
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function(T failedValue, int max) exceedingLength,
-    required TResult Function(T failedValue) empty,
-    required TResult Function(T failedValue) multiline,
-    required TResult Function(T failedValue, num max) numberTooLarge,
-    required TResult Function(T failedValue, int max) listTooLong,
-    required TResult Function(T failedValue) invalidEmail,
-    required TResult Function(T failedValue) shortPassword,
-    required TResult Function(T failedValue) invalidPhotoUrl,
-    required TResult Function(T failedValue) invalidAutoId,
-  }) {
-    return invalidPhotoUrl(failedValue);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function(T failedValue, int max)? exceedingLength,
-    TResult? Function(T failedValue)? empty,
-    TResult? Function(T failedValue)? multiline,
-    TResult? Function(T failedValue, num max)? numberTooLarge,
-    TResult? Function(T failedValue, int max)? listTooLong,
-    TResult? Function(T failedValue)? invalidEmail,
-    TResult? Function(T failedValue)? shortPassword,
-    TResult? Function(T failedValue)? invalidPhotoUrl,
-    TResult? Function(T failedValue)? invalidAutoId,
-  }) {
-    return invalidPhotoUrl?.call(failedValue);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function(T failedValue, int max)? exceedingLength,
-    TResult Function(T failedValue)? empty,
-    TResult Function(T failedValue)? multiline,
-    TResult Function(T failedValue, num max)? numberTooLarge,
-    TResult Function(T failedValue, int max)? listTooLong,
-    TResult Function(T failedValue)? invalidEmail,
-    TResult Function(T failedValue)? shortPassword,
-    TResult Function(T failedValue)? invalidPhotoUrl,
-    TResult Function(T failedValue)? invalidAutoId,
-    required TResult orElse(),
-  }) {
-    if (invalidPhotoUrl != null) {
-      return invalidPhotoUrl(failedValue);
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(ExceedingLength<T> value) exceedingLength,
-    required TResult Function(Empty<T> value) empty,
-    required TResult Function(Multiline<T> value) multiline,
-    required TResult Function(NumberTooLarge<T> value) numberTooLarge,
-    required TResult Function(ListTooLong<T> value) listTooLong,
-    required TResult Function(InvalidEmail<T> value) invalidEmail,
-    required TResult Function(ShortPassword<T> value) shortPassword,
-    required TResult Function(InvalidPhotoUrl<T> value) invalidPhotoUrl,
-    required TResult Function(InvalidAutoId<T> value) invalidAutoId,
-  }) {
-    return invalidPhotoUrl(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(ExceedingLength<T> value)? exceedingLength,
-    TResult? Function(Empty<T> value)? empty,
-    TResult? Function(Multiline<T> value)? multiline,
-    TResult? Function(NumberTooLarge<T> value)? numberTooLarge,
-    TResult? Function(ListTooLong<T> value)? listTooLong,
-    TResult? Function(InvalidEmail<T> value)? invalidEmail,
-    TResult? Function(ShortPassword<T> value)? shortPassword,
-    TResult? Function(InvalidPhotoUrl<T> value)? invalidPhotoUrl,
-    TResult? Function(InvalidAutoId<T> value)? invalidAutoId,
-  }) {
-    return invalidPhotoUrl?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(ExceedingLength<T> value)? exceedingLength,
-    TResult Function(Empty<T> value)? empty,
-    TResult Function(Multiline<T> value)? multiline,
-    TResult Function(NumberTooLarge<T> value)? numberTooLarge,
-    TResult Function(ListTooLong<T> value)? listTooLong,
-    TResult Function(InvalidEmail<T> value)? invalidEmail,
-    TResult Function(ShortPassword<T> value)? shortPassword,
-    TResult Function(InvalidPhotoUrl<T> value)? invalidPhotoUrl,
-    TResult Function(InvalidAutoId<T> value)? invalidAutoId,
-    required TResult orElse(),
-  }) {
-    if (invalidPhotoUrl != null) {
-      return invalidPhotoUrl(this);
-    }
-    return orElse();
-  }
+@override
+void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+  properties
+    ..add(DiagnosticsProperty('type', 'ValueFailure<$T>.shortPassword'))
+    ..add(DiagnosticsProperty('failedValue', failedValue));
 }
 
-abstract class InvalidPhotoUrl<T> implements ValueFailure<T> {
-  const factory InvalidPhotoUrl({required final T failedValue}) =
-      _$InvalidPhotoUrlImpl<T>;
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ShortPassword<T>&&const DeepCollectionEquality().equals(other.failedValue, failedValue));
+}
 
-  @override
-  T get failedValue;
-  @override
-  @JsonKey(ignore: true)
-  _$$InvalidPhotoUrlImplCopyWith<T, _$InvalidPhotoUrlImpl<T>> get copyWith =>
-      throw _privateConstructorUsedError;
+
+@override
+int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(failedValue));
+
+@override
+String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
+  return 'ValueFailure<$T>.shortPassword(failedValue: $failedValue)';
+}
+
+
 }
 
 /// @nodoc
-abstract class _$$InvalidAutoIdImplCopyWith<T, $Res>
-    implements $ValueFailureCopyWith<T, $Res> {
-  factory _$$InvalidAutoIdImplCopyWith(_$InvalidAutoIdImpl<T> value,
-          $Res Function(_$InvalidAutoIdImpl<T>) then) =
-      __$$InvalidAutoIdImplCopyWithImpl<T, $Res>;
-  @override
-  @useResult
-  $Res call({T failedValue});
+abstract mixin class $ShortPasswordCopyWith<T,$Res> implements $ValueFailureCopyWith<T, $Res> {
+  factory $ShortPasswordCopyWith(ShortPassword<T> value, $Res Function(ShortPassword<T>) _then) = _$ShortPasswordCopyWithImpl;
+@override @useResult
+$Res call({
+ T failedValue
+});
+
+
+
+
+}
+/// @nodoc
+class _$ShortPasswordCopyWithImpl<T,$Res>
+    implements $ShortPasswordCopyWith<T, $Res> {
+  _$ShortPasswordCopyWithImpl(this._self, this._then);
+
+  final ShortPassword<T> _self;
+  final $Res Function(ShortPassword<T>) _then;
+
+/// Create a copy of ValueFailure
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? failedValue = freezed,}) {
+  return _then(ShortPassword<T>(
+failedValue: freezed == failedValue ? _self.failedValue : failedValue // ignore: cast_nullable_to_non_nullable
+as T,
+  ));
 }
 
-/// @nodoc
-class __$$InvalidAutoIdImplCopyWithImpl<T, $Res>
-    extends _$ValueFailureCopyWithImpl<T, $Res, _$InvalidAutoIdImpl<T>>
-    implements _$$InvalidAutoIdImplCopyWith<T, $Res> {
-  __$$InvalidAutoIdImplCopyWithImpl(_$InvalidAutoIdImpl<T> _value,
-      $Res Function(_$InvalidAutoIdImpl<T>) _then)
-      : super(_value, _then);
 
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? failedValue = freezed,
-  }) {
-    return _then(_$InvalidAutoIdImpl<T>(
-      failedValue: freezed == failedValue
-          ? _value.failedValue
-          : failedValue // ignore: cast_nullable_to_non_nullable
-              as T,
-    ));
-  }
 }
 
 /// @nodoc
 
-class _$InvalidAutoIdImpl<T>
-    with DiagnosticableTreeMixin
-    implements InvalidAutoId<T> {
-  const _$InvalidAutoIdImpl({required this.failedValue});
 
-  @override
-  final T failedValue;
+class InvalidPhotoUrl<T> with DiagnosticableTreeMixin implements ValueFailure<T> {
+  const InvalidPhotoUrl({required this.failedValue});
+  
 
-  @override
-  String toString({DiagnosticLevel minLevel = DiagnosticLevel.info}) {
-    return 'ValueFailure<$T>.invalidAutoId(failedValue: $failedValue)';
-  }
+@override final  T failedValue;
 
-  @override
-  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
-    super.debugFillProperties(properties);
-    properties
-      ..add(DiagnosticsProperty('type', 'ValueFailure<$T>.invalidAutoId'))
-      ..add(DiagnosticsProperty('failedValue', failedValue));
-  }
+/// Create a copy of ValueFailure
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$InvalidPhotoUrlCopyWith<T, InvalidPhotoUrl<T>> get copyWith => _$InvalidPhotoUrlCopyWithImpl<T, InvalidPhotoUrl<T>>(this, _$identity);
 
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$InvalidAutoIdImpl<T> &&
-            const DeepCollectionEquality()
-                .equals(other.failedValue, failedValue));
-  }
 
-  @override
-  int get hashCode => Object.hash(
-      runtimeType, const DeepCollectionEquality().hash(failedValue));
-
-  @JsonKey(ignore: true)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$InvalidAutoIdImplCopyWith<T, _$InvalidAutoIdImpl<T>> get copyWith =>
-      __$$InvalidAutoIdImplCopyWithImpl<T, _$InvalidAutoIdImpl<T>>(
-          this, _$identity);
-
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function(T failedValue, int max) exceedingLength,
-    required TResult Function(T failedValue) empty,
-    required TResult Function(T failedValue) multiline,
-    required TResult Function(T failedValue, num max) numberTooLarge,
-    required TResult Function(T failedValue, int max) listTooLong,
-    required TResult Function(T failedValue) invalidEmail,
-    required TResult Function(T failedValue) shortPassword,
-    required TResult Function(T failedValue) invalidPhotoUrl,
-    required TResult Function(T failedValue) invalidAutoId,
-  }) {
-    return invalidAutoId(failedValue);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function(T failedValue, int max)? exceedingLength,
-    TResult? Function(T failedValue)? empty,
-    TResult? Function(T failedValue)? multiline,
-    TResult? Function(T failedValue, num max)? numberTooLarge,
-    TResult? Function(T failedValue, int max)? listTooLong,
-    TResult? Function(T failedValue)? invalidEmail,
-    TResult? Function(T failedValue)? shortPassword,
-    TResult? Function(T failedValue)? invalidPhotoUrl,
-    TResult? Function(T failedValue)? invalidAutoId,
-  }) {
-    return invalidAutoId?.call(failedValue);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function(T failedValue, int max)? exceedingLength,
-    TResult Function(T failedValue)? empty,
-    TResult Function(T failedValue)? multiline,
-    TResult Function(T failedValue, num max)? numberTooLarge,
-    TResult Function(T failedValue, int max)? listTooLong,
-    TResult Function(T failedValue)? invalidEmail,
-    TResult Function(T failedValue)? shortPassword,
-    TResult Function(T failedValue)? invalidPhotoUrl,
-    TResult Function(T failedValue)? invalidAutoId,
-    required TResult orElse(),
-  }) {
-    if (invalidAutoId != null) {
-      return invalidAutoId(failedValue);
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(ExceedingLength<T> value) exceedingLength,
-    required TResult Function(Empty<T> value) empty,
-    required TResult Function(Multiline<T> value) multiline,
-    required TResult Function(NumberTooLarge<T> value) numberTooLarge,
-    required TResult Function(ListTooLong<T> value) listTooLong,
-    required TResult Function(InvalidEmail<T> value) invalidEmail,
-    required TResult Function(ShortPassword<T> value) shortPassword,
-    required TResult Function(InvalidPhotoUrl<T> value) invalidPhotoUrl,
-    required TResult Function(InvalidAutoId<T> value) invalidAutoId,
-  }) {
-    return invalidAutoId(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(ExceedingLength<T> value)? exceedingLength,
-    TResult? Function(Empty<T> value)? empty,
-    TResult? Function(Multiline<T> value)? multiline,
-    TResult? Function(NumberTooLarge<T> value)? numberTooLarge,
-    TResult? Function(ListTooLong<T> value)? listTooLong,
-    TResult? Function(InvalidEmail<T> value)? invalidEmail,
-    TResult? Function(ShortPassword<T> value)? shortPassword,
-    TResult? Function(InvalidPhotoUrl<T> value)? invalidPhotoUrl,
-    TResult? Function(InvalidAutoId<T> value)? invalidAutoId,
-  }) {
-    return invalidAutoId?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(ExceedingLength<T> value)? exceedingLength,
-    TResult Function(Empty<T> value)? empty,
-    TResult Function(Multiline<T> value)? multiline,
-    TResult Function(NumberTooLarge<T> value)? numberTooLarge,
-    TResult Function(ListTooLong<T> value)? listTooLong,
-    TResult Function(InvalidEmail<T> value)? invalidEmail,
-    TResult Function(ShortPassword<T> value)? shortPassword,
-    TResult Function(InvalidPhotoUrl<T> value)? invalidPhotoUrl,
-    TResult Function(InvalidAutoId<T> value)? invalidAutoId,
-    required TResult orElse(),
-  }) {
-    if (invalidAutoId != null) {
-      return invalidAutoId(this);
-    }
-    return orElse();
-  }
+@override
+void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+  properties
+    ..add(DiagnosticsProperty('type', 'ValueFailure<$T>.invalidPhotoUrl'))
+    ..add(DiagnosticsProperty('failedValue', failedValue));
 }
 
-abstract class InvalidAutoId<T> implements ValueFailure<T> {
-  const factory InvalidAutoId({required final T failedValue}) =
-      _$InvalidAutoIdImpl<T>;
-
-  @override
-  T get failedValue;
-  @override
-  @JsonKey(ignore: true)
-  _$$InvalidAutoIdImplCopyWith<T, _$InvalidAutoIdImpl<T>> get copyWith =>
-      throw _privateConstructorUsedError;
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is InvalidPhotoUrl<T>&&const DeepCollectionEquality().equals(other.failedValue, failedValue));
 }
+
+
+@override
+int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(failedValue));
+
+@override
+String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
+  return 'ValueFailure<$T>.invalidPhotoUrl(failedValue: $failedValue)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $InvalidPhotoUrlCopyWith<T,$Res> implements $ValueFailureCopyWith<T, $Res> {
+  factory $InvalidPhotoUrlCopyWith(InvalidPhotoUrl<T> value, $Res Function(InvalidPhotoUrl<T>) _then) = _$InvalidPhotoUrlCopyWithImpl;
+@override @useResult
+$Res call({
+ T failedValue
+});
+
+
+
+
+}
+/// @nodoc
+class _$InvalidPhotoUrlCopyWithImpl<T,$Res>
+    implements $InvalidPhotoUrlCopyWith<T, $Res> {
+  _$InvalidPhotoUrlCopyWithImpl(this._self, this._then);
+
+  final InvalidPhotoUrl<T> _self;
+  final $Res Function(InvalidPhotoUrl<T>) _then;
+
+/// Create a copy of ValueFailure
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? failedValue = freezed,}) {
+  return _then(InvalidPhotoUrl<T>(
+failedValue: freezed == failedValue ? _self.failedValue : failedValue // ignore: cast_nullable_to_non_nullable
+as T,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class InvalidAutoId<T> with DiagnosticableTreeMixin implements ValueFailure<T> {
+  const InvalidAutoId({required this.failedValue});
+  
+
+@override final  T failedValue;
+
+/// Create a copy of ValueFailure
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$InvalidAutoIdCopyWith<T, InvalidAutoId<T>> get copyWith => _$InvalidAutoIdCopyWithImpl<T, InvalidAutoId<T>>(this, _$identity);
+
+
+@override
+void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+  properties
+    ..add(DiagnosticsProperty('type', 'ValueFailure<$T>.invalidAutoId'))
+    ..add(DiagnosticsProperty('failedValue', failedValue));
+}
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is InvalidAutoId<T>&&const DeepCollectionEquality().equals(other.failedValue, failedValue));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(failedValue));
+
+@override
+String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
+  return 'ValueFailure<$T>.invalidAutoId(failedValue: $failedValue)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $InvalidAutoIdCopyWith<T,$Res> implements $ValueFailureCopyWith<T, $Res> {
+  factory $InvalidAutoIdCopyWith(InvalidAutoId<T> value, $Res Function(InvalidAutoId<T>) _then) = _$InvalidAutoIdCopyWithImpl;
+@override @useResult
+$Res call({
+ T failedValue
+});
+
+
+
+
+}
+/// @nodoc
+class _$InvalidAutoIdCopyWithImpl<T,$Res>
+    implements $InvalidAutoIdCopyWith<T, $Res> {
+  _$InvalidAutoIdCopyWithImpl(this._self, this._then);
+
+  final InvalidAutoId<T> _self;
+  final $Res Function(InvalidAutoId<T>) _then;
+
+/// Create a copy of ValueFailure
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? failedValue = freezed,}) {
+  return _then(InvalidAutoId<T>(
+failedValue: freezed == failedValue ? _self.failedValue : failedValue // ignore: cast_nullable_to_non_nullable
+as T,
+  ));
+}
+
+
+}
+
+// dart format on

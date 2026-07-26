@@ -5,7 +5,7 @@ import 'package:taskora/features/service_details/data/models/services_details_re
 part 'service_details_state.freezed.dart';
 
 @freezed
-class ServiceDetailsState with _$ServiceDetailsState {
+sealed class ServiceDetailsState with _$ServiceDetailsState {
   const factory ServiceDetailsState.initial() = _Initial;
   const factory ServiceDetailsState.loading() = _Loading;
   const factory ServiceDetailsState.success({

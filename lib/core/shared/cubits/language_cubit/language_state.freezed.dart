@@ -1,5 +1,5 @@
-// coverage:ignore-file
 // GENERATED CODE - DO NOT MODIFY BY HAND
+// coverage:ignore-file
 // ignore_for_file: type=lint
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
@@ -9,125 +9,263 @@ part of 'language_state.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// dart format off
 T _$identity<T>(T value) => value;
-
-final _privateConstructorUsedError = UnsupportedError(
-    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
-
 /// @nodoc
 mixin _$LanguageState {
-  Locale get locale => throw _privateConstructorUsedError;
 
-  @JsonKey(ignore: true)
-  $LanguageStateCopyWith<LanguageState> get copyWith =>
-      throw _privateConstructorUsedError;
+ Locale get locale;
+/// Create a copy of LanguageState
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$LanguageStateCopyWith<LanguageState> get copyWith => _$LanguageStateCopyWithImpl<LanguageState>(this as LanguageState, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is LanguageState&&(identical(other.locale, locale) || other.locale == locale));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,locale);
+
+@override
+String toString() {
+  return 'LanguageState(locale: $locale)';
+}
+
+
 }
 
 /// @nodoc
-abstract class $LanguageStateCopyWith<$Res> {
-  factory $LanguageStateCopyWith(
-          LanguageState value, $Res Function(LanguageState) then) =
-      _$LanguageStateCopyWithImpl<$Res, LanguageState>;
-  @useResult
-  $Res call({Locale locale});
-}
+abstract mixin class $LanguageStateCopyWith<$Res>  {
+  factory $LanguageStateCopyWith(LanguageState value, $Res Function(LanguageState) _then) = _$LanguageStateCopyWithImpl;
+@useResult
+$Res call({
+ Locale locale
+});
 
+
+
+
+}
 /// @nodoc
-class _$LanguageStateCopyWithImpl<$Res, $Val extends LanguageState>
+class _$LanguageStateCopyWithImpl<$Res>
     implements $LanguageStateCopyWith<$Res> {
-  _$LanguageStateCopyWithImpl(this._value, this._then);
+  _$LanguageStateCopyWithImpl(this._self, this._then);
 
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
+  final LanguageState _self;
+  final $Res Function(LanguageState) _then;
 
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? locale = null,
-  }) {
-    return _then(_value.copyWith(
-      locale: null == locale
-          ? _value.locale
-          : locale // ignore: cast_nullable_to_non_nullable
-              as Locale,
-    ) as $Val);
-  }
+/// Create a copy of LanguageState
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? locale = null,}) {
+  return _then(_self.copyWith(
+locale: null == locale ? _self.locale : locale // ignore: cast_nullable_to_non_nullable
+as Locale,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [LanguageState].
+extension LanguageStatePatterns on LanguageState {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _LanguageState value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _LanguageState() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _LanguageState value)  $default,){
+final _that = this;
+switch (_that) {
+case _LanguageState():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _LanguageState value)?  $default,){
+final _that = this;
+switch (_that) {
+case _LanguageState() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( Locale locale)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _LanguageState() when $default != null:
+return $default(_that.locale);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( Locale locale)  $default,) {final _that = this;
+switch (_that) {
+case _LanguageState():
+return $default(_that.locale);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( Locale locale)?  $default,) {final _that = this;
+switch (_that) {
+case _LanguageState() when $default != null:
+return $default(_that.locale);case _:
+  return null;
+
+}
+}
+
 }
 
 /// @nodoc
-abstract class _$$LanguageStateImplCopyWith<$Res>
-    implements $LanguageStateCopyWith<$Res> {
-  factory _$$LanguageStateImplCopyWith(
-          _$LanguageStateImpl value, $Res Function(_$LanguageStateImpl) then) =
-      __$$LanguageStateImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({Locale locale});
+
+
+class _LanguageState implements LanguageState {
+  const _LanguageState({required this.locale});
+  
+
+@override final  Locale locale;
+
+/// Create a copy of LanguageState
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$LanguageStateCopyWith<_LanguageState> get copyWith => __$LanguageStateCopyWithImpl<_LanguageState>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _LanguageState&&(identical(other.locale, locale) || other.locale == locale));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,locale);
+
+@override
+String toString() {
+  return 'LanguageState(locale: $locale)';
+}
+
+
 }
 
 /// @nodoc
-class __$$LanguageStateImplCopyWithImpl<$Res>
-    extends _$LanguageStateCopyWithImpl<$Res, _$LanguageStateImpl>
-    implements _$$LanguageStateImplCopyWith<$Res> {
-  __$$LanguageStateImplCopyWithImpl(
-      _$LanguageStateImpl _value, $Res Function(_$LanguageStateImpl) _then)
-      : super(_value, _then);
+abstract mixin class _$LanguageStateCopyWith<$Res> implements $LanguageStateCopyWith<$Res> {
+  factory _$LanguageStateCopyWith(_LanguageState value, $Res Function(_LanguageState) _then) = __$LanguageStateCopyWithImpl;
+@override @useResult
+$Res call({
+ Locale locale
+});
 
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? locale = null,
-  }) {
-    return _then(_$LanguageStateImpl(
-      locale: null == locale
-          ? _value.locale
-          : locale // ignore: cast_nullable_to_non_nullable
-              as Locale,
-    ));
-  }
+
+
+
 }
-
 /// @nodoc
+class __$LanguageStateCopyWithImpl<$Res>
+    implements _$LanguageStateCopyWith<$Res> {
+  __$LanguageStateCopyWithImpl(this._self, this._then);
 
-class _$LanguageStateImpl implements _LanguageState {
-  const _$LanguageStateImpl({required this.locale});
+  final _LanguageState _self;
+  final $Res Function(_LanguageState) _then;
 
-  @override
-  final Locale locale;
-
-  @override
-  String toString() {
-    return 'LanguageState(locale: $locale)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$LanguageStateImpl &&
-            (identical(other.locale, locale) || other.locale == locale));
-  }
-
-  @override
-  int get hashCode => Object.hash(runtimeType, locale);
-
-  @JsonKey(ignore: true)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$LanguageStateImplCopyWith<_$LanguageStateImpl> get copyWith =>
-      __$$LanguageStateImplCopyWithImpl<_$LanguageStateImpl>(this, _$identity);
+/// Create a copy of LanguageState
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? locale = null,}) {
+  return _then(_LanguageState(
+locale: null == locale ? _self.locale : locale // ignore: cast_nullable_to_non_nullable
+as Locale,
+  ));
 }
 
-abstract class _LanguageState implements LanguageState {
-  const factory _LanguageState({required final Locale locale}) =
-      _$LanguageStateImpl;
 
-  @override
-  Locale get locale;
-  @override
-  @JsonKey(ignore: true)
-  _$$LanguageStateImplCopyWith<_$LanguageStateImpl> get copyWith =>
-      throw _privateConstructorUsedError;
 }
+
+// dart format on

@@ -7,15 +7,15 @@ part of 'post_comment_request_body.dart';
 // **************************************************************************
 
 PostCommentRequestBody _$PostCommentRequestBodyFromJson(
-        Map<String, dynamic> json) =>
-    PostCommentRequestBody(
-      productId: json['product_id'] as String,
-      comment: json['comment'] as String,
-    );
+  Map<String, dynamic> json,
+) => PostCommentRequestBody(
+  productId: json['product_id'] as String,
+  comment: json['comment'] as String,
+);
 
 Map<String, dynamic> _$PostCommentRequestBodyToJson(
-        PostCommentRequestBody instance) =>
-    <String, dynamic>{
-      'product_id': instance.productId,
-      'comment': instance.comment,
-    };
+  PostCommentRequestBody instance,
+) => <String, dynamic>{
+  'product_id': instance.productId,
+  'comment': instance.comment,
+};

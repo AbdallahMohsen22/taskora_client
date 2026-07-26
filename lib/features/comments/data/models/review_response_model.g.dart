@@ -14,9 +14,9 @@ ReviewResponseModel _$ReviewResponseModelFromJson(Map<String, dynamic> json) =>
     );
 
 Map<String, dynamic> _$ReviewResponseModelToJson(
-        ReviewResponseModel instance) =>
-    <String, dynamic>{
-      'success': instance.success,
-      'message': instance.message,
-      'data': instance.data,
-    };
+  ReviewResponseModel instance,
+) => <String, dynamic>{
+  'success': instance.success,
+  'message': instance.message,
+  'data': instance.data,
+};

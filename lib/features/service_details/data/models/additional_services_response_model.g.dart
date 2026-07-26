@@ -7,61 +7,60 @@ part of 'additional_services_response_model.dart';
 // **************************************************************************
 
 AdditionalServicesResponseModel _$AdditionalServicesResponseModelFromJson(
-        Map<String, dynamic> json) =>
-    AdditionalServicesResponseModel(
-      success: json['success'] as bool,
-      message: json['message'] as String,
-      data:
-          AdditionalServicesData.fromJson(json['data'] as Map<String, dynamic>),
-    );
+  Map<String, dynamic> json,
+) => AdditionalServicesResponseModel(
+  success: json['success'] as bool,
+  message: json['message'] as String,
+  data: AdditionalServicesData.fromJson(json['data'] as Map<String, dynamic>),
+);
 
 Map<String, dynamic> _$AdditionalServicesResponseModelToJson(
-        AdditionalServicesResponseModel instance) =>
-    <String, dynamic>{
-      'success': instance.success,
-      'message': instance.message,
-      'data': instance.data.toJson(),
-    };
+  AdditionalServicesResponseModel instance,
+) => <String, dynamic>{
+  'success': instance.success,
+  'message': instance.message,
+  'data': instance.data.toJson(),
+};
 
 AdditionalServicesData _$AdditionalServicesDataFromJson(
-        Map<String, dynamic> json) =>
-    AdditionalServicesData(
-      currentPage: (json['current_page'] as num).toInt(),
-      data: (json['data'] as List<dynamic>)
-          .map((e) => AdditionalService.fromJson(e as Map<String, dynamic>))
-          .toList(),
-      firstPageUrl: json['first_page_url'] as String,
-      lastPage: (json['last_page'] as num).toInt(),
-      lastPageUrl: json['last_page_url'] as String,
-      links: (json['links'] as List<dynamic>)
-          .map((e) => AdditionalServiceLink.fromJson(e as Map<String, dynamic>))
-          .toList(),
-      path: json['path'] as String,
-      perPage: (json['per_page'] as num).toInt(),
-      total: (json['total'] as num).toInt(),
-      from: (json['from'] as num?)?.toInt(),
-      nextPageUrl: json['next_page_url'] as String?,
-      prevPageUrl: json['prev_page_url'] as String?,
-      to: (json['to'] as num?)?.toInt(),
-    );
+  Map<String, dynamic> json,
+) => AdditionalServicesData(
+  currentPage: (json['current_page'] as num).toInt(),
+  data: (json['data'] as List<dynamic>)
+      .map((e) => AdditionalService.fromJson(e as Map<String, dynamic>))
+      .toList(),
+  firstPageUrl: json['first_page_url'] as String,
+  lastPage: (json['last_page'] as num).toInt(),
+  lastPageUrl: json['last_page_url'] as String,
+  links: (json['links'] as List<dynamic>)
+      .map((e) => AdditionalServiceLink.fromJson(e as Map<String, dynamic>))
+      .toList(),
+  path: json['path'] as String,
+  perPage: (json['per_page'] as num).toInt(),
+  total: (json['total'] as num).toInt(),
+  from: (json['from'] as num?)?.toInt(),
+  nextPageUrl: json['next_page_url'] as String?,
+  prevPageUrl: json['prev_page_url'] as String?,
+  to: (json['to'] as num?)?.toInt(),
+);
 
 Map<String, dynamic> _$AdditionalServicesDataToJson(
-        AdditionalServicesData instance) =>
-    <String, dynamic>{
-      'current_page': instance.currentPage,
-      'data': instance.data.map((e) => e.toJson()).toList(),
-      'first_page_url': instance.firstPageUrl,
-      'from': instance.from,
-      'last_page': instance.lastPage,
-      'last_page_url': instance.lastPageUrl,
-      'links': instance.links.map((e) => e.toJson()).toList(),
-      'next_page_url': instance.nextPageUrl,
-      'path': instance.path,
-      'per_page': instance.perPage,
-      'prev_page_url': instance.prevPageUrl,
-      'to': instance.to,
-      'total': instance.total,
-    };
+  AdditionalServicesData instance,
+) => <String, dynamic>{
+  'current_page': instance.currentPage,
+  'data': instance.data.map((e) => e.toJson()).toList(),
+  'first_page_url': instance.firstPageUrl,
+  'from': instance.from,
+  'last_page': instance.lastPage,
+  'last_page_url': instance.lastPageUrl,
+  'links': instance.links.map((e) => e.toJson()).toList(),
+  'next_page_url': instance.nextPageUrl,
+  'path': instance.path,
+  'per_page': instance.perPage,
+  'prev_page_url': instance.prevPageUrl,
+  'to': instance.to,
+  'total': instance.total,
+};
 
 AdditionalService _$AdditionalServiceFromJson(Map<String, dynamic> json) =>
     AdditionalService(
@@ -82,7 +81,8 @@ AdditionalService _$AdditionalServiceFromJson(Map<String, dynamic> json) =>
       updatedAt: json['updated_at'] as String,
       images: (json['images'] as List<dynamic>)
           .map(
-              (e) => AdditionalServiceImage.fromJson(e as Map<String, dynamic>))
+            (e) => AdditionalServiceImage.fromJson(e as Map<String, dynamic>),
+          )
           .toList(),
     );
 
@@ -107,35 +107,35 @@ Map<String, dynamic> _$AdditionalServiceToJson(AdditionalService instance) =>
     };
 
 AdditionalServiceImage _$AdditionalServiceImageFromJson(
-        Map<String, dynamic> json) =>
-    AdditionalServiceImage(
-      id: (json['id'] as num).toInt(),
-      path: json['path'] as String,
-      imageableType: json['imageable_type'] as String,
-      imageableId: (json['imageable_id'] as num).toInt(),
-    );
+  Map<String, dynamic> json,
+) => AdditionalServiceImage(
+  id: (json['id'] as num).toInt(),
+  path: json['path'] as String,
+  imageableType: json['imageable_type'] as String,
+  imageableId: (json['imageable_id'] as num).toInt(),
+);
 
 Map<String, dynamic> _$AdditionalServiceImageToJson(
-        AdditionalServiceImage instance) =>
-    <String, dynamic>{
-      'id': instance.id,
-      'path': instance.path,
-      'imageable_type': instance.imageableType,
-      'imageable_id': instance.imageableId,
-    };
+  AdditionalServiceImage instance,
+) => <String, dynamic>{
+  'id': instance.id,
+  'path': instance.path,
+  'imageable_type': instance.imageableType,
+  'imageable_id': instance.imageableId,
+};
 
 AdditionalServiceLink _$AdditionalServiceLinkFromJson(
-        Map<String, dynamic> json) =>
-    AdditionalServiceLink(
-      label: json['label'] as String,
-      active: json['active'] as bool,
-      url: json['url'] as String?,
-    );
+  Map<String, dynamic> json,
+) => AdditionalServiceLink(
+  label: json['label'] as String,
+  active: json['active'] as bool,
+  url: json['url'] as String?,
+);
 
 Map<String, dynamic> _$AdditionalServiceLinkToJson(
-        AdditionalServiceLink instance) =>
-    <String, dynamic>{
-      'url': instance.url,
-      'label': instance.label,
-      'active': instance.active,
-    };
+  AdditionalServiceLink instance,
+) => <String, dynamic>{
+  'url': instance.url,
+  'label': instance.label,
+  'active': instance.active,
+};

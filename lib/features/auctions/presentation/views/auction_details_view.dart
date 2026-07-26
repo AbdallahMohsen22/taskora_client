@@ -10,6 +10,7 @@ import 'package:taskora/core/constants/api_constants.dart';
 import 'package:taskora/core/dependency_injection/injector.dart';
 import 'package:taskora/core/extensions/context_extensions.dart';
 import 'package:taskora/core/shared/cubits/user_cubit/user_cubit.dart';
+import 'package:taskora/core/shared/cubits/user_cubit/user_state.dart';
 import 'package:taskora/core/shared/enums.dart';
 import 'package:taskora/core/shared/models/review_model.dart';
 import 'package:taskora/core/shared/widgets/custom_form_field.dart';
@@ -26,6 +27,7 @@ import 'package:taskora/features/auctions/data/models/one_auction_details_respon
 import 'package:taskora/features/auctions/data/models/product_to_auction_mapper.dart';
 import 'package:taskora/features/auctions/presentation/cubits/auction_details_cubit.dart';
 import 'package:taskora/features/auctions/presentation/cubits/auction_details_state.dart';
+import 'package:taskora/features/auctions/presentation/utils/bid_message_localizer.dart';
 import 'package:taskora/features/auctions/presentation/widgets/auction_video_section.dart';
 import 'package:taskora/features/auctions/presentation/widgets/auctions_comments_section.dart';
 import 'package:taskora/features/comments/presentation/cubits/comments_cubit.dart';
@@ -40,6 +42,15 @@ import 'package:taskora/features/listings/presentation/widgets/listing_type_numb
 import 'package:taskora/features/listings/presentation/widgets/location_and_public_facilities_section.dart';
 import 'package:taskora/features/main/home/presentation/widgets/carousel_service_widget.dart';
 import 'package:toastification/toastification.dart';
+
+/// Parses a money value as sent by the API.
+///
+/// The API serialises money as a decimal string ("10000.00"). `int.tryParse`
+/// rejects those outright and returns null, so parsing must go through
+/// `double`. Getting this wrong silently produced 0, which made the
+/// auto-increment dialog bid the bare `minimum_increase` instead of
+/// `current price + minimum_increase` and the server answered 409.
+double _parseAmount(String? value) => double.tryParse(value?.trim() ?? '') ?? 0;
 
 class AuctionDetailsView extends StatefulWidget {
   const AuctionDetailsView({super.key});
@@ -70,8 +81,11 @@ class _AuctionDetailsViewState extends State<AuctionDetailsView> {
 
       for (final bid in data.auctionBids) {
         if (bid is Map<String, dynamic>) {
-          final bidAmount =
-              double.tryParse(bid['bids_amount']?.toString() ?? '0') ?? 0;
+          // Same key inconsistency as AuctionBid.bids_amount — the value may
+          // arrive under `bid_amount`/`amount`, or as a number.
+          final rawAmount =
+              bid['bids_amount'] ?? bid['bid_amount'] ?? bid['amount'];
+          final bidAmount = double.tryParse(rawAmount?.toString() ?? '0') ?? 0;
           if (bidAmount > maxBid) {
             maxBid = bidAmount;
             final user = bid['user'];
@@ -199,7 +213,9 @@ class _AuctionDetailsViewState extends State<AuctionDetailsView> {
                         .toProduct()
                         .toAuctionModel()
                         .status;
-                    final currentPrice = auctionDetails.auction.currentPrice;
+                    final currentPrice = _parseAmount(
+                      auctionDetails.auction.currentPrice,
+                    );
                     final minimumIncrease =
                         auctionDetails.auction.minimumIncrease;
 
@@ -237,9 +253,11 @@ class _AuctionDetailsViewState extends State<AuctionDetailsView> {
                             hGap15,
                             ListingTypeDetailsSection(
                               listingType: ListingType.auction,
-                              price:
-                                  int.tryParse(currentPrice ?? "0") ??
-                                  auctionDetails.price?.toInt(),
+                              // Fall back to the listing price only when the
+                              // auction has no live price yet.
+                              price: currentPrice > 0
+                                  ? currentPrice.round()
+                                  : auctionDetails.price?.toInt(),
                             ),
                             hGap15,
                             if (auctionDetails.videoPath != null &&
@@ -247,19 +265,19 @@ class _AuctionDetailsViewState extends State<AuctionDetailsView> {
                               AuctionVideoSection(
                                 image: _getImageUrl(auctionDetails.videoPath),
                               ),
-                            if (auctionDetails.userId != currentUserId) ...[
-                              hGap25,
-                              ContactTheAdvertiserSection(
-                                phoneNumber:
-                                    auctionDetails.sellerPhone ??
-                                    auctionDetails.user.phone,
-                                sellerId: auctionDetails.userId,
-                                productId: auctionDetails.id,
-                                sellerName:
-                                    '${auctionDetails.user.firstName} ${auctionDetails.user.lastName}'
-                                        .trim(),
-                              ),
-                            ],
+                            //if (auctionDetails.userId != currentUserId) ...[
+                            hGap25,
+                            ContactTheAdvertiserSection(
+                              phoneNumber:
+                                  auctionDetails.sellerPhone ??
+                                  auctionDetails.user.phone,
+                              sellerId: auctionDetails.userId,
+                              productId: auctionDetails.id,
+                              sellerName:
+                                  '${auctionDetails.user.firstName} ${auctionDetails.user.lastName}'
+                                      .trim(),
+                            ),
+                            //],
                             hGap25,
                             ListingTypeAdvantagesSection(
                               description: auctionDetails.description,
@@ -276,63 +294,63 @@ class _AuctionDetailsViewState extends State<AuctionDetailsView> {
                               highestBidderName: highestBidderName,
                               currentUserId: currentUserId,
                             ),
-                            if (auctionDetails.userId != currentUserId) ...[
-                              hGap15,
-                              Row(
-                                children: [
-                                  Expanded(
-                                    child: ElevatedButton(
-                                      onPressed: () => _showAutoIncrementDialog(
-                                        context,
-                                        auctionDetails,
-                                      ),
-                                      child: Text(
-                                        context.tr.auto_increment,
-                                      ),
+                            //if (auctionDetails.userId != currentUserId) ...[
+                            hGap15,
+                            Row(
+                              children: [
+                                Expanded(
+                                  child: ElevatedButton(
+                                    onPressed: () => _showAutoIncrementDialog(
+                                      context,
+                                      auctionDetails,
+                                    ),
+                                    child: Text(
+                                      context.tr.auto_increment,
                                     ),
                                   ),
-                                  SizedBox(width: 12.w),
-                                  Expanded(
-                                    child: ElevatedButton(
-                                      onPressed: () {
-                                        Navigator.pushNamed(
-                                          context,
-                                          Routes.auctionBids,
-                                          arguments: auctionDetails.id,
-                                        );
-                                      },
-                                      style: ElevatedButton.styleFrom(
-                                        backgroundColor: AppColors.white,
-                                        foregroundColor: AppColors.primaryBlue,
-                                        shape: RoundedRectangleBorder(
-                                          side: const BorderSide(
-                                            color: AppColors.primaryBlue,
-                                          ),
-                                          borderRadius: BorderRadius.circular(
-                                            8.r,
-                                          ),
-                                        ),
-                                        padding: EdgeInsets.symmetric(
-                                          vertical: 12.h,
-                                        ),
-                                        elevation: 0,
-                                      ),
-                                      child: Text(
-                                        context.tr.bidding,
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                              hGap15,
-                              Center(
-                                child: Text(
-                                  "${context.tr.bidding_is_at_a_value_of}: \t$minimumIncrease ر.س",
-                                  style: CustomTextStyle.kTextStyleF12,
                                 ),
+                                SizedBox(width: 12.w),
+                                Expanded(
+                                  child: ElevatedButton(
+                                    onPressed: () {
+                                      Navigator.pushNamed(
+                                        context,
+                                        Routes.auctionBids,
+                                        arguments: auctionDetails.id,
+                                      );
+                                    },
+                                    style: ElevatedButton.styleFrom(
+                                      backgroundColor: AppColors.white,
+                                      foregroundColor: AppColors.primaryBlue,
+                                      shape: RoundedRectangleBorder(
+                                        side: const BorderSide(
+                                          color: AppColors.primaryBlue,
+                                        ),
+                                        borderRadius: BorderRadius.circular(
+                                          8.r,
+                                        ),
+                                      ),
+                                      padding: EdgeInsets.symmetric(
+                                        vertical: 12.h,
+                                      ),
+                                      elevation: 0,
+                                    ),
+                                    child: Text(
+                                      context.tr.bidding,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                            hGap15,
+                            Center(
+                              child: Text(
+                                "${context.tr.bidding_is_at_a_value_of}: \t$minimumIncrease ر.س",
+                                style: CustomTextStyle.kTextStyleF12,
                               ),
-                              hGap15,
-                            ],
+                            ),
+                            hGap15,
+                            //],
                             // ElevatedButton(
                             //   style: ElevatedButton.styleFrom(
                             //     backgroundColor: AppColors.white,
@@ -409,10 +427,11 @@ class _AuctionDetailsViewState extends State<AuctionDetailsView> {
     AuctionDetailsData auctionDetails,
   ) {
     final cubit = context.read<AuctionDetailsCubit>();
-    final currentPrice =
-        int.tryParse(auctionDetails.auction.currentPrice ?? '0') ?? 0;
+    final currentPrice = _parseAmount(auctionDetails.auction.currentPrice);
     final minimumIncrease = auctionDetails.auction.minimumIncrease ?? 0;
-    final requiredAmount = currentPrice + minimumIncrease;
+    // Round up so a fractional current price can never land the bid below the
+    // server's threshold (e.g. 10000.50 + 500 must be sent as 10501, not 10500).
+    final requiredAmount = (currentPrice + minimumIncrease).ceil();
 
     showDialog(
       context: context,
@@ -451,7 +470,7 @@ class _AuctionDetailsViewState extends State<AuctionDetailsView> {
                   if (response.success) {
                     context.defaultSnackBar(
                       title: context.tr.success,
-                      description: _localizeBidMessage(
+                      description: localizeBidMessage(
                         context,
                         response.message,
                         null,
@@ -461,7 +480,7 @@ class _AuctionDetailsViewState extends State<AuctionDetailsView> {
                   } else {
                     context.defaultSnackBar(
                       title: context.tr.error,
-                      description: _localizeBidMessage(
+                      description: localizeBidMessage(
                         context,
                         response.message,
                         response.errors,
@@ -822,41 +841,41 @@ class _AuctionActiveSectionFromApi extends StatelessWidget {
                 ),
               ),
             ),
-            if (auctionDetails.userId != currentUserId) ...[
-              wGap10,
-              Expanded(
-                child: ElevatedButton(
-                  onPressed: () async {
-                    final cubit = context.read<AuctionDetailsCubit>();
-                    final response = await cubit.buyNow(auctionDetails.id);
-                    if (context.mounted) {
-                      if (response.success) {
-                        context.defaultSnackBar(
-                          title: context.tr.success,
-                          description: _localizeBidMessage(
-                            context,
-                            response.message,
-                            null,
-                          ),
-                          type: ToastificationType.success,
-                        );
-                      } else {
-                        context.defaultSnackBar(
-                          title: context.tr.error,
-                          description: _localizeBidMessage(
-                            context,
-                            response.message,
-                            response.errors,
-                          ),
-                          type: ToastificationType.error,
-                        );
-                      }
+            //if (auctionDetails.userId != currentUserId) ...[
+            wGap10,
+            Expanded(
+              child: ElevatedButton(
+                onPressed: () async {
+                  final cubit = context.read<AuctionDetailsCubit>();
+                  final response = await cubit.buyNow(auctionDetails.id);
+                  if (context.mounted) {
+                    if (response.success) {
+                      context.defaultSnackBar(
+                        title: context.tr.success,
+                        description: localizeBidMessage(
+                          context,
+                          response.message,
+                          null,
+                        ),
+                        type: ToastificationType.success,
+                      );
+                    } else {
+                      context.defaultSnackBar(
+                        title: context.tr.error,
+                        description: localizeBidMessage(
+                          context,
+                          response.message,
+                          response.errors,
+                        ),
+                        type: ToastificationType.error,
+                      );
                     }
-                  },
-                  child: Text(context.tr.buy_now),
-                ),
+                  }
+                },
+                child: Text(context.tr.buy_now),
               ),
-            ],
+            ),
+            //],
           ],
         ),
         hGap15,
@@ -984,35 +1003,41 @@ class _AuctionEndedSectionFromApi extends StatelessWidget {
                 ),
               ),
             ),
-            if (auctionDetails.userId != currentUserId) ...[
-              wGap15,
-              Expanded(
-                child: ElevatedButton(
-                  onPressed: () async {
-                    final cubit = context.read<AuctionDetailsCubit>();
-                    final response = await cubit.buyNow(auctionDetails.id);
-                    if (context.mounted) {
-                      if (response.success) {
-                        context.defaultSnackBar(
-                          title: context.tr.success,
-                          description: response.message,
-                          type: ToastificationType.success,
-                        );
-                      } else {
-                        context.defaultSnackBar(
-                          title: context.tr.error,
-                          description: response.errors != null
-                              ? '${response.message}\n${response.errors}'
-                              : response.message,
-                          type: ToastificationType.error,
-                        );
-                      }
+            //if (auctionDetails.userId != currentUserId) ...[
+            wGap15,
+            Expanded(
+              child: ElevatedButton(
+                onPressed: () async {
+                  final cubit = context.read<AuctionDetailsCubit>();
+                  final response = await cubit.buyNow(auctionDetails.id);
+                  if (context.mounted) {
+                    if (response.success) {
+                      context.defaultSnackBar(
+                        title: context.tr.success,
+                        description: localizeBidMessage(
+                          context,
+                          response.message,
+                          null,
+                        ),
+                        type: ToastificationType.success,
+                      );
+                    } else {
+                      context.defaultSnackBar(
+                        title: context.tr.error,
+                        description: localizeBidMessage(
+                          context,
+                          response.message,
+                          response.errors,
+                        ),
+                        type: ToastificationType.error,
+                      );
                     }
-                  },
-                  child: Text(context.tr.buy_now),
-                ),
+                  }
+                },
+                child: Text(context.tr.buy_now),
               ),
-            ],
+            ),
+            //],
           ],
         ),
         hGap15,
@@ -1396,54 +1421,4 @@ class _AuctionReviewsSectionState extends State<_AuctionReviewsSection> {
       ),
     );
   }
-}
-
-String _localizeBidMessage(
-  BuildContext context,
-  String message,
-  String? errors,
-) {
-  final isArabic = Localizations.localeOf(context).languageCode == 'ar';
-  if (!isArabic) {
-    return errors != null ? '$message\n$errors' : message;
-  }
-
-  String localMessage = message;
-  if (message.toLowerCase().contains('placing bid failed')) {
-    localMessage = 'فشلت عملية المزايدة';
-  } else if (message.toLowerCase().contains('placed successfully') ||
-      message.toLowerCase().contains('success')) {
-    localMessage = 'تمت المزايدة بنجاح';
-  } else if (message.toLowerCase().contains('buying now failed')) {
-    localMessage = 'فشلت عملية الشراء المباشر';
-  }
-
-  if (errors == null || errors.isEmpty) {
-    return localMessage;
-  }
-
-  String localErrors = errors;
-  final regex = RegExp(
-    r'must be at least\s+(\d+(?:\.\d+)?)\s+higher than the current price\s*\(([\d.]+)\)',
-    caseSensitive: false,
-  );
-  final match = regex.firstMatch(errors);
-  if (match != null) {
-    final increment = match.group(1);
-    final currentPriceVal = match.group(2);
-    localErrors =
-        'يجب أن تكون المزايدة أعلى بـ $increment على الأقل من السعر الحالي ($currentPriceVal).';
-  } else if (errors.toLowerCase().contains('insufficient balance') ||
-      errors.toLowerCase().contains('not enough') ||
-      errors.toLowerCase().contains('balance')) {
-    localErrors = 'رصيد المحفظة غير كافٍ.';
-  } else if (errors.toLowerCase().contains('own auction') ||
-      errors.toLowerCase().contains('yourself')) {
-    localErrors = 'لا يمكنك المزايدة على المزاد الخاص بك.';
-  } else if (errors.toLowerCase().contains('ended') ||
-      errors.toLowerCase().contains('finished')) {
-    localErrors = 'لقد انتهى هذا المزاد بالفعل.';
-  }
-
-  return '$localMessage\n$localErrors';
 }

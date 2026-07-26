@@ -5,7 +5,7 @@ import 'package:taskora/features/auctions/data/models/get_all_auctions_response_
 part 'favorites_state.freezed.dart';
 
 @freezed
-class FavoritesState with _$FavoritesState {
+sealed class FavoritesState with _$FavoritesState {
   const factory FavoritesState.initial() = _Initial;
   const factory FavoritesState.loading() = _Loading;
   const factory FavoritesState.success({

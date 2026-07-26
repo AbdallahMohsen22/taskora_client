@@ -4,7 +4,7 @@ import 'package:taskora/features/packages/data/models/subscripe_packages_respons
 part 'subscription_state.freezed.dart';
 
 @freezed
-class SubscriptionState with _$SubscriptionState {
+sealed class SubscriptionState with _$SubscriptionState {
   const factory SubscriptionState.initial() = _Initial;
   const factory SubscriptionState.loading() = _Loading;
   const factory SubscriptionState.success({

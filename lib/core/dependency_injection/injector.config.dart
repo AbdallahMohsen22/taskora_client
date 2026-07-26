@@ -1,4 +1,5 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
+// dart format width=80
 
 // **************************************************************************
 // InjectableConfigGenerator
@@ -172,11 +173,7 @@ extension GetItInjectableX on _i174.GetIt {
     String? environment,
     _i526.EnvironmentFilter? environmentFilter,
   }) async {
-    final gh = _i526.GetItHelper(
-      this,
-      environment,
-      environmentFilter,
-    );
+    final gh = _i526.GetItHelper(this, environment, environmentFilter);
     final appModule = _$AppModule();
     gh.factory<_i532.LocationListCubit>(() => appModule.locationListCubit);
     gh.factory<_i110.AddLocationCubit>(() => appModule.addLocationCubit);
@@ -218,18 +215,15 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i300.PostReviewCubit>(() => appModule.postReviewCubit);
     gh.factory<_i247.SearchCubit>(() => appModule.searchCubit);
     gh.factory<_i507.ChargeWalletCubit>(() => appModule.chargeWalletCubit);
-    await gh.factoryAsync<_i361.Dio>(
-      () => appModule.dio,
-      preResolve: true,
-    );
+    await gh.factoryAsync<_i361.Dio>(() => appModule.dio, preResolve: true);
     await gh.factoryAsync<_i460.SharedPreferences>(
       () => appModule.prefs,
       preResolve: true,
     );
     gh.factory<_i467.AppCubit>(() => appModule.getAppCubit());
-    gh.factory<_i12.SendGiftService>(() => _i12.SendGiftService());
     gh.factory<_i728.ChatCubit>(() => _i728.ChatCubit());
     gh.factory<_i433.MyChatsListCubit>(() => _i433.MyChatsListCubit());
+    gh.factory<_i12.SendGiftService>(() => _i12.SendGiftService());
     gh.lazySingleton<_i136.LocationUpdateRepository>(
       () => appModule.locationUpdateRepository,
     );
@@ -269,12 +263,6 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i848.ApiClient>(
       () => appModule.getApiClient(gh<_i361.Dio>()),
     );
-    gh.factory<_i438.ProfileRepository>(
-      () => appModule.getProfileRepository(
-        gh<_i848.ApiClient>(),
-        gh<_i361.Dio>(),
-      ),
-    );
     gh.factory<_i591.AdvertisementsRepository>(
       () => appModule.getAdvertisementsRepository(gh<_i848.ApiClient>()),
     );
@@ -299,6 +287,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i224.VerifyAccountRepository>(
       () => _i224.VerifyAccountRepository(gh<_i848.ApiClient>()),
     );
+    gh.factory<_i1046.ChatRepository>(
+      () => _i1046.ChatRepository(gh<_i848.ApiClient>()),
+    );
     gh.factory<_i392.GiftCardsRepository>(
       () => _i392.GiftCardsRepository(gh<_i848.ApiClient>()),
     );
@@ -311,14 +302,17 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i104.SlidersRepository>(
       () => _i104.SlidersRepository(gh<_i848.ApiClient>()),
     );
-    gh.factory<_i1046.ChatRepository>(
-      () => _i1046.ChatRepository(gh<_i848.ApiClient>()),
-    );
     gh.factory<_i188.GiftCardsService>(
       () => _i188.GiftCardsService(gh<_i392.GiftCardsRepository>()),
     );
     gh.factory<_i780.FcmTokenCubit>(
       () => _i780.FcmTokenCubit(gh<_i613.FcmTokenRepository>()),
+    );
+    gh.factory<_i438.ProfileRepository>(
+      () => appModule.getProfileRepository(
+        gh<_i848.ApiClient>(),
+        gh<_i361.Dio>(),
+      ),
     );
     gh.factory<_i791.GiftCardsCubit>(
       () => _i791.GiftCardsCubit(gh<_i188.GiftCardsService>()),

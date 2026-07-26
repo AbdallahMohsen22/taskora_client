@@ -7,22 +7,22 @@ part of 'get_sent_gifts_response_model.dart';
 // **************************************************************************
 
 GetSentGiftsResponseModel _$GetSentGiftsResponseModelFromJson(
-        Map<String, dynamic> json) =>
-    GetSentGiftsResponseModel(
-      success: json['success'] as bool?,
-      message: json['message'] as String?,
-      data: json['data'] == null
-          ? null
-          : SentGiftsData.fromJson(json['data'] as Map<String, dynamic>),
-    );
+  Map<String, dynamic> json,
+) => GetSentGiftsResponseModel(
+  success: json['success'] as bool?,
+  message: json['message'] as String?,
+  data: json['data'] == null
+      ? null
+      : SentGiftsData.fromJson(json['data'] as Map<String, dynamic>),
+);
 
 Map<String, dynamic> _$GetSentGiftsResponseModelToJson(
-        GetSentGiftsResponseModel instance) =>
-    <String, dynamic>{
-      'success': instance.success,
-      'message': instance.message,
-      'data': instance.data,
-    };
+  GetSentGiftsResponseModel instance,
+) => <String, dynamic>{
+  'success': instance.success,
+  'message': instance.message,
+  'data': instance.data,
+};
 
 SentGiftsData _$SentGiftsDataFromJson(Map<String, dynamic> json) =>
     SentGiftsData(
@@ -63,19 +63,19 @@ Map<String, dynamic> _$SentGiftsDataToJson(SentGiftsData instance) =>
     };
 
 SentGiftItem _$SentGiftItemFromJson(Map<String, dynamic> json) => SentGiftItem(
-      id: (json['id'] as num?)?.toInt(),
-      firstName: json['first_name'] as String?,
-      lastName: json['last_name'] as String?,
-      phone: json['phone'] as String?,
-      amount: json['amount'] as String?,
-      cardId: (json['card_id'] as num?)?.toInt(),
-      senderId: (json['sender_id'] as num?)?.toInt(),
-      createdAt: json['created_at'] as String?,
-      updatedAt: json['updated_at'] as String?,
-      card: json['card'] == null
-          ? null
-          : GiftCard.fromJson(json['card'] as Map<String, dynamic>),
-    );
+  id: (json['id'] as num?)?.toInt(),
+  firstName: json['first_name'] as String?,
+  lastName: json['last_name'] as String?,
+  phone: json['phone'] as String?,
+  amount: json['amount'] as String?,
+  cardId: (json['card_id'] as num?)?.toInt(),
+  senderId: (json['sender_id'] as num?)?.toInt(),
+  createdAt: json['created_at'] as String?,
+  updatedAt: json['updated_at'] as String?,
+  card: json['card'] == null
+      ? null
+      : GiftCard.fromJson(json['card'] as Map<String, dynamic>),
+);
 
 Map<String, dynamic> _$SentGiftItemToJson(SentGiftItem instance) =>
     <String, dynamic>{
@@ -92,20 +92,20 @@ Map<String, dynamic> _$SentGiftItemToJson(SentGiftItem instance) =>
     };
 
 GiftCard _$GiftCardFromJson(Map<String, dynamic> json) => GiftCard(
-      id: (json['id'] as num?)?.toInt(),
-      image: json['image'] as String?,
-      title: json['title'] as String?,
-      createdAt: json['created_at'] as String?,
-      updatedAt: json['updated_at'] as String?,
-    );
+  id: (json['id'] as num?)?.toInt(),
+  image: json['image'] as String?,
+  title: json['title'] as String?,
+  createdAt: json['created_at'] as String?,
+  updatedAt: json['updated_at'] as String?,
+);
 
 Map<String, dynamic> _$GiftCardToJson(GiftCard instance) => <String, dynamic>{
-      'id': instance.id,
-      'image': instance.image,
-      'title': instance.title,
-      'created_at': instance.createdAt,
-      'updated_at': instance.updatedAt,
-    };
+  'id': instance.id,
+  'image': instance.image,
+  'title': instance.title,
+  'created_at': instance.createdAt,
+  'updated_at': instance.updatedAt,
+};
 
 PaginationLink _$PaginationLinkFromJson(Map<String, dynamic> json) =>
     PaginationLink(

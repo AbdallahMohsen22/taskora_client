@@ -13,7 +13,4 @@ ReviewRequestBody _$ReviewRequestBodyFromJson(Map<String, dynamic> json) =>
     );
 
 Map<String, dynamic> _$ReviewRequestBodyToJson(ReviewRequestBody instance) =>
-    <String, dynamic>{
-      'rating': instance.rating,
-      'review': instance.review,
-    };
+    <String, dynamic>{'rating': instance.rating, 'review': instance.review};

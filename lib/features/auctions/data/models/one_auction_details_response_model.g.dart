@@ -7,20 +7,20 @@ part of 'one_auction_details_response_model.dart';
 // **************************************************************************
 
 OneAuctionDetailsResponseModel _$OneAuctionDetailsResponseModelFromJson(
-        Map<String, dynamic> json) =>
-    OneAuctionDetailsResponseModel(
-      success: json['success'] as bool,
-      message: json['message'] as String,
-      data: AuctionDetailsData.fromJson(json['data'] as Map<String, dynamic>),
-    );
+  Map<String, dynamic> json,
+) => OneAuctionDetailsResponseModel(
+  success: json['success'] as bool,
+  message: json['message'] as String,
+  data: AuctionDetailsData.fromJson(json['data'] as Map<String, dynamic>),
+);
 
 Map<String, dynamic> _$OneAuctionDetailsResponseModelToJson(
-        OneAuctionDetailsResponseModel instance) =>
-    <String, dynamic>{
-      'success': instance.success,
-      'message': instance.message,
-      'data': instance.data.toJson(),
-    };
+  OneAuctionDetailsResponseModel instance,
+) => <String, dynamic>{
+  'success': instance.success,
+  'message': instance.message,
+  'data': instance.data.toJson(),
+};
 
 AuctionDetailsData _$AuctionDetailsDataFromJson(Map<String, dynamic> json) =>
     AuctionDetailsData(
@@ -95,29 +95,25 @@ LocationModel _$LocationModelFromJson(Map<String, dynamic> json) =>
     );
 
 Map<String, dynamic> _$LocationModelToJson(LocationModel instance) =>
-    <String, dynamic>{
-      'lat': instance.lat,
-      'long': instance.longValue,
-    };
+    <String, dynamic>{'lat': instance.lat, 'long': instance.longValue};
 
 AuctionModel _$AuctionModelFromJson(Map<String, dynamic> json) => AuctionModel(
-      id: (json['id'] as num).toInt(),
-      productId: (json['product_id'] as num?)?.toInt(),
-      winnerId: (json['winner_id'] as num?)?.toInt(),
-      date: json['date'] as String,
-      startTime: json['start_time'] as String,
-      endTime: json['end_time'] as String,
-      endDate: json['end_date'] as String?,
-      currentPrice: json['current_price'] as String?,
-      minimumIncrease: (json['minimum_increase'] as num?)?.toInt(),
-      autoStartAfterEnd: (json['auto_start_after_end'] as num?)?.toInt(),
-      createdAt: json['created_at'] as String?,
-      updatedAt: json['updated_at'] as String?,
-      userProductReceived: (json['user_product_received'] as num?)?.toInt(),
-      merchantProductReceived:
-          (json['merchant_product_received'] as num?)?.toInt(),
-      winner: json['winner'],
-    );
+  id: (json['id'] as num).toInt(),
+  productId: (json['product_id'] as num?)?.toInt(),
+  winnerId: (json['winner_id'] as num?)?.toInt(),
+  date: json['date'] as String,
+  startTime: json['start_time'] as String,
+  endTime: json['end_time'] as String,
+  endDate: json['end_date'] as String?,
+  currentPrice: json['current_price'] as String?,
+  minimumIncrease: (json['minimum_increase'] as num?)?.toInt(),
+  autoStartAfterEnd: (json['auto_start_after_end'] as num?)?.toInt(),
+  createdAt: json['created_at'] as String?,
+  updatedAt: json['updated_at'] as String?,
+  userProductReceived: (json['user_product_received'] as num?)?.toInt(),
+  merchantProductReceived: (json['merchant_product_received'] as num?)?.toInt(),
+  winner: json['winner'],
+);
 
 Map<String, dynamic> _$AuctionModelToJson(AuctionModel instance) =>
     <String, dynamic>{
@@ -139,11 +135,11 @@ Map<String, dynamic> _$AuctionModelToJson(AuctionModel instance) =>
     };
 
 ImageModel _$ImageModelFromJson(Map<String, dynamic> json) => ImageModel(
-      id: (json['id'] as num).toInt(),
-      path: json['path'] as String,
-      imageableType: json['imageable_type'] as String,
-      imageableId: (json['imageable_id'] as num).toInt(),
-    );
+  id: (json['id'] as num).toInt(),
+  path: json['path'] as String,
+  imageableType: json['imageable_type'] as String,
+  imageableId: (json['imageable_id'] as num).toInt(),
+);
 
 Map<String, dynamic> _$ImageModelToJson(ImageModel instance) =>
     <String, dynamic>{
@@ -168,18 +164,18 @@ Map<String, dynamic> _$CategoryModelToJson(CategoryModel instance) =>
     };
 
 UserModel _$UserModelFromJson(Map<String, dynamic> json) => UserModel(
-      id: (json['id'] as num).toInt(),
-      firstName: json['first_name'] as String,
-      lastName: json['last_name'] as String,
-      phone: json['phone'] as String,
-    );
+  id: (json['id'] as num).toInt(),
+  firstName: json['first_name'] as String,
+  lastName: json['last_name'] as String,
+  phone: json['phone'] as String,
+);
 
 Map<String, dynamic> _$UserModelToJson(UserModel instance) => <String, dynamic>{
-      'id': instance.id,
-      'first_name': instance.firstName,
-      'last_name': instance.lastName,
-      'phone': instance.phone,
-    };
+  'id': instance.id,
+  'first_name': instance.firstName,
+  'last_name': instance.lastName,
+  'phone': instance.phone,
+};
 
 AuctionReviewModel _$AuctionReviewModelFromJson(Map<String, dynamic> json) =>
     AuctionReviewModel(
@@ -206,7 +202,7 @@ Map<String, dynamic> _$AuctionReviewModelToJson(AuctionReviewModel instance) =>
       'product_id': instance.productId,
       'created_at': instance.createdAt,
       'updated_at': instance.updatedAt,
-      'user': instance.user?.toJson(),
+      'user': instance.user,
     };
 
 ReviewUserModel _$ReviewUserModelFromJson(Map<String, dynamic> json) =>
@@ -226,13 +222,13 @@ Map<String, dynamic> _$ReviewUserModelToJson(ReviewUserModel instance) =>
     };
 
 CommentModel _$CommentModelFromJson(Map<String, dynamic> json) => CommentModel(
-      id: (json['id'] as num).toInt(),
-      comment: json['comment'] as String,
-      productId: (json['product_id'] as num).toInt(),
-      userId: (json['user_id'] as num).toInt(),
-      createdAt: json['created_at'] as String,
-      updatedAt: json['updated_at'] as String,
-    );
+  id: (json['id'] as num).toInt(),
+  comment: json['comment'] as String,
+  productId: (json['product_id'] as num).toInt(),
+  userId: (json['user_id'] as num).toInt(),
+  createdAt: json['created_at'] as String,
+  updatedAt: json['updated_at'] as String,
+);
 
 Map<String, dynamic> _$CommentModelToJson(CommentModel instance) =>
     <String, dynamic>{

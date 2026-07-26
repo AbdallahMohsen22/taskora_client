@@ -4,7 +4,7 @@ import 'package:taskora/features/ads/data/models/one_advertisement_details_respo
 part 'ad_details_state.freezed.dart';
 
 @freezed
-class AdDetailsState with _$AdDetailsState {
+sealed class AdDetailsState with _$AdDetailsState {
   const factory AdDetailsState.initial() = _Initial;
   const factory AdDetailsState.loading() = _Loading;
   const factory AdDetailsState.success({

@@ -7,38 +7,39 @@ part of 'services_details_response_model.dart';
 // **************************************************************************
 
 ServicesDetailsResponseModel _$ServicesDetailsResponseModelFromJson(
-        Map<String, dynamic> json) =>
-    ServicesDetailsResponseModel(
-      success: json['success'] as bool?,
-      message: json['message'] as String?,
-      data: json['data'] == null
-          ? null
-          : ServicesDetailsData.fromJson(json['data'] as Map<String, dynamic>),
-    );
+  Map<String, dynamic> json,
+) => ServicesDetailsResponseModel(
+  success: json['success'] as bool?,
+  message: json['message'] as String?,
+  data: json['data'] == null
+      ? null
+      : ServicesDetailsData.fromJson(json['data'] as Map<String, dynamic>),
+);
 
 Map<String, dynamic> _$ServicesDetailsResponseModelToJson(
-        ServicesDetailsResponseModel instance) =>
-    <String, dynamic>{
-      'success': instance.success,
-      'message': instance.message,
-      'data': instance.data?.toJson(),
-    };
+  ServicesDetailsResponseModel instance,
+) => <String, dynamic>{
+  'success': instance.success,
+  'message': instance.message,
+  'data': instance.data?.toJson(),
+};
 
 ServicesDetailsData _$ServicesDetailsDataFromJson(Map<String, dynamic> json) =>
     ServicesDetailsData(
       serviceDetails: json['service_details'] == null
           ? null
           : ServiceDetails.fromJson(
-              json['service_details'] as Map<String, dynamic>),
+              json['service_details'] as Map<String, dynamic>,
+            ),
       nearestBranchId: (json['nearest_branch_id'] as num?)?.toInt(),
     );
 
 Map<String, dynamic> _$ServicesDetailsDataToJson(
-        ServicesDetailsData instance) =>
-    <String, dynamic>{
-      'service_details': instance.serviceDetails?.toJson(),
-      'nearest_branch_id': instance.nearestBranchId,
-    };
+  ServicesDetailsData instance,
+) => <String, dynamic>{
+  'service_details': instance.serviceDetails?.toJson(),
+  'nearest_branch_id': instance.nearestBranchId,
+};
 
 ServiceDetails _$ServiceDetailsFromJson(Map<String, dynamic> json) =>
     ServiceDetails(
@@ -57,10 +58,12 @@ ServiceDetails _$ServiceDetailsFromJson(Map<String, dynamic> json) =>
       additionalPrice: json['additionalPrice'] == null
           ? null
           : AdditionalPrice.fromJson(
-              json['additionalPrice'] as Map<String, dynamic>),
+              json['additionalPrice'] as Map<String, dynamic>,
+            ),
       orderDatailsAttribute: (json['order_datails_attribute'] as List<dynamic>?)
           ?.map(
-              (e) => OrderDetailsAttribute.fromJson(e as Map<String, dynamic>))
+            (e) => OrderDetailsAttribute.fromJson(e as Map<String, dynamic>),
+          )
           .toList(),
     );
 
@@ -79,8 +82,9 @@ Map<String, dynamic> _$ServiceDetailsToJson(ServiceDetails instance) =>
       'updated_at': instance.updatedAt,
       'reviews': instance.reviews,
       'additionalPrice': instance.additionalPrice?.toJson(),
-      'order_datails_attribute':
-          instance.orderDatailsAttribute?.map((e) => e.toJson()).toList(),
+      'order_datails_attribute': instance.orderDatailsAttribute
+          ?.map((e) => e.toJson())
+          .toList(),
     };
 
 AdditionalPrice _$AdditionalPriceFromJson(Map<String, dynamic> json) =>
@@ -108,19 +112,19 @@ Map<String, dynamic> _$AdditionalPriceToJson(AdditionalPrice instance) =>
     };
 
 OrderDetailsAttribute _$OrderDetailsAttributeFromJson(
-        Map<String, dynamic> json) =>
-    OrderDetailsAttribute(
-      id: (json['id'] as num).toInt(),
-      nameAr: json['name_ar'] as String?,
-      nameEn: json['name_en'] as String?,
-      serviceId: (json['service_id'] as num?)?.toInt(),
-    );
+  Map<String, dynamic> json,
+) => OrderDetailsAttribute(
+  id: (json['id'] as num).toInt(),
+  nameAr: json['name_ar'] as String?,
+  nameEn: json['name_en'] as String?,
+  serviceId: (json['service_id'] as num?)?.toInt(),
+);
 
 Map<String, dynamic> _$OrderDetailsAttributeToJson(
-        OrderDetailsAttribute instance) =>
-    <String, dynamic>{
-      'id': instance.id,
-      'name_ar': instance.nameAr,
-      'name_en': instance.nameEn,
-      'service_id': instance.serviceId,
-    };
+  OrderDetailsAttribute instance,
+) => <String, dynamic>{
+  'id': instance.id,
+  'name_ar': instance.nameAr,
+  'name_en': instance.nameEn,
+  'service_id': instance.serviceId,
+};
