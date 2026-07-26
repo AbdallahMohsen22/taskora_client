@@ -38,9 +38,9 @@ class ContactTheAdvertiserSection extends StatelessWidget {
       orElse: () => null,
     );
 
-    if (sellerId != null && currentUserId == sellerId) {
+    /*if (sellerId != null && currentUserId == sellerId) {
       return const SizedBox.shrink();
-    }
+    }*/
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -105,46 +105,49 @@ class ContactTheAdvertiserSection extends StatelessWidget {
               const Spacer(),
               Row(
                 children: [
-                  GestureDetector(
-                    onTap: () {
-                      if (sellerId != null && productId != null) {
-                        final currentUserId = context
-                            .read<UserCubit>()
-                            .state
-                            .maybeWhen(
-                              loaded: (user) => user.id,
-                              orElse: () => null,
+                  if (sellerId != currentUserId) ...[
+                    GestureDetector(
+                      onTap: () {
+                        if (sellerId != null && productId != null) {
+                          final currentUserId = context
+                              .read<UserCubit>()
+                              .state
+                              .maybeWhen(
+                                loaded: (user) => user.id,
+                                orElse: () => null,
+                              );
+                          if (currentUserId == sellerId) {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              const SnackBar(
+                                duration: Duration(seconds: 2),
+                                content: Text("You cannot chat with yourself."),
+                              ),
                             );
-                        if (currentUserId == sellerId) {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(
-                              content: Text("You cannot chat with yourself."),
-                            ),
+                            return;
+                          }
+                          Navigator.pushNamed(
+                            context,
+                            Routes.privateChat,
+                            arguments: {
+                              'receiverId': sellerId,
+                              'productId': productId,
+                              'partnerName': sellerName,
+                              'partnerAvatar': sellerAvatar,
+                            },
                           );
-                          return;
                         }
-                        Navigator.pushNamed(
-                          context,
-                          Routes.privateChat,
-                          arguments: {
-                            'receiverId': sellerId,
-                            'productId': productId,
-                            'partnerName': sellerName,
-                            'partnerAvatar': sellerAvatar,
-                          },
-                        );
-                      }
-                    },
-                    child: SvgPicture.asset(
-                      Assets.svgsComment,
-                      colorFilter: ColorFilter.mode(
-                        (sellerId != null && productId != null)
-                            ? AppColors.primaryBlue
-                            : AppColors.grey.shade400,
-                        BlendMode.srcIn,
+                      },
+                      child: SvgPicture.asset(
+                        Assets.svgsComment,
+                        colorFilter: ColorFilter.mode(
+                          (sellerId != null && productId != null)
+                              ? AppColors.primaryBlue
+                              : AppColors.grey.shade400,
+                          BlendMode.srcIn,
+                        ),
                       ),
                     ),
-                  ),
+                  ],
                   wGap10,
                   GestureDetector(
                     onTap: phoneNumber != null && phoneNumber!.isNotEmpty
