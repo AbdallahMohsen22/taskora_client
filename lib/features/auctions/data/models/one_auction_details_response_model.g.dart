@@ -112,7 +112,9 @@ AuctionModel _$AuctionModelFromJson(Map<String, dynamic> json) => AuctionModel(
   updatedAt: json['updated_at'] as String?,
   userProductReceived: (json['user_product_received'] as num?)?.toInt(),
   merchantProductReceived: (json['merchant_product_received'] as num?)?.toInt(),
-  winner: json['winner'],
+  winner: json['winner'] == null
+      ? null
+      : AuctionWinnerModel.fromJson(json['winner'] as Map<String, dynamic>),
 );
 
 Map<String, dynamic> _$AuctionModelToJson(AuctionModel instance) =>
@@ -132,6 +134,22 @@ Map<String, dynamic> _$AuctionModelToJson(AuctionModel instance) =>
       'created_at': instance.createdAt,
       'updated_at': instance.updatedAt,
       'winner': instance.winner,
+    };
+
+AuctionWinnerModel _$AuctionWinnerModelFromJson(Map<String, dynamic> json) =>
+    AuctionWinnerModel(
+      id: (json['id'] as num?)?.toInt(),
+      firstName: json['first_name'] as String?,
+      lastName: json['last_name'] as String?,
+      name: json['name'] as String?,
+    );
+
+Map<String, dynamic> _$AuctionWinnerModelToJson(AuctionWinnerModel instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'first_name': instance.firstName,
+      'last_name': instance.lastName,
+      'name': instance.name,
     };
 
 ImageModel _$ImageModelFromJson(Map<String, dynamic> json) => ImageModel(

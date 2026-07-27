@@ -169,6 +169,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "aromaticScent": MessageLookupByLibrary.simpleMessage("رائحة عطرية"),
     "auction": MessageLookupByLibrary.simpleMessage("مزاد"),
+    "auction_already_purchased": MessageLookupByLibrary.simpleMessage(
+      "تم شراء هذا المزاد بالفعل",
+    ),
     "auction_description": MessageLookupByLibrary.simpleMessage("وصف المزاد"),
     "auction_details": MessageLookupByLibrary.simpleMessage("تفاصيل المزاد"),
     "auction_duration": MessageLookupByLibrary.simpleMessage("مدة المزاد"),
@@ -181,7 +184,11 @@ class MessageLookup extends MessageLookupByLibrary {
     "auction_ends": MessageLookupByLibrary.simpleMessage("ينتهي المزاد:"),
     "auction_images": MessageLookupByLibrary.simpleMessage("صور المزاد"),
     "auction_number": MessageLookupByLibrary.simpleMessage("رقم المزاد"),
+    "auction_purchased_successfully": MessageLookupByLibrary.simpleMessage(
+      "تم شراء المزاد بنجاح",
+    ),
     "auction_purpose": MessageLookupByLibrary.simpleMessage("غرض المزاد"),
+    "auction_sold": MessageLookupByLibrary.simpleMessage("تم البيع"),
     "auction_start_date": MessageLookupByLibrary.simpleMessage(
       "تاريخ بدء المزاد",
     ),
@@ -507,6 +514,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "feedback": MessageLookupByLibrary.simpleMessage("تعليق"),
     "female": MessageLookupByLibrary.simpleMessage("انثى"),
     "filter": MessageLookupByLibrary.simpleMessage("فلترة"),
+    "final_price": MessageLookupByLibrary.simpleMessage("السعر النهائي"),
     "finalizePayment": MessageLookupByLibrary.simpleMessage("إتمام الدفع"),
     "finished": MessageLookupByLibrary.simpleMessage("انتهى"),
     "firstName": MessageLookupByLibrary.simpleMessage("الاسم الأول"),
@@ -887,6 +895,10 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "publish": MessageLookupByLibrary.simpleMessage("نشر"),
     "punctuality": MessageLookupByLibrary.simpleMessage("اللتزام بالموعد"),
+    "purchase_failed": MessageLookupByLibrary.simpleMessage(
+      "فشلت عملية الشراء",
+    ),
+    "purchased_by": MessageLookupByLibrary.simpleMessage("تم الشراء بواسطة"),
     "purpose_buy": MessageLookupByLibrary.simpleMessage("شراء"),
     "purpose_charity": MessageLookupByLibrary.simpleMessage("هبة خيرية"),
     "purpose_exchange": MessageLookupByLibrary.simpleMessage("تبادل"),

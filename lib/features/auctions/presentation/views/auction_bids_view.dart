@@ -80,7 +80,8 @@ class _AuctionBidsViewState extends State<AuctionBidsView> {
                 // Determine minimum required amount
                 double highestBid = 0;
                 for (final bid in bids) {
-                  final bidAmount = double.tryParse(bid.bids_amount ?? '0') ?? 0;
+                  final bidAmount =
+                      double.tryParse(bid.bids_amount ?? '0') ?? 0;
                   if (bidAmount > highestBid) {
                     highestBid = bidAmount;
                   }
@@ -106,11 +107,13 @@ class _AuctionBidsViewState extends State<AuctionBidsView> {
                                 final bid = bids[index];
                                 final name = bid.user != null
                                     ? '${bid.user!.first_name} ${bid.user!.last_name}'
-                                        .trim()
+                                          .trim()
                                     : 'مستخدم';
                                 final dateText = bid.created_at != null
                                     ? DateFormat('yyyy-MM-dd HH:mm').format(
-                                        DateTime.parse(bid.created_at!).toLocal(),
+                                        DateTime.parse(
+                                          bid.created_at!,
+                                        ).toLocal(),
                                       )
                                     : '';
                                 final amount = bid.bids_amount?.trim();
@@ -141,9 +144,9 @@ class _AuctionBidsViewState extends State<AuctionBidsView> {
                                             name,
                                             style: CustomTextStyle.kTextStyleF14
                                                 .copyWith(
-                                              fontWeight: FontWeight.bold,
-                                              color: AppColors.black,
-                                            ),
+                                                  fontWeight: FontWeight.bold,
+                                                  color: AppColors.black,
+                                                ),
                                           ),
                                           if (dateText.isNotEmpty) ...[
                                             SizedBox(height: 4.h),
@@ -152,19 +155,19 @@ class _AuctionBidsViewState extends State<AuctionBidsView> {
                                               style: CustomTextStyle
                                                   .kTextStyleF10
                                                   .copyWith(
-                                                color: AppColors.grey,
-                                              ),
+                                                    color: AppColors.grey,
+                                                  ),
                                             ),
-                                          ]
+                                          ],
                                         ],
                                       ),
                                       Text(
                                         amountText,
                                         style: CustomTextStyle.kTextStyleF14
                                             .copyWith(
-                                          fontWeight: FontWeight.bold,
-                                          color: AppColors.primaryBlue,
-                                        ),
+                                              fontWeight: FontWeight.bold,
+                                              color: AppColors.primaryBlue,
+                                            ),
                                       ),
                                     ],
                                   ),
@@ -184,7 +187,10 @@ class _AuctionBidsViewState extends State<AuctionBidsView> {
   }
 
   Widget _buildInputBar(
-      BuildContext context, double highestBid, bool isPlacingBid) {
+    BuildContext context,
+    double highestBid,
+    bool isPlacingBid,
+  ) {
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
       decoration: BoxDecoration(
@@ -212,8 +218,10 @@ class _AuctionBidsViewState extends State<AuctionBidsView> {
                     borderRadius: BorderRadius.circular(12.r),
                     borderSide: BorderSide(color: AppColors.grey.shade300),
                   ),
-                  contentPadding:
-                      EdgeInsets.symmetric(horizontal: 16.w, vertical: 10.h),
+                  contentPadding: EdgeInsets.symmetric(
+                    horizontal: 16.w,
+                    vertical: 10.h,
+                  ),
                   suffixText: 'ريال',
                 ),
                 validator: (value) {

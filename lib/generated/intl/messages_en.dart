@@ -179,6 +179,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "aromaticScent": MessageLookupByLibrary.simpleMessage("Aromatic scent"),
     "auction": MessageLookupByLibrary.simpleMessage("Auction"),
+    "auction_already_purchased": MessageLookupByLibrary.simpleMessage(
+      "This auction has already been purchased",
+    ),
     "auction_description": MessageLookupByLibrary.simpleMessage(
       "Auction description",
     ),
@@ -195,7 +198,11 @@ class MessageLookup extends MessageLookupByLibrary {
     "auction_ends": MessageLookupByLibrary.simpleMessage("Auction ends:"),
     "auction_images": MessageLookupByLibrary.simpleMessage("Auction Images"),
     "auction_number": MessageLookupByLibrary.simpleMessage("Auction Number"),
+    "auction_purchased_successfully": MessageLookupByLibrary.simpleMessage(
+      "Auction purchased successfully",
+    ),
     "auction_purpose": MessageLookupByLibrary.simpleMessage("Auction Purpose"),
+    "auction_sold": MessageLookupByLibrary.simpleMessage("Sold"),
     "auction_start_date": MessageLookupByLibrary.simpleMessage(
       "Auction Start Date",
     ),
@@ -543,6 +550,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "feedback": MessageLookupByLibrary.simpleMessage("Feedback"),
     "female": MessageLookupByLibrary.simpleMessage("Female"),
     "filter": MessageLookupByLibrary.simpleMessage("Filter"),
+    "final_price": MessageLookupByLibrary.simpleMessage("Final price"),
     "finalizePayment": MessageLookupByLibrary.simpleMessage("Finalize Payment"),
     "finished": MessageLookupByLibrary.simpleMessage("Finished"),
     "firstName": MessageLookupByLibrary.simpleMessage("First Name"),
@@ -943,6 +951,8 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "publish": MessageLookupByLibrary.simpleMessage("Publish"),
     "punctuality": MessageLookupByLibrary.simpleMessage("Punctuality"),
+    "purchase_failed": MessageLookupByLibrary.simpleMessage("Purchase failed"),
+    "purchased_by": MessageLookupByLibrary.simpleMessage("Purchased by"),
     "purpose_buy": MessageLookupByLibrary.simpleMessage("Buy"),
     "purpose_charity": MessageLookupByLibrary.simpleMessage("Charity"),
     "purpose_exchange": MessageLookupByLibrary.simpleMessage("Exchange"),

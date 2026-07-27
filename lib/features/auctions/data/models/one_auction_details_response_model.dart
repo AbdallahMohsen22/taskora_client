@@ -254,9 +254,45 @@ class AuctionModel {
   @JsonKey(name: 'updated_at')
   final String? updatedAt;
 
-  final dynamic winner;
+  /// Populated once the auction has been bought via "buy now" or awarded at
+  /// the end. A non-null [winnerId] is what marks the auction as sold.
+  final AuctionWinnerModel? winner;
 
   Map<String, dynamic> toJson() => _$AuctionModelToJson(this);
+}
+
+@JsonSerializable()
+class AuctionWinnerModel {
+  AuctionWinnerModel({
+    this.id,
+    this.firstName,
+    this.lastName,
+    this.name,
+  });
+
+  factory AuctionWinnerModel.fromJson(Map<String, dynamic> json) =>
+      _$AuctionWinnerModelFromJson(json);
+
+  final int? id;
+
+  @JsonKey(name: 'first_name')
+  final String? firstName;
+
+  @JsonKey(name: 'last_name')
+  final String? lastName;
+
+  /// The API sends a pre-joined `name`; fall back to the parts when absent.
+  final String? name;
+
+  String get displayName {
+    final joined = name?.trim() ?? '';
+    if (joined.isNotEmpty) return joined;
+    final parts = [firstName?.trim() ?? '', lastName?.trim() ?? ''];
+    final full = parts.where((v) => v.isNotEmpty).join(' ');
+    return full.isEmpty ? '—' : full;
+  }
+
+  Map<String, dynamic> toJson() => _$AuctionWinnerModelToJson(this);
 }
 
 @JsonSerializable()

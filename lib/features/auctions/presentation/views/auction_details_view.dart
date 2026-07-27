@@ -218,6 +218,15 @@ class _AuctionDetailsViewState extends State<AuctionDetailsView> {
                     );
                     final minimumIncrease =
                         auctionDetails.auction.minimumIncrease;
+                    // A non-null winner_id means the auction was bought via
+                    // "buy now" or already awarded. It can happen well before
+                    // end_date, so it must be checked independently of the
+                    // countdown — otherwise the buy/bid actions stay live and
+                    // the server rejects them with 409.
+                    final isPurchased = auctionDetails.auction.winnerId != null;
+                    final winnerName =
+                        auctionDetails.auction.winner?.displayName ??
+                        highestBidderName;
 
                     final currentUserId = context
                         .watch<UserCubit>()
@@ -293,63 +302,69 @@ class _AuctionDetailsViewState extends State<AuctionDetailsView> {
                               status: computedStatus,
                               highestBidderName: highestBidderName,
                               currentUserId: currentUserId,
+                              isPurchased: isPurchased,
+                              winnerName: winnerName,
                             ),
                             //if (auctionDetails.userId != currentUserId) ...[
-                            hGap15,
-                            Row(
-                              children: [
-                                Expanded(
-                                  child: ElevatedButton(
-                                    onPressed: () => _showAutoIncrementDialog(
-                                      context,
-                                      auctionDetails,
-                                    ),
-                                    child: Text(
-                                      context.tr.auto_increment,
-                                    ),
-                                  ),
-                                ),
-                                SizedBox(width: 12.w),
-                                Expanded(
-                                  child: ElevatedButton(
-                                    onPressed: () {
-                                      Navigator.pushNamed(
+                            // Once the auction is sold, bidding and
+                            // auto-increment can only ever return 409.
+                            if (!isPurchased) ...[
+                              hGap15,
+                              Row(
+                                children: [
+                                  Expanded(
+                                    child: ElevatedButton(
+                                      onPressed: () => _showAutoIncrementDialog(
                                         context,
-                                        Routes.auctionBids,
-                                        arguments: auctionDetails.id,
-                                      );
-                                    },
-                                    style: ElevatedButton.styleFrom(
-                                      backgroundColor: AppColors.white,
-                                      foregroundColor: AppColors.primaryBlue,
-                                      shape: RoundedRectangleBorder(
-                                        side: const BorderSide(
-                                          color: AppColors.primaryBlue,
-                                        ),
-                                        borderRadius: BorderRadius.circular(
-                                          8.r,
-                                        ),
+                                        auctionDetails,
                                       ),
-                                      padding: EdgeInsets.symmetric(
-                                        vertical: 12.h,
+                                      child: Text(
+                                        context.tr.auto_increment,
                                       ),
-                                      elevation: 0,
-                                    ),
-                                    child: Text(
-                                      context.tr.bidding,
                                     ),
                                   ),
-                                ),
-                              ],
-                            ),
-                            hGap15,
-                            Center(
-                              child: Text(
-                                "${context.tr.bidding_is_at_a_value_of}: \t$minimumIncrease ر.س",
-                                style: CustomTextStyle.kTextStyleF12,
+                                  SizedBox(width: 12.w),
+                                  Expanded(
+                                    child: ElevatedButton(
+                                      onPressed: () {
+                                        Navigator.pushNamed(
+                                          context,
+                                          Routes.auctionBids,
+                                          arguments: auctionDetails.id,
+                                        );
+                                      },
+                                      style: ElevatedButton.styleFrom(
+                                        backgroundColor: AppColors.white,
+                                        foregroundColor: AppColors.primaryBlue,
+                                        shape: RoundedRectangleBorder(
+                                          side: const BorderSide(
+                                            color: AppColors.primaryBlue,
+                                          ),
+                                          borderRadius: BorderRadius.circular(
+                                            8.r,
+                                          ),
+                                        ),
+                                        padding: EdgeInsets.symmetric(
+                                          vertical: 12.h,
+                                        ),
+                                        elevation: 0,
+                                      ),
+                                      child: Text(
+                                        context.tr.bidding,
+                                      ),
+                                    ),
+                                  ),
+                                ],
                               ),
-                            ),
-                            hGap15,
+                              hGap15,
+                              Center(
+                                child: Text(
+                                  "${context.tr.bidding_is_at_a_value_of}: \t$minimumIncrease ر.س",
+                                  style: CustomTextStyle.kTextStyleF12,
+                                ),
+                              ),
+                              hGap15,
+                            ],
                             //],
                             // ElevatedButton(
                             //   style: ElevatedButton.styleFrom(
@@ -505,12 +520,16 @@ class _AuctionStatusSectionWrapper extends StatefulWidget {
     required this.auctionDetails,
     required this.status,
     required this.highestBidderName,
+    required this.isPurchased,
+    required this.winnerName,
     this.currentUserId,
   });
 
   final AuctionDetailsData auctionDetails;
   final String status;
   final String highestBidderName;
+  final bool isPurchased;
+  final String winnerName;
   final int? currentUserId;
 
   @override
@@ -717,11 +736,13 @@ class _AuctionStatusSectionWrapperState
     final isEnded =
         status == 'منتهى' || status == 'ended' || status == 'finished';
 
-    if (isEnded) {
+    // A sold auction is over regardless of how much time is left on the clock.
+    if (isEnded || widget.isPurchased) {
       return _AuctionEndedSectionFromApi(
         auctionDetails: widget.auctionDetails,
         status: widget.status,
-        highestBidderName: widget.highestBidderName,
+        highestBidderName: widget.winnerName,
+        isPurchased: widget.isPurchased,
         currentUserId: widget.currentUserId,
       );
     } else {
@@ -919,12 +940,14 @@ class _AuctionEndedSectionFromApi extends StatelessWidget {
     required this.auctionDetails,
     required this.status,
     required this.highestBidderName,
+    required this.isPurchased,
     this.currentUserId,
   });
 
   final AuctionDetailsData auctionDetails;
   final String status;
   final String highestBidderName;
+  final bool isPurchased;
   final int? currentUserId;
 
   @override
@@ -952,19 +975,45 @@ class _AuctionEndedSectionFromApi extends StatelessWidget {
               ),
               hGap10,
               Text(
-                highestBidderName,
+                isPurchased
+                    ? "${context.tr.purchased_by}: \t$highestBidderName"
+                    : highestBidderName,
                 style: CustomTextStyle.kTextStyleF14.copyWith(
                   color: AppColors.black,
                 ),
               ),
               hGap10,
               Text(
-                "${auctionDetails.auction.currentPrice} ريال",
+                isPurchased
+                    ? "${context.tr.final_price}: \t${auctionDetails.auction.currentPrice} ريال"
+                    : "${auctionDetails.auction.currentPrice} ريال",
                 style: CustomTextStyle.kTextStyleF14.copyWith(
                   color: AppColors.black,
                   fontWeight: FontWeight.w400,
                 ),
               ),
+              if (isPurchased) ...[
+                hGap10,
+                Row(
+                  children: [
+                    Icon(
+                      Icons.check_circle,
+                      size: 16.sp,
+                      color: AppColors.success,
+                    ),
+                    SizedBox(width: 6.w),
+                    Expanded(
+                      child: Text(
+                        context.tr.auction_already_purchased,
+                        style: CustomTextStyle.kTextStyleF12.copyWith(
+                          color: AppColors.success,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ],
             ],
           ),
         ),
@@ -985,7 +1034,9 @@ class _AuctionEndedSectionFromApi extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      context.localizeAuctionStatus(status),
+                      isPurchased
+                          ? context.tr.auction_sold
+                          : context.localizeAuctionStatus(status),
                       style: CustomTextStyle.kTextStyleF12.copyWith(
                         color: AppColors.black,
                         fontWeight: FontWeight.w700,
@@ -1004,39 +1055,42 @@ class _AuctionEndedSectionFromApi extends StatelessWidget {
               ),
             ),
             //if (auctionDetails.userId != currentUserId) ...[
-            wGap15,
-            Expanded(
-              child: ElevatedButton(
-                onPressed: () async {
-                  final cubit = context.read<AuctionDetailsCubit>();
-                  final response = await cubit.buyNow(auctionDetails.id);
-                  if (context.mounted) {
-                    if (response.success) {
-                      context.defaultSnackBar(
-                        title: context.tr.success,
-                        description: localizeBidMessage(
-                          context,
-                          response.message,
-                          null,
-                        ),
-                        type: ToastificationType.success,
-                      );
-                    } else {
-                      context.defaultSnackBar(
-                        title: context.tr.error,
-                        description: localizeBidMessage(
-                          context,
-                          response.message,
-                          response.errors,
-                        ),
-                        type: ToastificationType.error,
-                      );
+            // Buying an already-sold auction can only return 409.
+            if (!isPurchased) ...[
+              wGap15,
+              Expanded(
+                child: ElevatedButton(
+                  onPressed: () async {
+                    final cubit = context.read<AuctionDetailsCubit>();
+                    final response = await cubit.buyNow(auctionDetails.id);
+                    if (context.mounted) {
+                      if (response.success) {
+                        context.defaultSnackBar(
+                          title: context.tr.success,
+                          description: localizeBidMessage(
+                            context,
+                            response.message,
+                            null,
+                          ),
+                          type: ToastificationType.success,
+                        );
+                      } else {
+                        context.defaultSnackBar(
+                          title: context.tr.error,
+                          description: localizeBidMessage(
+                            context,
+                            response.message,
+                            response.errors,
+                          ),
+                          type: ToastificationType.error,
+                        );
+                      }
                     }
-                  }
-                },
-                child: Text(context.tr.buy_now),
+                  },
+                  child: Text(context.tr.buy_now),
+                ),
               ),
-            ),
+            ],
             //],
           ],
         ),

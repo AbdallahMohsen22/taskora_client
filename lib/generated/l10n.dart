@@ -4949,6 +4949,56 @@ class S {
     return Intl.message('Finished', name: 'finished', desc: '', args: []);
   }
 
+  /// `Sold`
+  String get auction_sold {
+    return Intl.message('Sold', name: 'auction_sold', desc: '', args: []);
+  }
+
+  /// `This auction has already been purchased`
+  String get auction_already_purchased {
+    return Intl.message(
+      'This auction has already been purchased',
+      name: 'auction_already_purchased',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Purchased by`
+  String get purchased_by {
+    return Intl.message(
+      'Purchased by',
+      name: 'purchased_by',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Final price`
+  String get final_price {
+    return Intl.message('Final price', name: 'final_price', desc: '', args: []);
+  }
+
+  /// `Auction purchased successfully`
+  String get auction_purchased_successfully {
+    return Intl.message(
+      'Auction purchased successfully',
+      name: 'auction_purchased_successfully',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Purchase failed`
+  String get purchase_failed {
+    return Intl.message(
+      'Purchase failed',
+      name: 'purchase_failed',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Are you sure you want to exit?`
   String get are_you_sure_you_want_to_exit {
     return Intl.message(

@@ -64,19 +64,24 @@ class _CustomFormFieldState extends State<CustomFormField> {
           onChanged: widget.onChanged,
           obscureText: widget.isPassword,
           obscuringCharacter: "*",
-          keyboardType: isActionField ? TextInputType.multiline : widget.keyboardType,
-          textInputAction: isActionField ? TextInputAction.newline : widget.nextAction,
+          keyboardType: isActionField
+              ? TextInputType.multiline
+              : widget.keyboardType,
+          textInputAction: isActionField
+              ? TextInputAction.newline
+              : widget.nextAction,
           maxLength: widget.maxLength,
           maxLines: isActionField ? null : widget.maxLines,
           expands: isActionField,
           initialValue: widget.initValue,
           inputFormatters: widget.formatters,
           validator: widget.validator,
-          style: CustomTextStyle.kFormFieldTextStyle,
+          style: CustomTextStyle.kTextStyleF16,
           textAlignVertical: isActionField ? TextAlignVertical.center : null,
           decoration: InputDecoration(
             alignLabelWithHint: true,
-            contentPadding: widget.contentPadding ??
+            contentPadding:
+                widget.contentPadding ??
                 (isActionField
                     ? EdgeInsetsDirectional.only(
                         start: 12.w,

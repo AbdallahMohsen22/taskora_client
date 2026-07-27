@@ -109,7 +109,7 @@ class CustomTextStyle {
     fontFamily: UiConstants.mainFontFamily,
     fontSize: Dimensions.f12,
     fontWeight: FontWeight.w400,
-    color: AppColors.secondaryBlack.shade300,
+    color: AppColors.secondaryBlack,
     height: 22 / 12,
   );
 
