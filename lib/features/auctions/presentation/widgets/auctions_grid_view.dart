@@ -10,11 +10,15 @@ class AuctionsGridView extends StatelessWidget {
   const AuctionsGridView({
     required this.tab,
     required this.auctions,
+    this.onAuctionUpdated,
     super.key,
   });
 
   final AuctionTabs tab;
   final List<Product> auctions;
+  // Forwarded to each item so returning from the auction details screen
+  // (e.g. after a buy-now/bid) can trigger the grid to refetch.
+  final VoidCallback? onAuctionUpdated;
 
   List<AuctionModel> _filterAuctions() {
     final auctionModels = auctions
@@ -42,7 +46,10 @@ class AuctionsGridView extends StatelessWidget {
       delegate: SliverChildBuilderDelegate(
         (context, index) {
           final auction = filteredAuctions[index];
-          return AuctionGridItem(auction: auction);
+          return AuctionGridItem(
+            auction: auction,
+            onReturn: onAuctionUpdated,
+          );
         },
         childCount: filteredAuctions.length,
       ),

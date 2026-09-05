@@ -48,6 +48,17 @@ extension ProductToAuctionMapper on Product {
       statusText = status ?? "غير محدد";
     }
 
+    // A non-null winner_id means the auction was bought via "buy now" or
+    // otherwise awarded. That can happen well before end_date/end_time, so
+    // it must override the date-derived status/countdown — otherwise list
+    // and grid cards keep counting down and showing "جارى" for an auction
+    // that is already sold.
+    final isPurchased = auction.winner_id != null;
+    if (isPurchased) {
+      statusText = "منتهى";
+      countdown = Duration.zero;
+    }
+
     // Get highest bidder name
     var highestBidName = "لم يبدأ بعد";
     if (auction_bids != null && auction_bids!.isNotEmpty) {
@@ -157,6 +168,7 @@ extension ProductToAuctionMapper on Product {
       endDateTime: auctionEndDateTime,
       startDateTime: auctionDate,
       originalProduct: this,
+      isPurchased: isPurchased,
     );
   }
 }

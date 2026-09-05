@@ -191,9 +191,9 @@ class _MyChatsViewState extends State<MyChatsView> {
     final isLastMessageMine = lastMessage?.senderId == currentUserId;
 
     return InkWell(
-      onTap: () {
+      onTap: () async {
         if (chat.id == null || otherUser?.id == null) return;
-        Navigator.of(context).pushNamed(
+        await Navigator.of(context).pushNamed(
           Routes.privateChat,
           arguments: {
             'receiverId': otherUser!.id!,
@@ -205,6 +205,12 @@ class _MyChatsViewState extends State<MyChatsView> {
             'existingChatId': chat.id,
           },
         );
+        // Sending a message inside the chat updates that room's last
+        // message/unread count/ordering, so refetch the list on return
+        // instead of leaving this screen showing pre-chat data.
+        if (context.mounted) {
+          context.read<MyChatsListCubit>().refresh();
+        }
       },
       child: Container(
         color: hasUnread

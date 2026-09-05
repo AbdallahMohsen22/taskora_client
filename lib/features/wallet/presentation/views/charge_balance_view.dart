@@ -26,10 +26,29 @@ class _ChargeBalanceViewState extends State<ChargeBalanceView> {
   final TextEditingController _amountController = TextEditingController();
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
   bool _autoValidate = false;
+  late final BalanceCubit _balanceCubit;
+  late final ChargeWalletCubit _chargeWalletCubit;
+
+  @override
+  void initState() {
+    super.initState();
+    _balanceCubit = di<BalanceCubit>();
+    _chargeWalletCubit = di<ChargeWalletCubit>();
+    // Balance is a shared singleton cubit, so a plain getMyBalance() would
+    // skip the network call and show whatever was cached from a previous
+    // screen. Force a refresh so this screen always reflects the current
+    // balance, since it is where the user decides how much to charge.
+    _balanceCubit.getMyBalance(forceRefresh: true);
+  }
 
   @override
   void dispose() {
     _amountController.dispose();
+    // BlocProvider.value does not auto-close the bloc it wraps (unlike
+    // BlocProvider(create: ...)). ChargeWalletCubit is screen-scoped (a
+    // `factory` registration, unlike the app-wide singleton BalanceCubit),
+    // so it must be closed manually here.
+    _chargeWalletCubit.close();
     super.dispose();
   }
 
@@ -37,12 +56,8 @@ class _ChargeBalanceViewState extends State<ChargeBalanceView> {
   Widget build(BuildContext context) {
     return MultiBlocProvider(
       providers: [
-        BlocProvider.value(
-          value: di<BalanceCubit>()..getMyBalance(),
-        ),
-        BlocProvider(
-          create: (_) => di<ChargeWalletCubit>(),
-        ),
+        BlocProvider.value(value: _balanceCubit),
+        BlocProvider.value(value: _chargeWalletCubit),
       ],
       child: BlocListener<ChargeWalletCubit, ChargeWalletState>(
         listener: (context, state) {

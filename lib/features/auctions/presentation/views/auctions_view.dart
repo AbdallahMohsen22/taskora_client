@@ -51,6 +51,14 @@ class _AuctionsViewState extends State<AuctionsView> {
     super.dispose();
   }
 
+  Future<void> _loadAuctions() {
+    return context.read<AuctionsCubit>().loadAuctions(
+      minPrice: minPrice,
+      maxPrice: maxPrice,
+      categoryId: categoryId,
+    );
+  }
+
   bool isLayoutSelected(StoreTabs tab) => selectedLayout == tab;
 
   bool isFilterSelected(AuctionTabs tab) => selectedTab == tab;
@@ -83,11 +91,7 @@ class _AuctionsViewState extends State<AuctionsView> {
               categoryId = catId;
               selectedAuctionStatus = status;
             });
-            context.read<AuctionsCubit>().loadAuctions(
-              minPrice: minPrice,
-              maxPrice: maxPrice,
-              categoryId: categoryId,
-            );
+            _loadAuctions();
           },
         ),
       ),
@@ -99,13 +103,7 @@ class _AuctionsViewState extends State<AuctionsView> {
     return Scaffold(
       body: SafeArea(
         child: RefreshIndicator(
-          onRefresh: () async {
-            await context.read<AuctionsCubit>().loadAuctions(
-              minPrice: minPrice,
-              maxPrice: maxPrice,
-              categoryId: categoryId,
-            );
-          },
+          onRefresh: _loadAuctions,
           child: CustomScrollView(
             slivers: [
               CustomSliverAppBar(
@@ -341,10 +339,12 @@ class _AuctionsViewState extends State<AuctionsView> {
                             ? AuctionsListView(
                                 tab: selectedTab,
                                 auctions: filteredAuctions,
+                                onAuctionUpdated: _loadAuctions,
                               )
                             : AuctionsGridView(
                                 tab: selectedTab,
                                 auctions: filteredAuctions,
+                                onAuctionUpdated: _loadAuctions,
                               );
                       },
                       empty: () => const SliverToBoxAdapter(
@@ -359,13 +359,7 @@ class _AuctionsViewState extends State<AuctionsView> {
                             children: [
                               Text(message),
                               ElevatedButton(
-                                onPressed: () {
-                                  context.read<AuctionsCubit>().loadAuctions(
-                                    minPrice: minPrice,
-                                    maxPrice: maxPrice,
-                                    categoryId: categoryId,
-                                  );
-                                },
+                                onPressed: _loadAuctions,
                                 child: const Text('Retry'),
                               ),
                             ],

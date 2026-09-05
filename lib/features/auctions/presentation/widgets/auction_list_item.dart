@@ -16,9 +16,13 @@ import 'package:taskora/features/favorites/presentation/cubits/favorites_state.d
 import 'package:taskora/generated/assets.dart';
 
 class AuctionListItem extends StatefulWidget {
-  const AuctionListItem({required this.auction, super.key});
+  const AuctionListItem({required this.auction, this.onReturn, super.key});
 
   final AuctionModel auction;
+  // Called after returning from the auction details screen (e.g. a
+  // successful buy-now/bid), so the parent list can refetch and show the
+  // auction's up-to-date status instead of the stale one it was built with.
+  final VoidCallback? onReturn;
 
   @override
   State<AuctionListItem> createState() => _AuctionListItemState();
@@ -41,6 +45,7 @@ class _AuctionListItemState extends State<AuctionListItem> {
   }
 
   bool get _isUpcoming {
+    if (widget.auction.isPurchased) return false;
     final status = widget.auction.status
         .toLowerCase()
         .replaceAll('-', '_')
@@ -60,6 +65,7 @@ class _AuctionListItemState extends State<AuctionListItem> {
   }
 
   Duration _calculateRemainingTime() {
+    if (widget.auction.isPurchased) return Duration.zero;
     final now = DateTime.now();
     if (_isUpcoming) {
       final start = widget.auction.startDateTime ?? widget.auction.date;
@@ -92,7 +98,8 @@ class _AuctionListItemState extends State<AuctionListItem> {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.auction.endDateTime != widget.auction.endDateTime ||
         oldWidget.auction.countdown != widget.auction.countdown ||
-        oldWidget.auction.startDateTime != widget.auction.startDateTime) {
+        oldWidget.auction.startDateTime != widget.auction.startDateTime ||
+        oldWidget.auction.isPurchased != widget.auction.isPurchased) {
       _timer?.cancel();
       _remainingTime = _calculateRemainingTime();
       _startTimer();
@@ -167,6 +174,14 @@ class _AuctionListItemState extends State<AuctionListItem> {
     }
   }
 
+  Future<void> _navigateToDetails() async {
+    await context.pushNamed(
+      Routes.auctionDetails,
+      arguments: widget.auction,
+    );
+    widget.onReturn?.call();
+  }
+
   void _viewLocationOnMap() {
     final loc = widget.auction.originalProduct?.location;
     if (loc == null) return;
@@ -224,12 +239,7 @@ class _AuctionListItemState extends State<AuctionListItem> {
         return Padding(
           padding: EdgeInsets.only(bottom: 16.h),
           child: GestureDetector(
-            onTap: () {
-              context.pushNamed(
-                Routes.auctionDetails,
-                arguments: widget.auction,
-              );
-            },
+            onTap: _navigateToDetails,
             child: Container(
               height: 160.h,
               decoration: BoxDecoration(
@@ -564,12 +574,7 @@ class _AuctionListItemState extends State<AuctionListItem> {
                           ),
                           SizedBox(height: 6.h),
                           GestureDetector(
-                            onTap: () {
-                              context.pushNamed(
-                                Routes.auctionDetails,
-                                arguments: widget.auction,
-                              );
-                            },
+                            onTap: _navigateToDetails,
                             child: Container(
                               height: 26.h,
                               width: double.infinity,

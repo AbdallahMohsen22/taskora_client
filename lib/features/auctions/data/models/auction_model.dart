@@ -22,6 +22,7 @@ class AuctionModel {
     this.originalProduct,
     this.isFollowed = false,
     this.isFavourite = false,
+    this.isPurchased = false,
   });
   final String id;
   final String title;
@@ -40,6 +41,7 @@ class AuctionModel {
   final int bidsCount;
   bool isFollowed;
   bool isFavourite;
+  final bool isPurchased;
   final AuctionTabs type;
 }
 
