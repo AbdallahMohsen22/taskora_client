@@ -54,8 +54,17 @@ android {
     buildTypes {
         getByName("release") {
             signingConfig = signingConfigs.getByName("release")
-            isMinifyEnabled = false
-            isShrinkResources = false
+            // R8/ProGuard shrinking+obfuscation is what produces mapping.txt,
+            // which Gradle embeds into the .aab so Play Console can
+            // deobfuscate crash/ANR stack traces automatically. Without it,
+            // Play Console flags every release with the missing
+            // deobfuscation-file warning.
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro",
+            )
         }
 
         getByName("debug") {
