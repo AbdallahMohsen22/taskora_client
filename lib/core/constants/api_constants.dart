@@ -116,4 +116,7 @@ class ApiConstants {
       "v1/chats/{chat_id}/messages"; // POST - SEND MESSAGE in body (message)
   static const readMessagesChatEndPoint =
       "v1/chats/{chat_id}/read"; // PATCH - READ MESSAGES by chat_id
+
+  /// Notifications
+  static const getAllNotificationsEndPoint = "v1/notifications";
 }

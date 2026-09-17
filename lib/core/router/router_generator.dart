@@ -65,6 +65,8 @@ import 'package:taskora/features/chat/presentation/cubits/chat_cubit.dart';
 import 'package:taskora/features/chat/presentation/cubits/my_chats_list_cubit.dart';
 import 'package:taskora/features/chat/presentation/views/private_chat_view.dart';
 import 'package:taskora/features/chat/presentation/views/my_chats_view.dart';
+import 'package:taskora/features/notifications/presentation/cubits/notifications_cubit.dart';
+import 'package:taskora/features/notifications/presentation/views/notifications_view.dart';
 import 'package:taskora/main_view.dart';
 import 'package:universal_platform/universal_platform.dart';
 
@@ -387,6 +389,16 @@ class AppRouters {
               create: (context) => di<MyChatsListCubit>(),
               child: const MyChatsView(),
             ),
+          ),
+          isIOS,
+          settings,
+        );
+
+      case Routes.notifications:
+        return _buildRoute(
+          BlocProvider(
+            create: (context) => di<NotificationsCubit>(),
+            child: const NotificationsView(),
           ),
           isIOS,
           settings,

@@ -9,6 +9,14 @@
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
 
+    <!-- Android 13+ (API 33) requires this to be both declared here AND granted
+         at runtime (already requested in fcm_service.dart via
+         requestNotificationsPermission()) before any notification, local or
+         FCM-triggered, can be shown. Without it, notifications silently never
+         appear on Android 13+ devices even though FCM delivery succeeds. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+
     <application
         android:label="Taskora"
         android:name="${applicationName}"
@@ -44,6 +52,18 @@
         <meta-data
             android:name="flutterEmbedding"
             android:value="2" />
+
+        <!-- Used by the OS when it shows a push automatically (a payload with
+             a "notification" block, delivered while the app isn't running the
+             custom flutter_local_notifications path) — matches
+             FirebaseConstants.fcmChannelId / the icon fcm_service.dart uses
+             for its own manually-shown notifications. -->
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_channel_id"
+            android:value="my_channel_id" />
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_icon"
+            android:resource="@drawable/ic_notification" />
     </application>
     <!-- Required to query activities that can process text, see:
          https://developer.android.com/training/package-visibility and

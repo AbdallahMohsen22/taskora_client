@@ -64,5 +64,13 @@
 			<key>NSAllowsArbitraryLoads</key>
 			<true/>
 		</dict>
+		<!-- Required for iOS to wake/run the app for a data-only (silent) FCM
+		     push — e.g. one with no visible "alert", just a data payload plus
+		     "content-available": 1. Without this, iOS can drop such pushes
+		     entirely while the app is backgrounded or not running. -->
+		<key>UIBackgroundModes</key>
+		<array>
+			<string>remote-notification</string>
+		</array>
 	</dict>
 </plist>

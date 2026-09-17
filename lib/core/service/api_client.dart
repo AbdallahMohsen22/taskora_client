@@ -46,6 +46,7 @@ import 'package:taskora/features/main/orders/data/models/create_order_request_mo
 import 'package:taskora/features/main/orders/data/models/create_order_response_model.dart';
 import 'package:taskora/features/main/orders/data/models/get_all_orders_response_model.dart';
 import 'package:taskora/features/main/orders/data/order_details_response_model.dart';
+import 'package:taskora/features/notifications/data/models/get_notifications_response_model.dart';
 import 'package:taskora/features/notifications/data/models/update_fcm_token_request_model.dart';
 import 'package:taskora/features/notifications/data/models/update_fcm_token_response_model.dart';
 import 'package:taskora/features/packages/data/models/get_all_packages_response_model.dart';
@@ -372,4 +373,8 @@ abstract class ApiClient {
 
   @GET(ApiConstants.getMyChatsEndPoint)
   Future<GetMyChatsResponseModel> getMyChats();
+
+  /// Notifications
+  @GET(ApiConstants.getAllNotificationsEndPoint)
+  Future<GetNotificationsResponseModel> getAllNotifications();
 }
