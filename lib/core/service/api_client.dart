@@ -23,9 +23,14 @@ import 'package:taskora/features/auth/verify_account/data/models/resend_otp_requ
 import 'package:taskora/features/auth/verify_account/data/models/resend_otp_response_model.dart';
 import 'package:taskora/features/auth/verify_account/data/models/verify_account_request_model.dart';
 import 'package:taskora/features/auth/verify_account/data/models/verify_account_response_model.dart';
+import 'package:taskora/features/booking/data/models/accept_price_request_model.dart';
+import 'package:taskora/features/booking/data/models/accept_price_response_model.dart';
 import 'package:taskora/features/booking/data/models/get_branches_response_model.dart';
+import 'package:taskora/features/booking/data/models/reject_price_request_model.dart';
+import 'package:taskora/features/booking/data/models/reject_price_response_model.dart';
 import 'package:taskora/features/booking/data/models/review_order_request_model.dart';
 import 'package:taskora/features/booking/data/models/review_order_response_model.dart';
+import 'package:taskora/features/booking/data/models/send_complaint_response_model.dart';
 import 'package:taskora/features/comments/data/models/delete_comment_response_model.dart';
 import 'package:taskora/features/comments/data/models/get_comments_response_model.dart';
 import 'package:taskora/features/comments/data/models/post_comment_request_body.dart';
@@ -218,6 +223,27 @@ abstract class ApiClient {
     @Path("orderId") int orderId,
   );
 
+  @POST(ApiConstants.acceptPriceEndPoint)
+  Future<AcceptPriceResponseModel> acceptPrice(
+    @Path('orderId') int orderId,
+    @Body() AcceptPriceRequestModel body,
+  );
+
+  @POST(ApiConstants.rejectPriceEndPoint)
+  Future<RejectPriceResponseModel> rejectPrice(
+    @Path('orderId') int orderId,
+    @Body() RejectPriceRequestModel body,
+  );
+
+  @MultiPart()
+  @POST(ApiConstants.sendOrderComplaintEndPoint)
+  Future<SendComplaintResponseModel> sendOrderComplaint(
+    @Path('orderId') int orderId,
+    @Part() String type,
+    @Part(name: 'complaint_description') String complaintDescription,
+    @Part(name: 'images[]') List<File> images,
+  );
+
   /// Advertisements
   @MultiPart()
   @POST(ApiConstants.createAdvertisementsEndPoint)
@@ -377,4 +403,10 @@ abstract class ApiClient {
   /// Notifications
   @GET(ApiConstants.getAllNotificationsEndPoint)
   Future<GetNotificationsResponseModel> getAllNotifications();
+
+  @GET(ApiConstants.getUnreadNotificationsCountEndPoint)
+  Future<dynamic> getUnreadNotificationsCount();
+
+  @POST(ApiConstants.markAllNotificationsReadEndPoint)
+  Future<dynamic> markAllNotificationsRead();
 }

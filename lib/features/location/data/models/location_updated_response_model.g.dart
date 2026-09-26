@@ -39,7 +39,7 @@ UserData _$UserDataFromJson(Map<String, dynamic> json) => UserData(
   fcmDeviceToken: json['fcm_device_token'] as String?,
   status: (json['status'] as num?)?.toInt(),
   areaId: (json['area_id'] as num?)?.toInt(),
-  balance: json['balance'] as String?,
+  balance: _stringFromJson(json['balance']),
   location: json['location'] == null
       ? null
       : UserLocation.fromJson(json['location'] as Map<String, dynamic>),
@@ -62,7 +62,7 @@ Map<String, dynamic> _$UserDataToJson(UserData instance) => <String, dynamic>{
   'fcm_device_token': instance.fcmDeviceToken,
   'status': instance.status,
   'area_id': instance.areaId,
-  'balance': instance.balance,
+  'balance': _stringToJson(instance.balance),
   'location': instance.location,
   'created_at': instance.createdAt,
   'updated_at': instance.updatedAt,

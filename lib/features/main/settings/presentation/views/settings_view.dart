@@ -293,7 +293,7 @@ class _SettingsViewState extends State<SettingsView>
           builder: (context, state) {
             return CustomScrollView(
               slivers: [
-                CustomSliverAppBar(
+                const CustomSliverAppBar(
                   currentTab: Tabs.settings,
                 ),
                 SliverToBoxAdapter(

@@ -11,6 +11,8 @@ class SendGiftsRequestModel {
     required this.phone,
     required this.amount,
     required this.cardId,
+    required this.paymentMethod,
+    this.message,
   });
 
   factory SendGiftsRequestModel.fromJson(Map<String, dynamic> json) =>
@@ -22,10 +24,16 @@ class SendGiftsRequestModel {
   final String lastName;
 
   final String phone;
-  final String amount;
+  final num amount;
 
   @JsonKey(name: 'card_id')
   final int cardId;
+
+  // 'wallet' (pay from wallet balance) or 'credit' (returns a payment_url).
+  @JsonKey(name: 'payment_method')
+  final String paymentMethod;
+
+  final String? message;
 
   Map<String, dynamic> toJson() => _$SendGiftsRequestModelToJson(this);
 }

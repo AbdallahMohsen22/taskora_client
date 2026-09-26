@@ -3892,6 +3892,21 @@ class S {
     return Intl.message('Send Gift', name: 'send_gift', desc: '', args: []);
   }
 
+  /// `Online`
+  String get pay_online {
+    return Intl.message('Online', name: 'pay_online', desc: '', args: []);
+  }
+
+  /// `Please enter your phone number of receiver`
+  String get pleaseEnterYourPhoneNumberOfReceiver {
+    return Intl.message(
+      'Please enter your phone number of receiver',
+      name: 'pleaseEnterYourPhoneNumberOfReceiver',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Gift Details`
   String get gift_details {
     return Intl.message(
@@ -3905,6 +3920,181 @@ class S {
   /// `Gift Value`
   String get gift_value {
     return Intl.message('Gift Value', name: 'gift_value', desc: '', args: []);
+  }
+
+  /// `Waiting for price from technician`
+  String get waiting_for_price_from_technician {
+    return Intl.message(
+      'Waiting for price from technician',
+      name: 'waiting_for_price_from_technician',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Price set`
+  String get price_set {
+    return Intl.message('Price set', name: 'price_set', desc: '', args: []);
+  }
+
+  /// `Technician inspected`
+  String get technician_inspected {
+    return Intl.message(
+      'Technician inspected',
+      name: 'technician_inspected',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Postponed`
+  String get postponed {
+    return Intl.message('Postponed', name: 'postponed', desc: '', args: []);
+  }
+
+  /// `Credit Card`
+  String get credit_card {
+    return Intl.message('Credit Card', name: 'credit_card', desc: '', args: []);
+  }
+
+  /// `First name is required`
+  String get giftFirstNameRequired {
+    return Intl.message(
+      'First name is required',
+      name: 'giftFirstNameRequired',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `First name must be at least 2 characters`
+  String get giftFirstNameMinLength {
+    return Intl.message(
+      'First name must be at least 2 characters',
+      name: 'giftFirstNameMinLength',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Last name is required`
+  String get giftLastNameRequired {
+    return Intl.message(
+      'Last name is required',
+      name: 'giftLastNameRequired',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Last name must be at least 2 characters`
+  String get giftLastNameMinLength {
+    return Intl.message(
+      'Last name must be at least 2 characters',
+      name: 'giftLastNameMinLength',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Phone number is required`
+  String get giftPhoneNumberRequired {
+    return Intl.message(
+      'Phone number is required',
+      name: 'giftPhoneNumberRequired',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Gift amount is required`
+  String get giftAmountRequired {
+    return Intl.message(
+      'Gift amount is required',
+      name: 'giftAmountRequired',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please enter a valid amount`
+  String get pleaseEnterAValidAmount {
+    return Intl.message(
+      'Please enter a valid amount',
+      name: 'pleaseEnterAValidAmount',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Amount must be greater than 0`
+  String get amountMustBeGreaterThanZero {
+    return Intl.message(
+      'Amount must be greater than 0',
+      name: 'amountMustBeGreaterThanZero',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Minimum gift amount is 10`
+  String get minimumGiftAmountIs10 {
+    return Intl.message(
+      'Minimum gift amount is 10',
+      name: 'minimumGiftAmountIs10',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please select a gift card`
+  String get pleaseSelectAGiftCard {
+    return Intl.message(
+      'Please select a gift card',
+      name: 'pleaseSelectAGiftCard',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please select a payment method`
+  String get pleaseSelectAPaymentMethod {
+    return Intl.message(
+      'Please select a payment method',
+      name: 'pleaseSelectAPaymentMethod',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Select Gift Card`
+  String get selectGiftCard {
+    return Intl.message(
+      'Select Gift Card',
+      name: 'selectGiftCard',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Choose a gift card`
+  String get chooseAGiftCard {
+    return Intl.message(
+      'Choose a gift card',
+      name: 'chooseAGiftCard',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Message (optional)`
+  String get giftMessageOptional {
+    return Intl.message(
+      'Message (optional)',
+      name: 'giftMessageOptional',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `Pay less & earn more`
@@ -4592,6 +4782,226 @@ class S {
     return Intl.message(
       'Service Review',
       name: 'service_review',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Send Complaint`
+  String get sendComplaint {
+    return Intl.message(
+      'Send Complaint',
+      name: 'sendComplaint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Order ID not available for review`
+  String get orderIdNotAvailableForReview {
+    return Intl.message(
+      'Order ID not available for review',
+      name: 'orderIdNotAvailableForReview',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Order ID not available for complaint`
+  String get orderIdNotAvailableForComplaint {
+    return Intl.message(
+      'Order ID not available for complaint',
+      name: 'orderIdNotAvailableForComplaint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Technician Details`
+  String get technicianDetails {
+    return Intl.message(
+      'Technician Details',
+      name: 'technicianDetails',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Additional Services`
+  String get additionalServices {
+    return Intl.message(
+      'Additional Services',
+      name: 'additionalServices',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Price per item: {price}`
+  String pricePerItem(Object price) {
+    return Intl.message(
+      'Price per item: $price',
+      name: 'pricePerItem',
+      desc: '',
+      args: [price],
+    );
+  }
+
+  /// `Quantity: {quantity}`
+  String quantityLabel(Object quantity) {
+    return Intl.message(
+      'Quantity: $quantity',
+      name: 'quantityLabel',
+      desc: '',
+      args: [quantity],
+    );
+  }
+
+  /// `Accept Price`
+  String get acceptPrice {
+    return Intl.message(
+      'Accept Price',
+      name: 'acceptPrice',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Reject Price`
+  String get rejectPrice {
+    return Intl.message(
+      'Reject Price',
+      name: 'rejectPrice',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The technician has set a price for this order`
+  String get technicianSetThePrice {
+    return Intl.message(
+      'The technician has set a price for this order',
+      name: 'technicianSetThePrice',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Order Postponed`
+  String get orderPostponedTitle {
+    return Intl.message(
+      'Order Postponed',
+      name: 'orderPostponedTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Reason`
+  String get reasonLabel {
+    return Intl.message('Reason', name: 'reasonLabel', desc: '', args: []);
+  }
+
+  /// `New date`
+  String get newDateLabel {
+    return Intl.message('New date', name: 'newDateLabel', desc: '', args: []);
+  }
+
+  /// `Price Accepted`
+  String get priceAcceptedTitle {
+    return Intl.message(
+      'Price Accepted',
+      name: 'priceAcceptedTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Accepted`
+  String get priceAcceptedStatus {
+    return Intl.message(
+      'Accepted',
+      name: 'priceAcceptedStatus',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Price per Service`
+  String get pricePerServiceLabel {
+    return Intl.message(
+      'Price per Service',
+      name: 'pricePerServiceLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Discount`
+  String get discountValueLabel {
+    return Intl.message(
+      'Discount',
+      name: 'discountValueLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Added Value (VAT)`
+  String get addedValueLabel {
+    return Intl.message(
+      'Added Value (VAT)',
+      name: 'addedValueLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Name (Arabic)`
+  String get nameArLabel {
+    return Intl.message(
+      'Name (Arabic)',
+      name: 'nameArLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Name (English)`
+  String get nameEnLabel {
+    return Intl.message(
+      'Name (English)',
+      name: 'nameEnLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Rejecting the price will cancel this order. This can't be undone.`
+  String get rejectPriceWarning {
+    return Intl.message(
+      'Rejecting the price will cancel this order. This can\'t be undone.',
+      name: 'rejectPriceWarning',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Why are you rejecting this price?`
+  String get rejectPriceReasonHint {
+    return Intl.message(
+      'Why are you rejecting this price?',
+      name: 'rejectPriceReasonHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please enter a reason`
+  String get rejectPriceReasonRequired {
+    return Intl.message(
+      'Please enter a reason',
+      name: 'rejectPriceReasonRequired',
       desc: '',
       args: [],
     );
@@ -5429,6 +5839,16 @@ class S {
     return Intl.message(
       'Are you sure you want to delete your account? This action is permanent and cannot be undone.',
       name: 'delete_account_confirmation',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Are you sure you want to log out of your account?`
+  String get logout_confirmation {
+    return Intl.message(
+      'Are you sure you want to log out of your account?',
+      name: 'logout_confirmation',
       desc: '',
       args: [],
     );

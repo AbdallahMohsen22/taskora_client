@@ -130,6 +130,8 @@ import 'package:taskora/features/notifications/presentation/cubits/fcm_token_cub
     as _i780;
 import 'package:taskora/features/notifications/presentation/cubits/notifications_cubit.dart'
     as _i428;
+import 'package:taskora/features/notifications/presentation/cubits/unread_count_cubit.dart'
+    as _i612;
 import 'package:taskora/features/packages/data/repositories/packages_repository.dart'
     as _i218;
 import 'package:taskora/features/packages/domain/services/packages_service.dart'
@@ -312,6 +314,9 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i188.GiftCardsService>(
       () => _i188.GiftCardsService(gh<_i392.GiftCardsRepository>()),
+    );
+    gh.lazySingleton<_i612.UnreadCountCubit>(
+      () => _i612.UnreadCountCubit(gh<_i413.NotificationsRepository>()),
     );
     gh.factory<_i780.FcmTokenCubit>(
       () => _i780.FcmTokenCubit(gh<_i613.FcmTokenRepository>()),

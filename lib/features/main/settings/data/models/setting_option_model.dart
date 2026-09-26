@@ -6,6 +6,7 @@ import 'package:taskora/core/helpers/cache_helper.dart';
 import 'package:taskora/core/router/routes.dart';
 import 'package:taskora/core/shared/cubits/language_cubit/language_cubit.dart';
 import 'package:taskora/core/shared/cubits/user_cubit/user_cubit.dart';
+import 'package:taskora/core/shared/widgets/default_dialog.dart';
 
 class SettingOption {
   const SettingOption({required this.title, required this.onTap});
@@ -114,54 +115,54 @@ List<SettingOption> getSettingsOptions(BuildContext context) => [
     onTap: () async {
       final confirm = await showDialog<bool>(
         context: context,
-        builder: (context) => AlertDialog(
-          title: Text(context.tr.delete_account),
-          content: Text(context.tr.delete_account_confirmation),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(context, false),
-              child: Text(context.tr.common_cancel),
-            ),
-            TextButton(
-              onPressed: () => Navigator.pop(context, true),
-              child: Text(
-                context.tr.common_delete,
-                style: const TextStyle(color: Colors.red),
-              ),
-            ),
-          ],
+        builder: (context) => DefaultAlertDialog(
+          title: context.tr.delete_account,
+          message: context.tr.delete_account_confirmation,
+          icon: Icons.delete_outline_rounded,
+          isDestructive: true,
+          confirmText: context.tr.common_delete,
+          cancelText: context.tr.common_cancel,
+          onConfirm: () => Navigator.pop(context, true),
+          onCancel: () => Navigator.pop(context, false),
         ),
       );
 
       if (confirm == true && context.mounted) {
-        final navigator = Navigator.of(context);
-        // Clear secure storage (tokens), shared prefs and cached user data
-        await CacheHelper.clearAllSecuredData();
-        await CacheHelper.clearData();
-        await UserCacheService.clearAll();
-
-        if (!navigator.mounted) return;
-        await navigator.pushNamedAndRemoveUntil(
-          Routes.login,
-          (route) => false,
-        );
+        await _clearSessionAndGoToLogin(context);
       }
     },
   ),
   SettingOption(
     title: context.tr.logout,
     onTap: () async {
-      final navigator = Navigator.of(context);
-      // Clear secure storage (tokens), shared prefs and cached user data
-      await CacheHelper.clearAllSecuredData();
-      await CacheHelper.clearData();
-      await UserCacheService.clearAll();
-
-      if (!navigator.mounted) return;
-      await navigator.pushNamedAndRemoveUntil(
-        Routes.login,
-        (route) => false,
+      final confirm = await showDialog<bool>(
+        context: context,
+        builder: (context) => DefaultAlertDialog(
+          title: context.tr.logout,
+          message: context.tr.logout_confirmation,
+          icon: Icons.logout_rounded,
+          isDestructive: true,
+          confirmText: context.tr.logout,
+          cancelText: context.tr.common_cancel,
+          onConfirm: () => Navigator.pop(context, true),
+          onCancel: () => Navigator.pop(context, false),
+        ),
       );
+
+      if (confirm == true && context.mounted) {
+        await _clearSessionAndGoToLogin(context);
+      }
     },
   ),
 ];
+
+Future<void> _clearSessionAndGoToLogin(BuildContext context) async {
+  final navigator = Navigator.of(context);
+  // Clear secure storage (tokens), shared prefs and cached user data
+  await CacheHelper.clearAllSecuredData();
+  await CacheHelper.clearData();
+  await UserCacheService.clearAll();
+
+  if (!navigator.mounted) return;
+  await navigator.pushNamedAndRemoveUntil(Routes.login, (route) => false);
+}

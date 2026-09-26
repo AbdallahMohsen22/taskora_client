@@ -29,9 +29,9 @@ class PaymentDetailsSection extends StatelessWidget {
           height: 60.h,
           child: CustomDropDownMenu(
             hintText: context.tr.payment_method,
-            dropdownMenuEntries: const [
-              DropdownMenuEntry(value: 'credit', label: 'Credit Card'),
-              DropdownMenuEntry(value: 'cash', label: 'Cash'),
+            dropdownMenuEntries: [
+              DropdownMenuEntry(value: 'credit', label: context.tr.credit_card),
+              DropdownMenuEntry(value: 'cash', label: context.tr.cash),
             ],
             onSelected: (value) {
               if (value != null) {

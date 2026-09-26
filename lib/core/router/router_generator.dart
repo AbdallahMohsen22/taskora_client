@@ -143,7 +143,19 @@ class AppRouters {
         );
 
       case Routes.orderDetails:
-        return _buildRoute(const CartView(), isIOS, settings);
+        // Was wired to CartView — order-related notifications/pushes that
+        // navigate here landed users in their shopping cart instead of the
+        // order tracking screen. Point it at the same view as
+        // Routes.thirdStepBooking, which is what actually renders order
+        // status/details for a given orderId.
+        return _buildRoute(
+          BlocProvider(
+            create: (context) => di<CreateOrderCubit>(),
+            child: const ThirdStepBookingView(),
+          ),
+          isIOS,
+          settings,
+        );
 
       case Routes.offersView:
         return _buildRoute(

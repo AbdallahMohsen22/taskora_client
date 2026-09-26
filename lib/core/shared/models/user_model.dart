@@ -65,7 +65,11 @@ class UserModel {
       fcmDeviceToken: json['fcm_device_token'],
       status: json['status'],
       areaId: json['area_id'],
-      balance: json['balance'],
+      // Sent as a plain int on some endpoints (e.g. update-location) and as
+      // a decimal string on others — .toString() instead of a bare
+      // assignment, which Dart's implicit downcast would otherwise reject
+      // the moment this field arrives as anything but a String.
+      balance: json['balance']?.toString(),
       location: locationMap,
     );
   }

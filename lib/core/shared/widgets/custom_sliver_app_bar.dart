@@ -5,11 +5,13 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:taskora/core/dependency_injection/injector.dart';
 import 'package:taskora/core/extensions/context_extensions.dart';
 import 'package:taskora/core/helpers/location_provider.dart';
+import 'package:taskora/core/router/routes.dart';
 import 'package:taskora/core/shared/enums.dart';
 import 'package:taskora/core/shared/widgets/custom_search_text_field.dart';
 import 'package:taskora/core/shared/widgets/gaps.dart';
 import 'package:taskora/core/theme/app_colors.dart';
 import 'package:taskora/core/theme/app_text_styles.dart';
+import 'package:taskora/features/notifications/presentation/cubits/unread_count_cubit.dart';
 import 'package:taskora/features/wallet/presentation/cubits/balance_cubit.dart';
 import 'package:taskora/features/wallet/presentation/cubits/balance_state.dart';
 import 'package:taskora/generated/assets.dart';
@@ -36,12 +38,14 @@ class CustomSliverAppBar extends StatefulWidget {
 
 class _CustomSliverAppBarState extends State<CustomSliverAppBar> {
   late final BalanceCubit _balanceCubit;
+  late final UnreadCountCubit _unreadCountCubit;
   late final Future<String> _locationFuture;
 
   @override
   void initState() {
     super.initState();
     _balanceCubit = di<BalanceCubit>();
+    _unreadCountCubit = di<UnreadCountCubit>();
     // Fetched once per screen visit so the search field (or any other
     // in-screen setState) never re-triggers a GPS/geocoding round-trip.
     _locationFuture = LocationProvider.getLocation();
@@ -49,14 +53,27 @@ class _CustomSliverAppBarState extends State<CustomSliverAppBar> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) {
         _balanceCubit.getMyBalance();
+        _unreadCountCubit.load();
       }
     });
   }
 
+  Future<void> _openNotifications(BuildContext context) async {
+    await context.pushNamed(Routes.notifications);
+    // The notifications screen marks everything read on open, so refresh
+    // the badge instead of leaving the stale pre-visit count showing.
+    if (mounted) {
+      _unreadCountCubit.load();
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
-    return BlocProvider.value(
-      value: _balanceCubit,
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider.value(value: _balanceCubit),
+        BlocProvider.value(value: _unreadCountCubit),
+      ],
       child: BlocBuilder<BalanceCubit, BalanceState>(
         builder: (context, balanceState) {
           final canPop = Navigator.of(context).canPop();
@@ -128,10 +145,49 @@ class _CustomSliverAppBarState extends State<CustomSliverAppBar> {
                 child: Row(
                   children: [
                     GestureDetector(
-                      onTap: () {
-                        //context.pushNamed(Routes.chargeBalanceView);
-                      },
-                      child: SvgPicture.asset(Assets.svgsCart),
+                      onTap: () => _openNotifications(context),
+                      child: BlocBuilder<UnreadCountCubit, int>(
+                        builder: (context, unreadCount) {
+                          return Stack(
+                            clipBehavior: Clip.none,
+                            children: [
+                              const Icon(
+                                Icons.notifications_none_rounded,
+                                color: AppColors.grey,
+                              ),
+                              if (unreadCount > 0)
+                                Positioned(
+                                  right: -4,
+                                  top: -4,
+                                  child: Container(
+                                    padding: EdgeInsets.symmetric(
+                                      horizontal: 4.w,
+                                    ),
+                                    constraints: BoxConstraints(
+                                      minWidth: 15.w,
+                                      minHeight: 15.w,
+                                    ),
+                                    decoration: const BoxDecoration(
+                                      color: AppColors.error,
+                                      shape: BoxShape.circle,
+                                    ),
+                                    alignment: Alignment.center,
+                                    child: Text(
+                                      unreadCount > 99
+                                          ? '99+'
+                                          : '$unreadCount',
+                                      style: TextStyle(
+                                        color: AppColors.white,
+                                        fontSize: 8.sp,
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                            ],
+                          );
+                        },
+                      ),
                     ),
                     wGap10,
                     Builder(

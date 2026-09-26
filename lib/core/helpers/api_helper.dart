@@ -198,6 +198,8 @@ String getOrderStatusText(BuildContext context, String status) {
       return isEnglish() ? 'Washing started' : 'بدأ الغسيل';
     case 'deliveried':
       return isEnglish() ? 'Delivered' : 'تم التوصيل';
+    case 'postponed':
+      return isEnglish() ? 'Postponed' : 'مؤجل';
     default:
       return isEnglish() ? 'Unknown' : 'غير معروف';
   }
@@ -217,6 +219,15 @@ Color getOrderStatusColor(String status) {
       return AppColors.primary.shade500; // Blue for inspected
     case 'price_set':
       return AppColors.secondary.shade500; // Orange for price set
+    case 'postponed':
+      return AppColors.accentOrange; // Distinct orange for postponed
+    case 'representative_on_the_way':
+    case 'order_in_way':
+      return AppColors.primary.shade500;
+    case 'washing_started':
+      return AppColors.secondary.shade400;
+    case 'deliveried':
+      return AppColors.success.shade500;
     default:
       return AppColors.grey.shade300; // Grey for unknown
   }

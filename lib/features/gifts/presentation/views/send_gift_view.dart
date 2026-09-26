@@ -18,6 +18,7 @@ import 'package:taskora/features/gifts/presentation/cubits/send_gift_state.dart'
 import 'package:taskora/features/gifts/presentation/widgets/carousel_gifts_widget.dart';
 import 'package:taskora/features/gifts/presentation/widgets/gift_card_dropdown.dart';
 import 'package:taskora/features/gifts/presentation/widgets/payment_method_selector.dart';
+import 'package:taskora/features/packages/presentation/views/payment_web_view.dart';
 import 'package:taskora/generated/l10n.dart';
 import 'package:toastification/toastification.dart';
 
@@ -34,9 +35,11 @@ class _SendGiftViewState extends State<SendGiftView> {
   final _lastNameController = TextEditingController();
   final _phoneController = TextEditingController();
   final _amountController = TextEditingController();
+  final _messageController = TextEditingController();
 
   List<GiftCardData> _giftCards = [];
   GiftCardData? _selectedCard;
+  String? _selectedPaymentMethod;
   bool _isLoading = false;
 
   @override
@@ -51,6 +54,7 @@ class _SendGiftViewState extends State<SendGiftView> {
     _lastNameController.dispose();
     _phoneController.dispose();
     _amountController.dispose();
+    _messageController.dispose();
     super.dispose();
   }
 
@@ -71,71 +75,99 @@ class _SendGiftViewState extends State<SendGiftView> {
   // Validation functions
   String? _validateFirstName(String? value) {
     if (value == null || value.trim().isEmpty) {
-      return 'First name is required';
+      return context.tr.giftFirstNameRequired;
     }
     if (value.trim().length < 2) {
-      return 'First name must be at least 2 characters';
+      return context.tr.giftFirstNameMinLength;
     }
     return null;
   }
 
   String? _validateLastName(String? value) {
     if (value == null || value.trim().isEmpty) {
-      return 'Last name is required';
+      return context.tr.giftLastNameRequired;
     }
     if (value.trim().length < 2) {
-      return 'Last name must be at least 2 characters';
+      return context.tr.giftLastNameMinLength;
     }
     return null;
   }
 
   String? _validatePhone(String? value) {
     if (value == null || value.trim().isEmpty) {
-      return 'Phone number is required';
+      return context.tr.giftPhoneNumberRequired;
     }
     // Basic phone validation - adjust regex as needed for your requirements
     final phoneRegex = RegExp(r'^[0-9]{9,15}$');
     if (!phoneRegex.hasMatch(value.trim())) {
-      return 'Please enter a valid phone number';
+      return context.tr.pleaseEnterAValidPhoneNumber;
     }
     return null;
   }
 
   String? _validateAmount(String? value) {
     if (value == null || value.trim().isEmpty) {
-      return 'Gift amount is required';
+      return context.tr.giftAmountRequired;
     }
     final amount = double.tryParse(value.trim());
     if (amount == null) {
-      return 'Please enter a valid amount';
+      return context.tr.pleaseEnterAValidAmount;
     }
     if (amount <= 0) {
-      return 'Amount must be greater than 0';
+      return context.tr.amountMustBeGreaterThanZero;
     }
     if (amount < 10) {
-      return 'Minimum gift amount is 10';
+      return context.tr.minimumGiftAmountIs10;
     }
     return null;
   }
 
   void _sendGift() {
-    if (_formKey.currentState!.validate() && _selectedCard != null) {
-      final request = SendGiftsRequestModel(
-        firstName: _firstNameController.text.trim(),
-        lastName: _lastNameController.text.trim(),
-        phone: _phoneController.text.trim(),
-        amount: _amountController.text.trim(),
-        cardId: _selectedCard!.id!,
-      );
+    if (!_formKey.currentState!.validate()) return;
 
-      context.read<SendGiftCubit>().sendGift(request);
-    } else if (_selectedCard == null) {
+    if (_selectedCard == null) {
       context.defaultSnackBar(
         title: S.of(context).common_error,
-        description: 'Please select a gift card',
+        description: context.tr.pleaseSelectAGiftCard,
         type: ToastificationType.error,
       );
+      return;
     }
+
+    if (_selectedPaymentMethod == null) {
+      context.defaultSnackBar(
+        title: S.of(context).common_error,
+        description: context.tr.pleaseSelectAPaymentMethod,
+        type: ToastificationType.error,
+      );
+      return;
+    }
+
+    final request = SendGiftsRequestModel(
+      firstName: _firstNameController.text.trim(),
+      lastName: _lastNameController.text.trim(),
+      phone: _phoneController.text.trim(),
+      amount: num.parse(_amountController.text.trim()),
+      cardId: _selectedCard!.id!,
+      paymentMethod: _selectedPaymentMethod!,
+      message: _messageController.text.trim().isEmpty
+          ? null
+          : _messageController.text.trim(),
+    );
+
+    context.read<SendGiftCubit>().sendGift(request);
+  }
+
+  void _clearForm() {
+    _firstNameController.clear();
+    _lastNameController.clear();
+    _phoneController.clear();
+    _amountController.clear();
+    _messageController.clear();
+    setState(() {
+      _selectedCard = null;
+      _selectedPaymentMethod = null;
+    });
   }
 
   @override
@@ -143,18 +175,40 @@ class _SendGiftViewState extends State<SendGiftView> {
     return BlocListener<SendGiftCubit, SendGiftState>(
       listener: (context, state) {
         if (state is SendGiftSuccess) {
+          // The 'credit' payment method returns a payment_url that has to
+          // be completed in Moyasar's hosted checkout before the gift is
+          // actually paid for — 'wallet' has no url and is done immediately.
+          final data = state.response.data;
+          final paymentUrl = data is Map
+              ? data['payment_url'] as String?
+              : null;
+
+          if (paymentUrl != null && paymentUrl.isNotEmpty) {
+            Navigator.of(context).push(
+              MaterialPageRoute(
+                builder: (_) => PaymentWebView(
+                  paymentUrl: paymentUrl,
+                  onPaymentSuccess: () {
+                    Navigator.of(context).pop();
+                    _clearForm();
+                    context.defaultSnackBar(
+                      title: S.of(context).common_success,
+                      description: state.response.message,
+                      type: ToastificationType.success,
+                    );
+                  },
+                ),
+              ),
+            );
+            return;
+          }
+
           context.defaultSnackBar(
             title: S.of(context).common_success,
             description: state.response.message,
             type: ToastificationType.success,
           );
-
-          // Clear form after successful send
-          _firstNameController.clear();
-          _lastNameController.clear();
-          _phoneController.clear();
-          _amountController.clear();
-          setState(() => _selectedCard = null);
+          _clearForm();
         } else if (state is SendGiftError) {
           context.defaultSnackBar(
             title: S.of(context).common_error,
@@ -167,7 +221,7 @@ class _SendGiftViewState extends State<SendGiftView> {
         body: SafeArea(
           child: CustomScrollView(
             slivers: [
-              CustomSliverAppBar(),
+              const CustomSliverAppBar(),
               SliverToBoxAdapter(
                 child: Padding(
                   padding: EdgeInsets.symmetric(horizontal: Dimensions.p16.w),
@@ -224,9 +278,8 @@ class _SendGiftViewState extends State<SendGiftView> {
                           controller: _phoneController,
                           stream: const Stream.empty(),
                           onChanged: (phone) {},
-                          label: context
-                              .tr
-                              .pleaseEnterYourMobileNumberToReceiveActivationCode,
+                          label:
+                              context.tr.pleaseEnterYourPhoneNumberOfReceiver,
                           preIcon: CountryCodePicker(
                             headerTextStyle: CustomTextStyle.kTextStyleF20,
                             initialSelection: 'SA',
@@ -246,12 +299,22 @@ class _SendGiftViewState extends State<SendGiftView> {
                           onChanged: (giftValue) {},
                           label: context.tr.gift_value,
                           keyboardType: TextInputType.number,
-                          nextAction: TextInputAction.done,
+                          nextAction: TextInputAction.next,
                           validator: _validateAmount,
                         ),
                         hGap20,
+                        CustomFormField(
+                          controller: _messageController,
+                          stream: const Stream.empty(),
+                          onChanged: (value) {},
+                          label: context.tr.giftMessageOptional,
+                          maxLines: 3,
+                          keyboardType: TextInputType.multiline,
+                          nextAction: TextInputAction.done,
+                        ),
+                        hGap20,
                         Text(
-                          'Select Gift Card',
+                          context.tr.selectGiftCard,
                           style: CustomTextStyle.kTextStyleF14.copyWith(
                             fontWeight: FontWeight.w500,
                             color: AppColors.primaryBlue,
@@ -278,7 +341,7 @@ class _SendGiftViewState extends State<SendGiftView> {
                             onChanged: (card) {
                               setState(() => _selectedCard = card);
                             },
-                            hintText: 'Choose a gift card',
+                            hintText: context.tr.chooseAGiftCard,
                           ),
                         hGap35,
                         Text(
@@ -289,7 +352,12 @@ class _SendGiftViewState extends State<SendGiftView> {
                           ),
                         ),
                         hGap15,
-                        const PaymentMethodSelector(),
+                        PaymentMethodSelector(
+                          selected: _selectedPaymentMethod,
+                          onChanged: (method) {
+                            setState(() => _selectedPaymentMethod = method);
+                          },
+                        ),
                         hGap35,
                         BlocBuilder<SendGiftCubit, SendGiftState>(
                           builder: (context, state) {
@@ -311,7 +379,7 @@ class _SendGiftViewState extends State<SendGiftView> {
                                         color: AppColors.white,
                                       )
                                     : Text(
-                                        'Send Gift',
+                                        context.tr.send_gift,
                                         style: CustomTextStyle.kTextStyleF16
                                             .copyWith(
                                               color: AppColors.white,

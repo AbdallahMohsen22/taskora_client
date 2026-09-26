@@ -89,6 +89,11 @@ class OrdersModel {
     this.branch,
     this.technician,
     this.details,
+    this.statusLabelAr,
+    this.statusLabelEn,
+    this.postponedDate,
+    this.postponeReason,
+    this.cancellationReason,
   });
 
   factory OrdersModel.fromJson(Map<String, dynamic> json) =>
@@ -123,11 +128,59 @@ class OrdersModel {
   final Service? service;
   @JsonKey(name: 'additional_services')
   final List<dynamic>? additionalServices;
-  final dynamic branch;
-  final dynamic technician;
+  final Branch? branch;
+  final Technician? technician;
   final OrderDetails? details;
 
+  // The backend already computes a friendly bilingual label per status
+  // (including ones like "postponed" that the client's own status-text
+  // helper doesn't cover) — prefer these when present.
+  @JsonKey(name: 'status_label_ar')
+  final String? statusLabelAr;
+  @JsonKey(name: 'status_label_en')
+  final String? statusLabelEn;
+
+  @JsonKey(name: 'postponed_date')
+  final String? postponedDate;
+  @JsonKey(name: 'postpone_reason')
+  final String? postponeReason;
+  @JsonKey(name: 'cancellation_reason')
+  final String? cancellationReason;
+
   Map<String, dynamic> toJson() => _$OrdersModelToJson(this);
+}
+
+@JsonSerializable()
+class Branch {
+
+  Branch({this.nameAr, this.nameEn, this.id});
+
+  factory Branch.fromJson(Map<String, dynamic> json) =>
+      _$BranchFromJson(json);
+  @JsonKey(name: 'name_ar')
+  final String? nameAr;
+  @JsonKey(name: 'name_en')
+  final String? nameEn;
+  final int? id;
+
+  Map<String, dynamic> toJson() => _$BranchToJson(this);
+}
+
+@JsonSerializable()
+class Technician {
+
+  Technician({this.firstName, this.lastName, this.id, this.name});
+
+  factory Technician.fromJson(Map<String, dynamic> json) =>
+      _$TechnicianFromJson(json);
+  @JsonKey(name: 'first_name')
+  final String? firstName;
+  @JsonKey(name: 'last_name')
+  final String? lastName;
+  final int? id;
+  final String? name;
+
+  Map<String, dynamic> toJson() => _$TechnicianToJson(this);
 }
 
 @JsonSerializable()

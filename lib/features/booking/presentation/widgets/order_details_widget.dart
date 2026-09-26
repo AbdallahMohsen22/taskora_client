@@ -225,6 +225,12 @@ class OrderDetailsWidget extends StatelessWidget {
         return context.tr.completed;
       case 'cancelled':
         return context.tr.cancelled;
+      case 'technician_inspected':
+        return context.tr.waiting_for_price_from_technician;
+      case 'price_set':
+        return context.tr.price_set;
+      case 'postponed':
+        return context.tr.postponed;
       default:
         return status;
     }
@@ -240,6 +246,12 @@ class OrderDetailsWidget extends StatelessWidget {
         return AppColors.success;
       case 'cancelled':
         return AppColors.error;
+      case 'technician_inspected':
+        return Colors.blue;
+      case 'price_set':
+        return Colors.green;
+      case 'postponed':
+        return Colors.orange;
       default:
         return AppColors.grey;
     }

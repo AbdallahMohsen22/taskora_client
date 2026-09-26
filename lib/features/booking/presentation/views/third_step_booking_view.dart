@@ -1,26 +1,33 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:taskora/core/dependency_injection/injector.dart';
 import 'package:taskora/core/extensions/context_extensions.dart';
 import 'package:taskora/core/helpers/location_provider.dart';
 import 'package:taskora/core/router/routes.dart';
+import 'package:taskora/core/utils/intent_utils.dart';
 import 'package:taskora/core/shared/widgets/custom_sliver_app_bar.dart';
 import 'package:taskora/core/shared/widgets/gaps.dart';
 import 'package:taskora/core/theme/app_colors.dart';
 import 'package:taskora/core/theme/app_text_styles.dart';
 import 'package:taskora/core/utils/dimensions.dart';
 import 'package:taskora/core/utils/logger.dart';
+import 'package:taskora/features/booking/presentation/widgets/accept_price_dialog.dart';
 import 'package:taskora/features/booking/presentation/widgets/additional_info_widget.dart';
 import 'package:taskora/features/booking/presentation/widgets/booking_step_header.dart';
 import 'package:taskora/features/booking/presentation/widgets/help_us_improve_our_services_dialog.dart';
 import 'package:taskora/features/booking/presentation/widgets/order_details_widget.dart';
+import 'package:taskora/features/booking/presentation/widgets/price_accepted_details_section.dart';
+import 'package:taskora/features/booking/presentation/widgets/reject_price_dialog.dart';
+import 'package:taskora/features/booking/presentation/widgets/send_complaint_dialog.dart';
 import 'package:taskora/features/booking/presentation/widgets/total_service_container.dart';
 import 'package:taskora/features/booking/presentation/widgets/tracking_order_status_container.dart';
 import 'package:taskora/features/main/orders/data/order_details_response_model.dart';
 import 'package:taskora/features/main/orders/presentation/cubits/create_order_cubit.dart';
 import 'package:taskora/features/main/orders/presentation/cubits/create_order_state.dart';
 import 'package:taskora/features/main/orders/presentation/cubits/order_details_cubit.dart';
+import 'package:taskora/generated/assets.dart';
 import 'package:taskora/generated/l10n.dart';
 import 'package:toastification/toastification.dart';
 
@@ -105,13 +112,15 @@ class _ThirdStepBookingViewState extends State<ThirdStepBookingView> {
     }
   }
 
-  /// pending, accepted, cancelled, completed, technician_inspected, price_set
+  /// pending, accepted, cancelled, completed, technician_inspected, price_set,
+  /// postponed
   /// Maps order status to tracking step
   /// Step 0: pending - Order confirmed, searching for technician
   /// Step 1: accepted - Best technician found
   /// Step 2: technician_inspected, price_set - Technician on way for inspection , waiting for price from Technician to set because the service is not priced
   /// Step 3: completed - Service completed
   /// -1: cancelled - Order cancelled
+  /// -2: postponed - Order postponed to a new date
   int _getTrackingStepFromStatus(String? status) {
     if (status == null) return 0;
 
@@ -127,6 +136,10 @@ class _ThirdStepBookingViewState extends State<ThirdStepBookingView> {
         return 3;
       case 'cancelled':
         return -1; // Special case for cancelled
+      case 'postponed':
+        return -2; // Special case for postponed — was silently falling
+      // through to "pending" (step 0) before, showing a misleading
+      // "searching for technician" message for a postponed order.
       default:
         return 0;
     }
@@ -295,11 +308,35 @@ class _ThirdStepBookingViewState extends State<ThirdStepBookingView> {
                                   ),
                                   hGap30,
 
-                                  // Don't show tracking container if order is cancelled
-                                  if (currentTrackingStep != -1)
-                                    TrackingOrderStatusContainer(
-                                      currentTrackingStep: currentTrackingStep,
-                                    ),
+                                  BlocBuilder<
+                                    OrderDetailsCubit,
+                                    OrderDetailsState
+                                  >(
+                                    builder: (context, state) {
+                                      final orderData = state.isSuccess
+                                          ? state.orderDetails
+                                          : null;
+                                      final isArabic =
+                                          Localizations.localeOf(
+                                            context,
+                                          ).languageCode ==
+                                          'ar';
+                                      final statusLabel = isArabic
+                                          ? orderData?.statusLabelAr
+                                          : orderData?.statusLabelEn;
+
+                                      return TrackingOrderStatusContainer(
+                                        currentTrackingStep:
+                                            currentTrackingStep,
+                                        statusLabel: statusLabel,
+                                        cancellationReason:
+                                            orderData?.cancellationReason,
+                                        postponedDate: orderData?.postponedDate,
+                                        postponeReason:
+                                            orderData?.postponeReason,
+                                      );
+                                    },
+                                  ),
                                   hGap20,
 
                                   if (currentTrackingStep == 0)
@@ -333,38 +370,96 @@ class _ThirdStepBookingViewState extends State<ThirdStepBookingView> {
                                                 width: double.infinity,
                                                 padding: EdgeInsets.all(16.r),
                                                 decoration: BoxDecoration(
-                                                  color:
-                                                      AppColors.grey.shade100,
+                                                  color: AppColors.white,
                                                   borderRadius:
                                                       BorderRadius.circular(
-                                                        10.r,
+                                                        14.r,
                                                       ),
-                                                ),
-                                                child: Column(
-                                                  crossAxisAlignment:
-                                                      CrossAxisAlignment.start,
-                                                  children: [
-                                                    Text(
-                                                      context.tr.service,
-                                                      style: CustomTextStyle
-                                                          .kTextStyleF12
-                                                          .copyWith(
-                                                            fontWeight:
-                                                                FontWeight.w600,
+                                                  border: Border.all(
+                                                    color:
+                                                        AppColors.grey.shade100,
+                                                  ),
+                                                  boxShadow: [
+                                                    BoxShadow(
+                                                      color: AppColors.grey
+                                                          .withValues(
+                                                            alpha: 0.06,
                                                           ),
+                                                      blurRadius: 10,
+                                                      offset: const Offset(
+                                                        0,
+                                                        3,
+                                                      ),
                                                     ),
-                                                    hGap10,
-                                                    Text(
-                                                      _getLocalizedServiceName(
-                                                        context,
-                                                        orderData.service!,
+                                                  ],
+                                                ),
+                                                child: Row(
+                                                  children: [
+                                                    Container(
+                                                      width: 36.w,
+                                                      height: 36.w,
+                                                      decoration: BoxDecoration(
+                                                        color: AppColors
+                                                            .primary
+                                                            .shade500
+                                                            .withValues(
+                                                              alpha: 0.1,
+                                                            ),
+                                                        shape: BoxShape.circle,
                                                       ),
-                                                      style: CustomTextStyle
-                                                          .kTextStyleF14
-                                                          .copyWith(
-                                                            fontWeight:
-                                                                FontWeight.w500,
+                                                      child: Center(
+                                                        child:
+                                                            SvgPicture.asset(
+                                                              Assets
+                                                                  .svgsService,
+                                                              width: 18.w,
+                                                              colorFilter:
+                                                                  ColorFilter.mode(
+                                                                    AppColors
+                                                                        .primary
+                                                                        .shade500,
+                                                                    BlendMode
+                                                                        .srcIn,
+                                                                  ),
+                                                            ),
+                                                      ),
+                                                    ),
+                                                    SizedBox(width: 12.w),
+                                                    Expanded(
+                                                      child: Column(
+                                                        crossAxisAlignment:
+                                                            CrossAxisAlignment
+                                                                .start,
+                                                        children: [
+                                                          Text(
+                                                            context.tr.service,
+                                                            style: CustomTextStyle
+                                                                .kTextStyleF11
+                                                                .copyWith(
+                                                                  color: AppColors
+                                                                      .grey
+                                                                      .shade400,
+                                                                ),
                                                           ),
+                                                          SizedBox(
+                                                            height: 3.h,
+                                                          ),
+                                                          Text(
+                                                            _getLocalizedServiceName(
+                                                              context,
+                                                              orderData
+                                                                  .service!,
+                                                            ),
+                                                            style: CustomTextStyle
+                                                                .kTextStyleF14
+                                                                .copyWith(
+                                                                  fontWeight:
+                                                                      FontWeight
+                                                                          .w700,
+                                                                ),
+                                                          ),
+                                                        ],
+                                                      ),
                                                     ),
                                                   ],
                                                 ),
@@ -442,61 +537,150 @@ class _ThirdStepBookingViewState extends State<ThirdStepBookingView> {
                                   ),
                                   hGap35,
 
+                                  /// Accept/Reject price — shown while the
+                                  /// technician has set a price the customer
+                                  /// hasn't decided on yet (backend gates
+                                  /// this with can_accept_price/
+                                  /// can_reject_price rather than us
+                                  /// re-deriving it from type/status).
+                                  BlocBuilder<
+                                    OrderDetailsCubit,
+                                    OrderDetailsState
+                                  >(
+                                    builder: (context, state) {
+                                      if (state.isSuccess &&
+                                          state.orderDetails != null) {
+                                        final orderData = state.orderDetails!;
+                                        if (orderData.canAcceptPrice == true ||
+                                            orderData.canRejectPrice == true) {
+                                          return _buildPriceDecisionSection(
+                                            context,
+                                            orderData,
+                                          );
+                                        }
+                                        // Once the customer has decided,
+                                        // can_accept_price/can_reject_price
+                                        // both go false and the decision
+                                        // banner above disappears — show the
+                                        // finalized breakdown in its place.
+                                        if (orderData.type?.toLowerCase() ==
+                                                'technician_priced' &&
+                                            orderData.isPriceAccepted == true) {
+                                          return Padding(
+                                            padding: EdgeInsets.only(
+                                              bottom: 20.h,
+                                            ),
+                                            child: PriceAcceptedDetailsSection(
+                                              orderData: orderData,
+                                            ),
+                                          );
+                                        }
+                                      }
+                                      return const SizedBox.shrink();
+                                    },
+                                  ),
+
                                   /// Review Order button
                                   if (currentTrackingStep == 3)
-                                    Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.spaceBetween,
-                                      children: [
-                                        TextButton(
-                                          style: const ButtonStyle(
-                                            foregroundColor:
-                                                WidgetStatePropertyAll(
-                                                  AppColors.success,
-                                                ),
+                                    Center(
+                                      child: Wrap(
+                                        alignment: WrapAlignment.center,
+                                        runSpacing: 20,
+                                        crossAxisAlignment:
+                                            WrapCrossAlignment.center,
+                                        children: [
+                                          //Review Order button
+                                          TextButton(
+                                            style: const ButtonStyle(
+                                              foregroundColor:
+                                                  WidgetStatePropertyAll(
+                                                    AppColors.success,
+                                                  ),
+                                            ),
+                                            onPressed: () {
+                                              if (orderId != null) {
+                                                showDialog(
+                                                  barrierDismissible: false,
+                                                  context: context,
+                                                  builder: (context) =>
+                                                      HelpUsImproveOurServicesDialog(
+                                                        orderId: orderId!,
+                                                      ),
+                                                );
+                                              } else {
+                                                context.defaultSnackBar(
+                                                  title: S
+                                                      .of(context)
+                                                      .common_error,
+                                                  description: context
+                                                      .tr
+                                                      .orderIdNotAvailableForReview,
+                                                  type:
+                                                      ToastificationType.error,
+                                                );
+                                              }
+                                            },
+                                            child: Text(
+                                              context.tr.service_review,
+                                            ),
                                           ),
-                                          onPressed: () {
-                                            if (orderId != null) {
-                                              showDialog(
-                                                barrierDismissible: false,
-                                                context: context,
-                                                builder: (context) =>
-                                                    HelpUsImproveOurServicesDialog(
-                                                      orderId: orderId!,
-                                                    ),
-                                              );
-                                            } else {
-                                              context.defaultSnackBar(
-                                                title: S
-                                                    .of(context)
-                                                    .common_error,
-                                                description:
-                                                    'Order ID not available for review',
-                                                type: ToastificationType.error,
-                                              );
-                                            }
-                                          },
-                                          child: Text(
-                                            context.tr.service_review,
-                                          ),
-                                        ),
 
-                                        TextButton(
-                                          style: const ButtonStyle(
-                                            foregroundColor:
-                                                WidgetStatePropertyAll(
-                                                  AppColors.darkGrey,
-                                                ),
+                                          // Send Complaint button
+                                          TextButton(
+                                            style: const ButtonStyle(
+                                              foregroundColor:
+                                                  WidgetStatePropertyAll(
+                                                    AppColors.error,
+                                                  ),
+                                            ),
+                                            onPressed: () {
+                                              if (orderId != null) {
+                                                showDialog(
+                                                  barrierDismissible: false,
+                                                  context: context,
+                                                  builder: (context) =>
+                                                      SendComplaintDialog(
+                                                        orderId: orderId!,
+                                                      ),
+                                                );
+                                              } else {
+                                                context.defaultSnackBar(
+                                                  title: S
+                                                      .of(context)
+                                                      .common_error,
+                                                  description: context
+                                                      .tr
+                                                      .orderIdNotAvailableForComplaint,
+                                                  type:
+                                                      ToastificationType.error,
+                                                );
+                                              }
+                                            },
+                                            child: Text(
+                                              context.tr.sendComplaint,
+                                            ),
                                           ),
-                                          onPressed: () {
-                                            context.pushNamedAndRemoveUntil(
-                                              Routes.navBar,
-                                              predicate: (route) => false,
-                                            );
-                                          },
-                                          child: Text(context.tr.back_to_home),
-                                        ),
-                                      ],
+
+                                          // Back to home button
+                                          TextButton(
+                                            style: const ButtonStyle(
+                                              foregroundColor:
+                                                  WidgetStatePropertyAll(
+                                                    AppColors.darkGrey,
+                                                  ),
+                                            ),
+                                            onPressed: () {
+                                              context.pushNamedAndRemoveUntil(
+                                                Routes.navBar,
+                                                predicate: (route) => false,
+                                              );
+                                            },
+                                            child: Text(
+                                              context.tr.back_to_home,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
                                     ),
                                   hGap20,
 
@@ -511,8 +695,11 @@ class _ThirdStepBookingViewState extends State<ThirdStepBookingView> {
                                     ),*/
 
                                   /// back to home button
-                                  if (currentTrackingStep != 3 &&
-                                      currentTrackingStep != -1)
+                                  // TrackingOrderStatusContainer now renders
+                                  // its own cancelled/postponed banner above,
+                                  // so this just needs to cover every state
+                                  // that isn't the completed step's own row.
+                                  if (currentTrackingStep != 3)
                                     Center(
                                       child: TextButton(
                                         onPressed: () {
@@ -521,42 +708,14 @@ class _ThirdStepBookingViewState extends State<ThirdStepBookingView> {
                                             predicate: (route) => false,
                                           );
                                         },
-                                        child: Text(context.tr.back_to_home),
-                                      ),
-                                    ),
-
-                                  /// Show cancelled message if order is cancelled
-                                  if (currentTrackingStep == -1)
-                                    Container(
-                                      padding: EdgeInsets.all(16.r),
-                                      decoration: BoxDecoration(
-                                        color: AppColors.error.withValues(
-                                          alpha: 0.1,
+                                        child: Text(
+                                          context.tr.back_to_home,
+                                          style: CustomTextStyle.kTextStyleF14
+                                              .copyWith(
+                                                fontWeight: FontWeight.w700,
+                                                color: AppColors.primary,
+                                              ),
                                         ),
-                                        borderRadius: BorderRadius.circular(
-                                          10.r,
-                                        ),
-                                      ),
-                                      child: Row(
-                                        children: [
-                                          Icon(
-                                            Icons.cancel_outlined,
-                                            color: AppColors.error,
-                                            size: 24.sp,
-                                          ),
-                                          SizedBox(width: 12.w),
-                                          Expanded(
-                                            child: Text(
-                                              'Order Cancelled',
-                                              style: CustomTextStyle
-                                                  .kTextStyleF14
-                                                  .copyWith(
-                                                    color: AppColors.error,
-                                                    fontWeight: FontWeight.w600,
-                                                  ),
-                                            ),
-                                          ),
-                                        ],
                                       ),
                                     ),
                                   hGap35,
@@ -586,6 +745,107 @@ class _ThirdStepBookingViewState extends State<ThirdStepBookingView> {
               ),
             );
           },
+        ),
+      ),
+    );
+  }
+
+  void _refreshOrderDetails(BuildContext context) {
+    final id = orderId;
+    if (id == null) return;
+    // Called directly, not through _loadOrderDetails, so _lastLoadedOrderId
+    // is left untouched — resetting it would make the Builder's own
+    // dedup-guarded auto-load fire again on the next rebuild too, fetching
+    // the same order details twice in a row.
+    OrderDetailsCubit.get(context).getOrderDetails(id);
+  }
+
+  Widget _buildPriceDecisionSection(
+    BuildContext context,
+    OrderDetailsData orderData,
+  ) {
+    final totalPrice = num.tryParse(orderData.details?.totalPrice ?? '');
+    final priceLabel = totalPrice != null
+        ? '${context.tr.total_service_cost}: ${context.tr.riyal(totalPrice)}'
+        : null;
+
+    return Padding(
+      padding: EdgeInsets.only(bottom: 20.h),
+      child: Container(
+        width: double.infinity,
+        padding: EdgeInsets.all(16.r),
+        decoration: BoxDecoration(
+          color: AppColors.primaryBlue.withValues(alpha: 0.06),
+          borderRadius: BorderRadius.circular(10.r),
+          border: Border.all(
+            color: AppColors.primaryBlue.withValues(alpha: 0.2),
+          ),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              context.tr.technicianSetThePrice,
+              style: CustomTextStyle.kTextStyleF14.copyWith(
+                fontWeight: FontWeight.w700,
+                color: AppColors.primaryBlue,
+              ),
+            ),
+            if (priceLabel != null) ...[
+              hGap10,
+              Text(
+                priceLabel,
+                style: CustomTextStyle.kTextStyleF14.copyWith(
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ],
+            hGap15,
+            Row(
+              children: [
+                if (orderData.canAcceptPrice == true)
+                  Expanded(
+                    child: ElevatedButton(
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: AppColors.success,
+                      ),
+                      onPressed: () {
+                        showDialog(
+                          context: context,
+                          builder: (_) => AcceptPriceDialog(
+                            orderId: orderData.id ?? orderId!,
+                            priceLabel: priceLabel,
+                            onDecided: () => _refreshOrderDetails(context),
+                          ),
+                        );
+                      },
+                      child: Text(context.tr.acceptPrice),
+                    ),
+                  ),
+                if (orderData.canAcceptPrice == true &&
+                    orderData.canRejectPrice == true)
+                  SizedBox(width: 10.w),
+                if (orderData.canRejectPrice == true)
+                  Expanded(
+                    child: ElevatedButton(
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: AppColors.error,
+                      ),
+                      onPressed: () {
+                        showDialog(
+                          context: context,
+                          builder: (_) => RejectPriceDialog(
+                            orderId: orderData.id ?? orderId!,
+                            onDecided: () => _refreshOrderDetails(context),
+                          ),
+                        );
+                      },
+                      child: Text(context.tr.rejectPrice),
+                    ),
+                  ),
+              ],
+            ),
+          ],
         ),
       ),
     );
@@ -624,11 +884,32 @@ class _ThirdStepBookingViewState extends State<ThirdStepBookingView> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
-              'Technician Details',
-              style: CustomTextStyle.kTextStyleF12.copyWith(
-                fontWeight: FontWeight.w600,
-              ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  context.tr.technicianDetails,
+                  style: CustomTextStyle.kTextStyleF12.copyWith(
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                if (technician.phone != null && technician.phone!.isNotEmpty)
+                  GestureDetector(
+                    onTap: () => IntentUtils.makePhoneCall(technician.phone!),
+                    child: Container(
+                      padding: EdgeInsets.all(6.r),
+                      decoration: BoxDecoration(
+                        color: AppColors.primaryBlue.withValues(alpha: 0.1),
+                        shape: BoxShape.circle,
+                      ),
+                      child: Icon(
+                        Icons.phone_rounded,
+                        size: 16.sp,
+                        color: AppColors.primaryBlue,
+                      ),
+                    ),
+                  ),
+              ],
             ),
             hGap10,
             if (technician.firstName != null || technician.lastName != null)
@@ -639,6 +920,15 @@ class _ThirdStepBookingViewState extends State<ThirdStepBookingView> {
                   fontWeight: FontWeight.w500,
                 ),
               ),
+            if (technician.phone != null && technician.phone!.isNotEmpty) ...[
+              hGap5,
+              Text(
+                technician.phone!,
+                style: CustomTextStyle.kTextStyleF12.copyWith(
+                  color: AppColors.grey.shade600,
+                ),
+              ),
+            ],
           ],
         ),
       ),
@@ -661,7 +951,7 @@ class _ThirdStepBookingViewState extends State<ThirdStepBookingView> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'Additional Services',
+              context.tr.additionalServices,
               style: CustomTextStyle.kTextStyleF12.copyWith(
                 fontWeight: FontWeight.w600,
               ),
@@ -686,7 +976,7 @@ class _ThirdStepBookingViewState extends State<ThirdStepBookingView> {
                         children: [
                           if (pivot.pricePerItem != null) ...[
                             Text(
-                              'Price per item: ${pivot.pricePerItem}',
+                              context.tr.pricePerItem(pivot.pricePerItem!),
                               style: CustomTextStyle.kTextStyleF12.copyWith(
                                 color: AppColors.grey.shade500,
                               ),
@@ -695,7 +985,7 @@ class _ThirdStepBookingViewState extends State<ThirdStepBookingView> {
                           ],
                           if (pivot.quantity != null)
                             Text(
-                              'Quantity: ${pivot.quantity}',
+                              context.tr.quantityLabel(pivot.quantity!),
                               style: CustomTextStyle.kTextStyleF12.copyWith(
                                 color: AppColors.grey.shade500,
                               ),

@@ -12,8 +12,10 @@ SendGiftsRequestModel _$SendGiftsRequestModelFromJson(
   firstName: json['first_name'] as String,
   lastName: json['last_name'] as String,
   phone: json['phone'] as String,
-  amount: json['amount'] as String,
+  amount: json['amount'] as num,
   cardId: (json['card_id'] as num).toInt(),
+  paymentMethod: json['payment_method'] as String,
+  message: json['message'] as String?,
 );
 
 Map<String, dynamic> _$SendGiftsRequestModelToJson(
@@ -24,4 +26,6 @@ Map<String, dynamic> _$SendGiftsRequestModelToJson(
   'phone': instance.phone,
   'amount': instance.amount,
   'card_id': instance.cardId,
+  'payment_method': instance.paymentMethod,
+  'message': instance.message,
 };

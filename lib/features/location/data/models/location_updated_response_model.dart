@@ -2,6 +2,14 @@ import 'package:json_annotation/json_annotation.dart';
 
 part 'location_updated_response_model.g.dart';
 
+// This backend has repeatedly sent balance-like fields as either a JSON
+// number or a numeric string across different endpoints — coerce instead
+// of a direct `as String?` cast so a type flip degrades to a best-effort
+// string instead of crashing the whole response parse.
+String? _stringFromJson(Object? value) => value?.toString();
+
+Object? _stringToJson(String? value) => value;
+
 @JsonSerializable()
 class LocationUpdatedResponseModel {
 
@@ -66,7 +74,13 @@ class UserData {
   final int? status;
   @JsonKey(name: 'area_id')
   final int? areaId;
+
+  // Sent as a plain int in this response ("balance": 537710), unlike other
+  // wallet-balance fields elsewhere that arrive as decimal strings — this
+  // is the field that actually crashed parsing.
+  @JsonKey(fromJson: _stringFromJson, toJson: _stringToJson)
   final String? balance;
+
   final UserLocation? location;
   @JsonKey(name: 'created_at')
   final String? createdAt;

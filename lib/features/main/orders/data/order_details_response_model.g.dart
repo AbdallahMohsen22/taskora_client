@@ -61,6 +61,14 @@ OrderDetailsData _$OrderDetailsDataFromJson(Map<String, dynamic> json) =>
       details: json['details'] == null
           ? null
           : OrderDetailsModel.fromJson(json['details'] as Map<String, dynamic>),
+      statusLabelAr: json['status_label_ar'] as String?,
+      statusLabelEn: json['status_label_en'] as String?,
+      cancellationReason: json['cancellation_reason'] as String?,
+      postponedDate: json['postponed_date'] as String?,
+      postponeReason: json['postpone_reason'] as String?,
+      canAcceptPrice: json['can_accept_price'] as bool?,
+      canRejectPrice: json['can_reject_price'] as bool?,
+      isPriceAccepted: json['accept_price'] as bool?,
     );
 
 Map<String, dynamic> _$OrderDetailsDataToJson(OrderDetailsData instance) =>
@@ -85,6 +93,14 @@ Map<String, dynamic> _$OrderDetailsDataToJson(OrderDetailsData instance) =>
       'branch': instance.branch,
       'technician': instance.technician,
       'details': instance.details,
+      'status_label_ar': instance.statusLabelAr,
+      'status_label_en': instance.statusLabelEn,
+      'cancellation_reason': instance.cancellationReason,
+      'postponed_date': instance.postponedDate,
+      'postpone_reason': instance.postponeReason,
+      'can_accept_price': instance.canAcceptPrice,
+      'can_reject_price': instance.canRejectPrice,
+      'accept_price': instance.isPriceAccepted,
     };
 
 Service _$ServiceFromJson(Map<String, dynamic> json) => Service(
@@ -155,6 +171,7 @@ Technician _$TechnicianFromJson(Map<String, dynamic> json) => Technician(
   firstName: json['first_name'] as String?,
   lastName: json['last_name'] as String?,
   id: (json['id'] as num?)?.toInt(),
+  phone: json['phone'] as String?,
 );
 
 Map<String, dynamic> _$TechnicianToJson(Technician instance) =>
@@ -162,6 +179,7 @@ Map<String, dynamic> _$TechnicianToJson(Technician instance) =>
       'first_name': instance.firstName,
       'last_name': instance.lastName,
       'id': instance.id,
+      'phone': instance.phone,
     };
 
 OrderDetailsModel _$OrderDetailsModelFromJson(Map<String, dynamic> json) =>
@@ -173,7 +191,7 @@ OrderDetailsModel _$OrderDetailsModelFromJson(Map<String, dynamic> json) =>
       pricePerService: json['price_per_service'] as String?,
       subTotalPrice: json['sub_total_price'] as String?,
       totalPrice: json['total_price'] as String?,
-      acceptPrice: json['accept_price'] as String?,
+      acceptPrice: _stringFromJson(json['accept_price']),
       paymentMethod: json['payment_method'] as String?,
       orderId: (json['order_id'] as num?)?.toInt(),
     );
@@ -187,7 +205,7 @@ Map<String, dynamic> _$OrderDetailsModelToJson(OrderDetailsModel instance) =>
       'price_per_service': instance.pricePerService,
       'sub_total_price': instance.subTotalPrice,
       'total_price': instance.totalPrice,
-      'accept_price': instance.acceptPrice,
+      'accept_price': _stringToJson(instance.acceptPrice),
       'payment_method': instance.paymentMethod,
       'order_id': instance.orderId,
     };

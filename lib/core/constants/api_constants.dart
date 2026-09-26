@@ -119,4 +119,11 @@ class ApiConstants {
 
   /// Notifications
   static const getAllNotificationsEndPoint = "v1/notifications";
+  static const getUnreadNotificationsCountEndPoint =
+      "v1/notifications/unread-count";
+  static const markAllNotificationsReadEndPoint =
+      "v1/notifications/mark-all-read";
+
+  /// Orders - complaints
+  static const sendOrderComplaintEndPoint = "v1/orders/{orderId}/complaints";
 }

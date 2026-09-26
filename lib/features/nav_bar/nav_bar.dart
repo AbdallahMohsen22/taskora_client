@@ -56,13 +56,14 @@ class _NavBarState extends State<NavBar> {
               context: context,
               builder: (context) => DefaultAlertDialog(
                 title: context.tr.areYouSureYouWantToCloseTheApp,
-                btn1: context.tr.common_yes,
-                btn2: context.tr.common_no,
-                onPressed1: () {
+                icon: Icons.exit_to_app_rounded,
+                confirmText: context.tr.common_yes,
+                cancelText: context.tr.common_no,
+                onConfirm: () {
                   context.pop(true);
                   SystemNavigator.pop();
                 },
-                onPressed2: () => context.pop(false),
+                onCancel: () => context.pop(false),
               ),
             ) ??
             false;

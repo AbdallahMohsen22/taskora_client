@@ -3,7 +3,7 @@ import 'package:taskora/core/constants/font_family.dart';
 class UiConstants {
   UiConstants._();
 
-  static const appName = "taskora";
+  static const appName = "Taskora";
   static const mainFontFamily = FontFamily.cairo;
   static const subFontFamily = "";
   static const unknownStringValue = "UNKNOWN STRING VALUE";

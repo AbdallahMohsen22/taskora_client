@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart';
+import 'package:taskora/core/dependency_injection/injector.dart';
 import 'package:taskora/core/extensions/context_extensions.dart';
 import 'package:taskora/core/router/routes.dart';
 import 'package:taskora/core/theme/app_colors.dart';
@@ -9,6 +10,8 @@ import 'package:taskora/core/theme/app_text_styles.dart';
 import 'package:taskora/features/notifications/data/models/get_notifications_response_model.dart';
 import 'package:taskora/features/notifications/presentation/cubits/notifications_cubit.dart';
 import 'package:taskora/features/notifications/presentation/cubits/notifications_state.dart';
+import 'package:taskora/features/notifications/presentation/cubits/unread_count_cubit.dart';
+import 'package:toastification/toastification.dart';
 
 class NotificationsView extends StatefulWidget {
   const NotificationsView({super.key});
@@ -21,7 +24,33 @@ class _NotificationsViewState extends State<NotificationsView> {
   @override
   void initState() {
     super.initState();
-    context.read<NotificationsCubit>().loadNotifications();
+    _loadAndMarkAllRead();
+  }
+
+  // Opening the list is treated as "seen": load it, then mark everything
+  // read (both on the backend and in the already-fetched list so items
+  // stop showing as unread right away instead of only after a refetch),
+  // then clear the app bar badge.
+  Future<void> _loadAndMarkAllRead() async {
+    await context.read<NotificationsCubit>().loadNotifications();
+    if (!mounted) return;
+    await context.read<NotificationsCubit>().markAllRead();
+    if (!mounted) return;
+    di<UnreadCountCubit>().reset();
+  }
+
+  Future<void> _onMarkAllReadTap() async {
+    final success = await context.read<NotificationsCubit>().markAllRead();
+    if (!mounted) return;
+    if (success) {
+      di<UnreadCountCubit>().reset();
+    } else {
+      context.defaultSnackBar(
+        title: context.tr.error,
+        description: 'Failed to mark notifications as read',
+        type: ToastificationType.error,
+      );
+    }
   }
 
   String _formatTime(String? dateStr) {
@@ -51,6 +80,8 @@ class _NotificationsViewState extends State<NotificationsView> {
         return Icons.card_giftcard_rounded;
       case 'TechnicianSetOrderPriceNotification':
         return Icons.price_change_rounded;
+      case 'OrderStatusChangedNotification':
+        return Icons.sync_alt_rounded;
       case 'NewProductCommentNotification':
         return Icons.comment_rounded;
       default:
@@ -61,7 +92,12 @@ class _NotificationsViewState extends State<NotificationsView> {
   void _onTapNotification(NotificationItem item) {
     final orderId = item.data?.orderId;
     if (orderId != null) {
-      context.pushNamed(Routes.orderDetails, arguments: orderId);
+      // ThirdStepBookingView (registered under both Routes.orderDetails and
+      // Routes.thirdStepBooking) reads the id out of a Map, not a bare value.
+      context.pushNamed(
+        Routes.thirdStepBooking,
+        arguments: {'orderId': orderId},
+      );
     }
   }
 
@@ -95,6 +131,31 @@ class _NotificationsViewState extends State<NotificationsView> {
             color: AppColors.primaryBlue,
           ),
         ),
+        actions: [
+          BlocBuilder<NotificationsCubit, NotificationsState>(
+            builder: (context, state) {
+              final hasUnread =
+                  state is NotificationsLoaded &&
+                  state.notifications.any((item) => !item.isRead);
+              if (!hasUnread) return const SizedBox.shrink();
+              return TextButton.icon(
+                onPressed: _onMarkAllReadTap,
+                icon: Icon(
+                  Icons.done_all_rounded,
+                  size: 18.sp,
+                  color: AppColors.primaryBlue,
+                ),
+                label: Text(
+                  'Mark all read',
+                  style: CustomTextStyle.kTextStyleF12.copyWith(
+                    color: AppColors.primaryBlue,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              );
+            },
+          ),
+        ],
       ),
       body: BlocBuilder<NotificationsCubit, NotificationsState>(
         builder: (context, state) {

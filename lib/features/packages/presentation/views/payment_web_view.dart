@@ -48,8 +48,16 @@ class _PaymentWebViewState extends State<PaymentWebView> {
 
     _controller = WebViewController()
       ..setJavaScriptMode(JavaScriptMode.unrestricted)
+      // Strips the "; wv)" marker Android's real WebView UA carries — some
+      // payment gateways / card-issuer 3-D Secure (ACS) pages specifically
+      // detect that marker and refuse to serve an in-app WebView at all.
+      // The Chrome version here needs to stay a plausible, currently-live
+      // one: Chrome auto-updates every few weeks, so a UA reporting a
+      // years-old version (this used to say Chrome/91, from 2021) is an
+      // obvious bot/fraud signal to a payment gateway's WAF and can get the
+      // whole session connection-refused, which is what was happening here.
       ..setUserAgent(
-        'Mozilla/5.0 (Linux; Android 10; SM-G973F) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.120 Mobile Safari/537.36',
+        'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36',
       )
       ..setNavigationDelegate(
         NavigationDelegate(

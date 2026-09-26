@@ -82,11 +82,20 @@ OrdersModel _$OrdersModelFromJson(Map<String, dynamic> json) => OrdersModel(
       ? null
       : Service.fromJson(json['service'] as Map<String, dynamic>),
   additionalServices: json['additional_services'] as List<dynamic>?,
-  branch: json['branch'],
-  technician: json['technician'],
+  branch: json['branch'] == null
+      ? null
+      : Branch.fromJson(json['branch'] as Map<String, dynamic>),
+  technician: json['technician'] == null
+      ? null
+      : Technician.fromJson(json['technician'] as Map<String, dynamic>),
   details: json['details'] == null
       ? null
       : OrderDetails.fromJson(json['details'] as Map<String, dynamic>),
+  statusLabelAr: json['status_label_ar'] as String?,
+  statusLabelEn: json['status_label_en'] as String?,
+  postponedDate: json['postponed_date'] as String?,
+  postponeReason: json['postpone_reason'] as String?,
+  cancellationReason: json['cancellation_reason'] as String?,
 );
 
 Map<String, dynamic> _$OrdersModelToJson(OrdersModel instance) =>
@@ -111,6 +120,38 @@ Map<String, dynamic> _$OrdersModelToJson(OrdersModel instance) =>
       'branch': instance.branch,
       'technician': instance.technician,
       'details': instance.details,
+      'status_label_ar': instance.statusLabelAr,
+      'status_label_en': instance.statusLabelEn,
+      'postponed_date': instance.postponedDate,
+      'postpone_reason': instance.postponeReason,
+      'cancellation_reason': instance.cancellationReason,
+    };
+
+Branch _$BranchFromJson(Map<String, dynamic> json) => Branch(
+  nameAr: json['name_ar'] as String?,
+  nameEn: json['name_en'] as String?,
+  id: (json['id'] as num?)?.toInt(),
+);
+
+Map<String, dynamic> _$BranchToJson(Branch instance) => <String, dynamic>{
+  'name_ar': instance.nameAr,
+  'name_en': instance.nameEn,
+  'id': instance.id,
+};
+
+Technician _$TechnicianFromJson(Map<String, dynamic> json) => Technician(
+  firstName: json['first_name'] as String?,
+  lastName: json['last_name'] as String?,
+  id: (json['id'] as num?)?.toInt(),
+  name: json['name'] as String?,
+);
+
+Map<String, dynamic> _$TechnicianToJson(Technician instance) =>
+    <String, dynamic>{
+      'first_name': instance.firstName,
+      'last_name': instance.lastName,
+      'id': instance.id,
+      'name': instance.name,
     };
 
 Service _$ServiceFromJson(Map<String, dynamic> json) => Service(

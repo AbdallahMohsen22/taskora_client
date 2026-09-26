@@ -305,9 +305,10 @@ class FcmService {
   /// Navigate to order service_details
   static void _navigateToOrderDetails(int orderId) {
     WidgetsBinding.instance.addPostFrameCallback((_) {
+      // ThirdStepBookingView reads orderId out of a Map, not a bare value.
       AppNavigator.navigatorKey.currentState?.pushNamed(
         Routes.orderDetails,
-        arguments: orderId,
+        arguments: {'orderId': orderId},
       );
     });
   }

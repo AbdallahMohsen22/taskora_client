@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:taskora/core/extensions/context_extensions.dart';
-import 'package:taskora/core/shared/widgets/gaps.dart';
 import 'package:taskora/core/theme/app_colors.dart';
 import 'package:taskora/core/theme/app_text_styles.dart';
 import 'package:taskora/features/booking/presentation/widgets/total_service_container_item.dart';
+import 'package:taskora/generated/assets.dart';
 
 class TotalServiceContainer extends StatelessWidget {
 
@@ -34,55 +35,86 @@ class TotalServiceContainer extends StatelessWidget {
       width: double.infinity,
       padding: EdgeInsets.all(16.r),
       decoration: BoxDecoration(
-        color: AppColors.grey.shade100,
-        borderRadius: BorderRadius.circular(10.r),
+        color: AppColors.white,
+        borderRadius: BorderRadius.circular(14.r),
+        border: Border.all(color: AppColors.grey.shade100),
+        boxShadow: [
+          BoxShadow(
+            color: AppColors.grey.withValues(alpha: 0.06),
+            blurRadius: 10,
+            offset: const Offset(0, 3),
+          ),
+        ],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            context.tr.total_service_cost,
-            style: CustomTextStyle.kTextStyleF14.copyWith(
-              fontWeight: FontWeight.w600,
-            ),
+          Row(
+            children: [
+              Container(
+                width: 36.w,
+                height: 36.w,
+                decoration: BoxDecoration(
+                  color: AppColors.primary.shade500.withValues(alpha: 0.1),
+                  shape: BoxShape.circle,
+                ),
+                child: Center(
+                  child: SvgPicture.asset(
+                    Assets.svgsWallet,
+                    width: 18.w,
+                    colorFilter: ColorFilter.mode(
+                      AppColors.primary.shade500,
+                      BlendMode.srcIn,
+                    ),
+                  ),
+                ),
+              ),
+              SizedBox(width: 10.w),
+              Expanded(
+                child: Text(
+                  context.tr.total_service_cost,
+                  style: CustomTextStyle.kTextStyleF14.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ),
+            ],
           ),
-          hGap15,
+          Padding(
+            padding: EdgeInsets.only(top: 14.h, bottom: 8.h),
+            child: Divider(height: 1, color: AppColors.grey.shade100),
+          ),
           if (pricePerService != null)
             TotalServiceContainerItem(
-              serviceTitle: 'Price per Service',
+              serviceTitle: context.tr.pricePerServiceLabel,
               serviceValue: pricePerService!,
             ),
-          if (pricePerService != null) hGap15,
           if (discountValue != null)
             TotalServiceContainerItem(
-              serviceTitle: 'Discount Value',
+              serviceTitle: context.tr.discountValueLabel,
               serviceValue: discountValue!,
             ),
-          if (discountValue != null) hGap15,
           if (addedValue != null)
             TotalServiceContainerItem(
-              serviceTitle: 'Added Value',
+              serviceTitle: context.tr.addedValueLabel,
               serviceValue: addedValue!,
             ),
-          if (addedValue != null) hGap15,
           if (subtotal != null)
             TotalServiceContainerItem(
               serviceTitle: context.tr.subtotal,
               serviceValue: subtotal!,
             ),
-          if (subtotal != null) hGap15,
           if (acceptPrice != null)
             TotalServiceContainerItem(
-              serviceTitle: 'Accept Price',
+              serviceTitle: context.tr.acceptPrice,
               serviceValue: acceptPrice!,
             ),
-          if (acceptPrice != null) hGap15,
           if (total != null)
             TotalServiceContainerItem(
               serviceTitle: context.tr.total_service_cost_with_vat,
               serviceValue: total!,
+              emphasize: true,
             ),
-          if (total != null) hGap15,
           if (paymentMethod != null)
             TotalServiceContainerItem(
               serviceTitle: context.tr.payment_method,
