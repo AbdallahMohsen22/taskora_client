@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:taskora/core/database/user_cache_service.dart';
 import 'package:taskora/core/dependency_injection/injector.dart';
@@ -12,10 +14,6 @@ class UserCubit extends Cubit<UserState> {
   }
 
   static UserCubit get(context) => BlocProvider.of<UserCubit>(context);
-
-  // Guards against re-sending the same device's FCM token on every
-  // loadUser() call (e.g. settings_view.dart reloads it on each visit).
-  int? _fcmRegisteredForUserId;
 
   Future<void> loadUser() async {
     try {
@@ -36,16 +34,21 @@ class UserCubit extends Cubit<UserState> {
     }
   }
 
-  // FcmTokenCubit was wired up (repository, API call) but never actually
-  // invoked anywhere in the app, so the backend never learned this device's
-  // FCM token and could never target it with a push. loadUser() succeeding
-  // is the one place guaranteed to fire both on cold start with an existing
-  // session and after login, so it's the right hook for this one-time
-  // registration per logged-in user.
   void _registerFcmTokenIfNeeded(int? userId) {
-    if (userId == null || _fcmRegisteredForUserId == userId) return;
-    _fcmRegisteredForUserId = userId;
-    di<FcmTokenCubit>().start(userId: userId);
+    if (userId == null) return;
+    unawaited(di<FcmTokenCubit>().start(userId: userId));
+  }
+
+  Future<void> syncFcmTokenForCachedUser() async {
+    try {
+      final user = await UserCacheService.getUser();
+      final userId = user?.id;
+      if (userId == null) return;
+
+      await di<FcmTokenCubit>().syncCurrentToken(userId: userId);
+    } catch (e) {
+      logE('Error syncing FCM token for cached user: $e');
+    }
   }
 
   Future<void> updateUser(UserModel user) async {
@@ -62,8 +65,8 @@ class UserCubit extends Cubit<UserState> {
   Future<void> clearUser() async {
     try {
       await UserCacheService.deleteUser();
+      await di<FcmTokenCubit>().stop();
       emit(const UserState.initial());
-      _fcmRegisteredForUserId = null;
       logI('User cleared successfully');
     } catch (e) {
       logE('Error clearing user: $e');

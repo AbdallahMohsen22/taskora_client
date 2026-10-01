@@ -16,12 +16,14 @@ class LoginCubit extends Cubit<LoginState> {
   final LoginRepository _loginRepository = di<LoginRepository>();
 
   Future<void> login({
-    required String phoneNumber,
+    String? email,
+    String? phoneNumber,
   }) async {
     emit(const LoginState.loading());
 
     try {
       final requestModel = LoginRequestModel(
+        email: email,
         phoneNumber: phoneNumber,
       );
 

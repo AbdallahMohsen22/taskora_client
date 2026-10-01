@@ -16,13 +16,15 @@ class ResendOtpCubit extends Cubit<ResendOtpState> {
   final ResendOtpRepository _resendOtpRepository = di<ResendOtpRepository>();
 
   Future<void> resendOtp({
-    required String phoneNumber,
+    required String identifier,
+    String identifierType = 'phone',
   }) async {
     emit(const ResendOtpState.loading());
 
     try {
       final requestModel = ResendOtpRequestModel(
-        phone: phoneNumber,
+        identifier: identifier,
+        identifierType: identifierType,
       );
 
       final resendOtpResponse = await _resendOtpRepository.resendOtp(

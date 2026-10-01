@@ -81,7 +81,13 @@ class AppRouters {
       case Routes.register:
         return _buildRoute(const RegisterView(), isIOS, settings);
       case Routes.verifyAccount:
-        final phoneNumber = settings.arguments as String? ?? '';
+        final args = settings.arguments;
+        final identifier = args is Map<String, dynamic>
+            ? args['identifier'] as String? ?? ''
+            : args as String? ?? '';
+        final identifierType = args is Map<String, dynamic>
+            ? args['type'] as String? ?? 'phone'
+            : 'phone';
         return _buildRoute(
           MultiBlocProvider(
             providers: [
@@ -92,7 +98,10 @@ class AppRouters {
                 create: (context) => di<ResendOtpCubit>(),
               ),
             ],
-            child: VerifyAccountView(phoneNumber: phoneNumber),
+            child: VerifyAccountView(
+              identifier: identifier,
+              identifierType: identifierType,
+            ),
           ),
           isIOS,
           settings,

@@ -19,11 +19,13 @@ import 'package:toastification/toastification.dart';
 
 class VerifyAccountView extends StatefulWidget {
   const VerifyAccountView({
-    required this.phoneNumber,
+    required this.identifier,
+    this.identifierType = 'phone',
     super.key,
   });
 
-  final String phoneNumber;
+  final String identifier;
+  final String identifierType;
 
   @override
   State<VerifyAccountView> createState() => _VerifyAccountViewState();
@@ -99,7 +101,8 @@ class _VerifyAccountViewState extends State<VerifyAccountView> {
                       },
                       onCompleted: (code) {
                         context.read<VerifyAccountCubit>().verifyAccount(
-                          phone: widget.phoneNumber,
+                          identifier: widget.identifier,
+                          identifierType: widget.identifierType,
                           otp: code,
                         );
                       },
@@ -110,7 +113,8 @@ class _VerifyAccountViewState extends State<VerifyAccountView> {
                         loading: () => null,
                         orElse: () => () {
                           context.read<ResendOtpCubit>().resendOtp(
-                            phoneNumber: widget.phoneNumber,
+                            identifier: widget.identifier,
+                            identifierType: widget.identifierType,
                           );
                         },
                       ),
@@ -162,8 +166,7 @@ class _VerifyAccountViewState extends State<VerifyAccountView> {
                             );
 
                         final canVerify =
-                            _otp.length == 6 &&
-                            widget.phoneNumber.isNotEmpty;
+                            _otp.length == 6 && widget.identifier.isNotEmpty;
 
                         return CustomBtn(
                           condition: canVerify,
@@ -172,7 +175,8 @@ class _VerifyAccountViewState extends State<VerifyAccountView> {
                           isUpperCase: true,
                           onPressed: () {
                             context.read<VerifyAccountCubit>().verifyAccount(
-                              phone: widget.phoneNumber,
+                              identifier: widget.identifier,
+                              identifierType: widget.identifierType,
                               otp: _otp,
                             );
                           },

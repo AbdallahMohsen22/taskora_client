@@ -6153,6 +6153,106 @@ class S {
   String get bids {
     return Intl.message('Bids', name: 'bids', desc: '', args: []);
   }
+
+  /// `Complaint type`
+  String get complaintType {
+    return Intl.message(
+      'Complaint type',
+      name: 'complaintType',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Delay`
+  String get complaintTypeDelay {
+    return Intl.message(
+      'Delay',
+      name: 'complaintTypeDelay',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Quality`
+  String get complaintTypeQuality {
+    return Intl.message(
+      'Quality',
+      name: 'complaintTypeQuality',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Behavior`
+  String get complaintTypeBehavior {
+    return Intl.message(
+      'Behavior',
+      name: 'complaintTypeBehavior',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Other`
+  String get complaintTypeOther {
+    return Intl.message(
+      'Other',
+      name: 'complaintTypeOther',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Describe the issue`
+  String get complaintDescriptionHint {
+    return Intl.message(
+      'Describe the issue',
+      name: 'complaintDescriptionHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Attach a photo (optional)`
+  String get attachComplaintPhotoOptional {
+    return Intl.message(
+      'Attach a photo (optional)',
+      name: 'attachComplaintPhotoOptional',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Complaint submitted successfully`
+  String get complaintSubmittedSuccessfully {
+    return Intl.message(
+      'Complaint submitted successfully',
+      name: 'complaintSubmittedSuccessfully',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please describe the issue`
+  String get complaintDescriptionRequired {
+    return Intl.message(
+      'Please describe the issue',
+      name: 'complaintDescriptionRequired',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Complaint description must be at least 5 characters`
+  String get complaintDescriptionMinLength {
+    return Intl.message(
+      'Complaint description must be at least 5 characters',
+      name: 'complaintDescriptionMinLength',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

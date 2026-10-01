@@ -23,8 +23,13 @@ class LoginView extends StatefulWidget {
 }
 
 class _LoginViewState extends State<LoginView> {
+  String _email = '';
   String _phone = '';
+  LoginMethod _loginMethod = LoginMethod.phone;
   bool _isFormValid = false;
+
+  String get _loginIdentifier =>
+      _loginMethod == LoginMethod.email ? _email : _phone;
 
   @override
   Widget build(BuildContext context) {
@@ -39,15 +44,21 @@ class _LoginViewState extends State<LoginView> {
               context
                 ..defaultSnackBar(
                   title: S.of(context).common_success,
-                  description: message,
+                  description: context.localizeBackendMessage(message),
                   type: ToastificationType.success,
                 )
-                ..pushNamed(Routes.verifyAccount, arguments: _phone);
+                ..pushNamed(
+                  Routes.verifyAccount,
+                  arguments: {
+                    'identifier': _loginIdentifier,
+                    'type': _loginMethod.name,
+                  },
+                );
             },
             error: (message) {
               context.defaultSnackBar(
                 title: S.of(context).common_error,
-                description: message,
+                description: context.localizeBackendMessage(message),
                 type: ToastificationType.error,
               );
             },
@@ -71,10 +82,14 @@ class _LoginViewState extends State<LoginView> {
                     LoginForm(
                       onFormChanged:
                           ({
+                            required LoginMethod method,
+                            required String email,
                             required String phone,
                             required bool isValid,
                           }) {
                             setState(() {
+                              _loginMethod = method;
+                              _email = email;
                               _phone = phone;
                               _isFormValid = isValid;
                             });
@@ -94,7 +109,13 @@ class _LoginViewState extends State<LoginView> {
                                 )
                             ? () {
                                 context.read<LoginCubit>().login(
-                                  phoneNumber: _phone,
+                                  email: _loginMethod == LoginMethod.email
+                                      ? _email
+                                      : null,
+                                  phoneNumber:
+                                      _loginMethod == LoginMethod.phone
+                                      ? _phone
+                                      : null,
                                 );
                               }
                             : null,

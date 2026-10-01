@@ -192,6 +192,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Are you sure you want to exit?",
     ),
     "aromaticScent": MessageLookupByLibrary.simpleMessage("Aromatic scent"),
+    "attachComplaintPhotoOptional": MessageLookupByLibrary.simpleMessage(
+      "Attach a photo (optional)",
+    ),
     "auction": MessageLookupByLibrary.simpleMessage("Auction"),
     "auction_already_purchased": MessageLookupByLibrary.simpleMessage(
       "This auction has already been purchased",
@@ -340,6 +343,23 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "common_success": MessageLookupByLibrary.simpleMessage("Success"),
     "common_yes": MessageLookupByLibrary.simpleMessage("Yes"),
+    "complaintDescriptionHint": MessageLookupByLibrary.simpleMessage(
+      "Describe the issue",
+    ),
+    "complaintDescriptionMinLength": MessageLookupByLibrary.simpleMessage(
+      "Complaint description must be at least 5 characters",
+    ),
+    "complaintDescriptionRequired": MessageLookupByLibrary.simpleMessage(
+      "Please describe the issue",
+    ),
+    "complaintSubmittedSuccessfully": MessageLookupByLibrary.simpleMessage(
+      "Complaint submitted successfully",
+    ),
+    "complaintType": MessageLookupByLibrary.simpleMessage("Complaint type"),
+    "complaintTypeBehavior": MessageLookupByLibrary.simpleMessage("Behavior"),
+    "complaintTypeDelay": MessageLookupByLibrary.simpleMessage("Delay"),
+    "complaintTypeOther": MessageLookupByLibrary.simpleMessage("Other"),
+    "complaintTypeQuality": MessageLookupByLibrary.simpleMessage("Quality"),
     "complete_booking": MessageLookupByLibrary.simpleMessage(
       "Complete Booking",
     ),

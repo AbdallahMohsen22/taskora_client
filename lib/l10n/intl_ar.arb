@@ -67,7 +67,7 @@
   "onboardingTitle1": "تصفح منتجاتك المفضلة بسهولة وسرعة من هاتفك!",
   "onboardingTitle2": "اطلب بضغطة زر وتتبع حالة توصيلك في الوقت الفعلي",
   "onboardingTitle3": "استفد من العروض اليومية والخصومات الحصرية لك!",
-  "login": "سجل الدخول",
+  "login": "تسجيل الدخول",
   "dontHaveAnAccountAregistera": "ليس لديك حساب؟ <a>سجل الآن</a>",
   "email": "البريد الإلكتروني",
   "password": "كلمة المرور",
@@ -804,5 +804,15 @@
   "charge_wallet": "شحن المحفظة",
   "wallet":"المحفظة",
   "online": "أونلاين",
-  "bids": "المزايدات"
+  "bids": "المزايدات",
+  "complaintType": "نوع الشكوى",
+  "complaintTypeDelay": "تأخير",
+  "complaintTypeQuality": "جودة الخدمة",
+  "complaintTypeBehavior": "التعامل",
+  "complaintTypeOther": "أخرى",
+  "complaintDescriptionHint": "اكتب تفاصيل المشكلة",
+  "attachComplaintPhotoOptional": "إرفاق صورة (اختياري)",
+  "complaintSubmittedSuccessfully": "تم إرسال الشكوى بنجاح",
+  "complaintDescriptionRequired": "يرجى كتابة تفاصيل المشكلة",
+  "complaintDescriptionMinLength": "يجب ألا يقل وصف الشكوى عن 5 أحرف"
 }

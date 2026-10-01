@@ -802,5 +802,15 @@
   "charge_wallet": "Charge Wallet",
   "wallet":"Wallet",
   "online": "Online",
-  "bids": "Bids"
+  "bids": "Bids",
+  "complaintType": "Complaint type",
+  "complaintTypeDelay": "Delay",
+  "complaintTypeQuality": "Quality",
+  "complaintTypeBehavior": "Behavior",
+  "complaintTypeOther": "Other",
+  "complaintDescriptionHint": "Describe the issue",
+  "attachComplaintPhotoOptional": "Attach a photo (optional)",
+  "complaintSubmittedSuccessfully": "Complaint submitted successfully",
+  "complaintDescriptionRequired": "Please describe the issue",
+  "complaintDescriptionMinLength": "Complaint description must be at least 5 characters"
 }

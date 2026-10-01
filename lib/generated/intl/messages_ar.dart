@@ -180,6 +180,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "هل انت متأكد انك تريد الخروج؟",
     ),
     "aromaticScent": MessageLookupByLibrary.simpleMessage("رائحة عطرية"),
+    "attachComplaintPhotoOptional": MessageLookupByLibrary.simpleMessage(
+      "إرفاق صورة (اختياري)",
+    ),
     "auction": MessageLookupByLibrary.simpleMessage("مزاد"),
     "auction_already_purchased": MessageLookupByLibrary.simpleMessage(
       "تم شراء هذا المزاد بالفعل",
@@ -318,6 +321,23 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "common_success": MessageLookupByLibrary.simpleMessage("نجاح"),
     "common_yes": MessageLookupByLibrary.simpleMessage("نعم"),
+    "complaintDescriptionHint": MessageLookupByLibrary.simpleMessage(
+      "اكتب تفاصيل المشكلة",
+    ),
+    "complaintDescriptionMinLength": MessageLookupByLibrary.simpleMessage(
+      "يجب ألا يقل وصف الشكوى عن 5 أحرف",
+    ),
+    "complaintDescriptionRequired": MessageLookupByLibrary.simpleMessage(
+      "يرجى كتابة تفاصيل المشكلة",
+    ),
+    "complaintSubmittedSuccessfully": MessageLookupByLibrary.simpleMessage(
+      "تم إرسال الشكوى بنجاح",
+    ),
+    "complaintType": MessageLookupByLibrary.simpleMessage("نوع الشكوى"),
+    "complaintTypeBehavior": MessageLookupByLibrary.simpleMessage("التعامل"),
+    "complaintTypeDelay": MessageLookupByLibrary.simpleMessage("تأخير"),
+    "complaintTypeOther": MessageLookupByLibrary.simpleMessage("أخرى"),
+    "complaintTypeQuality": MessageLookupByLibrary.simpleMessage("جودة الخدمة"),
     "complete_booking": MessageLookupByLibrary.simpleMessage(
       "اتمام عمليه الحجز",
     ),
@@ -673,7 +693,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "location_selected": MessageLookupByLibrary.simpleMessage(
       "تم اختيار الموقع",
     ),
-    "login": MessageLookupByLibrary.simpleMessage("سجل الدخول"),
+    "login": MessageLookupByLibrary.simpleMessage("تسجيل الدخول"),
     "logout": MessageLookupByLibrary.simpleMessage("تسجيل الخروج"),
     "logout_confirmation": MessageLookupByLibrary.simpleMessage(
       "هل أنت متأكد من رغبتك في تسجيل الخروج من حسابك؟",

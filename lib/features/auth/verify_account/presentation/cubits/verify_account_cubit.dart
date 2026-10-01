@@ -13,6 +13,7 @@ import 'package:taskora/features/auth/verify_account/data/models/verify_account_
 import 'package:taskora/features/auth/verify_account/data/repositories/verify_account_repository.dart';
 import 'package:taskora/features/auth/verify_account/presentation/cubits/verify_account_state.dart';
 import 'package:taskora/features/location/domain/services/location_update_service.dart';
+import 'package:taskora/features/notifications/presentation/cubits/fcm_token_cubit.dart';
 
 class VerifyAccountCubit extends Cubit<VerifyAccountState> {
   VerifyAccountCubit() : super(const VerifyAccountState.initial());
@@ -26,8 +27,9 @@ class VerifyAccountCubit extends Cubit<VerifyAccountState> {
       di<LocationUpdateService>();
 
   Future<void> verifyAccount({
-    required String phone,
+    required String identifier,
     required String otp,
+    String identifierType = 'phone',
   }) async {
     emit(const VerifyAccountState.loading());
 
@@ -38,7 +40,8 @@ class VerifyAccountCubit extends Cubit<VerifyAccountState> {
       );
 
       final requestModel = VerifyAccountRequestModel(
-        phone: phone,
+        identifier: identifier,
+        identifierType: identifierType,
         otp: otp,
         fcmDeviceToken: fcmToken,
       );
@@ -68,6 +71,15 @@ class VerifyAccountCubit extends Cubit<VerifyAccountState> {
           );
         }
         await UserCacheService.saveUser(user);
+
+        final userId = user.id;
+        if (userId != null) {
+          unawaited(
+            di<FcmTokenCubit>().start(userId: userId).catchError((e) {
+              logE('Failed to update FCM token after verification: $e');
+            }),
+          );
+        }
 
         // Update location after successful verification (non-blocking)
         unawaited(

@@ -1,15 +1,24 @@
 class ResendOtpRequestModel {
-  const ResendOtpRequestModel({required this.phone});
+  const ResendOtpRequestModel({
+    required this.identifier,
+    this.identifierType = 'phone',
+  });
 
   factory ResendOtpRequestModel.fromJson(Map<String, dynamic> json) {
+    final email = json['email'] as String?;
+    final phone = json['phone'] as String?;
     return ResendOtpRequestModel(
-      phone: json['phone'] ?? '',
+      identifier: email?.isNotEmpty == true ? email! : phone ?? '',
+      identifierType: email?.isNotEmpty == true ? 'email' : 'phone',
     );
   }
 
-  final String phone;
+  final String identifier;
+  final String identifierType;
 
   Map<String, dynamic> toJson() {
-    return {'phone': phone};
+    return <String, dynamic>{
+      identifierType == 'email' ? 'email' : 'phone': identifier,
+    };
   }
 }

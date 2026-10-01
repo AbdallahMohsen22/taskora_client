@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -25,29 +26,55 @@ class SendComplaintDialog extends StatefulWidget {
 
 class _SendComplaintDialogState extends State<SendComplaintDialog> {
   static const _types = ['delay', 'quality', 'behavior', 'other'];
+  static const _minimumDescriptionLength = 5;
 
   final _descriptionController = TextEditingController();
+  final _descriptionErrorController = StreamController<String?>.broadcast();
   final ImagePicker _imagePicker = ImagePicker();
 
   String _selectedType = _types.first;
   File? _selectedImage;
 
-  String _typeLabel(String type) {
+  String _typeLabel(BuildContext context, String type) {
     switch (type) {
       case 'delay':
-        return 'Delay';
+        return context.tr.complaintTypeDelay;
       case 'quality':
-        return 'Quality';
+        return context.tr.complaintTypeQuality;
       case 'behavior':
-        return 'Behavior';
+        return context.tr.complaintTypeBehavior;
       default:
-        return 'Other';
+        return context.tr.complaintTypeOther;
     }
+  }
+
+  String? _validateDescription(String description) {
+    if (description.isEmpty) {
+      return context.tr.complaintDescriptionRequired;
+    }
+
+    if (description.length < _minimumDescriptionLength) {
+      return context.tr.complaintDescriptionMinLength;
+    }
+
+    return null;
+  }
+
+  bool _validateDescriptionField() {
+    final error = _validateDescription(_descriptionController.text.trim());
+    if (error == null) {
+      _descriptionErrorController.add(null);
+      return true;
+    }
+
+    _descriptionErrorController.addError(error);
+    return false;
   }
 
   @override
   void dispose() {
     _descriptionController.dispose();
+    _descriptionErrorController.close();
     super.dispose();
   }
 
@@ -64,7 +91,7 @@ class _SendComplaintDialogState extends State<SendComplaintDialog> {
       if (mounted) {
         context.defaultSnackBar(
           title: context.tr.error,
-          description: 'Failed to pick image: $e',
+          description: context.tr.failed_to_pick_images(e.toString()),
           type: ToastificationType.error,
         );
       }
@@ -83,8 +110,8 @@ class _SendComplaintDialogState extends State<SendComplaintDialog> {
             Navigator.of(context).pop();
             context.defaultSnackBar(
               title: S.of(context).common_success,
-              description:
-                  state.response.message ?? 'Complaint submitted successfully',
+              description: state.response.message ??
+                  context.tr.complaintSubmittedSuccessfully,
               type: ToastificationType.success,
             );
           } else if (state is SendComplaintError) {
@@ -117,14 +144,14 @@ class _SendComplaintDialogState extends State<SendComplaintDialog> {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Text(
-                        'Send a Complaint',
+                        context.tr.sendComplaint,
                         style: CustomTextStyle.kTextStyleF16.copyWith(
                           fontWeight: FontWeight.w600,
                         ),
                       ),
                       hGap20,
                       Text(
-                        'Type',
+                        context.tr.complaintType,
                         style: CustomTextStyle.kTextStyleF12.copyWith(
                           fontWeight: FontWeight.w600,
                         ),
@@ -136,7 +163,7 @@ class _SendComplaintDialogState extends State<SendComplaintDialog> {
                         children: _types.map((type) {
                           final isSelected = type == _selectedType;
                           return ChoiceChip(
-                            label: Text(_typeLabel(type)),
+                            label: Text(_typeLabel(context, type)),
                             selected: isSelected,
                             selectedColor: AppColors.primaryBlue.withValues(
                               alpha: 0.15,
@@ -155,12 +182,12 @@ class _SendComplaintDialogState extends State<SendComplaintDialog> {
                       ),
                       hGap20,
                       CustomFormField(
-                        hint: 'Describe the issue',
+                        hint: context.tr.complaintDescriptionHint,
                         maxLines: 4,
                         keyboardType: TextInputType.multiline,
-                        stream: const Stream.empty(),
+                        stream: _descriptionErrorController.stream,
                         controller: _descriptionController,
-                        onChanged: (value) {},
+                        onChanged: (value) => _validateDescriptionField(),
                       ),
                       hGap15,
                       GestureDetector(
@@ -187,7 +214,9 @@ class _SendComplaintDialogState extends State<SendComplaintDialog> {
                                 child: Text(
                                   _selectedImage != null
                                       ? _selectedImage!.path.split('/').last
-                                      : 'Attach a photo (optional)',
+                                      : context
+                                            .tr
+                                            .attachComplaintPhotoOptional,
                                   style: CustomTextStyle.kTextStyleF12
                                       .copyWith(color: AppColors.grey),
                                   overflow: TextOverflow.ellipsis,
@@ -225,13 +254,19 @@ class _SendComplaintDialogState extends State<SendComplaintDialog> {
                                           final description =
                                               _descriptionController.text
                                                   .trim();
-                                          if (description.isEmpty) {
+                                          if (!_validateDescriptionField()) {
+                                            final error =
+                                                _validateDescription(
+                                                  description,
+                                                ) ??
+                                                context
+                                                    .tr
+                                                    .complaintDescriptionRequired;
                                             context.defaultSnackBar(
                                               title: S
                                                   .of(context)
                                                   .common_error,
-                                              description:
-                                                  'Please describe the issue',
+                                              description: error,
                                               type: ToastificationType.error,
                                             );
                                             return;
