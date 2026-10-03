@@ -17,7 +17,6 @@ mixin _$AdvertisementsState {
 
 
 
-
 @override
 bool operator ==(Object other) {
   return identical(this, other) || (other.runtimeType == runtimeType&&other is AdvertisementsState);
@@ -44,17 +43,6 @@ $AdvertisementsStateCopyWith(AdvertisementsState _, $Res Function(Advertisements
 /// Adds pattern-matching-related methods to [AdvertisementsState].
 extension AdvertisementsStatePatterns on AdvertisementsState {
 /// A variant of `map` that fallback to returning `orElse`.
-///
-/// It is equivalent to doing:
-/// ```dart
-/// switch (sealedClass) {
-///   case final Subclass value:
-///     return ...;
-///   case _:
-///     return orElse();
-/// }
-/// ```
-
 @optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _Initial value)?  initial,TResult Function( _Loading value)?  loading,TResult Function( _Success value)?  success,TResult Function( _Empty value)?  empty,TResult Function( _Error value)?  error,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
@@ -69,18 +57,6 @@ return error(_that);case _:
 }
 }
 /// A `switch`-like method, using callbacks.
-///
-/// Callbacks receives the raw object, upcasted.
-/// It is equivalent to doing:
-/// ```dart
-/// switch (sealedClass) {
-///   case final Subclass value:
-///     return ...;
-///   case final Subclass2 value:
-///     return ...;
-/// }
-/// ```
-
 @optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _Initial value)  initial,required TResult Function( _Loading value)  loading,required TResult Function( _Success value)  success,required TResult Function( _Empty value)  empty,required TResult Function( _Error value)  error,}){
 final _that = this;
 switch (_that) {
@@ -92,17 +68,6 @@ return empty(_that);case _Error():
 return error(_that);}
 }
 /// A variant of `map` that fallback to returning `null`.
-///
-/// It is equivalent to doing:
-/// ```dart
-/// switch (sealedClass) {
-///   case final Subclass value:
-///     return ...;
-///   case _:
-///     return null;
-/// }
-/// ```
-
 @optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _Initial value)?  initial,TResult? Function( _Loading value)?  loading,TResult? Function( _Success value)?  success,TResult? Function( _Empty value)?  empty,TResult? Function( _Error value)?  error,}){
 final _that = this;
 switch (_that) {
@@ -117,23 +82,12 @@ return error(_that);case _:
 }
 }
 /// A variant of `when` that fallback to an `orElse` callback.
-///
-/// It is equivalent to doing:
-/// ```dart
-/// switch (sealedClass) {
-///   case Subclass(:final field):
-///     return ...;
-///   case _:
-///     return orElse();
-/// }
-/// ```
-
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initial,TResult Function()?  loading,TResult Function( AdvertisementData advertisementsData)?  success,TResult Function()?  empty,TResult Function( String message)?  error,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initial,TResult Function()?  loading,TResult Function( AdvertisementData advertisementsData,  bool isLoadingMore)?  success,TResult Function()?  empty,TResult Function( String message)?  error,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Initial() when initial != null:
 return initial();case _Loading() when loading != null:
 return loading();case _Success() when success != null:
-return success(_that.advertisementsData);case _Empty() when empty != null:
+return success(_that.advertisementsData,_that.isLoadingMore);case _Empty() when empty != null:
 return empty();case _Error() when error != null:
 return error(_that.message);case _:
   return orElse();
@@ -141,45 +95,22 @@ return error(_that.message);case _:
 }
 }
 /// A `switch`-like method, using callbacks.
-///
-/// As opposed to `map`, this offers destructuring.
-/// It is equivalent to doing:
-/// ```dart
-/// switch (sealedClass) {
-///   case Subclass(:final field):
-///     return ...;
-///   case Subclass2(:final field2):
-///     return ...;
-/// }
-/// ```
-
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initial,required TResult Function()  loading,required TResult Function( AdvertisementData advertisementsData)  success,required TResult Function()  empty,required TResult Function( String message)  error,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initial,required TResult Function()  loading,required TResult Function( AdvertisementData advertisementsData,  bool isLoadingMore)  success,required TResult Function()  empty,required TResult Function( String message)  error,}) {final _that = this;
 switch (_that) {
 case _Initial():
 return initial();case _Loading():
 return loading();case _Success():
-return success(_that.advertisementsData);case _Empty():
+return success(_that.advertisementsData,_that.isLoadingMore);case _Empty():
 return empty();case _Error():
 return error(_that.message);}
 }
 /// A variant of `when` that fallback to returning `null`
-///
-/// It is equivalent to doing:
-/// ```dart
-/// switch (sealedClass) {
-///   case Subclass(:final field):
-///     return ...;
-///   case _:
-///     return null;
-/// }
-/// ```
-
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initial,TResult? Function()?  loading,TResult? Function( AdvertisementData advertisementsData)?  success,TResult? Function()?  empty,TResult? Function( String message)?  error,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initial,TResult? Function()?  loading,TResult? Function( AdvertisementData advertisementsData,  bool isLoadingMore)?  success,TResult? Function()?  empty,TResult? Function( String message)?  error,}) {final _that = this;
 switch (_that) {
 case _Initial() when initial != null:
 return initial();case _Loading() when loading != null:
 return loading();case _Success() when success != null:
-return success(_that.advertisementsData);case _Empty() when empty != null:
+return success(_that.advertisementsData,_that.isLoadingMore);case _Empty() when empty != null:
 return empty();case _Error() when error != null:
 return error(_that.message);case _:
   return null;
@@ -195,8 +126,6 @@ return error(_that.message);case _:
 class _Initial implements AdvertisementsState {
   const _Initial();
   
-
-
 
 
 
@@ -231,8 +160,6 @@ class _Loading implements AdvertisementsState {
 
 
 
-
-
 @override
 bool operator ==(Object other) {
   return identical(this, other) || (other.runtimeType == runtimeType&&other is _Loading);
@@ -257,10 +184,11 @@ String toString() {
 
 
 class _Success implements AdvertisementsState {
-  const _Success({required this.advertisementsData});
+  const _Success({required this.advertisementsData, this.isLoadingMore = false});
   
 
  final  AdvertisementData advertisementsData;
+@JsonKey() final  bool isLoadingMore;
 
 /// Create a copy of AdvertisementsState
 /// with the given fields replaced by the non-null parameter values.
@@ -272,16 +200,16 @@ _$SuccessCopyWith<_Success> get copyWith => __$SuccessCopyWithImpl<_Success>(thi
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Success&&(identical(other.advertisementsData, advertisementsData) || other.advertisementsData == advertisementsData));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Success&&(identical(other.advertisementsData, advertisementsData) || other.advertisementsData == advertisementsData)&&(identical(other.isLoadingMore, isLoadingMore) || other.isLoadingMore == isLoadingMore));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,advertisementsData);
+int get hashCode => Object.hash(runtimeType,advertisementsData,isLoadingMore);
 
 @override
 String toString() {
-  return 'AdvertisementsState.success(advertisementsData: $advertisementsData)';
+  return 'AdvertisementsState.success(advertisementsData: $advertisementsData, isLoadingMore: $isLoadingMore)';
 }
 
 
@@ -292,7 +220,7 @@ abstract mixin class _$SuccessCopyWith<$Res> implements $AdvertisementsStateCopy
   factory _$SuccessCopyWith(_Success value, $Res Function(_Success) _then) = __$SuccessCopyWithImpl;
 @useResult
 $Res call({
- AdvertisementData advertisementsData
+ AdvertisementData advertisementsData, bool isLoadingMore
 });
 
 
@@ -309,10 +237,11 @@ class __$SuccessCopyWithImpl<$Res>
 
 /// Create a copy of AdvertisementsState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? advertisementsData = null,}) {
+@pragma('vm:prefer-inline') $Res call({Object? advertisementsData = null,Object? isLoadingMore = null,}) {
   return _then(_Success(
 advertisementsData: null == advertisementsData ? _self.advertisementsData : advertisementsData // ignore: cast_nullable_to_non_nullable
-as AdvertisementData,
+as AdvertisementData,isLoadingMore: null == isLoadingMore ? _self.isLoadingMore : isLoadingMore // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 
@@ -325,8 +254,6 @@ as AdvertisementData,
 class _Empty implements AdvertisementsState {
   const _Empty();
   
-
-
 
 
 

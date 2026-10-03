@@ -40,6 +40,7 @@ class _AddAuctionsDetailsFormState extends State<AddAuctionsDetailsForm> {
   final _timeController = TextEditingController();
   final _endDateController = TextEditingController();
   final _endTimeController = TextEditingController();
+  final _mileageController = TextEditingController();
 
   bool _agreeToTerms = false;
   List<File> _selectedImages = [];
@@ -50,6 +51,10 @@ class _AddAuctionsDetailsFormState extends State<AddAuctionsDetailsForm> {
   TimeOfDay _selectedTime = TimeOfDay.now();
   DateTime _selectedEndDate = DateTime.now().add(const Duration(days: 1));
   TimeOfDay _selectedEndTime = TimeOfDay.now();
+
+  // Vehicle-specific fields (Cars category id=4)
+  String? _selectedFuelType;
+  String? _selectedTransmission;
 
   final ImagePicker _imagePicker = ImagePicker();
   final LocationService _locationService = di<LocationService>();
@@ -70,6 +75,7 @@ class _AddAuctionsDetailsFormState extends State<AddAuctionsDetailsForm> {
     _timeController.dispose();
     _endDateController.dispose();
     _endTimeController.dispose();
+    _mileageController.dispose();
     super.dispose();
   }
 
@@ -155,6 +161,12 @@ class _AddAuctionsDetailsFormState extends State<AddAuctionsDetailsForm> {
     _agreeToTerms = formData.agreeToTerms;
     _selectedImages = List.from(formData.images);
     _selectedVideo = formData.video;
+    // Vehicle-specific fields
+    if (formData.mileage != null) {
+      _mileageController.text = formData.mileage!;
+    }
+    _selectedFuelType = formData.fuelType;
+    _selectedTransmission = formData.transmission;
   }
 
   Future<void> _loadLocation() async {
@@ -424,6 +436,9 @@ class _AddAuctionsDetailsFormState extends State<AddAuctionsDetailsForm> {
       images: _selectedImages,
       video: _selectedVideo,
       agreeToTerms: _agreeToTerms,
+      mileage: _mileageController.text.trim().isNotEmpty ? _mileageController.text.trim() : null,
+      fuelType: _selectedFuelType,
+      transmission: _selectedTransmission,
     );
 
     // Create request with all data
@@ -442,6 +457,10 @@ class _AddAuctionsDetailsFormState extends State<AddAuctionsDetailsForm> {
       minimumIncrease: _minimumIncreaseController.text.trim(),
       videoPath: _selectedVideo,
       images: _selectedImages,
+      // Vehicle-specific fields (Cars category id=4)
+      mileage: _mileageController.text.trim().isNotEmpty ? _mileageController.text.trim() : null,
+      fuelType: _selectedFuelType,
+      transmission: _selectedTransmission,
     );
 
     final cubit = CreateAuctionCubit.get(context);
@@ -658,6 +677,159 @@ class _AddAuctionsDetailsFormState extends State<AddAuctionsDetailsForm> {
             ),
             hGap20,
 
+            /// Vehicle Details Section (only for Cars category id=4)
+            BlocBuilder<AuctionFormDataCubit, AuctionFormData>(
+              builder: (context, formData) {
+                final isCarsCategory = formData.categoryId == 4;
+                if (!isCarsCategory) return const SizedBox.shrink();
+
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    // Section header with icon
+                    Container(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 14.w,
+                        vertical: 10.h,
+                      ),
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          colors: [
+                            AppColors.primaryBlue.withOpacity(0.12),
+                            AppColors.primaryBlue.withOpacity(0.04),
+                          ],
+                          begin: Alignment.centerLeft,
+                          end: Alignment.centerRight,
+                        ),
+                        borderRadius: BorderRadius.circular(12.r),
+                        border: Border.all(
+                          color: AppColors.primaryBlue.withOpacity(0.25),
+                          width: 1,
+                        ),
+                      ),
+                      child: Row(
+                        children: [
+                          Container(
+                            padding: EdgeInsets.all(7.r),
+                            decoration: BoxDecoration(
+                              color: AppColors.primaryBlue,
+                              borderRadius: BorderRadius.circular(8.r),
+                            ),
+                            child: Icon(
+                              Icons.directions_car_rounded,
+                              color: Colors.white,
+                              size: 18.sp,
+                            ),
+                          ),
+                          wGap10,
+                          Text(
+                            context.tr.vehicle_details_section,
+                            style: CustomTextStyle.kTextStyleF14.copyWith(
+                              fontWeight: FontWeight.w700,
+                              color: AppColors.primaryBlue,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    hGap16,
+
+                    // Mileage field
+                    CustomFormField(
+                      hint: context.tr.mileage,
+                      controller: _mileageController,
+                      stream: const Stream.empty(),
+                      keyboardType: TextInputType.number,
+                      postIcon: Padding(
+                        padding: EdgeInsets.all(12.r),
+                        child: Icon(
+                          Icons.speed_rounded,
+                          color: AppColors.grey.shade400,
+                          size: 20.sp,
+                        ),
+                      ),
+                      onChanged: (value) {
+                        final formDataCubit = AuctionFormDataCubit.get(context);
+                        formDataCubit.updateStep2Data(
+                          mileage: value.trim().isNotEmpty ? value.trim() : null,
+                        );
+                      },
+                    ),
+                    hGap16,
+
+                    // Fuel Type dropdown
+                    _VehicleDropdownField(
+                      label: context.tr.fuel_type,
+                      icon: Icons.local_gas_station_rounded,
+                      selectedValue: _selectedFuelType,
+                      entries: [
+                        _VehicleOption(
+                          value: 'gasoline',
+                          label: context.tr.fuel_type_gasoline,
+                          icon: Icons.local_gas_station,
+                        ),
+                        _VehicleOption(
+                          value: 'diesel',
+                          label: context.tr.fuel_type_diesel,
+                          icon: Icons.local_gas_station,
+                        ),
+                        _VehicleOption(
+                          value: 'electric',
+                          label: context.tr.fuel_type_electric,
+                          icon: Icons.electric_bolt_rounded,
+                        ),
+                        _VehicleOption(
+                          value: 'hybrid',
+                          label: context.tr.fuel_type_hybrid,
+                          icon: Icons.eco_rounded,
+                        ),
+                      ],
+                      onChanged: (value) {
+                        setState(() {
+                          _selectedFuelType = value;
+                        });
+                        final formDataCubit = AuctionFormDataCubit.get(context);
+                        formDataCubit.updateStep2Data(fuelType: value);
+                      },
+                    ),
+                    hGap16,
+
+                    // Transmission dropdown
+                    _VehicleDropdownField(
+                      label: context.tr.transmission,
+                      icon: Icons.settings_rounded,
+                      selectedValue: _selectedTransmission,
+                      entries: [
+                        _VehicleOption(
+                          value: 'automatic',
+                          label: context.tr.transmission_automatic,
+                          icon: Icons.tune_rounded,
+                        ),
+                        _VehicleOption(
+                          value: 'manual',
+                          label: context.tr.transmission_manual,
+                          icon: Icons.handyman_rounded,
+                        ),
+                        _VehicleOption(
+                          value: 'semi_automatic',
+                          label: context.tr.transmission_semi_automatic,
+                          icon: Icons.tune_rounded,
+                        ),
+                      ],
+                      onChanged: (value) {
+                        setState(() {
+                          _selectedTransmission = value;
+                        });
+                        final formDataCubit = AuctionFormDataCubit.get(context);
+                        formDataCubit.updateStep2Data(transmission: value);
+                      },
+                    ),
+                    hGap20,
+                  ],
+                );
+              },
+            ),
+
             /// Images Section
             Text(
               context.tr.auction_images,
@@ -850,6 +1022,231 @@ class _AddAuctionsDetailsFormState extends State<AddAuctionsDetailsForm> {
             hGap20,
           ],
         ),
+      ),
+    );
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Helper: Vehicle Option model
+// ---------------------------------------------------------------------------
+class _VehicleOption {
+  const _VehicleOption({
+    required this.value,
+    required this.label,
+    required this.icon,
+  });
+  final String value;
+  final String label;
+  final IconData icon;
+}
+
+// ---------------------------------------------------------------------------
+// Helper: Custom chip-selector trigger field for vehicle fields
+// ---------------------------------------------------------------------------
+class _VehicleDropdownField extends StatelessWidget {
+  const _VehicleDropdownField({
+    required this.label,
+    required this.icon,
+    required this.entries,
+    required this.selectedValue,
+    required this.onChanged,
+  });
+
+  final String label;
+  final IconData icon;
+  final List<_VehicleOption> entries;
+  final String? selectedValue;
+  final ValueChanged<String?> onChanged;
+
+  String? _labelFor(String? value) {
+    if (value == null) return null;
+    try {
+      return entries.firstWhere((e) => e.value == value).label;
+    } catch (_) {
+      return value;
+    }
+  }
+
+  void _showPicker(BuildContext context) {
+    showModalBottomSheet(
+      context: context,
+      backgroundColor: Colors.transparent,
+      isScrollControlled: true,
+      builder: (_) => _VehiclePickerSheet(
+        label: label,
+        icon: icon,
+        entries: entries,
+        selectedValue: selectedValue,
+        onSelected: (val) {
+          Navigator.of(context).pop();
+          onChanged(val);
+        },
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final hasSelection = selectedValue != null;
+    return GestureDetector(
+      onTap: () => _showPicker(context),
+      child: Container(
+        height: 56.h,
+        padding: EdgeInsets.symmetric(horizontal: 16.w),
+        decoration: BoxDecoration(
+          color: Theme.of(context).colorScheme.surface,
+          borderRadius: BorderRadius.circular(12.r),
+          border: Border.all(
+            color: hasSelection
+                ? AppColors.primaryBlue.withOpacity(0.6)
+                : AppColors.grey.shade300,
+            width: hasSelection ? 1.5 : 1,
+          ),
+        ),
+        child: Row(
+          children: [
+            Icon(
+              icon,
+              size: 20.sp,
+              color: hasSelection ? AppColors.primaryBlue : AppColors.grey.shade400,
+            ),
+            wGap10,
+            Expanded(
+              child: Text(
+                hasSelection ? _labelFor(selectedValue)! : label,
+                style: CustomTextStyle.kTextStyleF13.copyWith(
+                  color: hasSelection
+                      ? AppColors.secondaryBlack
+                      : AppColors.grey.shade400,
+                  fontWeight:
+                      hasSelection ? FontWeight.w500 : FontWeight.w400,
+                ),
+              ),
+            ),
+            Icon(
+              Icons.keyboard_arrow_down_rounded,
+              size: 22.sp,
+              color: AppColors.grey.shade400,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Helper: Bottom-sheet picker with animated chip options
+// ---------------------------------------------------------------------------
+class _VehiclePickerSheet extends StatelessWidget {
+  const _VehiclePickerSheet({
+    required this.label,
+    required this.icon,
+    required this.entries,
+    required this.selectedValue,
+    required this.onSelected,
+  });
+
+  final String label;
+  final IconData icon;
+  final List<_VehicleOption> entries;
+  final String? selectedValue;
+  final ValueChanged<String?> onSelected;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: EdgeInsets.fromLTRB(20.w, 20.h, 20.w, 32.h),
+      decoration: BoxDecoration(
+        color: Theme.of(context).scaffoldBackgroundColor,
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24.r)),
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          // Drag handle
+          Center(
+            child: Container(
+              width: 40.w,
+              height: 4.h,
+              decoration: BoxDecoration(
+                color: AppColors.grey.shade300,
+                borderRadius: BorderRadius.circular(2.r),
+              ),
+            ),
+          ),
+          hGap16,
+          // Title row
+          Row(
+            children: [
+              Icon(icon, color: AppColors.primaryBlue, size: 20.sp),
+              wGap10,
+              Text(
+                label,
+                style: CustomTextStyle.kTextStyleF16.copyWith(
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ],
+          ),
+          hGap20,
+          // Chip options
+          Wrap(
+            spacing: 10.w,
+            runSpacing: 10.h,
+            children: entries.map((entry) {
+              final isSelected = selectedValue == entry.value;
+              return GestureDetector(
+                onTap: () => onSelected(entry.value),
+                child: AnimatedContainer(
+                  duration: const Duration(milliseconds: 200),
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 16.w,
+                    vertical: 10.h,
+                  ),
+                  decoration: BoxDecoration(
+                    color: isSelected
+                        ? AppColors.primaryBlue
+                        : AppColors.primaryBlue.withOpacity(0.07),
+                    borderRadius: BorderRadius.circular(30.r),
+                    border: Border.all(
+                      color: isSelected
+                          ? AppColors.primaryBlue
+                          : AppColors.primaryBlue.withOpacity(0.2),
+                      width: 1.5,
+                    ),
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(
+                        entry.icon,
+                        size: 16.sp,
+                        color:
+                            isSelected ? Colors.white : AppColors.primaryBlue,
+                      ),
+                      wGap8,
+                      Text(
+                        entry.label,
+                        style: CustomTextStyle.kTextStyleF13.copyWith(
+                          color: isSelected
+                              ? Colors.white
+                              : AppColors.primaryBlue,
+                          fontWeight: isSelected
+                              ? FontWeight.w600
+                              : FontWeight.w400,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              );
+            }).toList(),
+          ),
+          hGap16,
+        ],
       ),
     );
   }

@@ -100,6 +100,37 @@ class AuctionDetailsCubit extends Cubit<AuctionDetailsState> {
     }
   }
 
+  /// Closes the auction immediately and sells to the highest bidder.
+  /// Only the auction owner should call this.
+  Future<PlaceBidResponseModel> sellNow(
+    int auctionId, {
+    bool refreshDetails = true,
+  }) async {
+    try {
+      logI('Selling auction: POST v1/auctions/$auctionId/sell-now');
+      final response = await _auctionsRepository.sellNow(auctionId);
+      logI('Sell auction result: ${response.success} - ${response.message}');
+      if (response.success && refreshDetails) {
+        refreshAuctionDetails(auctionId);
+      }
+      return response;
+    } catch (e) {
+      logE('Failed to sell auction $auctionId: $e');
+      if (e is DioException && e.response?.data != null) {
+        try {
+          final data = e.response!.data;
+          if (data is Map<String, dynamic>) {
+            return PlaceBidResponseModel.fromJson(data);
+          }
+        } catch (_) {}
+      }
+      return PlaceBidResponseModel(
+        success: false,
+        message: e.toString(),
+      );
+    }
+  }
+
   Future<void> _incrementViewsNumber(int productId) async {
     try {
       await _auctionsRepository.incrementViewsNumber(productId);

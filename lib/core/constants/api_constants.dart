@@ -76,6 +76,7 @@ class ApiConstants {
   /// Auction
   static const createAuctionEndPoint = "v1/auctions";
   static const getAllAuctionsEndPoint = "v1/auctions";
+  static const getMyAuctionsEndPoint = "v1/auctions/my-auctions";
   static const getOneAuctionEndPoint = "v1/auctions/{auctionId}";
   static const updateAuctionEndPoint = "v1/auctions/{auctionId}";
   static const auctionBuyNowEndPoint =
@@ -84,6 +85,7 @@ class ApiConstants {
   static const auctionAcceptBidEndPoint =
       "v1/auctiones/{auctionId}/bids"; //get all bids for the auction
   static const userReceiveAuctionEndPoint = "v1/auctiones/{auctionId}/received";
+  static const sellNowEndPoint = "v1/auctions/{auctionId}/sell-now"; // POST - owner closes auction & sells to highest bidder
 
   /// Wallet
   static const getMyBalanceEndPoint = "v1/wallets/my-balance";

@@ -38,20 +38,32 @@ class _AuctionsViewState extends State<AuctionsView> {
   String? selectedAuctionStatus;
 
   late final TextEditingController _searchController;
+  late final ScrollController _scrollController;
 
   @override
   void initState() {
     super.initState();
     _searchController = TextEditingController();
+    _scrollController = ScrollController()..addListener(_onScroll);
   }
 
   @override
   void dispose() {
+    _scrollController.removeListener(_onScroll);
+    _scrollController.dispose();
     _searchController.dispose();
     super.dispose();
   }
 
+  void _onScroll() {
+    if (_scrollController.position.pixels >=
+        _scrollController.position.maxScrollExtent - 250) {
+      context.read<AuctionsCubit>().loadMore();
+    }
+  }
+
   Future<void> _loadAuctions() {
+    // Reset pagination and reload with current filters
     return context.read<AuctionsCubit>().loadAuctions(
       minPrice: minPrice,
       maxPrice: maxPrice,
@@ -105,6 +117,7 @@ class _AuctionsViewState extends State<AuctionsView> {
         child: RefreshIndicator(
           onRefresh: _loadAuctions,
           child: CustomScrollView(
+            controller: _scrollController,
             slivers: [
               CustomSliverAppBar(
                 currentTab: Tabs.auctions,
@@ -137,6 +150,16 @@ class _AuctionsViewState extends State<AuctionsView> {
                         child: ListingTypeLayoutButton(
                           text: context.tr.grid,
                           selected: isLayoutSelected(StoreTabs.grid),
+                        ),
+                      ),
+                      wGap5,
+                      GestureDetector(
+                        onTap: () {
+                          context.pushNamed(Routes.myAuctions, arguments: true);
+                        },
+                        child: ListingTypeLayoutButton(
+                          text: context.tr.myAuctions,
+                          selected: false,
                         ),
                       ),
                       const Spacer(),
@@ -258,7 +281,7 @@ class _AuctionsViewState extends State<AuctionsView> {
                           child: CircularProgressIndicator(),
                         ),
                       ),
-                      success: (auctionsData) {
+                      success: (auctionsData, isLoadingMore) {
                         final searchQuery = _searchController.text
                             .toLowerCase()
                             .trim();
@@ -366,6 +389,22 @@ class _AuctionsViewState extends State<AuctionsView> {
                           ),
                         ),
                       ),
+                    ),
+                  );
+                },
+              ),
+              // Bottom pagination spinner
+              BlocBuilder<AuctionsCubit, AuctionsState>(
+                builder: (context, state) {
+                  final isLoadingMore = state.maybeWhen(
+                    success: (_, loadingMore) => loadingMore,
+                    orElse: () => false,
+                  );
+                  if (!isLoadingMore) return const SliverToBoxAdapter(child: SizedBox.shrink());
+                  return const SliverToBoxAdapter(
+                    child: Padding(
+                      padding: EdgeInsets.symmetric(vertical: 16),
+                      child: Center(child: CircularProgressIndicator()),
                     ),
                   );
                 },

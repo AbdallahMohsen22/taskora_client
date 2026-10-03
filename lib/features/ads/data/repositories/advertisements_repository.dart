@@ -32,11 +32,13 @@ class AdvertisementsRepository {
     int? minPrice,
     int? maxPrice,
     int? categoryId,
+    int? page,
   }) async {
     return _apiClient.getAllAdvertisements(
       minPrice: minPrice,
       maxPrice: maxPrice,
       categoryId: categoryId,
+      page: page,
     );
   }
 

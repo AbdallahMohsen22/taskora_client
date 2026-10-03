@@ -18,6 +18,10 @@ class CreateAuctionRequestModel {
     required this.minimumIncrease,
     required this.images,
     this.videoPath,
+    // Vehicle-specific fields (optional, for Cars category id=4)
+    this.mileage,
+    this.fuelType,
+    this.transmission,
   });
   final int categoryId;
   final String title;
@@ -33,6 +37,11 @@ class CreateAuctionRequestModel {
   final String minimumIncrease;
   final File? videoPath; // optional
   final List<File> images;
+
+  // Vehicle-specific fields (optional, only for Cars category id=4)
+  final String? mileage;
+  final String? fuelType;
+  final String? transmission;
 
   /// Creates a FormData map from the model for API submission
   /// Based on Postman form-data structure
@@ -51,6 +60,17 @@ class CreateAuctionRequestModel {
       'end_time': endTime,
       'minimum_increase': minimumIncrease,
     };
+
+    // Add vehicle-specific fields if provided (Cars category id=4)
+    if (mileage != null && mileage!.isNotEmpty) {
+      formData['mileage'] = mileage!;
+    }
+    if (fuelType != null && fuelType!.isNotEmpty) {
+      formData['fuel_type'] = fuelType!;
+    }
+    if (transmission != null && transmission!.isNotEmpty) {
+      formData['transmission'] = transmission!;
+    }
 
     // Note: video_path and images[] files will be added separately in the repository
     return formData;

@@ -1057,12 +1057,14 @@ class _ApiClient implements ApiClient {
     int? minPrice,
     int? maxPrice,
     int? categoryId,
+    int? page,
   }) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{
       r'min_price': minPrice,
       r'max_price': maxPrice,
       r'category_id': categoryId,
+      r'page': page,
     };
     queryParameters.removeWhere((k, v) => v == null);
     final _headers = <String, dynamic>{};
@@ -1132,6 +1134,9 @@ class _ApiClient implements ApiClient {
     String endTime,
     String minimumIncrease,
     List<File> images,
+    String? mileage,
+    String? fuelType,
+    String? transmission,
   ) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
@@ -1149,6 +1154,15 @@ class _ApiClient implements ApiClient {
     _data.fields.add(MapEntry('end_date', endDate));
     _data.fields.add(MapEntry('end_time', endTime));
     _data.fields.add(MapEntry('minimum_increase', minimumIncrease));
+    if (mileage != null) {
+      _data.fields.add(MapEntry('mileage', mileage));
+    }
+    if (fuelType != null) {
+      _data.fields.add(MapEntry('fuel_type', fuelType));
+    }
+    if (transmission != null) {
+      _data.fields.add(MapEntry('transmission', transmission));
+    }
     _data.files.addAll(
       images.map(
         (i) => MapEntry(
@@ -1191,12 +1205,14 @@ class _ApiClient implements ApiClient {
     int? minPrice,
     int? maxPrice,
     int? categoryId,
+    int? page,
   }) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{
       r'min_price': minPrice,
       r'max_price': maxPrice,
       r'category_id': categoryId,
+      r'page': page,
     };
     queryParameters.removeWhere((k, v) => v == null);
     final _headers = <String, dynamic>{};
@@ -1206,6 +1222,34 @@ class _ApiClient implements ApiClient {
           .compose(
             _dio.options,
             'v1/auctions',
+            queryParameters: queryParameters,
+            data: _data,
+          )
+          .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
+    );
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late GetAllAuctionsResponseModel _value;
+    try {
+      _value = GetAllAuctionsResponseModel.fromJson(_result.data!);
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options, response: _result);
+      rethrow;
+    }
+    return _value;
+  }
+
+  @override
+  Future<GetAllAuctionsResponseModel> getMyAuctions({int? page}) async {
+    final _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{r'page': page};
+    queryParameters.removeWhere((k, v) => v == null);
+    final _headers = <String, dynamic>{};
+    const Map<String, dynamic>? _data = null;
+    final _options = _setStreamType<GetAllAuctionsResponseModel>(
+      Options(method: 'GET', headers: _headers, extra: _extra)
+          .compose(
+            _dio.options,
+            'v1/auctions/my-auctions',
             queryParameters: queryParameters,
             data: _data,
           )
@@ -1356,6 +1400,33 @@ class _ApiClient implements ApiClient {
     late UserReceiveAuctionResponseModel _value;
     try {
       _value = UserReceiveAuctionResponseModel.fromJson(_result.data!);
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options, response: _result);
+      rethrow;
+    }
+    return _value;
+  }
+
+  @override
+  Future<PlaceBidResponseModel> sellNow(int auctionId) async {
+    final _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    const Map<String, dynamic>? _data = null;
+    final _options = _setStreamType<PlaceBidResponseModel>(
+      Options(method: 'POST', headers: _headers, extra: _extra)
+          .compose(
+            _dio.options,
+            'v1/auctions/${auctionId}/sell-now',
+            queryParameters: queryParameters,
+            data: _data,
+          )
+          .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
+    );
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late PlaceBidResponseModel _value;
+    try {
+      _value = PlaceBidResponseModel.fromJson(_result.data!);
     } on Object catch (e, s) {
       errorLogger?.logError(e, s, _options, response: _result);
       rethrow;

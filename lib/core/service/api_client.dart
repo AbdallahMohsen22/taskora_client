@@ -265,6 +265,7 @@ abstract class ApiClient {
     @Query('min_price') int? minPrice,
     @Query('max_price') int? maxPrice,
     @Query('category_id') int? categoryId,
+    @Query('page') int? page,
   });
 
   @GET(ApiConstants.getOneAdvertisementEndPoint)
@@ -289,6 +290,9 @@ abstract class ApiClient {
     @Part(name: 'end_time') String endTime,
     @Part(name: 'minimum_increase') String minimumIncrease,
     @Part(name: 'images[]') List<File> images,
+    @Part(name: 'mileage') String? mileage,
+    @Part(name: 'fuel_type') String? fuelType,
+    @Part(name: 'transmission') String? transmission,
     //@Part(name: 'video_path') File? videoPath,
   );
 
@@ -297,6 +301,12 @@ abstract class ApiClient {
     @Query('min_price') int? minPrice,
     @Query('max_price') int? maxPrice,
     @Query('category_id') int? categoryId,
+    @Query('page') int? page,
+  });
+
+  @GET(ApiConstants.getMyAuctionsEndPoint)
+  Future<GetAllAuctionsResponseModel> getMyAuctions({
+    @Query('page') int? page,
   });
 
   @GET(ApiConstants.getOneAuctionEndPoint)
@@ -322,6 +332,11 @@ abstract class ApiClient {
 
   @PATCH(ApiConstants.userReceiveAuctionEndPoint)
   Future<UserReceiveAuctionResponseModel> userReceiveAuction(
+    @Path("auctionId") int auctionId,
+  );
+
+  @POST(ApiConstants.sellNowEndPoint)
+  Future<PlaceBidResponseModel> sellNow(
     @Path("auctionId") int auctionId,
   );
 

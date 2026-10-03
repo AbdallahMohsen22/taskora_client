@@ -105,6 +105,19 @@ class CreateAuctionCubit extends Cubit<CreateAuctionState> {
         _convertArabicIndicToAscii(request.endTime),
       );
       final minimumIncrease = _ensureValidUtf8(request.minimumIncrease);
+      String? vehicleValue(String? value) {
+        if (categoryId != 4 || value == null || value.trim().isEmpty) {
+          return null;
+        }
+        return _ensureValidUtf8(value.trim());
+      }
+
+      final rawMileage = vehicleValue(request.mileage);
+      final mileage = rawMileage == null
+          ? null
+          : _convertArabicIndicToAscii(rawMileage);
+      final fuelType = vehicleValue(request.fuelType);
+      final transmission = vehicleValue(request.transmission);
 
       // Log all inputs for debugging
       logI('=== Creating Auction - Input Data ===');
@@ -122,6 +135,9 @@ class CreateAuctionCubit extends Cubit<CreateAuctionState> {
       logI('endDate: $endDate');
       logI('endTime: $endTime');
       logI('minimumIncrease: $minimumIncrease');
+      logI('mileage: $mileage');
+      logI('fuel_type: $fuelType');
+      logI('transmission: $transmission');
       logI('images count: ${request.images.length}');
       for (var i = 0; i < request.images.length; i++) {
         logI('  image[$i]: ${request.images[i].path}');
@@ -142,6 +158,9 @@ class CreateAuctionCubit extends Cubit<CreateAuctionState> {
         endTime,
         minimumIncrease,
         request.images,
+        mileage,
+        fuelType,
+        transmission,
       );
 
       if (response.success == true) {

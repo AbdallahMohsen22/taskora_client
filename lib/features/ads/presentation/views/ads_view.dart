@@ -38,17 +38,36 @@ class _AdsViewState extends State<AdsView> with SingleTickerProviderStateMixin {
   int? categoryId;
 
   late final TextEditingController _searchController;
+  late final ScrollController _scrollController;
 
   @override
   void initState() {
     super.initState();
     _searchController = TextEditingController();
+    _scrollController = ScrollController()..addListener(_onScroll);
   }
 
   @override
   void dispose() {
+    _scrollController.removeListener(_onScroll);
+    _scrollController.dispose();
     _searchController.dispose();
     super.dispose();
+  }
+
+  void _onScroll() {
+    if (_scrollController.position.pixels >=
+        _scrollController.position.maxScrollExtent - 250) {
+      context.read<AdvertisementsCubit>().loadMore();
+    }
+  }
+
+  Future<void> _loadAds() {
+    return context.read<AdvertisementsCubit>().loadAdvertisements(
+      minPrice: minPrice,
+      maxPrice: maxPrice,
+      categoryId: categoryId,
+    );
   }
 
   bool isLayoutSelected(StoreTabs tab) {
@@ -82,11 +101,7 @@ class _AdsViewState extends State<AdsView> with SingleTickerProviderStateMixin {
               maxPrice = max;
               categoryId = catId;
             });
-            context.read<AdvertisementsCubit>().loadAdvertisements(
-              minPrice: minPrice,
-              maxPrice: maxPrice,
-              categoryId: categoryId,
-            );
+            _loadAds();
           },
         ),
       ),
@@ -98,14 +113,9 @@ class _AdsViewState extends State<AdsView> with SingleTickerProviderStateMixin {
     return Scaffold(
       body: SafeArea(
         child: RefreshIndicator(
-          onRefresh: () async {
-            await context.read<AdvertisementsCubit>().loadAdvertisements(
-              minPrice: minPrice,
-              maxPrice: maxPrice,
-              categoryId: categoryId,
-            );
-          },
+          onRefresh: _loadAds,
           child: CustomScrollView(
+            controller: _scrollController,
             slivers: [
               CustomSliverAppBar(
                 currentTab: Tabs.ads,
@@ -222,7 +232,7 @@ class _AdsViewState extends State<AdsView> with SingleTickerProviderStateMixin {
                           child: CircularProgressIndicator(),
                         ),
                       ),
-                      success: (advertisementsData) {
+                      success: (advertisementsData, isLoadingMore) {
                         final searchQuery = _searchController.text
                             .toLowerCase()
                             .trim();
@@ -290,21 +300,32 @@ class _AdsViewState extends State<AdsView> with SingleTickerProviderStateMixin {
                             children: [
                               Text(message),
                               ElevatedButton(
-                                onPressed: () {
-                                  context
-                                      .read<AdvertisementsCubit>()
-                                      .loadAdvertisements(
-                                        minPrice: minPrice,
-                                        maxPrice: maxPrice,
-                                        categoryId: categoryId,
-                                      );
-                                },
+                                onPressed: _loadAds,
                                 child: const Text('Retry'),
                               ),
                             ],
                           ),
                         ),
                       ),
+                    ),
+                  );
+                },
+              ),
+
+              // Bottom pagination spinner
+              BlocBuilder<AdvertisementsCubit, AdvertisementsState>(
+                builder: (context, state) {
+                  final isLoadingMore = state.maybeWhen(
+                    success: (_, loadingMore) => loadingMore,
+                    orElse: () => false,
+                  );
+                  if (!isLoadingMore) {
+                    return const SliverToBoxAdapter(child: SizedBox.shrink());
+                  }
+                  return const SliverToBoxAdapter(
+                    child: Padding(
+                      padding: EdgeInsets.symmetric(vertical: 16),
+                      child: Center(child: CircularProgressIndicator()),
                     ),
                   );
                 },

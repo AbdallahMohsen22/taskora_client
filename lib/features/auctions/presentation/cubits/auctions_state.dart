@@ -9,6 +9,7 @@ sealed class AuctionsState with _$AuctionsState {
   const factory AuctionsState.loading() = _Loading;
   const factory AuctionsState.success({
     required AuctionData auctionsData,
+    @Default(false) bool isLoadingMore,
   }) = _Success;
   const factory AuctionsState.empty() = _Empty;
   const factory AuctionsState.error({

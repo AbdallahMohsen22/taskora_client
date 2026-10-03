@@ -35,7 +35,7 @@ class _AddAuctionsDetailsViewState extends State<AddAuctionsDetailsView> {
         body: SafeArea(
           child: CustomScrollView(
             slivers: [
-              CustomSliverAppBar(),
+              const CustomSliverAppBar(),
               SliverToBoxAdapter(
                 child: Padding(
                   padding: const EdgeInsets.symmetric(

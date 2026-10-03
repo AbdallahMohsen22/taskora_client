@@ -78,6 +78,10 @@ class Product {
     this.seller_phone,
     this.short_description,
     this.description,
+    this.mileage,
+    this.fuel_type,
+    this.transmission,
+    this.kilometers,
     this.is_distinct,
     this.type,
     this.category_id,
@@ -103,6 +107,10 @@ class Product {
   final String? seller_phone;
   final String? short_description;
   final String? description;
+  final String? mileage;
+  final String? fuel_type;
+  final String? transmission;
+  final String? kilometers;
   final int? is_distinct;
   final String? type;
   final int? category_id;

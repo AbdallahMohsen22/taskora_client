@@ -41,6 +41,10 @@ class AuctionFormDataCubit extends Cubit<AuctionFormData> {
     List<File>? images,
     File? video,
     bool? agreeToTerms,
+    // Vehicle-specific fields (Cars category)
+    String? mileage,
+    String? fuelType,
+    String? transmission,
   }) {
     final current = state;
     emit(
@@ -56,6 +60,9 @@ class AuctionFormDataCubit extends Cubit<AuctionFormData> {
         images: images ?? current.images,
         video: video ?? current.video,
         agreeToTerms: agreeToTerms ?? current.agreeToTerms,
+        mileage: mileage ?? current.mileage,
+        fuelType: fuelType ?? current.fuelType,
+        transmission: transmission ?? current.transmission,
       ),
     );
   }
@@ -83,6 +90,10 @@ class AuctionFormData {
     this.images = const [],
     this.video,
     this.agreeToTerms = false,
+    // Vehicle-specific fields (Cars category id=4)
+    this.mileage,
+    this.fuelType,
+    this.transmission,
   });
   // Step 1 data
   final int? categoryId;
@@ -104,6 +115,11 @@ class AuctionFormData {
   final File? video;
   final bool agreeToTerms;
 
+  // Vehicle-specific fields (only for Cars category id=4)
+  final String? mileage;
+  final String? fuelType;
+  final String? transmission;
+
   AuctionFormData copyWith({
     int? categoryId,
     String? title,
@@ -121,6 +137,9 @@ class AuctionFormData {
     List<File>? images,
     File? video,
     bool? agreeToTerms,
+    String? mileage,
+    String? fuelType,
+    String? transmission,
   }) {
     return AuctionFormData(
       categoryId: categoryId ?? this.categoryId,
@@ -139,6 +158,9 @@ class AuctionFormData {
       images: images ?? this.images,
       video: video ?? this.video,
       agreeToTerms: agreeToTerms ?? this.agreeToTerms,
+      mileage: mileage ?? this.mileage,
+      fuelType: fuelType ?? this.fuelType,
+      transmission: transmission ?? this.transmission,
     );
   }
 }

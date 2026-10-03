@@ -4,6 +4,22 @@ import 'package:taskora/features/auctions/data/models/get_all_auctions_response_
 
 part 'one_auction_details_response_model.g.dart';
 
+String? _vehicleString(Object? value) {
+  final text = value?.toString().trim();
+  return text == null || text.isEmpty ? null : text;
+}
+
+Object? _readVehicleDetail(Map<dynamic, dynamic> json, String key) {
+  final auction = json['auction'];
+  final nested = auction is Map ? auction : const <String, dynamic>{};
+  return _vehicleString(json[key]) ??
+      _vehicleString(nested[key]) ??
+      (key == 'mileage'
+          ? _vehicleString(json['kilometers']) ??
+                _vehicleString(nested['kilometers'])
+          : null);
+}
+
 @JsonSerializable(explicitToJson: true)
 class OneAuctionDetailsResponseModel {
   OneAuctionDetailsResponseModel({
@@ -49,6 +65,9 @@ class AuctionDetailsData {
     required this.comments,
     this.videoPath,
     this.sellerPhone,
+    this.mileage,
+    this.fuelType,
+    this.transmission,
   });
 
   factory AuctionDetailsData.fromJson(Map<String, dynamic> json) =>
@@ -67,6 +86,27 @@ class AuctionDetailsData {
 
   @JsonKey(name: 'seller_phone')
   final String? sellerPhone;
+
+  @JsonKey(
+    name: 'mileage',
+    readValue: _readVehicleDetail,
+    fromJson: _vehicleString,
+  )
+  final String? mileage;
+
+  @JsonKey(
+    name: 'fuel_type',
+    readValue: _readVehicleDetail,
+    fromJson: _vehicleString,
+  )
+  final String? fuelType;
+
+  @JsonKey(
+    name: 'transmission',
+    readValue: _readVehicleDetail,
+    fromJson: _vehicleString,
+  )
+  final String? transmission;
 
   @JsonKey(name: 'short_description')
   final String? shortDescription;

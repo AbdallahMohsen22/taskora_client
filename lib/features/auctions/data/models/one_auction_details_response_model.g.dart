@@ -58,6 +58,9 @@ AuctionDetailsData _$AuctionDetailsDataFromJson(Map<String, dynamic> json) =>
           .toList(),
       videoPath: json['video_path'] as String?,
       sellerPhone: json['seller_phone'] as String?,
+      mileage: _vehicleString(_readVehicleDetail(json, 'mileage')),
+      fuelType: _vehicleString(_readVehicleDetail(json, 'fuel_type')),
+      transmission: _vehicleString(_readVehicleDetail(json, 'transmission')),
     );
 
 Map<String, dynamic> _$AuctionDetailsDataToJson(AuctionDetailsData instance) =>
@@ -70,6 +73,9 @@ Map<String, dynamic> _$AuctionDetailsDataToJson(AuctionDetailsData instance) =>
       'video_path': instance.videoPath,
       'status': instance.status,
       'seller_phone': instance.sellerPhone,
+      'mileage': instance.mileage,
+      'fuel_type': instance.fuelType,
+      'transmission': instance.transmission,
       'short_description': instance.shortDescription,
       'description': instance.description,
       'is_distinct': instance.isDistinct,

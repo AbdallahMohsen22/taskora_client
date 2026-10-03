@@ -9,6 +9,7 @@ sealed class AdvertisementsState with _$AdvertisementsState {
   const factory AdvertisementsState.loading() = _Loading;
   const factory AdvertisementsState.success({
     required AdvertisementData advertisementsData,
+    @Default(false) bool isLoadingMore,
   }) = _Success;
   const factory AdvertisementsState.empty() = _Empty;
   const factory AdvertisementsState.error({

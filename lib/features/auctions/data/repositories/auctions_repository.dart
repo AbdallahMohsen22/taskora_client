@@ -15,12 +15,18 @@ class AuctionsRepository {
     int? minPrice,
     int? maxPrice,
     int? categoryId,
+    int? page,
   }) async {
     return _apiClient.getAllAuctions(
       minPrice: minPrice,
       maxPrice: maxPrice,
       categoryId: categoryId,
+      page: page,
     );
+  }
+
+  Future<GetAllAuctionsResponseModel> getMyAuctions({int? page}) async {
+    return _apiClient.getMyAuctions(page: page);
   }
 
   Future<OneAuctionDetailsResponseModel> getOneAuction(
@@ -46,6 +52,12 @@ class AuctionsRepository {
     int auctionId,
   ) async {
     return _apiClient.buyNow(auctionId);
+  }
+
+  Future<PlaceBidResponseModel> sellNow(
+    int auctionId,
+  ) async {
+    return _apiClient.sellNow(auctionId);
   }
 
   Future<GetBidsResponseModel> getAuctionBids(

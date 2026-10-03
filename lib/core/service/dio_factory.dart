@@ -119,6 +119,10 @@ class DioFactory {
           settings: const TalkerDioLoggerSettings(
             printResponseHeaders: true,
             printRequestHeaders: true,
+            printResponseData: true,
+            printRequestData: true,
+            printErrorData: true,
+            printErrorMessage: true,
           ),
         ),
       );

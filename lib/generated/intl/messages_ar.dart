@@ -25,49 +25,56 @@ class MessageLookup extends MessageLookupByLibrary {
   static String m1(amount) =>
       "سيتم خصم مبلغ قدره ${amount} ريال سعودي للتحقق من بطاقتك. سيتم استرداد المبلغ فورًا";
 
-  static String m2(error) => "فشل في الحصول على الموقع: ${error}";
+  static String m2(amount) => "هل أنت متأكد من المزايدة بمبلغ ${amount}؟";
 
-  static String m3(error) => "فشل في اختيار الصور: ${error}";
+  static String m3(count) =>
+      "${Intl.plural(count, one: 'يوم واحد', two: 'يومان', few: '${count} أيام', other: '${count} يومًا')}";
 
-  static String m4(error) => "فشل في اختيار الفيديو: ${error}";
+  static String m4(error) => "فشل في الحصول على الموقع: ${error}";
 
-  static String m5(errCode) => "خطأ: ${errCode}";
+  static String m5(error) => "فشل في اختيار الصور: ${error}";
 
-  static String m6(date) => "${date} ساعة";
+  static String m6(error) => "فشل في اختيار الفيديو: ${error}";
 
-  static String m7(invoiceNo) => "الفاتورة رقم #${invoiceNo}";
+  static String m7(errCode) => "خطأ: ${errCode}";
 
-  static String m8(meter) => "${meter} متر";
+  static String m8(date) => "${date} ساعة";
 
-  static String m9(orderNumber) => "رقم الطلب ${orderNumber}";
+  static String m9(invoiceNo) => "الفاتورة رقم #${invoiceNo}";
 
-  static String m10(email) => "تم إرسال رمز التحقق إلى ${email}";
+  static String m10(meter) => "${meter} متر";
 
-  static String m11(price) => "سعر الوحدة: ${price}";
+  static String m11(orderNumber) => "رقم الطلب ${orderNumber}";
 
-  static String m12(product) => "تفاصيل المنتج <a>(${product})</a>";
+  static String m12(email) => "تم إرسال رمز التحقق إلى ${email}";
 
-  static String m13(quantity) => "الكمية: ${quantity}";
+  static String m13(price) => "سعر الوحدة: ${price}";
 
-  static String m14(amount) => "${amount} ريال";
+  static String m14(product) => "تفاصيل المنتج <a>(${product})</a>";
 
-  static String m15(id) => "الرقم الضريبي: ${id}";
+  static String m15(quantity) => "الكمية: ${quantity}";
 
-  static String m16(count) =>
-      "${Intl.plural(count, one: 'منذ يوم واحد', other: 'منذ ${count} أيام')}";
+  static String m16(amount) => "${amount} ريال";
 
-  static String m17(count) =>
-      "${Intl.plural(count, one: 'منذ ساعة واحدة', other: 'منذ ${count} ساعات')}";
+  static String m17(id) => "الرقم الضريبي: ${id}";
 
   static String m18(count) =>
-      "${Intl.plural(count, one: 'منذ دقيقة واحدة', other: 'منذ ${count} دقائق')}";
+      "${Intl.plural(count, one: 'منذ يوم واحد', other: 'منذ ${count} أيام')}";
 
   static String m19(count) =>
+      "${Intl.plural(count, one: 'منذ ساعة واحدة', other: 'منذ ${count} ساعات')}";
+
+  static String m20(count) =>
+      "${Intl.plural(count, one: 'منذ دقيقة واحدة', other: 'منذ ${count} دقائق')}";
+
+  static String m21(count) =>
       "${Intl.plural(count, zero: 'الآن', one: 'منذ ثانية واحدة', other: 'منذ ${count} ثوانٍ')}";
 
-  static String m20(vat) => "القيمة المضافة (${vat})";
+  static String m22(vat) => "القيمة المضافة (${vat})";
 
-  static String m21(points) => "لديك ${points} نقطة";
+  static String m23(value) => "${value} كم";
+
+  static String m24(points) => "لديك ${points} نقطة";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -187,8 +194,26 @@ class MessageLookup extends MessageLookupByLibrary {
     "auction_already_purchased": MessageLookupByLibrary.simpleMessage(
       "تم شراء هذا المزاد بالفعل",
     ),
+    "auction_bidder_unavailable": MessageLookupByLibrary.simpleMessage(
+      "اسم المزايد غير متاح",
+    ),
+    "auction_close_and_sell_confirmation": MessageLookupByLibrary.simpleMessage(
+      "هل أنت متأكد من إغلاق المزاد الآن وبيع المنتج لأعلى مزايد؟\nلا يمكن التراجع عن هذا الإجراء.",
+    ),
+    "auction_close_and_sell_now": MessageLookupByLibrary.simpleMessage(
+      "إغلاق المزاد والبيع الآن",
+    ),
+    "auction_close_and_sell_title": MessageLookupByLibrary.simpleMessage(
+      "إغلاق المزاد والبيع",
+    ),
+    "auction_confirm_bid": m2,
+    "auction_confirm_sell": MessageLookupByLibrary.simpleMessage("تأكيد البيع"),
+    "auction_countdown_days": m3,
     "auction_description": MessageLookupByLibrary.simpleMessage("وصف المزاد"),
     "auction_details": MessageLookupByLibrary.simpleMessage("تفاصيل المزاد"),
+    "auction_details_error": MessageLookupByLibrary.simpleMessage(
+      "تعذر تحميل تفاصيل المزاد. يرجى المحاولة مرة أخرى.",
+    ),
     "auction_duration": MessageLookupByLibrary.simpleMessage("مدة المزاد"),
     "auction_end_date": MessageLookupByLibrary.simpleMessage(
       "تاريخ انتهاء المزاد",
@@ -198,6 +223,12 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "auction_ends": MessageLookupByLibrary.simpleMessage("انتهى المزاد:"),
     "auction_images": MessageLookupByLibrary.simpleMessage("صور المزاد"),
+    "auction_invalid_id": MessageLookupByLibrary.simpleMessage(
+      "رقم المزاد غير صالح",
+    ),
+    "auction_no_bids_yet": MessageLookupByLibrary.simpleMessage(
+      "لا توجد مزايدات بعد",
+    ),
     "auction_number": MessageLookupByLibrary.simpleMessage("رقم المزاد"),
     "auction_purchased_successfully": MessageLookupByLibrary.simpleMessage(
       "تم شراء المزاد بنجاح",
@@ -524,9 +555,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "exchangePoints": MessageLookupByLibrary.simpleMessage("استبدال النقاط"),
     "expiry_date": MessageLookupByLibrary.simpleMessage("تاريخ انتهاء البطاقة"),
     "fabricSoftener": MessageLookupByLibrary.simpleMessage("منعم ملابس"),
-    "failed_to_get_location": m2,
-    "failed_to_pick_images": m3,
-    "failed_to_pick_video": m4,
+    "failed_to_get_location": m4,
+    "failed_to_pick_images": m5,
+    "failed_to_pick_video": m6,
     "failed_to_select_location": MessageLookupByLibrary.simpleMessage(
       "فشل تحديد الموقع",
     ),
@@ -571,10 +602,15 @@ class MessageLookup extends MessageLookupByLibrary {
     "fourAMToSixAM": MessageLookupByLibrary.simpleMessage("4 صباحا - 06 صباحا"),
     "fourPMToSixPM": MessageLookupByLibrary.simpleMessage("4 مساء - 6 مساء"),
     "free_delivery": MessageLookupByLibrary.simpleMessage("توصيل مجاني"),
+    "fuel_type": MessageLookupByLibrary.simpleMessage("نوع الوقود"),
+    "fuel_type_diesel": MessageLookupByLibrary.simpleMessage("ديزل"),
+    "fuel_type_electric": MessageLookupByLibrary.simpleMessage("كهربائي"),
+    "fuel_type_gasoline": MessageLookupByLibrary.simpleMessage("بنزين"),
+    "fuel_type_hybrid": MessageLookupByLibrary.simpleMessage("هجين"),
     "fullName": MessageLookupByLibrary.simpleMessage("الاسم الكامل"),
     "full_name": MessageLookupByLibrary.simpleMessage("الاسم بالكامل"),
     "furniture_equipment": MessageLookupByLibrary.simpleMessage("معدات اثاث"),
-    "general_error": m5,
+    "general_error": m7,
     "general_noImageAvailable": MessageLookupByLibrary.simpleMessage(
       "لا توجد صورة متاحة",
     ),
@@ -623,7 +659,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "highest_bidder": MessageLookupByLibrary.simpleMessage("المزايد الاعلى"),
     "history": MessageLookupByLibrary.simpleMessage("السجل"),
     "home": MessageLookupByLibrary.simpleMessage("الخدمات"),
-    "hour": m6,
+    "hour": m8,
     "household_tools": MessageLookupByLibrary.simpleMessage("ادوات منزلية"),
     "howDoesItWork": MessageLookupByLibrary.simpleMessage("ما هي طريقة العمل؟"),
     "howManyTimesDoYouWantThisService": MessageLookupByLibrary.simpleMessage(
@@ -651,7 +687,7 @@ class MessageLookup extends MessageLookupByLibrary {
         MessageLookupByLibrary.simpleMessage(
           "في حال تفعيل الخيار سيتم من قبل المغسلة استخدام منعم الملابس في حال تطلب ذلك.",
         ),
-    "invoiceNo": m7,
+    "invoiceNo": m9,
     "iron": MessageLookupByLibrary.simpleMessage("كوي"),
     "ironing": MessageLookupByLibrary.simpleMessage("كوي"),
     "it_is_2_5_km2_away_from_your_location":
@@ -711,7 +747,8 @@ class MessageLookup extends MessageLookupByLibrary {
       "يتم اللقاء بين الطرفين لتسليم المنتج",
     ),
     "merchant_rating": MessageLookupByLibrary.simpleMessage("تقييم التاجر"),
-    "meter": m8,
+    "meter": m10,
+    "mileage": MessageLookupByLibrary.simpleMessage("العداد بالكيلو"),
     "minimumGiftAmountIs10": MessageLookupByLibrary.simpleMessage(
       "الحد الأدنى لقيمة الهدية هو 10",
     ),
@@ -726,6 +763,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "most_prominent_comments": MessageLookupByLibrary.simpleMessage(
       "ابرز التعليقات",
     ),
+    "myAuctions": MessageLookupByLibrary.simpleMessage("مزاداتي"),
     "myConversations": MessageLookupByLibrary.simpleMessage("محادثاتي"),
     "my_favorites": MessageLookupByLibrary.simpleMessage("أعجبني"),
     "name": MessageLookupByLibrary.simpleMessage("الاسم"),
@@ -798,10 +836,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "order_cancelled": MessageLookupByLibrary.simpleMessage("تم الغاء الطلب"),
     "order_date": MessageLookupByLibrary.simpleMessage("تاريخ الطلب"),
     "order_details": MessageLookupByLibrary.simpleMessage("تفاصيل الطلب"),
-    "order_number": m9,
+    "order_number": m11,
     "order_type": MessageLookupByLibrary.simpleMessage("نوع الطلب"),
     "orders": MessageLookupByLibrary.simpleMessage("الطلبات"),
-    "otpSent": m10,
+    "otpSent": m12,
     "otp_sent_to": MessageLookupByLibrary.simpleMessage("تم إرسال رمز OTP إلى"),
     "ourServices": MessageLookupByLibrary.simpleMessage("خدماتنا"),
     "overall_experience": MessageLookupByLibrary.simpleMessage(
@@ -898,6 +936,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "please_enter_description": MessageLookupByLibrary.simpleMessage(
       "يرجى إدخال الوصف",
     ),
+    "please_enter_mileage": MessageLookupByLibrary.simpleMessage(
+      "يرجى إدخال العداد بالكيلو",
+    ),
     "please_enter_minimum_increase": MessageLookupByLibrary.simpleMessage(
       "يرجى إدخال الحد الأدنى للزيادة",
     ),
@@ -958,7 +999,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "priceAcceptedStatus": MessageLookupByLibrary.simpleMessage("مقبول"),
     "priceAcceptedTitle": MessageLookupByLibrary.simpleMessage("تم قبول السعر"),
     "priceMenu": MessageLookupByLibrary.simpleMessage("قائمة الأسعار"),
-    "pricePerItem": m11,
+    "pricePerItem": m13,
     "pricePerServiceLabel": MessageLookupByLibrary.simpleMessage("سعر الخدمة"),
     "price_after_inspection": MessageLookupByLibrary.simpleMessage(
       "السعر الخدمة بعد المعاينة",
@@ -977,7 +1018,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "privacy_policy_description": MessageLookupByLibrary.simpleMessage(
       "في \"تاسكورا بروفايدر\"، نحترم خصوصيتك ونسعى لحماية جميع بياناتك الشخصية. يتم جمع البيانات الضرورية فقط لتقديم وتحسين تجربة الاستخدام، مثل الاسم، رقم الهاتف، والموقع. لا تتم مشاركة معلوماتك مع أي طرف ثالث خارج نطاق تقديم الخدمة، ويتم تخزينها باستخدام أنظمة أمان متقدمة. باستخدامك للتطبيق، فإنك توافق على سياسة الخصوصية هذه، ونلتزم بإشعارك بأي تغييرات مستقبلية على السياسات.",
     ),
-    "productDetails": m12,
+    "productDetails": m14,
     "product_address": MessageLookupByLibrary.simpleMessage("عنوان المنتج"),
     "product_description": MessageLookupByLibrary.simpleMessage("وصف المنتج"),
     "product_details": MessageLookupByLibrary.simpleMessage("تفاصيل المنتج"),
@@ -998,7 +1039,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "purpose_rent": MessageLookupByLibrary.simpleMessage("ايجار"),
     "purpose_sale": MessageLookupByLibrary.simpleMessage("بيع"),
     "quantityCount": MessageLookupByLibrary.simpleMessage("عدد القطع"),
-    "quantityLabel": m13,
+    "quantityLabel": m15,
     "raghwa_gifts": MessageLookupByLibrary.simpleMessage("هدايا رغوة"),
     "rate_service": MessageLookupByLibrary.simpleMessage("تقييم الخدمة"),
     "reasonLabel": MessageLookupByLibrary.simpleMessage("السبب"),
@@ -1046,7 +1087,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "review_data": MessageLookupByLibrary.simpleMessage("مراجعة البيانات"),
     "reviews": MessageLookupByLibrary.simpleMessage("التقييمات"),
     "rial": MessageLookupByLibrary.simpleMessage("ريال"),
-    "riyal": m14,
+    "riyal": m16,
     "roaming_auctions": MessageLookupByLibrary.simpleMessage(
       "المزادات المجوله",
     ),
@@ -1187,7 +1228,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "tabs_store": MessageLookupByLibrary.simpleMessage("المتجر"),
     "taskora_gifts": MessageLookupByLibrary.simpleMessage("هدايا تاسكورا"),
     "taskora_offers": MessageLookupByLibrary.simpleMessage("عروض تاسكورا"),
-    "taxId": m15,
+    "taxId": m17,
     "technical_support": MessageLookupByLibrary.simpleMessage("الدعم الفني"),
     "technical_support_address": MessageLookupByLibrary.simpleMessage(
       "الرياض - الملاء - 12845 - طريق صالح الدين",
@@ -1242,10 +1283,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "this_address_already_exists": MessageLookupByLibrary.simpleMessage(
       "هذا العنوان موجود بالفعل",
     ),
-    "timeAgo_day": m16,
-    "timeAgo_hour": m17,
-    "timeAgo_minute": m18,
-    "timeAgo_second": m19,
+    "timeAgo_day": m18,
+    "timeAgo_hour": m19,
+    "timeAgo_minute": m20,
+    "timeAgo_second": m21,
     "time_remaining_to_start": MessageLookupByLibrary.simpleMessage(
       "الوقت المتبقي لبدء المزاد:",
     ),
@@ -1271,6 +1312,12 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "trackOrder": MessageLookupByLibrary.simpleMessage("تتبع الطلب"),
     "track_order": MessageLookupByLibrary.simpleMessage("متابعة الطلب"),
+    "transmission": MessageLookupByLibrary.simpleMessage("ناقل الحركة"),
+    "transmission_automatic": MessageLookupByLibrary.simpleMessage("أوتوماتيك"),
+    "transmission_manual": MessageLookupByLibrary.simpleMessage("يدوي"),
+    "transmission_semi_automatic": MessageLookupByLibrary.simpleMessage(
+      "نصف أوتوماتيك",
+    ),
     "twelveAMToTwoAM": MessageLookupByLibrary.simpleMessage(
       "12 صباحا - 02 صباحا",
     ),
@@ -1296,8 +1343,15 @@ class MessageLookup extends MessageLookupByLibrary {
     "updates": MessageLookupByLibrary.simpleMessage("التحديثات"),
     "useCode": MessageLookupByLibrary.simpleMessage("استخدام الكود"),
     "used": MessageLookupByLibrary.simpleMessage("مستعمل"),
-    "vat": m20,
+    "vat": m22,
     "vat15": MessageLookupByLibrary.simpleMessage("القيمة المضافة (15%)"),
+    "vehicle_detail_unavailable": MessageLookupByLibrary.simpleMessage(
+      "غير محدد",
+    ),
+    "vehicle_details_section": MessageLookupByLibrary.simpleMessage(
+      "تفاصيل المركبة",
+    ),
+    "vehicle_mileage_value": m23,
     "verifyAccount": MessageLookupByLibrary.simpleMessage("تحقق من الحساب"),
     "veryGood": MessageLookupByLibrary.simpleMessage("جيدة جدًا"),
     "viewAd": MessageLookupByLibrary.simpleMessage("مشاهدة الاعلان"),
@@ -1342,7 +1396,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "تقدر تلغي الطلب قبل خروج الكابتن واستلام شنطة الملابس",
     ),
     "youCanPayNow": MessageLookupByLibrary.simpleMessage("يمكنك الدفع الان"),
-    "youHavePoints": m21,
+    "youHavePoints": m24,
     "youHaveReceivedYourOrder": MessageLookupByLibrary.simpleMessage(
       "تم استلام طلبك",
     ),

@@ -2,13 +2,13 @@ import 'dart:async';
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
-import 'package:taskora/core/router/routes.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart';
 import 'package:taskora/core/constants/api_constants.dart';
 import 'package:taskora/core/dependency_injection/injector.dart';
 import 'package:taskora/core/extensions/context_extensions.dart';
+import 'package:taskora/core/router/routes.dart';
 import 'package:taskora/core/shared/cubits/user_cubit/user_cubit.dart';
 import 'package:taskora/core/shared/cubits/user_cubit/user_state.dart';
 import 'package:taskora/core/shared/enums.dart';
@@ -24,11 +24,13 @@ import 'package:taskora/features/ads/presentation/widgets/review_item.dart';
 import 'package:taskora/features/auctions/data/models/auction_model.dart'
     as old_model;
 import 'package:taskora/features/auctions/data/models/one_auction_details_response_model.dart';
+import 'package:taskora/features/auctions/data/models/place_bid_response_model.dart';
 import 'package:taskora/features/auctions/data/models/product_to_auction_mapper.dart';
 import 'package:taskora/features/auctions/presentation/cubits/auction_details_cubit.dart';
 import 'package:taskora/features/auctions/presentation/cubits/auction_details_state.dart';
 import 'package:taskora/features/auctions/presentation/utils/bid_message_localizer.dart';
 import 'package:taskora/features/auctions/presentation/widgets/auction_video_section.dart';
+import 'package:taskora/features/auctions/presentation/widgets/auction_vehicle_details.dart';
 import 'package:taskora/features/auctions/presentation/widgets/auctions_comments_section.dart';
 import 'package:taskora/features/comments/presentation/cubits/comments_cubit.dart';
 import 'package:taskora/features/comments/presentation/cubits/post_comment_cubit.dart';
@@ -40,7 +42,6 @@ import 'package:taskora/features/listings/presentation/widgets/listing_type_deta
 import 'package:taskora/features/listings/presentation/widgets/listing_type_details_section.dart';
 import 'package:taskora/features/listings/presentation/widgets/listing_type_number_section.dart';
 import 'package:taskora/features/listings/presentation/widgets/location_and_public_facilities_section.dart';
-import 'package:taskora/features/main/home/presentation/widgets/carousel_service_widget.dart';
 import 'package:toastification/toastification.dart';
 
 /// Parses a money value as sent by the API.
@@ -68,39 +69,45 @@ class _AuctionDetailsViewState extends State<AuctionDetailsView> {
     return '${ApiConstants.imageUrl}$path';
   }
 
-  String _getHighestBidderName(AuctionDetailsData data) {
+  String _getHighestBidderName(BuildContext context, AuctionDetailsData data) {
     if (data.auctionBids.isEmpty) {
-      return "لم يبدأ بعد";
+      return context.tr.auction_no_bids_yet;
     }
 
     try {
       // Try to find the highest bid from auction_bids
       // Since auction_bids is List<dynamic>, we need to handle it carefully
-      double maxBid = 0;
+      double maxBid = double.negativeInfinity;
       String? highestBidderName;
 
       for (final bid in data.auctionBids) {
         if (bid is Map<String, dynamic>) {
-          // Same key inconsistency as AuctionBid.bids_amount — the value may
+          // Same key inconsistency as AuctionBid.bids_amount - the value may
           // arrive under `bid_amount`/`amount`, or as a number.
           final rawAmount =
               bid['bids_amount'] ?? bid['bid_amount'] ?? bid['amount'];
           final bidAmount = double.tryParse(rawAmount?.toString() ?? '0') ?? 0;
           if (bidAmount > maxBid) {
             maxBid = bidAmount;
+            highestBidderName = null;
             final user = bid['user'];
             if (user is Map<String, dynamic>) {
               final firstName = user['first_name']?.toString() ?? '';
               final lastName = user['last_name']?.toString() ?? '';
               highestBidderName = "$firstName $lastName".trim();
+              if (highestBidderName.isEmpty) {
+                highestBidderName = user['name']?.toString().trim();
+              }
             }
           }
         }
       }
 
-      return highestBidderName ?? "لم يبدأ بعد";
+      return highestBidderName != null && highestBidderName.isNotEmpty
+          ? highestBidderName
+          : context.tr.auction_bidder_unavailable;
     } catch (e) {
-      return "لم يبدأ بعد";
+      return context.tr.auction_bidder_unavailable;
     }
   }
 
@@ -120,10 +127,10 @@ class _AuctionDetailsViewState extends State<AuctionDetailsView> {
     }
 
     if (auctionId == null) {
-      return const Scaffold(
+      return Scaffold(
         body: SafeArea(
           child: Center(
-            child: Text('Invalid Auction ID'),
+            child: Text(context.tr.auction_invalid_id),
           ),
         ),
       );
@@ -164,7 +171,7 @@ class _AuctionDetailsViewState extends State<AuctionDetailsView> {
                     try {
                       final message =
                           (state as dynamic).message as String? ??
-                          'An error occurred';
+                          context.tr.auction_details_error;
                       return SliverToBoxAdapter(
                         child: Center(
                           child: Padding(
@@ -184,7 +191,7 @@ class _AuctionDetailsViewState extends State<AuctionDetailsView> {
                           child: Padding(
                             padding: const EdgeInsets.all(20),
                             child: Text(
-                              'An error occurred',
+                              context.tr.auction_details_error,
                               style: CustomTextStyle.kTextStyleF14.copyWith(
                                 color: AppColors.error,
                               ),
@@ -203,6 +210,7 @@ class _AuctionDetailsViewState extends State<AuctionDetailsView> {
                         .map((img) => _getImageUrl(img.path))
                         .toList();
                     final highestBidderName = _getHighestBidderName(
+                      context,
                       auctionDetails,
                     );
                     // The details endpoint's raw `status` field is always
@@ -221,7 +229,7 @@ class _AuctionDetailsViewState extends State<AuctionDetailsView> {
                     // A non-null winner_id means the auction was bought via
                     // "buy now" or already awarded. It can happen well before
                     // end_date, so it must be checked independently of the
-                    // countdown — otherwise the buy/bid actions stay live and
+                    // countdown - otherwise the buy/bid actions stay live and
                     // the server rejects them with 409.
                     final isPurchased = auctionDetails.auction.winnerId != null;
                     final winnerName =
@@ -251,6 +259,7 @@ class _AuctionDetailsViewState extends State<AuctionDetailsView> {
                                 images: allImages,
                                 auction: auctionDetails.toProduct(),
                               ),
+                            AuctionVehicleDetails(details: auctionDetails),
                             hGap15,
                             ListingTypeNumberSection(
                               status: context.localizeAuctionStatus(
@@ -359,7 +368,7 @@ class _AuctionDetailsViewState extends State<AuctionDetailsView> {
                               hGap15,
                               Center(
                                 child: Text(
-                                  "${context.tr.bidding_is_at_a_value_of}: \t$minimumIncrease ر.س",
+                                  '${context.tr.bidding_is_at_a_value_of}: ${context.tr.riyal(minimumIncrease ?? 0)}',
                                   style: CustomTextStyle.kTextStyleF12,
                                 ),
                               ),
@@ -419,7 +428,7 @@ class _AuctionDetailsViewState extends State<AuctionDetailsView> {
                         child: Padding(
                           padding: const EdgeInsets.all(20),
                           child: Text(
-                            'Failed to load auction details',
+                            context.tr.auction_details_error,
                             style: CustomTextStyle.kTextStyleF14.copyWith(
                               color: AppColors.error,
                             ),
@@ -463,7 +472,7 @@ class _AuctionDetailsViewState extends State<AuctionDetailsView> {
             ),
           ),
           content: Text(
-            "هل أنت متأكد من المزايدة بمبلغ $requiredAmount ريال؟",
+            context.tr.auction_confirm_bid(context.tr.riyal(requiredAmount)),
             style: CustomTextStyle.kTextStyleF14,
           ),
           actions: [
@@ -731,7 +740,7 @@ class _AuctionStatusSectionWrapperState
   Widget build(BuildContext context) {
     // The details endpoint's raw status is unreliable (always
     // "under_revision"), so rely on the status computed from the auction's
-    // end date/time instead — the same source used by the auctions list.
+    // end date/time instead - the same source used by the auctions list.
     final status = widget.status.toLowerCase();
     final isEnded =
         status == 'منتهى' || status == 'ended' || status == 'finished';
@@ -774,7 +783,6 @@ class _AuctionActiveSectionFromApi extends StatelessWidget {
     if (duration.isNegative || duration.inSeconds <= 0) {
       return "00:00:00";
     }
-    final isArabic = Localizations.localeOf(context).languageCode == 'ar';
     String twoDigits(int n) => n.toString().padLeft(2, "0");
     final days = duration.inDays;
     final hours = duration.inHours.remainder(24);
@@ -782,9 +790,7 @@ class _AuctionActiveSectionFromApi extends StatelessWidget {
     final seconds = duration.inSeconds.remainder(60);
 
     if (days > 0) {
-      return isArabic
-          ? "$days يوم و ${twoDigits(hours)}:${twoDigits(minutes)}:${twoDigits(seconds)}"
-          : "${days}d ${twoDigits(hours)}:${twoDigits(minutes)}:${twoDigits(seconds)}";
+      return '${context.tr.auction_countdown_days(days)} ${twoDigits(hours)}:${twoDigits(minutes)}:${twoDigits(seconds)}';
     }
     return "${twoDigits(hours)}:${twoDigits(minutes)}:${twoDigits(seconds)}";
   }
@@ -813,7 +819,9 @@ class _AuctionActiveSectionFromApi extends StatelessWidget {
               ),
               hGap10,
               Text(
-                "${auctionDetails.auction.currentPrice} ريال",
+                context.tr.riyal(
+                  _parseAmount(auctionDetails.auction.currentPrice),
+                ),
                 style: CustomTextStyle.kTextStyleF14.copyWith(
                   color: AppColors.black,
                 ),
@@ -852,7 +860,7 @@ class _AuctionActiveSectionFromApi extends StatelessWidget {
                     ),
                     hGap10,
                     Text(
-                      "${auctionDetails.price} ريال",
+                      context.tr.riyal(auctionDetails.price ?? 0),
                       style: CustomTextStyle.kTextStyleF12.copyWith(
                         color: AppColors.primaryBlue,
                         fontWeight: FontWeight.w700,
@@ -929,6 +937,12 @@ class _AuctionActiveSectionFromApi extends StatelessWidget {
           ),
         ),
         hGap20,
+        // Sell Now: visible to the auction owner only.
+        if (currentUserId != null &&
+            auctionDetails.userId == currentUserId) ...[
+          _SellNowButton(auctionId: auctionDetails.id),
+          hGap20,
+        ],
       ],
     );
   }
@@ -985,8 +999,10 @@ class _AuctionEndedSectionFromApi extends StatelessWidget {
               hGap10,
               Text(
                 isPurchased
-                    ? "${context.tr.final_price}: \t${auctionDetails.auction.currentPrice} ريال"
-                    : "${auctionDetails.auction.currentPrice} ريال",
+                    ? '${context.tr.final_price}: ${context.tr.riyal(_parseAmount(auctionDetails.auction.currentPrice))}'
+                    : context.tr.riyal(
+                        _parseAmount(auctionDetails.auction.currentPrice),
+                      ),
                 style: CustomTextStyle.kTextStyleF14.copyWith(
                   color: AppColors.black,
                   fontWeight: FontWeight.w400,
@@ -1044,7 +1060,9 @@ class _AuctionEndedSectionFromApi extends StatelessWidget {
                     ),
                     hGap10,
                     Text(
-                      "${auctionDetails.auction.currentPrice} ريال",
+                      context.tr.riyal(
+                        _parseAmount(auctionDetails.auction.currentPrice),
+                      ),
                       style: CustomTextStyle.kTextStyleF14.copyWith(
                         color: AppColors.primaryBlue,
                         fontWeight: FontWeight.bold,
@@ -1476,3 +1494,216 @@ class _AuctionReviewsSectionState extends State<_AuctionReviewsSection> {
     );
   }
 }
+
+// -----------------------------------------------------------------------------
+// Sell Now: visible to the auction owner only.
+// POST /api/v1/auctions/{id}/sell-now
+// Closes the auction immediately and awards the product to the highest bidder.
+// -----------------------------------------------------------------------------
+class _SellNowButton extends StatefulWidget {
+  const _SellNowButton({required this.auctionId});
+  final int auctionId;
+
+  @override
+  State<_SellNowButton> createState() => _SellNowButtonState();
+}
+
+class _SellNowButtonState extends State<_SellNowButton> {
+  bool _isLoading = false;
+
+  Future<void> _confirmAndSell() async {
+    if (_isLoading) return;
+    final cubit = context.read<AuctionDetailsCubit>();
+    final response = await showDialog<PlaceBidResponseModel>(
+      context: context,
+      barrierDismissible: false,
+      builder: (dialogContext) => StatefulBuilder(
+        builder: (dialogContext, setDialogState) => PopScope(
+          canPop: !_isLoading,
+          child: AlertDialog(
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(16.r),
+            ),
+            title: Row(
+              children: [
+                Icon(
+                  Icons.warning_amber_rounded,
+                  color: AppColors.accentOrange,
+                  size: 24.sp,
+                ),
+                SizedBox(width: 8.w),
+                Expanded(
+                  child: Text(
+                    context.tr.auction_close_and_sell_title,
+                    style: CustomTextStyle.kTextStyleF16.copyWith(
+                      fontWeight: FontWeight.bold,
+                      color: AppColors.black,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            content: Text(
+              context.tr.auction_close_and_sell_confirmation,
+              style: CustomTextStyle.kTextStyleF13.copyWith(
+                color: AppColors.grey.shade600,
+                height: 1.5,
+              ),
+            ),
+            actions: [
+              Row(
+                children: [
+                  Expanded(
+                    child: OutlinedButton(
+                      style: OutlinedButton.styleFrom(
+                        foregroundColor: AppColors.black,
+                        side: BorderSide(color: AppColors.grey.shade400),
+                        padding: EdgeInsets.symmetric(
+                          vertical: 12.h,
+                          horizontal: 8.w,
+                        ),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(8.r),
+                        ),
+                      ),
+                      onPressed: _isLoading
+                          ? null
+                          : () => Navigator.of(dialogContext).pop(),
+                      child: Text(
+                        context.tr.common_cancel,
+                        textAlign: TextAlign.center,
+                      ),
+                    ),
+                  ),
+                  SizedBox(width: 12.w),
+                  Expanded(
+                    child: OutlinedButton(
+                      style: OutlinedButton.styleFrom(
+                        foregroundColor: const Color(0xFFE53935),
+                        side: const BorderSide(color: Color(0xFFE53935)),
+                        padding: EdgeInsets.symmetric(
+                          vertical: 12.h,
+                          horizontal: 8.w,
+                        ),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(8.r),
+                        ),
+                      ),
+                      onPressed: _isLoading
+                          ? null
+                          : () async {
+                              setState(() => _isLoading = true);
+                              setDialogState(() {});
+                              final result = await cubit.sellNow(
+                                widget.auctionId,
+                                refreshDetails: false,
+                              );
+                              if (!dialogContext.mounted) return;
+                              Navigator.of(dialogContext).pop(result);
+                            },
+                      child: _isLoading
+                          ? const SizedBox(
+                              width: 20,
+                              height: 20,
+                              child: CircularProgressIndicator(strokeWidth: 2),
+                            )
+                          : Text(
+                              context.tr.auction_confirm_sell,
+                              textAlign: TextAlign.center,
+                            ),
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+
+    if (!mounted) return;
+    setState(() => _isLoading = false);
+    if (response == null) return;
+
+    if (response.success) {
+      context.defaultSnackBar(
+        title: context.tr.success,
+        description: localizeBidMessage(context, response.message, null),
+        type: ToastificationType.success,
+      );
+      cubit.refreshAuctionDetails(widget.auctionId);
+    } else {
+      context.defaultSnackBar(
+        title: context.tr.error,
+        description: localizeBidMessage(
+          context,
+          response.message,
+          response.errors,
+        ),
+        type: ToastificationType.error,
+      );
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: _isLoading ? null : _confirmAndSell,
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 200),
+        width: double.infinity,
+        padding: EdgeInsets.symmetric(vertical: 14.h),
+        decoration: BoxDecoration(
+          gradient: _isLoading
+              ? LinearGradient(
+                  colors: [AppColors.grey.shade300, AppColors.grey.shade300],
+                )
+              : const LinearGradient(
+                  colors: [Color(0xFFE53935), Color(0xFFB71C1C)],
+                  begin: Alignment.centerLeft,
+                  end: Alignment.centerRight,
+                ),
+          borderRadius: BorderRadius.circular(10.r),
+          boxShadow: _isLoading
+              ? []
+              : [
+                  BoxShadow(
+                    color: const Color(0xFFE53935).withValues(alpha: 0.35),
+                    blurRadius: 10,
+                    offset: const Offset(0, 4),
+                  ),
+                ],
+        ),
+        child: _isLoading
+            ? Center(
+                child: SizedBox(
+                  width: 22.w,
+                  height: 22.h,
+                  child: const CircularProgressIndicator(
+                    color: Colors.white,
+                    strokeWidth: 2.5,
+                  ),
+                ),
+              )
+            : Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(Icons.gavel_rounded, color: Colors.white, size: 20.sp),
+                  SizedBox(width: 8.w),
+                  Text(
+                    context.tr.auction_close_and_sell_now,
+                    style: CustomTextStyle.kTextStyleF14.copyWith(
+                      color: Colors.white,
+                      fontWeight: FontWeight.w700,
+                      letterSpacing: 0.3,
+                    ),
+                  ),
+                ],
+              ),
+      ),
+    );
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Sell Now button - auction owner only

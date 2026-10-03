@@ -14,6 +14,8 @@ import 'package:taskora/features/auctions/presentation/views/auction_details_vie
 import 'package:taskora/features/auctions/presentation/views/auction_bids_view.dart';
 import 'package:taskora/features/auctions/presentation/cubits/auction_bids_cubit.dart';
 import 'package:taskora/features/auctions/presentation/views/auctions_view.dart';
+import 'package:taskora/features/auctions/presentation/views/my_auctions_view.dart';
+import 'package:taskora/features/auctions/presentation/cubits/my_auctions_cubit.dart';
 import 'package:taskora/features/auth/login/presentation/pages/login_view.dart';
 import 'package:taskora/features/auth/profile/data/repositories/profile_repository.dart';
 import 'package:taskora/features/auth/profile/presentation/cubits/update_profile_cubit.dart';
@@ -301,6 +303,15 @@ class AppRouters {
           BlocProvider(
             create: (context) => di<AuctionBidsCubit>()..loadBids(auctionId),
             child: AuctionBidsView(auctionId: auctionId),
+          ),
+          isIOS,
+          settings,
+        );
+      case Routes.myAuctions:
+        return _buildRoute(
+          BlocProvider(
+            create: (_) => MyAuctionsCubit()..loadMyAuctions(),
+            child: const MyAuctionsView(),
           ),
           isIOS,
           settings,

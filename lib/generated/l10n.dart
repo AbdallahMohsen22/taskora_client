@@ -6244,6 +6244,11 @@ class S {
     );
   }
 
+  /// `myAuctions`
+  String get myAuctions {
+    return Intl.message('myAuctions', name: 'myAuctions', desc: '', args: []);
+  }
+
   /// `Complaint description must be at least 5 characters`
   String get complaintDescriptionMinLength {
     return Intl.message(
@@ -6251,6 +6256,228 @@ class S {
       name: 'complaintDescriptionMinLength',
       desc: '',
       args: [],
+    );
+  }
+
+  /// `Vehicle Details`
+  String get vehicle_details_section {
+    return Intl.message(
+      'Vehicle Details',
+      name: 'vehicle_details_section',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Mileage (km)`
+  String get mileage {
+    return Intl.message('Mileage (km)', name: 'mileage', desc: '', args: []);
+  }
+
+  /// `Fuel Type`
+  String get fuel_type {
+    return Intl.message('Fuel Type', name: 'fuel_type', desc: '', args: []);
+  }
+
+  /// `Transmission`
+  String get transmission {
+    return Intl.message(
+      'Transmission',
+      name: 'transmission',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Gasoline`
+  String get fuel_type_gasoline {
+    return Intl.message(
+      'Gasoline',
+      name: 'fuel_type_gasoline',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Diesel`
+  String get fuel_type_diesel {
+    return Intl.message('Diesel', name: 'fuel_type_diesel', desc: '', args: []);
+  }
+
+  /// `Electric`
+  String get fuel_type_electric {
+    return Intl.message(
+      'Electric',
+      name: 'fuel_type_electric',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Hybrid`
+  String get fuel_type_hybrid {
+    return Intl.message('Hybrid', name: 'fuel_type_hybrid', desc: '', args: []);
+  }
+
+  /// `Automatic`
+  String get transmission_automatic {
+    return Intl.message(
+      'Automatic',
+      name: 'transmission_automatic',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Manual`
+  String get transmission_manual {
+    return Intl.message(
+      'Manual',
+      name: 'transmission_manual',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Semi-Automatic`
+  String get transmission_semi_automatic {
+    return Intl.message(
+      'Semi-Automatic',
+      name: 'transmission_semi_automatic',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please enter the mileage`
+  String get please_enter_mileage {
+    return Intl.message(
+      'Please enter the mileage',
+      name: 'please_enter_mileage',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No bids yet`
+  String get auction_no_bids_yet {
+    return Intl.message(
+      'No bids yet',
+      name: 'auction_no_bids_yet',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Bidder name unavailable`
+  String get auction_bidder_unavailable {
+    return Intl.message(
+      'Bidder name unavailable',
+      name: 'auction_bidder_unavailable',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Are you sure you want to bid {amount}?`
+  String auction_confirm_bid(String amount) {
+    return Intl.message(
+      'Are you sure you want to bid $amount?',
+      name: 'auction_confirm_bid',
+      desc: '',
+      args: [amount],
+    );
+  }
+
+  /// `{count, plural, =1 {1 day} other {{count} days}}`
+  String auction_countdown_days(int count) {
+    return Intl.plural(
+      count,
+      one: '1 day',
+      other: '$count days',
+      name: 'auction_countdown_days',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `Close & Sell Auction`
+  String get auction_close_and_sell_title {
+    return Intl.message(
+      'Close & Sell Auction',
+      name: 'auction_close_and_sell_title',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Are you sure you want to close this auction now and sell to the highest bidder?\nThis action cannot be undone.`
+  String get auction_close_and_sell_confirmation {
+    return Intl.message(
+      'Are you sure you want to close this auction now and sell to the highest bidder?\nThis action cannot be undone.',
+      name: 'auction_close_and_sell_confirmation',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Confirm Sale`
+  String get auction_confirm_sell {
+    return Intl.message(
+      'Confirm Sale',
+      name: 'auction_confirm_sell',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Close Auction & Sell Now`
+  String get auction_close_and_sell_now {
+    return Intl.message(
+      'Close Auction & Sell Now',
+      name: 'auction_close_and_sell_now',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Invalid auction ID`
+  String get auction_invalid_id {
+    return Intl.message(
+      'Invalid auction ID',
+      name: 'auction_invalid_id',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Unable to load auction details. Please try again.`
+  String get auction_details_error {
+    return Intl.message(
+      'Unable to load auction details. Please try again.',
+      name: 'auction_details_error',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Not specified`
+  String get vehicle_detail_unavailable {
+    return Intl.message(
+      'Not specified',
+      name: 'vehicle_detail_unavailable',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{value} km`
+  String vehicle_mileage_value(String value) {
+    return Intl.message(
+      '$value km',
+      name: 'vehicle_mileage_value',
+      desc: '',
+      args: [value],
     );
   }
 }

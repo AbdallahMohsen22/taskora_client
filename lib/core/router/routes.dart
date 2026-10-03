@@ -43,4 +43,5 @@ class Routes {
   static const String privateChat = '/privateChat';
   static const String myChats = '/myChatsView';
   static const String auctionBids = '/auctionBidsView';
+  static const String myAuctions = '/myAuctionsView';
 }
