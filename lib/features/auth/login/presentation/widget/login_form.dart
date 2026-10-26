@@ -1,6 +1,8 @@
 import 'dart:async';
 import 'package:country_code_picker/country_code_picker.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:taskora/core/extensions/context_extensions.dart';
 import 'package:taskora/core/extensions/string_extensions.dart';
 import 'package:taskora/core/shared/widgets/custom_form_field.dart';
@@ -9,7 +11,7 @@ import 'package:taskora/core/theme/app_colors.dart';
 import 'package:taskora/core/theme/app_text_styles.dart';
 import 'package:taskora/core/utils/dimensions.dart';
 
-enum LoginMethod { phone, email }
+enum LoginMethod { email, phone }
 
 class LoginForm extends StatefulWidget {
   const LoginForm({
@@ -38,7 +40,7 @@ class _LoginFormState extends State<LoginForm> {
       StreamController<String?>.broadcast();
 
   String _selectedCountryCode = '+966';
-  LoginMethod _selectedMethod = LoginMethod.phone;
+  LoginMethod _selectedMethod = LoginMethod.email;
 
   @override
   void initState() {
@@ -113,50 +115,64 @@ class _LoginFormState extends State<LoginForm> {
   void _changeMethod(LoginMethod method) {
     if (_selectedMethod == method) return;
 
+    FocusScope.of(context).unfocus();
     setState(() {
       _selectedMethod = method;
     });
-    _validateForm();
+
+    // Only show validation errors once the user has typed something.
+    final hasInput = method == LoginMethod.email
+        ? _emailController.text.isNotEmpty
+        : _phoneController.text.isNotEmpty;
+    if (hasInput) {
+      _validateForm();
+    } else {
+      _setEmailError(null);
+      _setPhoneError(null);
+      widget.onFormChanged(
+        method: method,
+        email: _emailController.text.trim(),
+        phone: '$_selectedCountryCode${_phoneController.text.trim()}',
+        isValid: false,
+      );
+    }
   }
 
   @override
   Widget build(BuildContext context) {
+    final isEmail = _selectedMethod == LoginMethod.email;
+
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(
-          context.tr.login,
-          style: CustomTextStyle.kTextStyleF16.copyWith(
-            fontWeight: Dimensions.w700Bold,
-          ),
-        ),
-        hGap35,
         _LoginMethodSelector(
           selectedMethod: _selectedMethod,
           onChanged: _changeMethod,
         ),
-        hGap20,
-        Text(
-          _selectedMethod == LoginMethod.email
-              ? context.tr.email
-              : context.tr.phoneNumber,
-          style: CustomTextStyle.kTextStyleF13.copyWith(
-            fontWeight: Dimensions.w600SemiBold,
-          ),
-        ),
-        hGap10,
+        hGap25,
         AnimatedSwitcher(
-          duration: const Duration(milliseconds: 220),
+          duration: const Duration(milliseconds: 250),
           switchInCurve: Curves.easeOut,
           switchOutCurve: Curves.easeIn,
-          child: _selectedMethod == LoginMethod.email
+          transitionBuilder: (child, animation) => FadeTransition(
+            opacity: animation,
+            child: SlideTransition(
+              position: Tween<Offset>(
+                begin: const Offset(0, 0.08),
+                end: Offset.zero,
+              ).animate(animation),
+              child: child,
+            ),
+          ),
+          child: isEmail
               ? CustomFormField(
                   key: const ValueKey('login_email_field'),
                   controller: _emailController,
                   stream: _emailErrorController.stream,
                   onChanged: (value) => _validateForm(),
                   label: context.tr.email,
-                  preIcon: const Icon(Icons.mail_outline),
+                  hint: context.tr.emailHint,
+                  preIcon: const Icon(Icons.alternate_email_rounded),
                   keyboardType: TextInputType.emailAddress,
                   nextAction: TextInputAction.done,
                 )
@@ -165,10 +181,9 @@ class _LoginFormState extends State<LoginForm> {
                   controller: _phoneController,
                   stream: _phoneErrorController.stream,
                   onChanged: (value) => _validateForm(),
-                  label: context
-                      .tr
-                      .pleaseEnterYourMobileNumberToReceiveActivationCode,
-                  preIcon: const Icon(Icons.phone_android_outlined),
+                  label: context.tr.phoneNumber,
+                  hint: '5XXXXXXXX',
+                  preIcon: const Icon(Icons.phone_iphone_rounded),
                   postIcon: CountryCodePicker(
                     headerTextStyle: CustomTextStyle.kTextStyleF20,
                     initialSelection: 'SA',
@@ -186,7 +201,60 @@ class _LoginFormState extends State<LoginForm> {
                   nextAction: TextInputAction.done,
                 ),
         ),
+        hGap15,
+        AnimatedSwitcher(
+          duration: const Duration(milliseconds: 250),
+          child: _OtpChannelHint(
+            key: ValueKey(_selectedMethod),
+            method: _selectedMethod,
+          ),
+        ),
       ],
+    );
+  }
+}
+
+/// Tells the user where the verification code will be delivered.
+class _OtpChannelHint extends StatelessWidget {
+  const _OtpChannelHint({required this.method, super.key});
+
+  final LoginMethod method;
+
+  @override
+  Widget build(BuildContext context) {
+    final isEmail = method == LoginMethod.email;
+    final accent = isEmail ? AppColors.primaryBlue : AppColors.mediumGreen;
+
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+      decoration: BoxDecoration(
+        color: accent.withValues(alpha: 0.08),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: accent.withValues(alpha: 0.2)),
+      ),
+      child: Row(
+        children: [
+          FaIcon(
+            isEmail
+                ? FontAwesomeIcons.envelopeOpenText
+                : FontAwesomeIcons.whatsapp,
+            size: 16,
+            color: accent,
+          ),
+          wGap10,
+          Expanded(
+            child: Text(
+              isEmail
+                  ? context.tr.loginWithEmailHelper
+                  : context.tr.loginWithPhoneHelper,
+              style: CustomTextStyle.kTextStyleF12.copyWith(
+                color: AppColors.darkCharcoal,
+                fontWeight: Dimensions.w400Regular,
+              ),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
@@ -203,27 +271,60 @@ class _LoginMethodSelector extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.all(4),
+      height: 50.h,
+      padding: EdgeInsets.all(6.h),
       decoration: BoxDecoration(
-        color: AppColors.grey.shade50,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: AppColors.borderColor),
+        color: AppColors.backgroundLight,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: AppColors.textBlack6),
       ),
-      child: Row(
-        children: [
-          _LoginMethodOption(
-            icon: Icons.phone_android_outlined,
-            label: context.tr.phoneNumber,
-            isSelected: selectedMethod == LoginMethod.phone,
-            onTap: () => onChanged(LoginMethod.phone),
-          ),
-          _LoginMethodOption(
-            icon: Icons.mail_outline,
-            label: context.tr.email,
-            isSelected: selectedMethod == LoginMethod.email,
-            onTap: () => onChanged(LoginMethod.email),
-          ),
-        ],
+      child: Padding(
+        padding: EdgeInsets.symmetric(horizontal: 4.w, vertical: 4.h),
+        child: Stack(
+          children: [
+            // Sliding pill behind the selected option.
+            AnimatedAlign(
+              duration: const Duration(milliseconds: 250),
+              curve: Curves.easeOutCubic,
+              alignment: selectedMethod == LoginMethod.email
+                  ? AlignmentDirectional.centerStart
+                  : AlignmentDirectional.centerEnd,
+              child: FractionallySizedBox(
+                widthFactor: 0.5,
+                heightFactor: 1,
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    color: AppColors.primaryBlue,
+                    borderRadius: BorderRadius.circular(12),
+                    boxShadow: [
+                      BoxShadow(
+                        color: AppColors.primaryBlue.withValues(alpha: 0.3),
+                        blurRadius: 10,
+                        offset: const Offset(0, 4),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+            Row(
+              children: [
+                _LoginMethodOption(
+                  icon: Icons.mail_outline_rounded,
+                  label: context.tr.email,
+                  isSelected: selectedMethod == LoginMethod.email,
+                  onTap: () => onChanged(LoginMethod.email),
+                ),
+                _LoginMethodOption(
+                  icon: Icons.phone_iphone_rounded,
+                  label: context.tr.phoneNumber,
+                  isSelected: selectedMethod == LoginMethod.phone,
+                  onTap: () => onChanged(LoginMethod.phone),
+                ),
+              ],
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -244,42 +345,30 @@ class _LoginMethodOption extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final foregroundColor = isSelected ? AppColors.white : AppColors.black;
+    final foregroundColor = isSelected ? AppColors.white : AppColors.charcoal;
 
     return Expanded(
-      child: InkWell(
-        borderRadius: BorderRadius.circular(10),
-        onTap: onTap,
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 180),
-          padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 8),
-          decoration: BoxDecoration(
-            color: isSelected ? AppColors.primaryBlue : Colors.transparent,
-            borderRadius: BorderRadius.circular(10),
-            boxShadow: isSelected
-                ? const [
-                    BoxShadow(
-                      color: AppColors.shadowColor,
-                      blurRadius: 8,
-                      offset: Offset(0, 4),
-                    ),
-                  ]
-                : null,
-          ),
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          borderRadius: BorderRadius.circular(12),
+          onTap: onTap,
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
-            mainAxisSize: MainAxisSize.min,
             children: [
               Icon(icon, size: 18, color: foregroundColor),
               wGap5,
               Flexible(
-                child: Text(
-                  label,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
+                child: AnimatedDefaultTextStyle(
+                  duration: const Duration(milliseconds: 200),
                   style: CustomTextStyle.kTextStyleF13.copyWith(
                     color: foregroundColor,
                     fontWeight: Dimensions.w600SemiBold,
+                  ),
+                  child: Text(
+                    label,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                   ),
                 ),
               ),

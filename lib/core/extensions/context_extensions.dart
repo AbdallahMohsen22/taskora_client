@@ -154,6 +154,10 @@ extension ContextExtensions on BuildContext {
         return isArabic
             ? '\u0623\u0631\u0633\u0644\u0646\u0627 \u0644\u0643 \u0631\u0645\u0632 \u0627\u0644\u062a\u062d\u0642\u0642 \u0639\u0628\u0631 \u0648\u0627\u062a\u0633\u0627\u0628. \u0623\u062f\u062e\u0644\u0647 \u062e\u0644\u0627\u0644 10 \u062f\u0642\u0627\u0626\u0642 \u0644\u0644\u0645\u062a\u0627\u0628\u0639\u0629.'
             : 'We sent you an OTP on WhatsApp. Enter it within 10 minutes to continue.';
+      case "we've just sent a verification code to your email. enter it within 10 minutes to continue.":
+        return isArabic
+            ? '\u0623\u0631\u0633\u0644\u0646\u0627 \u0644\u0643 \u0631\u0645\u0632 \u0627\u0644\u062a\u062d\u0642\u0642 \u0625\u0644\u0649 \u0628\u0631\u064a\u062f\u0643 \u0627\u0644\u0625\u0644\u0643\u062a\u0631\u0648\u0646\u064a. \u0623\u062f\u062e\u0644\u0647 \u062e\u0644\u0627\u0644 10 \u062f\u0642\u0627\u0626\u0642 \u0644\u0644\u0645\u062a\u0627\u0628\u0639\u0629.'
+            : 'We sent a verification code to your email. Enter it within 10 minutes to continue.';
       default:
         return message;
     }

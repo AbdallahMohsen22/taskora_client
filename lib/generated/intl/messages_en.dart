@@ -439,6 +439,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "New Auction:",
     ),
     "details": MessageLookupByLibrary.simpleMessage("Details"),
+    "didNotReceiveEmailCode": MessageLookupByLibrary.simpleMessage(
+      "Didn\'t receive the code? Check your spam folder.",
+    ),
     "didNotReceiveTheCode": MessageLookupByLibrary.simpleMessage(
       "Didn\'t receive the code? Contact us now.",
     ),
@@ -456,6 +459,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "ease_of_use": MessageLookupByLibrary.simpleMessage(
       "Ease of Use & Communication",
     ),
+    "edit": MessageLookupByLibrary.simpleMessage("Edit"),
     "eightAMToTenAM": MessageLookupByLibrary.simpleMessage(
       "08:00 AM - 10:00 AM",
     ),
@@ -467,6 +471,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "electricity": MessageLookupByLibrary.simpleMessage("Electricity"),
     "email": MessageLookupByLibrary.simpleMessage("Email"),
+    "emailHint": MessageLookupByLibrary.simpleMessage("example@email.com"),
     "enable_location": MessageLookupByLibrary.simpleMessage("Enable Location"),
     "end_date": MessageLookupByLibrary.simpleMessage("End Date"),
     "end_date_greater_than_or_equal_to_start_date":
@@ -786,6 +791,18 @@ class MessageLookup extends MessageLookupByLibrary {
       "Location Selected",
     ),
     "login": MessageLookupByLibrary.simpleMessage("Login"),
+    "loginWelcomeSubtitle": MessageLookupByLibrary.simpleMessage(
+      "Sign in to continue to your account",
+    ),
+    "loginWelcomeTitle": MessageLookupByLibrary.simpleMessage(
+      "Welcome back 👋",
+    ),
+    "loginWithEmailHelper": MessageLookupByLibrary.simpleMessage(
+      "We\'ll send a verification code to your email",
+    ),
+    "loginWithPhoneHelper": MessageLookupByLibrary.simpleMessage(
+      "We\'ll send a verification code to your WhatsApp",
+    ),
     "logout": MessageLookupByLibrary.simpleMessage("Logout"),
     "logout_confirmation": MessageLookupByLibrary.simpleMessage(
       "Are you sure you want to log out of your account?",
@@ -896,6 +913,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "order_type": MessageLookupByLibrary.simpleMessage("Order Type"),
     "orders": MessageLookupByLibrary.simpleMessage("Orders"),
     "otpSent": m12,
+    "otpSentToEmailDescription": MessageLookupByLibrary.simpleMessage(
+      "Enter the 6-digit code we sent to your email",
+    ),
+    "otpSentToWhatsappDescription": MessageLookupByLibrary.simpleMessage(
+      "Enter the 6-digit code we sent to your WhatsApp",
+    ),
     "otp_sent_to": MessageLookupByLibrary.simpleMessage("OTP code sent to"),
     "ourServices": MessageLookupByLibrary.simpleMessage("Our Services"),
     "overall_experience": MessageLookupByLibrary.simpleMessage(

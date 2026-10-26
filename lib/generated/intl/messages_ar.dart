@@ -409,6 +409,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "مزاد جديد:",
     ),
     "details": MessageLookupByLibrary.simpleMessage("تفاصيل"),
+    "didNotReceiveEmailCode": MessageLookupByLibrary.simpleMessage(
+      "لم يصلك الرمز؟ تحقق من مجلد الرسائل غير المرغوب فيها.",
+    ),
     "didNotReceiveTheCode": MessageLookupByLibrary.simpleMessage(
       "لم يصلك الرمز؟ قم بالتواصل الان",
     ),
@@ -426,6 +429,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "ease_of_use": MessageLookupByLibrary.simpleMessage(
       "سهولة التعامل والتواصل",
     ),
+    "edit": MessageLookupByLibrary.simpleMessage("تعديل"),
     "eightAMToTenAM": MessageLookupByLibrary.simpleMessage("8 مساء - 10 مساء"),
     "eightPMToTenPM": MessageLookupByLibrary.simpleMessage("8 مساء - 10 مساء"),
     "electrical_devices": MessageLookupByLibrary.simpleMessage(
@@ -433,6 +437,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "electricity": MessageLookupByLibrary.simpleMessage("كهرباء"),
     "email": MessageLookupByLibrary.simpleMessage("البريد الإلكتروني"),
+    "emailHint": MessageLookupByLibrary.simpleMessage("example@email.com"),
     "enable_location": MessageLookupByLibrary.simpleMessage("تفعيل الموقع"),
     "end_date": MessageLookupByLibrary.simpleMessage("نهايه التاريخ"),
     "end_date_greater_than_or_equal_to_start_date":
@@ -633,7 +638,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "رسالة (اختياري)",
     ),
     "giftPhoneNumberRequired": MessageLookupByLibrary.simpleMessage(
-      "رقم الهاتف مطلوب",
+      "رقم الجوال مطلوب",
     ),
     "gift_details": MessageLookupByLibrary.simpleMessage("تفاصيل الهدية"),
     "gift_value": MessageLookupByLibrary.simpleMessage("قيمة الهدية"),
@@ -730,6 +735,18 @@ class MessageLookup extends MessageLookupByLibrary {
       "تم اختيار الموقع",
     ),
     "login": MessageLookupByLibrary.simpleMessage("تسجيل الدخول"),
+    "loginWelcomeSubtitle": MessageLookupByLibrary.simpleMessage(
+      "سجّل الدخول للمتابعة إلى حسابك",
+    ),
+    "loginWelcomeTitle": MessageLookupByLibrary.simpleMessage(
+      "مرحباً بعودتك 👋",
+    ),
+    "loginWithEmailHelper": MessageLookupByLibrary.simpleMessage(
+      "سنرسل رمز التحقق إلى بريدك الإلكتروني",
+    ),
+    "loginWithPhoneHelper": MessageLookupByLibrary.simpleMessage(
+      "سنرسل رمز التحقق إلى واتساب الخاص بك",
+    ),
     "logout": MessageLookupByLibrary.simpleMessage("تسجيل الخروج"),
     "logout_confirmation": MessageLookupByLibrary.simpleMessage(
       "هل أنت متأكد من رغبتك في تسجيل الخروج من حسابك؟",
@@ -840,6 +857,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "order_type": MessageLookupByLibrary.simpleMessage("نوع الطلب"),
     "orders": MessageLookupByLibrary.simpleMessage("الطلبات"),
     "otpSent": m12,
+    "otpSentToEmailDescription": MessageLookupByLibrary.simpleMessage(
+      "أدخل الرمز المكوّن من 6 أرقام الذي أرسلناه إلى بريدك الإلكتروني",
+    ),
+    "otpSentToWhatsappDescription": MessageLookupByLibrary.simpleMessage(
+      "أدخل الرمز المكوّن من 6 أرقام الذي أرسلناه إلى واتساب الخاص بك",
+    ),
     "otp_sent_to": MessageLookupByLibrary.simpleMessage("تم إرسال رمز OTP إلى"),
     "ourServices": MessageLookupByLibrary.simpleMessage("خدماتنا"),
     "overall_experience": MessageLookupByLibrary.simpleMessage(
@@ -872,7 +895,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "التفاصيل الشخصية",
     ),
     "personal_info": MessageLookupByLibrary.simpleMessage("البيانات الشخصية"),
-    "phoneNumber": MessageLookupByLibrary.simpleMessage("رقم الهاتف"),
+    "phoneNumber": MessageLookupByLibrary.simpleMessage("رقم الجوال"),
     "pleaseAcceptTheTermsAndConditions": MessageLookupByLibrary.simpleMessage(
       "الرجاء قبول الشروط والأحكام",
     ),
@@ -914,7 +937,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "الرجاء إدخال كلمة المرور",
     ),
     "pleaseEnterYourPhoneNumber": MessageLookupByLibrary.simpleMessage(
-      "الرجاء إدخال رقم الهاتف",
+      "الرجاء إدخال رقم الجوال",
     ),
     "pleaseEnterYourPhoneNumberOfReceiver":
         MessageLookupByLibrary.simpleMessage("الرجاء إدخال رقم جوال المستلم"),
@@ -1016,7 +1039,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "privacyPolicy": MessageLookupByLibrary.simpleMessage("سياسة الخصوصية"),
     "privacy_policy": MessageLookupByLibrary.simpleMessage("سياسة الخصوصية"),
     "privacy_policy_description": MessageLookupByLibrary.simpleMessage(
-      "في \"تاسكورا بروفايدر\"، نحترم خصوصيتك ونسعى لحماية جميع بياناتك الشخصية. يتم جمع البيانات الضرورية فقط لتقديم وتحسين تجربة الاستخدام، مثل الاسم، رقم الهاتف، والموقع. لا تتم مشاركة معلوماتك مع أي طرف ثالث خارج نطاق تقديم الخدمة، ويتم تخزينها باستخدام أنظمة أمان متقدمة. باستخدامك للتطبيق، فإنك توافق على سياسة الخصوصية هذه، ونلتزم بإشعارك بأي تغييرات مستقبلية على السياسات.",
+      "في \"تاسكورا بروفايدر\"، نحترم خصوصيتك ونسعى لحماية جميع بياناتك الشخصية. يتم جمع البيانات الضرورية فقط لتقديم وتحسين تجربة الاستخدام، مثل الاسم، رقم الجوال، والموقع. لا تتم مشاركة معلوماتك مع أي طرف ثالث خارج نطاق تقديم الخدمة، ويتم تخزينها باستخدام أنظمة أمان متقدمة. باستخدامك للتطبيق، فإنك توافق على سياسة الخصوصية هذه، ونلتزم بإشعارك بأي تغييرات مستقبلية على السياسات.",
     ),
     "productDetails": m14,
     "product_address": MessageLookupByLibrary.simpleMessage("عنوان المنتج"),

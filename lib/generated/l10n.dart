@@ -6480,6 +6480,91 @@ class S {
       args: [value],
     );
   }
+
+  /// `Welcome back 👋`
+  String get loginWelcomeTitle {
+    return Intl.message(
+      'Welcome back 👋',
+      name: 'loginWelcomeTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Sign in to continue to your account`
+  String get loginWelcomeSubtitle {
+    return Intl.message(
+      'Sign in to continue to your account',
+      name: 'loginWelcomeSubtitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `We'll send a verification code to your email`
+  String get loginWithEmailHelper {
+    return Intl.message(
+      'We\'ll send a verification code to your email',
+      name: 'loginWithEmailHelper',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `We'll send a verification code to your WhatsApp`
+  String get loginWithPhoneHelper {
+    return Intl.message(
+      'We\'ll send a verification code to your WhatsApp',
+      name: 'loginWithPhoneHelper',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `example@email.com`
+  String get emailHint {
+    return Intl.message(
+      'example@email.com',
+      name: 'emailHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Enter the 6-digit code we sent to your email`
+  String get otpSentToEmailDescription {
+    return Intl.message(
+      'Enter the 6-digit code we sent to your email',
+      name: 'otpSentToEmailDescription',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Enter the 6-digit code we sent to your WhatsApp`
+  String get otpSentToWhatsappDescription {
+    return Intl.message(
+      'Enter the 6-digit code we sent to your WhatsApp',
+      name: 'otpSentToWhatsappDescription',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Didn't receive the code? Check your spam folder.`
+  String get didNotReceiveEmailCode {
+    return Intl.message(
+      'Didn\'t receive the code? Check your spam folder.',
+      name: 'didNotReceiveEmailCode',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Edit`
+  String get edit {
+    return Intl.message('Edit', name: 'edit', desc: '', args: []);
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

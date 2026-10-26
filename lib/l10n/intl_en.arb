@@ -841,5 +841,14 @@
   "auction_details_error": "Unable to load auction details. Please try again.",
   "vehicle_detail_unavailable": "Not specified",
   "vehicle_mileage_value": "{value} km",
-  "@vehicle_mileage_value": {"placeholders": {"value": {"type": "String"}}}
+  "@vehicle_mileage_value": {"placeholders": {"value": {"type": "String"}}},
+  "loginWelcomeTitle": "Welcome back 👋",
+  "loginWelcomeSubtitle": "Sign in to continue to your account",
+  "loginWithEmailHelper": "We'll send a verification code to your email",
+  "loginWithPhoneHelper": "We'll send a verification code to your WhatsApp",
+  "emailHint": "example@email.com",
+  "otpSentToEmailDescription": "Enter the 6-digit code we sent to your email",
+  "otpSentToWhatsappDescription": "Enter the 6-digit code we sent to your WhatsApp",
+  "didNotReceiveEmailCode": "Didn't receive the code? Check your spam folder.",
+  "edit": "Edit"
 }
