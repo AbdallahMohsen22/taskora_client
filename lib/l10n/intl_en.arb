@@ -850,5 +850,9 @@
   "otpSentToEmailDescription": "Enter the 6-digit code we sent to your email",
   "otpSentToWhatsappDescription": "Enter the 6-digit code we sent to your WhatsApp",
   "didNotReceiveEmailCode": "Didn't receive the code? Check your spam folder.",
-  "edit": "Edit"
+  "edit": "Edit",
+  "registerWelcomeTitle": "Create your account ✨",
+  "registerWelcomeSubtitle": "Fill in your details to get started",
+  "privacyPolicySheetSubtitle": "Please read our privacy policy carefully before creating your account.",
+  "privacyPolicyAgreeButton": "I've read and agree"
 }

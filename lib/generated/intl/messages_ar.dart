@@ -1037,6 +1037,12 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "priced_service": MessageLookupByLibrary.simpleMessage("سعر ثابت"),
     "privacyPolicy": MessageLookupByLibrary.simpleMessage("سياسة الخصوصية"),
+    "privacyPolicyAgreeButton": MessageLookupByLibrary.simpleMessage(
+      "قرأت وأوافق",
+    ),
+    "privacyPolicySheetSubtitle": MessageLookupByLibrary.simpleMessage(
+      "يرجى قراءة سياسة الخصوصية بعناية قبل إنشاء حسابك.",
+    ),
     "privacy_policy": MessageLookupByLibrary.simpleMessage("سياسة الخصوصية"),
     "privacy_policy_description": MessageLookupByLibrary.simpleMessage(
       "في \"تاسكورا بروفايدر\"، نحترم خصوصيتك ونسعى لحماية جميع بياناتك الشخصية. يتم جمع البيانات الضرورية فقط لتقديم وتحسين تجربة الاستخدام، مثل الاسم، رقم الجوال، والموقع. لا تتم مشاركة معلوماتك مع أي طرف ثالث خارج نطاق تقديم الخدمة، ويتم تخزينها باستخدام أنظمة أمان متقدمة. باستخدامك للتطبيق، فإنك توافق على سياسة الخصوصية هذه، ونلتزم بإشعارك بأي تغييرات مستقبلية على السياسات.",
@@ -1074,6 +1080,12 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "rectangular": MessageLookupByLibrary.simpleMessage("مستطيل"),
     "redeemPoints": MessageLookupByLibrary.simpleMessage("استخدام النقاط"),
+    "registerWelcomeSubtitle": MessageLookupByLibrary.simpleMessage(
+      "أدخل بياناتك للبدء",
+    ),
+    "registerWelcomeTitle": MessageLookupByLibrary.simpleMessage(
+      "أنشئ حسابك ✨",
+    ),
     "register_with_application": MessageLookupByLibrary.simpleMessage(
       "سجل بالتطبيق",
     ),

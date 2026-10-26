@@ -182,7 +182,7 @@ class _LoginFormState extends State<LoginForm> {
                   stream: _phoneErrorController.stream,
                   onChanged: (value) => _validateForm(),
                   label: context.tr.phoneNumber,
-                  hint: '5XXXXXXXX',
+                  hint: 'XXXXXXXXX',
                   preIcon: const Icon(Icons.phone_iphone_rounded),
                   postIcon: CountryCodePicker(
                     headerTextStyle: CustomTextStyle.kTextStyleF20,

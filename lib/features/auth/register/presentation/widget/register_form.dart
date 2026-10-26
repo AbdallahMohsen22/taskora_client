@@ -1,17 +1,21 @@
 import 'dart:async';
 import 'package:country_code_picker/country_code_picker.dart';
 import 'package:flutter/material.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:taskora/core/extensions/context_extensions.dart';
 import 'package:taskora/core/extensions/string_extensions.dart';
 import 'package:taskora/core/shared/widgets/custom_form_field.dart';
 import 'package:taskora/core/shared/widgets/gaps.dart';
+import 'package:taskora/core/theme/app_colors.dart';
 import 'package:taskora/core/theme/app_text_styles.dart';
 import 'package:taskora/core/utils/dimensions.dart';
-import 'package:taskora/generated/l10n.dart';
+
+enum _RegisterField { firstName, lastName, email, phone }
 
 class RegisterForm extends StatefulWidget {
   const RegisterForm({
-    required this.onFormChanged, super.key,
+    required this.onFormChanged,
+    super.key,
   });
 
   final Function({
@@ -42,6 +46,9 @@ class _RegisterFormState extends State<RegisterForm> {
   final StreamController<String?> _phoneErrorController =
       StreamController<String?>.broadcast();
 
+  /// Fields the user has typed in; errors are only shown for these.
+  final Set<_RegisterField> _touched = {};
+
   String _selectedCountryCode = '+966';
 
   @override
@@ -66,58 +73,65 @@ class _RegisterFormState extends State<RegisterForm> {
     super.dispose();
   }
 
+  void _onFieldChanged(_RegisterField field) {
+    _touched.add(field);
+    _validateForm();
+  }
+
+  void _emitError(
+    _RegisterField field,
+    StreamController<String?> controller,
+    String? error,
+  ) {
+    controller.add(_touched.contains(field) ? error : null);
+  }
+
   void _validateForm() {
+    final tr = context.tr;
     final firstName = _firstNameController.text.trim();
     final lastName = _lastNameController.text.trim();
     final email = _emailController.text.trim();
     final phone = _phoneController.text.trim();
 
-    // Validate first name
-    if (firstName.isEmpty) {
-      _firstNameErrorController.add('First name is required');
-    } else if (firstName.length < 2) {
-      _firstNameErrorController.add('First name must be at least 2 characters');
-    } else {
-      _firstNameErrorController.add(null);
-    }
+    final firstNameError = firstName.isEmpty
+        ? tr.pleaseEnterYourFirstName
+        : firstName.length < 2
+        ? tr.giftFirstNameMinLength
+        : null;
+    final lastNameError = lastName.isEmpty
+        ? tr.pleaseEnterYourLastName
+        : lastName.length < 2
+        ? tr.giftLastNameMinLength
+        : null;
+    final emailError = email.isEmpty
+        ? tr.pleaseEnterYourEmail
+        : !email.isValidEmail()
+        ? tr.pleaseEnterAValidEmailAddress
+        : null;
+    final phoneError = phone.isEmpty
+        ? tr.pleaseEnterYourPhoneNumber
+        : !phone.isValidPhone()
+        ? tr.pleaseEnterAValidPhoneNumber
+        : null;
 
-    // Validate last name
-    if (lastName.isEmpty) {
-      _lastNameErrorController.add('Last name is required');
-    } else if (lastName.length < 2) {
-      _lastNameErrorController.add('Last name must be at least 2 characters');
-    } else {
-      _lastNameErrorController.add(null);
-    }
+    _emitError(
+      _RegisterField.firstName,
+      _firstNameErrorController,
+      firstNameError,
+    );
+    _emitError(
+      _RegisterField.lastName,
+      _lastNameErrorController,
+      lastNameError,
+    );
+    _emitError(_RegisterField.email, _emailErrorController, emailError);
+    _emitError(_RegisterField.phone, _phoneErrorController, phoneError);
 
-    // Validate email
-    if (email.isEmpty) {
-      _emailErrorController.add('Email is required');
-    } else if (!email.isValidEmail()) {
-      _emailErrorController.add('Please enter a valid email address');
-    } else {
-      _emailErrorController.add(null);
-    }
-
-    // Validate phone
-    if (phone.isEmpty) {
-      _phoneErrorController.add('Phone number is required');
-    } else if (!phone.isValidPhone()) {
-      _phoneErrorController.add('Please enter a valid phone number');
-    } else {
-      _phoneErrorController.add(null);
-    }
-
-    // Check if form is valid
     final isValid =
-        firstName.isNotEmpty &&
-        lastName.isNotEmpty &&
-        email.isNotEmpty &&
-        phone.isNotEmpty &&
-        email.isValidEmail() &&
-        phone.isValidPhone() &&
-        firstName.length >= 2 &&
-        lastName.length >= 2;
+        firstNameError == null &&
+        lastNameError == null &&
+        emailError == null &&
+        phoneError == null;
 
     widget.onFormChanged(
       firstName: firstName,
@@ -131,38 +145,43 @@ class _RegisterFormState extends State<RegisterForm> {
   @override
   Widget build(BuildContext context) {
     return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(
-          textAlign: TextAlign.center,
-          context.tr.register_with_application,
-          style: CustomTextStyle.kTextStyleF24.copyWith(
-            fontWeight: Dimensions.w700Bold,
-          ),
-        ),
-        hGap30,
-        CustomFormField(
-          controller: _firstNameController,
-          stream: _firstNameErrorController.stream,
-          onChanged: (value) => _validateForm(),
-          label: S.of(context).firstName,
-          keyboardType: TextInputType.name,
-          nextAction: TextInputAction.next,
-        ),
-        hGap15,
-        CustomFormField(
-          controller: _lastNameController,
-          stream: _lastNameErrorController.stream,
-          onChanged: (value) => _validateForm(),
-          label: S.of(context).lastName,
-          keyboardType: TextInputType.name,
-          nextAction: TextInputAction.next,
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(
+              child: CustomFormField(
+                controller: _firstNameController,
+                stream: _firstNameErrorController.stream,
+                onChanged: (value) => _onFieldChanged(_RegisterField.firstName),
+                label: context.tr.firstName,
+                preIcon: const Icon(Icons.person_outline_rounded),
+                keyboardType: TextInputType.name,
+                nextAction: TextInputAction.next,
+              ),
+            ),
+            wGap10,
+            Expanded(
+              child: CustomFormField(
+                controller: _lastNameController,
+                stream: _lastNameErrorController.stream,
+                onChanged: (value) => _onFieldChanged(_RegisterField.lastName),
+                label: context.tr.lastName,
+                keyboardType: TextInputType.name,
+                nextAction: TextInputAction.next,
+              ),
+            ),
+          ],
         ),
         hGap15,
         CustomFormField(
           controller: _emailController,
           stream: _emailErrorController.stream,
-          onChanged: (value) => _validateForm(),
+          onChanged: (value) => _onFieldChanged(_RegisterField.email),
           label: context.tr.email,
+          hint: context.tr.emailHint,
+          preIcon: const Icon(Icons.alternate_email_rounded),
           keyboardType: TextInputType.emailAddress,
           nextAction: TextInputAction.next,
         ),
@@ -170,8 +189,10 @@ class _RegisterFormState extends State<RegisterForm> {
         CustomFormField(
           controller: _phoneController,
           stream: _phoneErrorController.stream,
-          onChanged: (value) => _validateForm(),
-          label: context.tr.pleaseEnterYourMobileNumberToReceiveActivationCode,
+          onChanged: (value) => _onFieldChanged(_RegisterField.phone),
+          label: context.tr.phoneNumber,
+          hint: 'XXXXXXXXX',
+          preIcon: const Icon(Icons.phone_iphone_rounded),
           postIcon: CountryCodePicker(
             initialSelection: 'SA',
             headerTextStyle: CustomTextStyle.kTextStyleF16.copyWith(
@@ -191,7 +212,42 @@ class _RegisterFormState extends State<RegisterForm> {
           nextAction: TextInputAction.done,
         ),
         hGap15,
+        //const _WhatsappOtpHint(),
       ],
+    );
+  }
+}
+
+/// The registration OTP is delivered on WhatsApp to the phone number above.
+class _WhatsappOtpHint extends StatelessWidget {
+  const _WhatsappOtpHint();
+
+  @override
+  Widget build(BuildContext context) {
+    const accent = AppColors.mediumGreen;
+
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+      decoration: BoxDecoration(
+        color: accent.withValues(alpha: 0.08),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: accent.withValues(alpha: 0.2)),
+      ),
+      child: Row(
+        children: [
+          const FaIcon(FontAwesomeIcons.whatsapp, size: 16, color: accent),
+          wGap10,
+          Expanded(
+            child: Text(
+              context.tr.loginWithPhoneHelper,
+              style: CustomTextStyle.kTextStyleF12.copyWith(
+                color: AppColors.darkCharcoal,
+                fontWeight: Dimensions.w400Regular,
+              ),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

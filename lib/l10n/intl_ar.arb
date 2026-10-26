@@ -850,5 +850,9 @@
   "otpSentToEmailDescription": "أدخل الرمز المكوّن من 6 أرقام الذي أرسلناه إلى بريدك الإلكتروني",
   "otpSentToWhatsappDescription": "أدخل الرمز المكوّن من 6 أرقام الذي أرسلناه إلى واتساب الخاص بك",
   "didNotReceiveEmailCode": "لم يصلك الرمز؟ تحقق من مجلد الرسائل غير المرغوب فيها.",
-  "edit": "تعديل"
+  "edit": "تعديل",
+  "registerWelcomeTitle": "أنشئ حسابك ✨",
+  "registerWelcomeSubtitle": "أدخل بياناتك للبدء",
+  "privacyPolicySheetSubtitle": "يرجى قراءة سياسة الخصوصية بعناية قبل إنشاء حسابك.",
+  "privacyPolicyAgreeButton": "قرأت وأوافق"
 }

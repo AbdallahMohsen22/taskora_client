@@ -1101,6 +1101,12 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "priced_service": MessageLookupByLibrary.simpleMessage("Fixed Price"),
     "privacyPolicy": MessageLookupByLibrary.simpleMessage("Privacy Policy"),
+    "privacyPolicyAgreeButton": MessageLookupByLibrary.simpleMessage(
+      "I\'ve read and agree",
+    ),
+    "privacyPolicySheetSubtitle": MessageLookupByLibrary.simpleMessage(
+      "Please read our privacy policy carefully before creating your account.",
+    ),
     "privacy_policy": MessageLookupByLibrary.simpleMessage("Privacy Policy"),
     "privacy_policy_description": MessageLookupByLibrary.simpleMessage(
       "At Taskura Provider, we respect your privacy and are committed to protecting your personal data. We only collect the information necessary to provide and improve our service, such as your name, phone number, and location. Your information will not be shared with any third parties outside of the service provision context, and it is stored using advanced security systems. By using the application, you agree to this privacy policy, and we will notify you of any future changes to this policy.",
@@ -1138,6 +1144,12 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "rectangular": MessageLookupByLibrary.simpleMessage("Rectangular"),
     "redeemPoints": MessageLookupByLibrary.simpleMessage("Redeem points"),
+    "registerWelcomeSubtitle": MessageLookupByLibrary.simpleMessage(
+      "Fill in your details to get started",
+    ),
+    "registerWelcomeTitle": MessageLookupByLibrary.simpleMessage(
+      "Create your account ✨",
+    ),
     "register_with_application": MessageLookupByLibrary.simpleMessage(
       "Register with application",
     ),

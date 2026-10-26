@@ -6565,6 +6565,46 @@ class S {
   String get edit {
     return Intl.message('Edit', name: 'edit', desc: '', args: []);
   }
+
+  /// `Create your account ✨`
+  String get registerWelcomeTitle {
+    return Intl.message(
+      'Create your account ✨',
+      name: 'registerWelcomeTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Fill in your details to get started`
+  String get registerWelcomeSubtitle {
+    return Intl.message(
+      'Fill in your details to get started',
+      name: 'registerWelcomeSubtitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please read our privacy policy carefully before creating your account.`
+  String get privacyPolicySheetSubtitle {
+    return Intl.message(
+      'Please read our privacy policy carefully before creating your account.',
+      name: 'privacyPolicySheetSubtitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `I've read and agree`
+  String get privacyPolicyAgreeButton {
+    return Intl.message(
+      'I\'ve read and agree',
+      name: 'privacyPolicyAgreeButton',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {
