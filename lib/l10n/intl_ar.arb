@@ -854,5 +854,8 @@
   "registerWelcomeTitle": "أنشئ حسابك ✨",
   "registerWelcomeSubtitle": "أدخل بياناتك للبدء",
   "privacyPolicySheetSubtitle": "يرجى قراءة سياسة الخصوصية بعناية قبل إنشاء حسابك.",
-  "privacyPolicyAgreeButton": "قرأت وأوافق"
+  "privacyPolicyAgreeButton": "قرأت وأوافق",
+  "noUserAccount": "ليس لديك حساب مستخدم؟",
+  "registerNewUser": "تسجيل مستخدم جديد",
+  "passwordMinLength6": "يجب أن تتكون كلمة المرور من 6 أحرف على الأقل"
 }

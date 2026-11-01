@@ -3,13 +3,13 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:taskora/core/extensions/context_extensions.dart';
-import 'package:taskora/core/extensions/theme_extensions.dart';
 import 'package:taskora/core/router/routes.dart';
 import 'package:taskora/core/shared/widgets/custom_button.dart';
 import 'package:taskora/core/shared/widgets/gaps.dart';
 import 'package:taskora/core/theme/app_colors.dart';
 import 'package:taskora/core/theme/app_text_styles.dart';
 import 'package:taskora/core/utils/dimensions.dart';
+import 'package:taskora/features/auth/shared/widgets/auth_layout.dart';
 import 'package:taskora/features/auth/verify_account/presentation/cubits/resend_otp_cubit.dart';
 import 'package:taskora/features/auth/verify_account/presentation/cubits/resend_otp_state.dart';
 import 'package:taskora/features/auth/verify_account/presentation/cubits/verify_account_cubit.dart';
@@ -249,33 +249,11 @@ class _VerifyAccountViewState extends State<VerifyAccountView> {
                                   },
                                 ),
                                 hGap10,
-                                Row(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  children: [
-                                    Text(
-                                      context.tr.alreadyHaveAccount,
-                                      style: CustomTextStyle.kTextStyleF13
-                                          .copyWith(
-                                            color: context
-                                                .customColors
-                                                .secondaryBlack
-                                                .shade500,
-                                            fontWeight: Dimensions.w400Regular,
-                                          ),
-                                    ),
-                                    TextButton(
-                                      onPressed: () =>
-                                          context.pushNamed(Routes.login),
-                                      child: Text(
-                                        context.tr.signIn,
-                                        style: CustomTextStyle.kTextStyleF13
-                                            .copyWith(
-                                              color: AppColors.primaryBlue,
-                                              fontWeight: FontWeight.bold,
-                                            ),
-                                      ),
-                                    ),
-                                  ],
+                                AuthFooterPrompt(
+                                  text: context.tr.noUserAccount,
+                                  actionLabel: context.tr.registerNewUser,
+                                  onTap: () =>
+                                      context.pushNamed(Routes.register),
                                 ),
                               ],
                             ),

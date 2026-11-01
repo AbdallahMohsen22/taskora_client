@@ -19,6 +19,7 @@ class RegisterCubit extends Cubit<RegisterState> {
     required String lastName,
     required String email,
     required String phone,
+    required String password,
   }) async {
     emit(const RegisterState.loading());
 
@@ -28,6 +29,7 @@ class RegisterCubit extends Cubit<RegisterState> {
         lastName: lastName,
         email: email,
         phone: phone,
+        password: password,
       );
 
       final registerResponse = await _registerRepository.register(requestModel);

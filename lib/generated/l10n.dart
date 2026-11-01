@@ -6605,6 +6605,36 @@ class S {
       args: [],
     );
   }
+
+  /// `Don't have a user account?`
+  String get noUserAccount {
+    return Intl.message(
+      'Don\'t have a user account?',
+      name: 'noUserAccount',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Register a new user`
+  String get registerNewUser {
+    return Intl.message(
+      'Register a new user',
+      name: 'registerNewUser',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Password must be at least 6 characters`
+  String get passwordMinLength6 {
+    return Intl.message(
+      'Password must be at least 6 characters',
+      name: 'passwordMinLength6',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

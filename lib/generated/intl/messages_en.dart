@@ -862,6 +862,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "noNotifications": MessageLookupByLibrary.simpleMessage("No notifications"),
     "noOrdersYet": MessageLookupByLibrary.simpleMessage("No orders yet"),
+    "noUserAccount": MessageLookupByLibrary.simpleMessage(
+      "Don\'t have a user account?",
+    ),
     "no_saved_locations": MessageLookupByLibrary.simpleMessage(
       "No Saved Locations",
     ),
@@ -929,6 +932,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "password": MessageLookupByLibrary.simpleMessage("Password"),
     "passwordConfirmation": MessageLookupByLibrary.simpleMessage(
       "Password Confirmation",
+    ),
+    "passwordMinLength6": MessageLookupByLibrary.simpleMessage(
+      "Password must be at least 6 characters",
     ),
     "passwordsDoesntMatch": MessageLookupByLibrary.simpleMessage(
       "Passwords doesn\'t match",
@@ -1144,6 +1150,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "rectangular": MessageLookupByLibrary.simpleMessage("Rectangular"),
     "redeemPoints": MessageLookupByLibrary.simpleMessage("Redeem points"),
+    "registerNewUser": MessageLookupByLibrary.simpleMessage(
+      "Register a new user",
+    ),
     "registerWelcomeSubtitle": MessageLookupByLibrary.simpleMessage(
       "Fill in your details to get started",
     ),

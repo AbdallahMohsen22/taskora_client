@@ -808,6 +808,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "noOrdersYet": MessageLookupByLibrary.simpleMessage(
       "لا يوجد طلبات حتى الان",
     ),
+    "noUserAccount": MessageLookupByLibrary.simpleMessage(
+      "ليس لديك حساب مستخدم؟",
+    ),
     "no_saved_locations": MessageLookupByLibrary.simpleMessage(
       "لا يوجد مواقع محفوظة",
     ),
@@ -873,6 +876,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "password": MessageLookupByLibrary.simpleMessage("كلمة المرور"),
     "passwordConfirmation": MessageLookupByLibrary.simpleMessage(
       "تأكيد كلمة المرور",
+    ),
+    "passwordMinLength6": MessageLookupByLibrary.simpleMessage(
+      "يجب أن تتكون كلمة المرور من 6 أحرف على الأقل",
     ),
     "passwordsDoesntMatch": MessageLookupByLibrary.simpleMessage(
       "كلمات المرور غير متطابقة",
@@ -1080,6 +1086,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "rectangular": MessageLookupByLibrary.simpleMessage("مستطيل"),
     "redeemPoints": MessageLookupByLibrary.simpleMessage("استخدام النقاط"),
+    "registerNewUser": MessageLookupByLibrary.simpleMessage(
+      "تسجيل مستخدم جديد",
+    ),
     "registerWelcomeSubtitle": MessageLookupByLibrary.simpleMessage(
       "أدخل بياناتك للبدء",
     ),

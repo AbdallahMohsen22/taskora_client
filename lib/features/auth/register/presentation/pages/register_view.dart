@@ -24,6 +24,7 @@ class _RegisterViewState extends State<RegisterView> {
   String _lastName = '';
   String _email = '';
   String _phone = '';
+  String _password = '';
   bool _isFormValid = false;
   bool _isTermsAccepted = false;
 
@@ -85,6 +86,7 @@ class _RegisterViewState extends State<RegisterView> {
                             required String lastName,
                             required String email,
                             required String phone,
+                            required String password,
                             required bool isValid,
                           }) {
                             setState(() {
@@ -92,6 +94,7 @@ class _RegisterViewState extends State<RegisterView> {
                               _lastName = lastName;
                               _email = email;
                               _phone = phone;
+                              _password = password;
                               _isFormValid = isValid;
                             });
                           },
@@ -116,6 +119,7 @@ class _RegisterViewState extends State<RegisterView> {
                     lastName: _lastName,
                     email: _email,
                     phone: _phone,
+                    password: _password,
                   );
                 },
               ),

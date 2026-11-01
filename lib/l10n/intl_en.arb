@@ -854,5 +854,8 @@
   "registerWelcomeTitle": "Create your account ✨",
   "registerWelcomeSubtitle": "Fill in your details to get started",
   "privacyPolicySheetSubtitle": "Please read our privacy policy carefully before creating your account.",
-  "privacyPolicyAgreeButton": "I've read and agree"
+  "privacyPolicyAgreeButton": "I've read and agree",
+  "noUserAccount": "Don't have a user account?",
+  "registerNewUser": "Register a new user",
+  "passwordMinLength6": "Password must be at least 6 characters"
 }

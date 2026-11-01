@@ -4,6 +4,7 @@ class RegisterRequestModel {
     required this.lastName,
     required this.email,
     required this.phone,
+    required this.password,
   });
 
   factory RegisterRequestModel.fromJson(Map<String, dynamic> json) {
@@ -12,6 +13,7 @@ class RegisterRequestModel {
       lastName: json['last_name'] as String,
       email: json['email'] as String,
       phone: json['phone'] as String,
+      password: json['password'] as String,
     );
   }
 
@@ -19,6 +21,7 @@ class RegisterRequestModel {
   final String lastName;
   final String email;
   final String phone;
+  final String password;
 
   Map<String, dynamic> toJson() {
     return {
@@ -26,6 +29,7 @@ class RegisterRequestModel {
       'last_name': lastName,
       'email': email,
       'phone': phone,
+      'password': password,
     };
   }
 }
