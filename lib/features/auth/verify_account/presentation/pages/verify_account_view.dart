@@ -35,7 +35,7 @@ class VerifyAccountView extends StatefulWidget {
 class _VerifyAccountViewState extends State<VerifyAccountView> {
   String _otp = "";
 
-  /// Email logins receive the OTP by email, phone logins via WhatsApp.
+  /// Email logins/registrations receive the OTP by email, phone logins via WhatsApp.
   bool get _isEmail => widget.identifierType == 'email';
 
   @override

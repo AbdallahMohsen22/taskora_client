@@ -1,14 +1,11 @@
 import 'dart:async';
 import 'package:country_code_picker/country_code_picker.dart';
 import 'package:flutter/material.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:taskora/core/extensions/context_extensions.dart';
 import 'package:taskora/core/extensions/string_extensions.dart';
 import 'package:taskora/core/shared/widgets/custom_form_field.dart';
 import 'package:taskora/core/shared/widgets/gaps.dart';
-import 'package:taskora/core/theme/app_colors.dart';
 import 'package:taskora/core/theme/app_text_styles.dart';
-import 'package:taskora/core/utils/dimensions.dart';
 
 enum _RegisterField { firstName, lastName, email, phone, password }
 
@@ -269,7 +266,7 @@ class _RegisterFormState extends State<RegisterForm> {
 }
 
 /// The registration OTP is delivered on WhatsApp to the phone number above.
-class _WhatsappOtpHint extends StatelessWidget {
+/*class _WhatsappOtpHint extends StatelessWidget {
   const _WhatsappOtpHint();
 
   @override
@@ -300,4 +297,4 @@ class _WhatsappOtpHint extends StatelessWidget {
       ),
     );
   }
-}
+}*/

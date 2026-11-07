@@ -88,8 +88,8 @@ class AppRouters {
             ? args['identifier'] as String? ?? ''
             : args as String? ?? '';
         final identifierType = args is Map<String, dynamic>
-            ? args['type'] as String? ?? 'phone'
-            : 'phone';
+            ? args['type'] as String? ?? 'email'
+            : 'email';
         return _buildRoute(
           MultiBlocProvider(
             providers: [
@@ -396,11 +396,12 @@ class AppRouters {
         return _buildRoute(
           _wrapWithUserCubit(
             BlocProvider(
-              create: (context) => di<ChatCubit>()..initializeChat(
-                receiverId,
-                productId,
-                existingChatId: existingChatId,
-              ),
+              create: (context) => di<ChatCubit>()
+                ..initializeChat(
+                  receiverId,
+                  productId,
+                  existingChatId: existingChatId,
+                ),
               child: PrivateChatView(
                 receiverId: receiverId,
                 productId: productId,
