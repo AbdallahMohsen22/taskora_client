@@ -62,13 +62,18 @@ class _AdsViewState extends State<AdsView> with SingleTickerProviderStateMixin {
     }
   }
 
-  Future<void> _loadAds() {
+  Future<void> _loadAds({bool showLoading = true}) {
     return context.read<AdvertisementsCubit>().loadAdvertisements(
       minPrice: minPrice,
       maxPrice: maxPrice,
       categoryId: categoryId,
+      showLoading: showLoading,
     );
   }
+
+  /// Pull-to-refresh: reload with the current filters, keeping the list
+  /// on screen while the refresh spinner is shown.
+  Future<void> _refreshAds() => _loadAds(showLoading: false);
 
   bool isLayoutSelected(StoreTabs tab) {
     return selectedLayout == tab;
@@ -113,9 +118,13 @@ class _AdsViewState extends State<AdsView> with SingleTickerProviderStateMixin {
     return Scaffold(
       body: SafeArea(
         child: RefreshIndicator(
-          onRefresh: _loadAds,
+          onRefresh: _refreshAds,
+          color: AppColors.primaryBlue,
           child: CustomScrollView(
             controller: _scrollController,
+            // Allow pull-to-refresh even when the content is shorter than
+            // the screen (loading, empty, error or only a few ads).
+            physics: const AlwaysScrollableScrollPhysics(),
             slivers: [
               CustomSliverAppBar(
                 currentTab: Tabs.ads,

@@ -257,7 +257,7 @@ abstract class ApiClient {
     @Part(name: 'location[long]') String locationLong,
     @Part(name: 'is_distinct') int isDistinct,
     @Part(name: 'images[]') List<File> images,
-    //@Part(name: 'video_path') File? videoPath,
+    @Part(name: 'video_path') File? videoPath,
   );
 
   @GET(ApiConstants.getAllAdvertisementsEndPoint)

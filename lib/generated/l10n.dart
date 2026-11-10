@@ -6635,6 +6635,131 @@ class S {
       args: [],
     );
   }
+
+  /// `Ad Video`
+  String get ad_video {
+    return Intl.message('Ad Video', name: 'ad_video', desc: '', args: []);
+  }
+
+  /// `(optional)`
+  String get ad_video_optional {
+    return Intl.message(
+      '(optional)',
+      name: 'ad_video_optional',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Add one short video (MP4 or MOV) to show your item in action.`
+  String get ad_video_conditions {
+    return Intl.message(
+      'Add one short video (MP4 or MOV) to show your item in action.',
+      name: 'ad_video_conditions',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Change video`
+  String get change_video {
+    return Intl.message(
+      'Change video',
+      name: 'change_video',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Remove video`
+  String get remove_video {
+    return Intl.message(
+      'Remove video',
+      name: 'remove_video',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Unable to play this video`
+  String get video_load_error {
+    return Intl.message(
+      'Unable to play this video',
+      name: 'video_load_error',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Try again`
+  String get video_retry {
+    return Intl.message('Try again', name: 'video_retry', desc: '', args: []);
+  }
+
+  /// `Play`
+  String get video_play {
+    return Intl.message('Play', name: 'video_play', desc: '', args: []);
+  }
+
+  /// `Pause`
+  String get video_pause {
+    return Intl.message('Pause', name: 'video_pause', desc: '', args: []);
+  }
+
+  /// `Replay`
+  String get video_replay {
+    return Intl.message('Replay', name: 'video_replay', desc: '', args: []);
+  }
+
+  /// `Mute`
+  String get video_mute {
+    return Intl.message('Mute', name: 'video_mute', desc: '', args: []);
+  }
+
+  /// `Unmute`
+  String get video_unmute {
+    return Intl.message('Unmute', name: 'video_unmute', desc: '', args: []);
+  }
+
+  /// `Full screen`
+  String get video_fullscreen {
+    return Intl.message(
+      'Full screen',
+      name: 'video_fullscreen',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Exit full screen`
+  String get video_exit_fullscreen {
+    return Intl.message(
+      'Exit full screen',
+      name: 'video_exit_fullscreen',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Back 10 seconds`
+  String get video_rewind_10 {
+    return Intl.message(
+      'Back 10 seconds',
+      name: 'video_rewind_10',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Forward 10 seconds`
+  String get video_forward_10 {
+    return Intl.message(
+      'Forward 10 seconds',
+      name: 'video_forward_10',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

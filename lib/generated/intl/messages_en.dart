@@ -127,6 +127,11 @@ class MessageLookup extends MessageLookupByLibrary {
     "ad_number": MessageLookupByLibrary.simpleMessage("Ad Number"),
     "ad_purpose": MessageLookupByLibrary.simpleMessage("Ad Purpose"),
     "ad_title": MessageLookupByLibrary.simpleMessage("Ad Title"),
+    "ad_video": MessageLookupByLibrary.simpleMessage("Ad Video"),
+    "ad_video_conditions": MessageLookupByLibrary.simpleMessage(
+      "Add one short video (MP4 or MOV) to show your item in action.",
+    ),
+    "ad_video_optional": MessageLookupByLibrary.simpleMessage("(optional)"),
     "add": MessageLookupByLibrary.simpleMessage("Add"),
     "addRecleanSmartBagToMyOrder": MessageLookupByLibrary.simpleMessage(
       "Add Reclean Smart Bag to my order",
@@ -328,6 +333,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "categories_tiling": MessageLookupByLibrary.simpleMessage("Tiling"),
     "changePassword": MessageLookupByLibrary.simpleMessage("Change Password"),
     "change_language": MessageLookupByLibrary.simpleMessage("Change Language"),
+    "change_video": MessageLookupByLibrary.simpleMessage("Change video"),
     "chargeYourBalance": MessageLookupByLibrary.simpleMessage(
       "charge your balance",
     ),
@@ -1173,6 +1179,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Rejecting the price will cancel this order. This can\'t be undone.",
     ),
     "rememberMe": MessageLookupByLibrary.simpleMessage("Remember Me"),
+    "remove_video": MessageLookupByLibrary.simpleMessage("Remove video"),
     "reportAProblem": MessageLookupByLibrary.simpleMessage("Report a problem"),
     "representativeIsOnTheWay": MessageLookupByLibrary.simpleMessage(
       "The representative is on the way to pick up the order",
@@ -1498,6 +1505,23 @@ class MessageLookup extends MessageLookupByLibrary {
     "vehicle_mileage_value": m23,
     "verifyAccount": MessageLookupByLibrary.simpleMessage("Verify Account"),
     "veryGood": MessageLookupByLibrary.simpleMessage("Very Good"),
+    "video_exit_fullscreen": MessageLookupByLibrary.simpleMessage(
+      "Exit full screen",
+    ),
+    "video_forward_10": MessageLookupByLibrary.simpleMessage(
+      "Forward 10 seconds",
+    ),
+    "video_fullscreen": MessageLookupByLibrary.simpleMessage("Full screen"),
+    "video_load_error": MessageLookupByLibrary.simpleMessage(
+      "Unable to play this video",
+    ),
+    "video_mute": MessageLookupByLibrary.simpleMessage("Mute"),
+    "video_pause": MessageLookupByLibrary.simpleMessage("Pause"),
+    "video_play": MessageLookupByLibrary.simpleMessage("Play"),
+    "video_replay": MessageLookupByLibrary.simpleMessage("Replay"),
+    "video_retry": MessageLookupByLibrary.simpleMessage("Try again"),
+    "video_rewind_10": MessageLookupByLibrary.simpleMessage("Back 10 seconds"),
+    "video_unmute": MessageLookupByLibrary.simpleMessage("Unmute"),
     "viewAd": MessageLookupByLibrary.simpleMessage("View Ad"),
     "viewYourReceipt": MessageLookupByLibrary.simpleMessage(
       "View your receipt",

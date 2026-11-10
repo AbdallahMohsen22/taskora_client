@@ -58,13 +58,17 @@ class AdvertisementFormDataCubit extends Cubit<AdvertisementFormData> {
     );
   }
 
+  /// Removes the optional video (copyWith can't set it back to null).
+  void clearVideo() {
+    emit(state.copyWith(clearVideo: true));
+  }
+
   void reset() {
     emit(AdvertisementFormData());
   }
 }
 
 class AdvertisementFormData {
-
   AdvertisementFormData({
     this.categoryId,
     this.title,
@@ -117,6 +121,7 @@ class AdvertisementFormData {
     bool? agreeToTerms,
     double? locationLat,
     double? locationLong,
+    bool clearVideo = false,
   }) {
     return AdvertisementFormData(
       categoryId: categoryId ?? this.categoryId,
@@ -130,7 +135,7 @@ class AdvertisementFormData {
       priceType2: priceType2 ?? this.priceType2,
       isFeatured: isFeatured ?? this.isFeatured,
       images: images ?? this.images,
-      video: video ?? this.video,
+      video: clearVideo ? null : (video ?? this.video),
       agreeToTerms: agreeToTerms ?? this.agreeToTerms,
       locationLat: locationLat ?? this.locationLat,
       locationLong: locationLong ?? this.locationLong,

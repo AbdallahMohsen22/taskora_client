@@ -857,5 +857,21 @@
   "privacyPolicyAgreeButton": "I've read and agree",
   "noUserAccount": "Don't have a user account?",
   "registerNewUser": "Register a new user",
-  "passwordMinLength6": "Password must be at least 6 characters"
+  "passwordMinLength6": "Password must be at least 6 characters",
+  "ad_video": "Ad Video",
+  "ad_video_optional": "(optional)",
+  "ad_video_conditions": "Add one short video (MP4 or MOV) to show your item in action.",
+  "change_video": "Change video",
+  "remove_video": "Remove video",
+  "video_load_error": "Unable to play this video",
+  "video_retry": "Try again",
+  "video_play": "Play",
+  "video_pause": "Pause",
+  "video_replay": "Replay",
+  "video_mute": "Mute",
+  "video_unmute": "Unmute",
+  "video_fullscreen": "Full screen",
+  "video_exit_fullscreen": "Exit full screen",
+  "video_rewind_10": "Back 10 seconds",
+  "video_forward_10": "Forward 10 seconds"
 }

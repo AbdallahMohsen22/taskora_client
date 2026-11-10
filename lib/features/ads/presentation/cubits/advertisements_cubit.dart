@@ -35,6 +35,10 @@ class AdvertisementsCubit extends Cubit<AdvertisementsState> {
     int? minPrice,
     int? maxPrice,
     int? categoryId,
+
+    /// Pull-to-refresh passes false so the current list stays visible
+    /// (with the refresh spinner) until the new data arrives.
+    bool showLoading = true,
   }) async {
     if (_isFetching) return;
 
@@ -46,7 +50,7 @@ class AdvertisementsCubit extends Cubit<AdvertisementsState> {
     _maxPrice = maxPrice;
     _categoryId = categoryId;
 
-    emit(const AdvertisementsState.loading());
+    if (showLoading) emit(const AdvertisementsState.loading());
     await _fetch();
   }
 

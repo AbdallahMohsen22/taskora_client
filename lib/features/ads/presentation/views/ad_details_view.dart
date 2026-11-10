@@ -2,15 +2,18 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:taskora/core/constants/api_constants.dart';
 import 'package:taskora/core/dependency_injection/injector.dart';
+import 'package:taskora/core/extensions/context_extensions.dart';
 import 'package:taskora/core/shared/cubits/user_cubit/user_cubit.dart';
 import 'package:taskora/core/shared/cubits/user_cubit/user_state.dart';
 import 'package:taskora/core/shared/enums.dart';
 import 'package:taskora/core/shared/widgets/custom_sliver_app_bar.dart';
 import 'package:taskora/core/shared/widgets/gaps.dart';
+import 'package:taskora/core/theme/app_text_styles.dart';
 import 'package:taskora/core/utils/dimensions.dart';
 import 'package:taskora/features/ads/presentation/cubits/ad_details_cubit.dart';
 import 'package:taskora/features/ads/presentation/cubits/ad_details_state.dart';
 import 'package:taskora/features/ads/presentation/widgets/ad_details_ratings_section.dart';
+import 'package:taskora/features/ads/presentation/widgets/ad_video_player.dart';
 import 'package:taskora/features/comments/presentation/cubits/comments_cubit.dart';
 import 'package:taskora/features/comments/presentation/cubits/post_comment_cubit.dart';
 import 'package:taskora/features/comments/presentation/cubits/post_review_cubit.dart';
@@ -29,16 +32,30 @@ class AdDetailsView extends StatefulWidget {
 }
 
 class _AdDetailsViewState extends State<AdDetailsView> {
-  // @override
-  // void initState() {
-  //   super.initState();
-  //   final args = ModalRoute.of(context)!.settings.arguments;
-  //   // if (args is int) {
-  //   //   WidgetsBinding.instance.addPostFrameCallback((_) {
-  //   //     context.read<AdDetailsCubit>().loadAdvertisementDetails(args);
-  //   //   });
-  //   // }
-  // }
+  /// Created once per page. Creating it in build() made every rebuild
+  /// (e.g. route transitions, opening the full-screen video) reload the ad,
+  /// which disposed the video player and re-counted the view.
+  AdDetailsCubit? _cubit;
+  int? _advertisementId;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_cubit != null) return;
+
+    final args = ModalRoute.of(context)?.settings.arguments;
+    _advertisementId = args is int ? args : null;
+    if (_advertisementId != null) {
+      _cubit = di<AdDetailsCubit>()
+        ..loadAdvertisementDetails(_advertisementId!);
+    }
+  }
+
+  @override
+  void dispose() {
+    _cubit?.close();
+    super.dispose();
+  }
 
   String _getImageUrl(String? path) {
     if (path == null || path.isEmpty) return '';
@@ -50,10 +67,10 @@ class _AdDetailsViewState extends State<AdDetailsView> {
 
   @override
   Widget build(BuildContext context) {
-    final args = ModalRoute.of(context)!.settings.arguments;
-    final advertisementId = args is int ? args : null;
+    final advertisementId = _advertisementId;
+    final cubit = _cubit;
 
-    if (advertisementId == null) {
+    if (advertisementId == null || cubit == null) {
       return const Scaffold(
         body: SafeArea(
           child: Center(
@@ -64,12 +81,12 @@ class _AdDetailsViewState extends State<AdDetailsView> {
     }
 
     return BlocProvider.value(
-      value: di<AdDetailsCubit>()..loadAdvertisementDetails(advertisementId),
+      value: cubit,
       child: Scaffold(
         body: SafeArea(
           child: CustomScrollView(
             slivers: [
-              CustomSliverAppBar(),
+              const CustomSliverAppBar(),
               BlocBuilder<AdDetailsCubit, AdDetailsState>(
                 builder: (context, state) {
                   return SliverPadding(
@@ -91,6 +108,9 @@ class _AdDetailsViewState extends State<AdDetailsView> {
                                   .map((img) => _getImageUrl(img.path))
                                   .toList()
                             : <String>[];
+                        final videoUrl = _getImageUrl(
+                          advertisementDetails.videoPath,
+                        );
 
                         final currentUserId = context
                             .watch<UserCubit>()
@@ -110,6 +130,20 @@ class _AdDetailsViewState extends State<AdDetailsView> {
                                   images: allImages,
                                   ad: advertisementDetails.toAdvertisement(),
                                 ),
+                              if (videoUrl.isNotEmpty) ...[
+                                hGap25,
+                                Text(
+                                  context.tr.ad_video,
+                                  style: CustomTextStyle.kTextStyleF16.copyWith(
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                                hGap15,
+                                AdVideoPlayer.network(
+                                  videoUrl,
+                                  key: ValueKey(videoUrl),
+                                ),
+                              ],
                               // hGap25,
                               // ListingTypeDetailsImagesList(
                               //   listingType: ListingType.advertisement,

@@ -1002,6 +1002,7 @@ class _ApiClient implements ApiClient {
     String locationLong,
     int isDistinct,
     List<File> images,
+    File? videoPath,
   ) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
@@ -1026,6 +1027,17 @@ class _ApiClient implements ApiClient {
         ),
       ),
     );
+    if (videoPath != null) {
+      _data.files.add(
+        MapEntry(
+          'video_path',
+          MultipartFile.fromFileSync(
+            videoPath.path,
+            filename: videoPath.path.split(Platform.pathSeparator).last,
+          ),
+        ),
+      );
+    }
     final _options = _setStreamType<CreateAdvertisementResponseModel>(
       Options(
             method: 'POST',

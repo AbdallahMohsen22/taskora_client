@@ -62,14 +62,19 @@ class _AuctionsViewState extends State<AuctionsView> {
     }
   }
 
-  Future<void> _loadAuctions() {
+  Future<void> _loadAuctions({bool showLoading = true}) {
     // Reset pagination and reload with current filters
     return context.read<AuctionsCubit>().loadAuctions(
       minPrice: minPrice,
       maxPrice: maxPrice,
       categoryId: categoryId,
+      showLoading: showLoading,
     );
   }
+
+  /// Pull-to-refresh: reload with the current filters, keeping the list
+  /// on screen while the refresh spinner is shown.
+  Future<void> _refreshAuctions() => _loadAuctions(showLoading: false);
 
   bool isLayoutSelected(StoreTabs tab) => selectedLayout == tab;
 
@@ -115,9 +120,13 @@ class _AuctionsViewState extends State<AuctionsView> {
     return Scaffold(
       body: SafeArea(
         child: RefreshIndicator(
-          onRefresh: _loadAuctions,
+          onRefresh: _refreshAuctions,
+          color: AppColors.primaryBlue,
           child: CustomScrollView(
             controller: _scrollController,
+            // Allow pull-to-refresh even when the content is shorter than
+            // the screen (loading, empty, error or only a few auctions).
+            physics: const AlwaysScrollableScrollPhysics(),
             slivers: [
               CustomSliverAppBar(
                 currentTab: Tabs.auctions,

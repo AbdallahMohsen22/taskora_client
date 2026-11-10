@@ -24,7 +24,7 @@ class AdvertisementsRepository {
       request.locationLong.toString(),
       request.isDistinct,
       request.images,
-      // request.videoPath,
+      request.videoPath,
     );
   }
 

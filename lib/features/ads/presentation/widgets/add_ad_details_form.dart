@@ -21,11 +21,11 @@ import 'package:taskora/features/ads/data/create_advertisement_request_model.dar
 import 'package:taskora/features/ads/presentation/cubits/advertisement_form_data_cubit.dart';
 import 'package:taskora/features/ads/presentation/cubits/create_advertisement_cubit.dart';
 import 'package:taskora/features/ads/presentation/cubits/create_advertisement_state.dart';
+import 'package:taskora/features/ads/presentation/widgets/ad_video_player.dart';
 import 'package:taskora/generated/assets.dart';
 import 'package:toastification/toastification.dart';
 
 class AdDetailsForm extends StatefulWidget {
-
   const AdDetailsForm({
     required this.purposeKey,
     super.key,
@@ -45,6 +45,7 @@ class _AdDetailsFormState extends State<AdDetailsForm> {
   bool _isFeatured = false;
   bool _agreeToTerms = false;
   List<File> _selectedImages = [];
+  File? _selectedVideo;
   double? _locationLat;
   double? _locationLong;
 
@@ -73,6 +74,7 @@ class _AdDetailsFormState extends State<AdDetailsForm> {
     _isFeatured = formData.isFeatured;
     _agreeToTerms = formData.agreeToTerms;
     _selectedImages = List.from(formData.images);
+    _selectedVideo = formData.video;
     _selectedPriceType1 = formData.priceType1;
     _selectedPriceType2 = formData.priceType2;
   }
@@ -117,6 +119,34 @@ class _AdDetailsFormState extends State<AdDetailsForm> {
         );
       }
     }
+  }
+
+  Future<void> _pickVideo() async {
+    try {
+      final video = await _imagePicker.pickVideo(source: ImageSource.gallery);
+      if (video == null || !mounted) return;
+
+      final file = File(video.path);
+      setState(() {
+        _selectedVideo = file;
+      });
+      AdvertisementFormDataCubit.get(context).updateStep2Data(video: file);
+    } catch (e) {
+      if (mounted) {
+        context.defaultSnackBar(
+          title: context.tr.error,
+          description: context.tr.failed_to_pick_video(e.toString()),
+          type: ToastificationType.error,
+        );
+      }
+    }
+  }
+
+  void _removeVideo() {
+    setState(() {
+      _selectedVideo = null;
+    });
+    AdvertisementFormDataCubit.get(context).clearVideo();
   }
 
   Future<void> _submitForm() async {
@@ -189,7 +219,7 @@ class _AdDetailsFormState extends State<AdDetailsForm> {
       locationLat: _locationLat!,
       locationLong: _locationLong!,
       isDistinct: formData.status == ListingStatus.new_ ? 1 : 0,
-      videoPath: formData.video,
+      videoPath: _selectedVideo,
       images: _selectedImages,
     );
 
@@ -268,8 +298,11 @@ class _AdDetailsFormState extends State<AdDetailsForm> {
                 SizedBox(
                   height: 60.h,
                   child: CustomDropDownMenu(
-                    dropdownMenuEntries:  [
-                      DropdownMenuEntry(value: 'fixed', label: context.tr.fixed),
+                    dropdownMenuEntries: [
+                      DropdownMenuEntry(
+                        value: 'fixed',
+                        label: context.tr.fixed,
+                      ),
                       DropdownMenuEntry(
                         value: 'negotiable',
                         label: context.tr.negotiable,
@@ -410,6 +443,14 @@ class _AdDetailsFormState extends State<AdDetailsForm> {
                 ),
                 hGap25,
 
+                // Video Section (optional)
+                _AdVideoSection(
+                  video: _selectedVideo,
+                  onPick: _pickVideo,
+                  onRemove: _removeVideo,
+                ),
+                hGap25,
+
                 // Terms and Conditions
                 CheckBoxItem(
                   title:
@@ -451,6 +492,112 @@ class _AdDetailsFormState extends State<AdDetailsForm> {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// Optional ad video: an "add" tile when empty, otherwise a playable preview
+/// with change / remove actions.
+class _AdVideoSection extends StatelessWidget {
+  const _AdVideoSection({
+    required this.video,
+    required this.onPick,
+    required this.onRemove,
+  });
+
+  final File? video;
+  final VoidCallback onPick;
+  final VoidCallback onRemove;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text.rich(
+          TextSpan(
+            text: context.tr.ad_video,
+            style: CustomTextStyle.kTextStyleF12.copyWith(
+              fontWeight: FontWeight.w600,
+            ),
+            children: [
+              TextSpan(
+                text: ' ${context.tr.ad_video_optional}',
+                style: CustomTextStyle.kTextStyleF12.copyWith(
+                  fontWeight: FontWeight.w400,
+                  color: AppColors.grey.shade300,
+                ),
+              ),
+            ],
+          ),
+        ),
+        hGap15,
+        if (video == null)
+          InkWell(
+            onTap: onPick,
+            borderRadius: BorderRadius.circular(12.r),
+            child: Container(
+              width: double.infinity,
+              padding: EdgeInsets.symmetric(vertical: 20.h),
+              decoration: BoxDecoration(
+                color: AppColors.primaryBlue.withValues(alpha: 0.06),
+                borderRadius: BorderRadius.circular(12.r),
+                border: Border.all(
+                  color: AppColors.primaryBlue.withValues(alpha: 0.3),
+                ),
+              ),
+              child: Column(
+                children: [
+                  Icon(
+                    Icons.video_call_outlined,
+                    size: 32.sp,
+                    color: AppColors.primaryBlue,
+                  ),
+                  hGap8,
+                  Text(
+                    context.tr.add_video,
+                    style: CustomTextStyle.kTextStyleF13.copyWith(
+                      color: AppColors.primaryBlue,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          )
+        else ...[
+          // Keyed by path so picking a new video rebuilds the player.
+          AdVideoPlayer.file(video!, key: ValueKey(video!.path)),
+          hGap8,
+          Row(
+            children: [
+              TextButton.icon(
+                onPressed: onPick,
+                icon: const Icon(Icons.swap_horiz_rounded, size: 18),
+                label: Text(context.tr.change_video),
+                style: TextButton.styleFrom(
+                  foregroundColor: AppColors.primaryBlue,
+                ),
+              ),
+              const Spacer(),
+              TextButton.icon(
+                onPressed: onRemove,
+                icon: const Icon(Icons.delete_outline_rounded, size: 18),
+                label: Text(context.tr.remove_video),
+                style: TextButton.styleFrom(foregroundColor: AppColors.error),
+              ),
+            ],
+          ),
+        ],
+        hGap8,
+        Text(
+          context.tr.ad_video_conditions,
+          style: CustomTextStyle.kTextStyleF12.copyWith(
+            color: AppColors.grey.shade300,
+            fontWeight: FontWeight.w400,
+          ),
+        ),
+      ],
     );
   }
 }
